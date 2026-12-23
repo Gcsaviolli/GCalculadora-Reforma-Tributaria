@@ -1,0 +1,46 @@
+name: Apontar um erro ou outra leitura
+description: Algo está errado, falta uma fonte ou a norma pode ser lida de outro jeito.
+title: "[tela] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avaliar. Este apontamento é **público**. Não envie dado de cliente, apólice real nem documento interno.
+  - type: input
+    id: onde
+    attributes:
+      label: Tela
+      description: Já vem preenchida quando você parte do botão da página.
+      placeholder: corretor/nota
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: O que é
+      options:
+        - A regra ou o artigo está errado
+        - A conta não fecha
+        - Leio a norma de outro jeito
+        - Falta um caso ou um produto
+        - O texto está confuso
+        - A tela tem defeito
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que está errado e o que seria o certo
+      description: Se for conta, diga os números digitados e o resultado esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Lei, artigo, link ou documento público. Se for experiência de mercado, diga isso.
+  - type: input
+    id: perfil
+    attributes:
+      label: Como você trabalha com o tema (opcional)
+      placeholder: Corretor, contador, tributarista, companhia, estudante
