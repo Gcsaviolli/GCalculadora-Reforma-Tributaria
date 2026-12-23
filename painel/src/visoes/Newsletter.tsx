@@ -86,7 +86,7 @@ export function Newsletter({ abrir }: { abrir: (destino: Endereco) => void }) {
           <div className="grupo">
             <h3>Como esta aba é atualizada</h3>
             <ul>
-              <li><b>Coleta.</b> Um agente lê uma lista fechada de fontes: tribunais, Receita, Comitê Gestor, SUSEP, CNseg, CVM, CFC, Fenacor e imprensa do setor. Está programado para dias úteis, às 11h15, no GitHub.</li>
+              <li><b>Coleta.</b> Um agente lê uma lista fechada de fontes: Diário Oficial, Planalto, Fazenda, Receita, Comitê Gestor, SUSEP, CVM, CFC e CNseg. Julgados do STF e do STJ entram pela revisão humana. Está programado para dias úteis, às 11h15, no GitHub.</li>
               <li><b>Proposta.</b> Ele escreve o item com data e fonte e abre um pedido de alteração no GitHub. Não publica e não muda alíquota sozinho.</li>
               <li><b>Revisão.</b> Uma pessoa confere a fonte e aprova. Se o item muda uma conta, a regra e o teste mudam juntos.</li>
               <li><b>Edição 0.</b> Foi montada por pesquisa direta nas fontes, antes de o agente rodar.</li>

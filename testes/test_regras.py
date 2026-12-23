@@ -247,8 +247,8 @@ def test_allowlist_de_fontes_esta_completa() -> None:
     ids = {f["id"] for f in ler("dados/fontes.json")["fontes"]}
     assert {
         "susep_noticias", "susep_gt_rt", "dou_inlabs", "cvm_noticias", "rfb_noticias", "fazenda_hub_rt",
-        "planalto_lc214", "cgibs_portal", "cfc_portal", "rfb_github_rtc", "cnseg_noticias", "tribunais_stf_stj",
-    } <= ids
+        "planalto_lc214", "cgibs_portal", "cfc_portal", "rfb_github_rtc", "cnseg_noticias",
+    } == ids
 
 
 def test_privado_nunca_e_versionado() -> None:

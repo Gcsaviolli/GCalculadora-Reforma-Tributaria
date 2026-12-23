@@ -4,7 +4,7 @@ Uma vez por dia útil, um programa lê as fontes oficiais, separa o que trata da
 
 ```mermaid
 flowchart LR
-  F["12 fontes permitidas"] --> C["Coleta"]
+  F["11 fontes permitidas"] --> C["Coleta"]
   C --> T["Triagem e classificação"]
   T --> V["Travas"]
   V --> PR["Pull request da próxima edição"]
@@ -14,11 +14,20 @@ flowchart LR
 
 ## Quando roda
 
-De segunda a sexta, às 11h15 de Brasília, depois que o Diário Oficial libera o arquivo do dia. Também dá para disparar à mão em *Actions*, *Agente Diario da Newsletter*.
+De segunda a sexta, às 11h15 de Brasília, depois que o Diário Oficial libera o arquivo do dia. Também dá para disparar à mão em *Actions*, *Agente diário da newsletter*.
 
 ## De onde lê
 
-A lista fechada está em [`dados/fontes.json`](../dados/fontes.json): SUSEP, Diário Oficial, CVM, Receita, Fazenda, Planalto, Comitê Gestor do IBS, CFC, código aberto da Receita, CNseg, STF e STJ. Fonte fora da lista não entra.
+A lista fechada está em [`dados/fontes.json`](../dados/fontes.json): SUSEP, Diário Oficial, CVM, Receita, Fazenda, Planalto, Comitê Gestor do IBS, CFC, código aberto da Receita e CNseg. Fonte fora da lista não entra.
+
+O agente não lê os portais do STF e do STJ. Julgado novo entra pela revisão humana.
+
+## O que conta como novidade
+
+- Item com data nos últimos 30 dias, ainda não visto e que fale do tema.
+- Na primeira leitura de uma fonte, o que não tem data é tratado como acervo: fica registrado e não vira notícia.
+- Nos arquivos do Comitê Gestor, a data é a do envio ao portal, que pode ser posterior à assinatura do ato.
+- Quando a fonte não mostra a data, a página diz *Visto em* e o dia da coleta. O agente nunca supõe a data de publicação.
 
 ## Como classifica
 
@@ -33,6 +42,14 @@ Com uma chave de modelo de linguagem, o agente resume e classifica cada item. Se
 O Diário Oficial pede uma conta gratuita do INLabs, em `INLABS_EMAIL` e `INLABS_PASSWORD`. Os segredos ficam em *Settings*, *Secrets and variables*, *Actions*, e nunca no código.
 
 As chamadas reais aos modelos ainda não foram testadas, porque nenhuma chave está cadastrada.
+
+## Ensaiar
+
+Em *Actions*, *Agente diário da newsletter*, *Run workflow*, marque *Ensaio*. A coleta roda na branch escolhida e o relatório aparece no resumo da execução. Nada é gravado, e nenhum pull request é aberto.
+
+## Preparar o repositório
+
+Em *Settings*, *Actions*, *General*, marque *Allow GitHub Actions to create and approve pull requests*. Sem isso, a coleta roda, mas o GitHub não deixa abrir o pull request da edição.
 
 ## Travas
 

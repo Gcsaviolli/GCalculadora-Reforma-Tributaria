@@ -150,16 +150,6 @@
       "url_publica": "https://cnseg.org.br/noticias",
       "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao", "corretores"],
       "habilitado": true
-    },
-    {
-      "id": "tribunais_stf_stj",
-      "nome": "STF e STJ, julgamentos",
-      "tier": 2,
-      "tipo_coletor": "tribunais_alerta",
-      "url": "https://cgibs.gov.br/mni",
-      "url_publica": "https://portal.stf.jus.br/",
-      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"],
-      "habilitado": true
     }
   ]
 }

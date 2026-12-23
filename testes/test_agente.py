@@ -10,7 +10,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from agente.coletores.base import sanitizar_texto
+from agente.coletores.base import encontrar_data, limpar_titulo, sanitizar_texto, separar_cartao
 from agente.coletores.inlabs_dou import extrair_atos_de_zip_inlabs
 from agente.coletores.plone_api import ColetorPloneAPI
 from agente import executar, llm_adapter
@@ -300,3 +300,60 @@ def test_execucao_completa_grava_noticia_no_formato_da_pagina(copia: Path, monke
     assert nova["grau"] == "orientacao" and nova["fontes"] == [{"nome": "Receita Federal", "url": ATO}]
     assert "[golpe](" not in saida["relatorio"] and "@fulano" not in saida["relatorio"]
     assert executar.executar_pipeline(raiz=copia, sem_llm=True)["novidades"] == 0
+
+
+@pytest.mark.parametrize(("textos", "esperado"), [
+    (("Publicado em 22/12/2026 às 10h",), "2026-12-22"),
+    (("2026-12-22T14:00:00-03:00",), "2026-12-22"),
+    (("Ato Conjunto 23", "https://cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-23.pdf"), "2026-12-22"),
+    (("Processo 99/99/2026",), None),
+    ((None, "sem data"), None),
+])
+def test_data_vem_da_fonte_ou_fica_desconhecida(textos: tuple, esperado: str | None) -> None:
+    assert encontrar_data(*textos) == esperado
+
+
+def test_titulo_sai_limpo() -> None:
+    assert limpar_titulo("Ato Conjunto RFB CGIBS 23 (18 12) DOU (1) (.pdf 630,93 KBytes)") == "Ato Conjunto RFB CGIBS 23 (18/12)"
+    assert limpar_titulo("Ato Conjunto RFB CGIBS n%C2%BA 5 2026") == "Ato Conjunto RFB CGIBS nº 5 2026"
+    cartao = "12/12/2025 - Mercado\nCNseg prevê expansão do mercado\nMesmo diante dos efeitos do IOF"
+    assert separar_cartao(cartao) == ("CNseg prevê expansão do mercado", "Mesmo diante dos efeitos do IOF")
+    assert separar_cartao("12/12/2025 - Mercado CNseg prevê expansão") == ("CNseg prevê expansão", "")
+    assert separar_cartao("") == ("", "")
+
+
+def _item(url: str, **campos: object) -> ItemColetado:
+    base = {"fonte_id": "cgibs_portal", "fonte_nome": "CG-IBS", "tier": 1, "titulo": f"Resolução sobre IBS e CBS {url[-2:]}", "url": url, "data": "2026-12-20"}
+    return ItemColetado(**{**base, **campos})
+
+
+def test_item_antigo_nao_vira_noticia_de_hoje() -> None:
+    itens = [_item("https://cgibs.gov.br/a1", data="2026-12-01"), _item("https://cgibs.gov.br/a2", data="2025-06-30")]
+    assert [i.url[-2:] for i in filtrar_novidades(itens, {}, {"itens": []}, hoje="2026-12-23")] == ["a1"]
+
+
+def test_noticia_do_setor_nao_vira_interpretacao_da_pagina() -> None:
+    noticia = _item("https://cnseg.org.br/n1", fonte_id="cnseg_noticias", tier=2)
+    assert executar._grau_e_grupo(noticia, classificar_item(noticia, sem_llm=True)) == ("setor", "imprensa")
+
+
+def test_acervo_sem_data_so_e_registrado_na_primeira_leitura(copia: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (copia / "dados").mkdir()
+    fonte = {"id": "cgibs_portal", "nome": "CG-IBS", "tier": 1, "tipo_coletor": "falso", "url": ATO, "url_publica": ATO}
+    (copia / "dados/fontes.json").write_text(json.dumps({"fontes": [fonte]}), encoding="utf-8")
+    (copia / "dados/noticias.json").write_text('{"itens": []}', encoding="utf-8")
+    (copia / "dados/estado_agente.json").write_text("{}", encoding="utf-8")
+    hoje = executar.datetime.now(executar.BRT).strftime("%Y-%m-%d")
+    paginas = [["a1", "a2"], ["a1", "a2", "a3"]]
+
+    class Falso:
+        def coletar(self, fonte: FonteConfig, estado: dict, client: object = None) -> ResultadoColetaFonte:
+            itens = [_item(f"https://cgibs.gov.br/{x}", fonte_id=fonte.id, data=hoje, data_conhecida=False) for x in paginas[0]]
+            return ResultadoColetaFonte(fonte_id=fonte.id, fonte_nome=fonte.nome, tier=fonte.tier, status="ok", itens=itens)
+
+    monkeypatch.setitem(executar.COLETORES, "falso", Falso())
+    assert executar.executar_pipeline(raiz=copia, sem_llm=True)["novidades"] == 0
+    paginas.pop(0)
+    assert executar.executar_pipeline(raiz=copia, sem_llm=True)["novidades"] == 1
+    nova = json.loads((copia / "dados/noticias.json").read_text(encoding="utf-8"))["itens"][0]
+    assert nova["url"].endswith("/a3") and nova["data_texto"].startswith("Visto em ")
