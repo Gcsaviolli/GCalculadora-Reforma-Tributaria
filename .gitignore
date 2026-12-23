@@ -1,0 +1,43 @@
+# Dados privados e fator GCS (NUNCA versionar)
+privado/
+privado/**
+*.secret
+*.key
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Artefatos temporarios do agente
+agente_relatorio_pr.md
+.agente_cache/
+
+# Capturas da conferência em tela
+.conferencia/
+
+# Node / Vite
+painel/node_modules/
+painel/dist/
+painel/.vite/
+painel/coverage/
+painel/*.tsbuildinfo
+
+# SO / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

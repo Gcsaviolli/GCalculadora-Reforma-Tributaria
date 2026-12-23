@@ -1,0 +1,652 @@
+{
+  "edicao": 0,
+  "atualizado_em": "2026-12-23",
+  "proximas_datas": [
+    {
+      "data": "2026-12-31",
+      "rotulo": "31/12/2026",
+      "titulo": "Corretora no Simples que usa regime de caixa soma à base de dezembro o que faturou e não recebeu.",
+      "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719",
+      "verticais": [
+        "corretores"
+      ],
+      "selo": "contorno"
+    },
+    {
+      "data": null,
+      "rotulo": "Sem data",
+      "titulo": "Plenário presencial do STF julga o adiamento.",
+      "url": "https://www.reformatributaria.com/dino-destaque-adiamento-reforma-tributaria-stf",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "selo": "contorno"
+    },
+    {
+      "data": "2027-03-01",
+      "rotulo": "1º/03/2027",
+      "titulo": "Começa a cobrança de IBS e CBS no seguro, na corretagem, na previdência e na capitalização. IOF, PIS e Cofins param.",
+      "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "selo": "contorno"
+    },
+    {
+      "data": "2027-03-01",
+      "rotulo": "Março de 2027",
+      "titulo": "Abre a próxima janela do Simples híbrido, com efeito em julho.",
+      "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria",
+      "verticais": [
+        "corretores"
+      ],
+      "selo": "contorno"
+    }
+  ],
+  "itens": [
+    {
+      "id": "ed0-sincor-obrigacoes",
+      "data": "2026-12-22",
+      "data_texto": "22/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Revista Seguro Total",
+      "tier": 2,
+      "titulo": "Sindicato avisa: a nota fiscal não foi adiada de forma expressa",
+      "resumo": "O Sincor-SP orienta corretores a aguardar atos da Receita e do Comitê Gestor sobre nota e demais obrigações. Diz também que o prazo para desistir do Simples híbrido acabou em 20/12 e que a próxima janela é em março.",
+      "url": "https://revistasegurototal.com.br/reforma-tributaria-sincor-sp-alerta-corretores",
+      "fontes": [
+        {
+          "nome": "Revista Seguro Total",
+          "url": "https://revistasegurototal.com.br/reforma-tributaria-sincor-sp-alerta-corretores"
+        }
+      ],
+      "grau": "setor",
+      "grupo": "imprensa",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Informativo",
+      "efeito_pagina": "Nenhuma conta muda. A aba Nota segue calculando notas de março em diante.",
+      "aba": "corretor/nota",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-susep-2026-12-22-corretores",
+      "data": "2026-12-22",
+      "data_texto": "22/12",
+      "fonte_id": "susep_noticias",
+      "fonte_nome": "SUSEP, notícias",
+      "tier": 1,
+      "titulo": "SUSEP atualiza regras para corretores e autorreguladoras",
+      "resumo": "Item da primeira coleta. O link leva à lista de notícias, e a página da norma ainda não foi conferida.",
+      "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias",
+      "fontes": [
+        {
+          "nome": "SUSEP, notícias",
+          "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "A conferir",
+      "efeito_pagina": "Nenhuma conta muda.",
+      "aba": null,
+      "selo": "contorno",
+      "checagem_manual": true
+    },
+    {
+      "id": "ed0-stf-destaque",
+      "data": "2026-12-21",
+      "data_texto": "21/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Portal da Reforma Tributária",
+      "tier": 2,
+      "titulo": "Pedido de destaque leva o adiamento ao plenário presencial",
+      "resumo": "O ministro Flávio Dino pediu destaque no mesmo dia da homologação. O adiamento continua valendo, os três votos da sessão virtual deixam de contar e não há data para o julgamento.",
+      "url": "https://www.reformatributaria.com/dino-destaque-adiamento-reforma-tributaria-stf",
+      "fontes": [
+        {
+          "nome": "Portal da Reforma Tributária",
+          "url": "https://www.reformatributaria.com/dino-destaque-adiamento-reforma-tributaria-stf"
+        },
+        {
+          "nome": "Congresso em Foco",
+          "url": "https://www.congressoemfoco.com.br/noticia/132712/dino-leva-adiamento-da-reforma-tributaria-ao-plenario-fisico-do-stf"
+        }
+      ],
+      "grau": "imprensa",
+      "grupo": "imprensa",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Em aberto",
+      "efeito_pagina": "Se o plenário derrubar o acordo, a data de início muda e as contas de janeiro e fevereiro precisam ser refeitas.",
+      "aba": "seguradora/fontes",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-stf-adiamento",
+      "data": "2026-12-21",
+      "data_texto": "21/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "AGU",
+      "tier": 1,
+      "titulo": "STF homologa o acordo e a cobrança passa para 1º de março",
+      "resumo": "O ministro Dias Toffoli homologou o acordo entre União, Comitê Gestor e entidades empresariais. CBS, novas alíquotas do IBS e Imposto Seletivo começam em 1º de março de 2027. A decisão já vale para todos.",
+      "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1",
+      "fontes": [
+        {
+          "nome": "AGU",
+          "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
+        }
+      ],
+      "grau": "jurisprudencia",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "A página inteira usa IOF, PIS e Cofins em janeiro e fevereiro, e IBS e CBS de março em diante.",
+      "aba": "seguradora/resumo",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-cfc-ot3",
+      "data": "2026-12-19",
+      "data_texto": "19/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "CFC, OT 3",
+      "tier": 1,
+      "titulo": "CFC orienta a contabilidade do tributo nas companhias",
+      "resumo": "A Orientação Técnica 3 diz que IBS e CBS não são receita e que a PPNG fica líquida deles. Outra orientação, a OT 4, trata de empresas pequenas e serve de base para o corretor.",
+      "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf",
+      "fontes": [
+        {
+          "nome": "CFC, OT 3",
+          "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf"
+        },
+        {
+          "nome": "CFC, OT 4",
+          "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_04-2026_micro_e_pequenas_entidades.pdf"
+        }
+      ],
+      "grau": "orientacao",
+      "grupo": "orientacao",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Orientação",
+      "efeito_pagina": "Os lançamentos registram o tributo no passivo, fora do resultado.",
+      "aba": "seguradora/lancamentos",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-cgibs-2026-12-19-acordo",
+      "data": "2026-12-19",
+      "data_texto": "19/12",
+      "fonte_id": "cgibs_portal",
+      "fonte_nome": "Comitê Gestor do IBS",
+      "tier": 1,
+      "titulo": "Comitê Gestor, Fazenda e AGU preparavam acordo de adiamento",
+      "resumo": "Nota publicada dois dias antes da homologação pelo STF.",
+      "url": "https://cgibs.gov.br/mni",
+      "fontes": [
+        {
+          "nome": "Comitê Gestor do IBS",
+          "url": "https://cgibs.gov.br/mni"
+        }
+      ],
+      "grau": "orientacao",
+      "grupo": "orientacao",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Superado",
+      "efeito_pagina": "Nada. O acordo foi homologado em 21/12.",
+      "aba": null,
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-ato-23",
+      "data": "2026-12-18",
+      "data_texto": "18/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 23",
+      "tier": 1,
+      "titulo": "Ato Conjunto 23 define o rendimento que entra na base",
+      "resumo": "Assinado em 18/12 e divulgado entre 21 e 22/12. O rendimento dos ativos garantidores conta só na proporção do tempo em que garantiram provisões.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 23",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "seguradoras"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "A comparação por ramo usa a reserva cheia vezes um rendimento inventado, que é um teto. A conta exata depende da carteira de cada companhia.",
+      "aba": "seguradora/ramos",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-susep-contratos",
+      "data": "2026-12-18",
+      "data_texto": "18/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "SUSEP, notícia",
+      "tier": 1,
+      "titulo": "SUSEP veda reajuste unilateral por causa do tributo",
+      "resumo": "A manifestação complementar diz que a mudança de tributo não autoriza alterar contrato vigente sem aceite expresso, e que não cabe cobrar tributo que deixou de incidir.",
+      "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-divulga-manifestacao-complementar-sobre-impactos-da-reforma-tributaria-em-contratos-vigentes",
+      "fontes": [
+        {
+          "nome": "SUSEP, notícia",
+          "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-divulga-manifestacao-complementar-sobre-impactos-da-reforma-tributaria-em-contratos-vigentes"
+        },
+        {
+          "nome": "SUSEP, documento",
+          "url": "https://www.gov.br/susep/pt-br/relatorio-complementar.pdf/@@display-file/file"
+        }
+      ],
+      "grau": "orientacao",
+      "grupo": "orientacao",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Orientação",
+      "efeito_pagina": "Está nos pontos de impacto e na baixa do IOF das parcelas a vencer, nos lançamentos de 2027.",
+      "aba": "seguradora/impactos",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-stf-negativa",
+      "data": "2026-12-18",
+      "data_texto": "18/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "STF",
+      "tier": 1,
+      "titulo": "Três dias antes, o plenário tinha mantido 1º de janeiro",
+      "resumo": "Por 7 votos a 3, o STF negou a suspensão do início da cobrança. O acordo homologado em 21/12 mudou a data.",
+      "url": "https://noticias.stf.jus.br/postsnoticias/stf-confirma-inicio-da-cobranca-de-cbs-e-ibs-em-janeiro-de-2027",
+      "fontes": [
+        {
+          "nome": "STF",
+          "url": "https://noticias.stf.jus.br/postsnoticias/stf-confirma-inicio-da-cobranca-de-cbs-e-ibs-em-janeiro-de-2027"
+        }
+      ],
+      "grau": "jurisprudencia",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Superado",
+      "efeito_pagina": "Nada. Explica por que tantos documentos desta semana ainda falam em janeiro.",
+      "aba": "seguradora/fontes",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-receita-nota",
+      "data": "2026-12-17",
+      "data_texto": "17/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Receita, perguntas frequentes",
+      "tier": 1,
+      "titulo": "Receita confirma uma nota por negócio na corretagem",
+      "resumo": "A apuração do corretor é por operação. A companhia é a tomadora e o segurado aparece como destinatário.",
+      "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/sped/dere/dere/perguntas-especificas-setor-financeiro/a-corretora-de-seguros-esta",
+      "fontes": [
+        {
+          "nome": "Receita, perguntas frequentes",
+          "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/sped/dere/dere/perguntas-especificas-setor-financeiro/a-corretora-de-seguros-esta"
+        }
+      ],
+      "grau": "orientacao",
+      "grupo": "orientacao",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Orientação",
+      "efeito_pagina": "A aba Nota calcula cada apólice em separado e soma os centavos já arredondados.",
+      "aba": "corretor/nota",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-rfb-cgibs-2026-12-14-dfe",
+      "data": "2026-12-14",
+      "data_texto": "14/12",
+      "fonte_id": "rfb_noticias",
+      "fonte_nome": "Receita, notícias",
+      "tier": 1,
+      "titulo": "Receita e Comitê Gestor consolidam regras de documentos fiscais",
+      "resumo": "Ato conjunto reúne as regras de documentos fiscais eletrônicos para IBS e CBS.",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/reforma-tributaria-receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos",
+      "fontes": [
+        {
+          "nome": "Receita, notícias",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/reforma-tributaria-receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras"
+      ],
+      "situacao": "Publicado",
+      "efeito_pagina": "Serve de referência para os campos da aba Nota.",
+      "aba": null,
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-senado-aliquota",
+      "data": "2026-12-10",
+      "data_texto": "10/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Resolução do Senado 61",
+      "tier": 1,
+      "titulo": "Senado fixa a alíquota geral de 2027 em 10,5%",
+      "resumo": "São 10,4% de CBS e 0,1% de IBS. Vale para compras comuns, como tecnologia, oficina e publicidade. O seguro tem alíquota própria, de 10,85%.",
+      "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287",
+      "fontes": [
+        {
+          "nome": "Resolução do Senado 61",
+          "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Define o valor do crédito das compras: até R$ 9,50 a cada R$ 100 pagos.",
+      "aba": "seguradora/creditos",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-decreto-13194",
+      "data": "2026-12-02",
+      "data_texto": "2/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Decreto 13.194",
+      "tier": 1,
+      "titulo": "Decreto 13.194 ajusta dedução de sinistro e estipulante",
+      "resumo": "Seguro de uso pessoal passa a deduzir o sinistro mesmo com segurado contribuinte. O serviço do estipulante vai para a regra geral.",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm",
+      "fontes": [
+        {
+          "nome": "Decreto 13.194",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Mudou as tabelas de segurado e de comissão em Créditos e deduções.",
+      "aba": "seguradora/creditos",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-dere-140",
+      "data": "2026-12",
+      "data_texto": "dez",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Manual da DeRE 1.4.0",
+      "tier": 1,
+      "titulo": "Manual da DeRE 1.4.0 traz a alíquota do seguro",
+      "resumo": "O manual da declaração mensal dos regimes específicos confirma 10,85% em 2027: 10,75% de CBS e 0,10% de IBS.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf",
+      "fontes": [
+        {
+          "nome": "Manual da DeRE 1.4.0",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+        }
+      ],
+      "grau": "orientacao",
+      "grupo": "orientacao",
+      "verticais": [
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Orientação",
+      "efeito_pagina": "Confirma a alíquota usada em todas as contas da visão Seguradora.",
+      "aba": "seguradora/fontes",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-receita-codigo",
+      "data": "2026-11-26",
+      "data_texto": "26/11",
+      "fonte_id": "curadoria",
+      "fonte_nome": "GitHub da Receita",
+      "tier": 1,
+      "titulo": "Receita atualiza a base aberta e mantém a corretagem no código 000001",
+      "resumo": "O código 000001 é de tributação integral. A tabela da nota nacional indica 010002, dos serviços financeiros. São duas fontes oficiais em desacordo.",
+      "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+      "fontes": [
+        {
+          "nome": "GitHub da Receita",
+          "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular"
+        },
+        {
+          "nome": "Anexo VIII, versão 1.02",
+          "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file"
+        }
+      ],
+      "grau": "codigo",
+      "grupo": "dado",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Em aberto",
+      "efeito_pagina": "A página adota o 010002, que combina com a lei. Sistema que copiar só a base aberta pode aplicar a alíquota errada.",
+      "aba": "corretor/nota",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-susep-relatorio",
+      "data": "2026-11-25",
+      "data_texto": "25/11",
+      "fonte_id": "curadoria",
+      "fonte_nome": "SUSEP, relatório",
+      "tier": 1,
+      "titulo": "Grupo de trabalho da SUSEP propõe contas para a CBS",
+      "resumo": "O relatório propõe as contas 21167 e 21127, um período de adaptação e a revisão de estimativas em junho e dezembro. O plano de contas ainda não mudou.",
+      "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file",
+      "fontes": [
+        {
+          "nome": "SUSEP, relatório",
+          "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file"
+        }
+      ],
+      "grau": "proposta",
+      "grupo": "orientacao",
+      "verticais": [
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc",
+        "capitalizacao"
+      ],
+      "situacao": "Proposta",
+      "efeito_pagina": "Os lançamentos de 2027 usam essas contas com o selo Proposta oficial.",
+      "aba": "seguradora/lancamentos",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-cgsn-196",
+      "data": "2026-11-24",
+      "data_texto": "24/11",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Resolução CGSN 196",
+      "tier": 1,
+      "titulo": "Simples deixa de aceitar o regime de caixa",
+      "resumo": "Quem usava o regime de caixa em 2026 soma à base de dezembro tudo o que faturou e não recebeu até 31/12. A Receita já havia anunciado o fim da opção em 2027.",
+      "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719",
+      "fontes": [
+        {
+          "nome": "Resolução CGSN 196",
+          "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+        },
+        {
+          "nome": "Receita, 14/08",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/regime-de-caixa-deixa-de-ser-utilizado-na-apuracao-do-simples-nacional"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Entrou como ponto de impacto para quem está no Simples. As contas da página já usam a comissão do mês, recebida ou não.",
+      "aba": "corretor/impactos",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-nfse-anexo8",
+      "data": "2026-10-26",
+      "data_texto": "26/10",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Anexo VIII, versão 1.02",
+      "tier": 1,
+      "titulo": "Tabela da nota nacional liga corretagem de seguros a serviços financeiros",
+      "resumo": "A versão 1.02 do Anexo VIII indica a classificação 010002 e o indicador 100301 para a corretagem.",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file",
+      "fontes": [
+        {
+          "nome": "Anexo VIII, versão 1.02",
+          "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file"
+        }
+      ],
+      "grau": "publicado",
+      "grupo": "dado",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "É a base dos campos da aba Nota.",
+      "aba": "corretor/nota",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-stf-iss",
+      "data": "2026-10",
+      "data_texto": "out",
+      "fonte_id": "curadoria",
+      "fonte_nome": "STF, Tema 118",
+      "tier": 1,
+      "titulo": "STF tira o ISS da base de PIS e Cofins",
+      "resumo": "No Tema 118, o plenário decidiu que o ISS não integra a base das duas contribuições.",
+      "url": "https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins",
+      "fontes": [
+        {
+          "nome": "STF, Tema 118",
+          "url": "https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins"
+        }
+      ],
+      "grau": "jurisprudencia",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "A conta de hoje do corretor já desconta o ISS. A LC 214 faz o mesmo com IBS e CBS.",
+      "aba": "corretor/regime",
+      "selo": "contorno",
+      "checagem_manual": false
+    },
+    {
+      "id": "ed0-stf-reservas",
+      "data": "2026-09",
+      "data_texto": "set",
+      "fonte_id": "curadoria",
+      "fonte_nome": "STF, reservas técnicas",
+      "tier": 1,
+      "titulo": "STF tira o rendimento das reservas de PIS e Cofins",
+      "resumo": "O rendimento dos ativos que garantem provisões não é faturamento da companhia.",
+      "url": "https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/",
+      "fontes": [
+        {
+          "nome": "STF, reservas técnicas",
+          "url": "https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/"
+        }
+      ],
+      "grau": "jurisprudencia",
+      "grupo": "lei",
+      "verticais": [
+        "seguradoras"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Até fevereiro ele fica fora da conta. De março em diante, a LC 214 manda somar à base.",
+      "aba": "seguradora/ramos",
+      "selo": "contorno",
+      "checagem_manual": false
+    }
+  ]
+}

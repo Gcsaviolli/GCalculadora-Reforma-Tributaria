@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gcalc.local/schemas/regras-vertical.schema.json",
+  "title": "Regra de uma frente da GCalculadora Reforma Tributária",
+  "type": "object",
+  "required": ["vertical", "titulo", "versao", "atualizado_em", "base_legal", "selo", "parametros"],
+  "properties": {
+    "vertical": {
+      "type": "string",
+      "enum": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"]
+    },
+    "titulo": { "type": "string", "minLength": 3 },
+    "versao": { "type": "string", "minLength": 2 },
+    "atualizado_em": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "base_legal": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["norma", "artigos", "selo"],
+        "properties": {
+          "norma": { "type": "string", "minLength": 2 },
+          "artigos": { "type": "string", "minLength": 2 },
+          "selo": { "type": "string", "enum": ["contorno", "dourado"] },
+          "url": { "type": "string" },
+          "nota": { "type": "string" }
+        }
+      }
+    },
+    "selo": { "type": "string", "enum": ["contorno", "dourado"] },
+    "parametros": { "type": "object" },
+    "pontos_interpretacao": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "titulo", "selo", "leitura_adotada", "risco"],
+        "properties": {
+          "id": { "type": "string" },
+          "titulo": { "type": "string" },
+          "selo": { "type": "string", "enum": ["dourado"] },
+          "leitura_adotada": { "type": "string" },
+          "risco": { "type": "string" },
+          "referencia": { "type": "string" }
+        }
+      }
+    }
+  }
+}

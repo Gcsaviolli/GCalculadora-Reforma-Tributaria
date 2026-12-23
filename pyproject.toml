@@ -1,0 +1,27 @@
+[project]
+name = "gcalculadora-reforma-tributaria"
+version = "1.0.0b1"
+description = "GCalculadora Reforma Tributária: motor de IBS e CBS no mercado de seguros e agente diário da newsletter"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "pydantic>=2.7.0",
+    "beautifulsoup4>=4.12.0",
+    "jsonschema>=4.22.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "respx>=0.21.0",
+]
+browser = [
+    "playwright>=1.45.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["agente*", "motor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+pythonpath = ["."]

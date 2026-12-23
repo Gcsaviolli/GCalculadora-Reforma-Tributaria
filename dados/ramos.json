@@ -1,0 +1,662 @@
+{
+  "selo": "dourado",
+  "aviso": "GCS Seguradora e GCS Corretora são fictícias. Todos os valores foram inventados para o exemplo. Nenhum vem de empresa, de base pública ou de média de mercado.",
+  "ramos": [
+    {
+      "codigo": "0531",
+      "nome": "Automóvel, casco",
+      "familia": "Automóvel",
+      "iof": 7.38,
+      "publico": "pf",
+      "premio_milhoes": 180.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.6, 0.2, 0.05, 0.03, 0.55],
+        "sinistro_menor": [0.48, 0.2, 0.05, 0.024, 0.55],
+        "sinistro_maior": [0.72, 0.2, 0.05, 0.036, 0.55],
+        "comissao_menor": [0.6, 0.16, 0.05, 0.03, 0.55],
+        "comissao_maior": [0.6, 0.24, 0.05, 0.03, 0.55]
+      }
+    },
+    {
+      "codigo": "0553",
+      "nome": "Automóvel, danos a terceiros",
+      "familia": "Automóvel",
+      "iof": 7.38,
+      "publico": "pf",
+      "premio_milhoes": 70.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.62, 0.18, 0.05, 0.03, 0.6],
+        "sinistro_menor": [0.496, 0.18, 0.05, 0.024, 0.6],
+        "sinistro_maior": [0.744, 0.18, 0.05, 0.036, 0.6],
+        "comissao_menor": [0.62, 0.144, 0.05, 0.03, 0.6],
+        "comissao_maior": [0.62, 0.216, 0.05, 0.03, 0.6]
+      }
+    },
+    {
+      "codigo": "0542",
+      "nome": "Automóvel, assistência",
+      "familia": "Automóvel",
+      "iof": 7.38,
+      "publico": "pf",
+      "premio_milhoes": 40.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.5, 0.22, 0.1, 0.05, 0.55],
+        "sinistro_menor": [0.4, 0.22, 0.1, 0.04, 0.55],
+        "sinistro_maior": [0.6, 0.22, 0.1, 0.06, 0.55],
+        "comissao_menor": [0.5, 0.176, 0.1, 0.05, 0.55],
+        "comissao_maior": [0.5, 0.264, 0.1, 0.05, 0.55]
+      }
+    },
+    {
+      "codigo": "0520",
+      "nome": "Acidentes de passageiros",
+      "familia": "Automóvel",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 8.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.1, 0.25, 0.05, 0.01, 0.55],
+        "sinistro_menor": [0.08, 0.25, 0.05, 0.008, 0.55],
+        "sinistro_maior": [0.12, 0.25, 0.05, 0.012, 0.55],
+        "comissao_menor": [0.1, 0.2, 0.05, 0.01, 0.55],
+        "comissao_maior": [0.1, 0.3, 0.05, 0.01, 0.55]
+      }
+    },
+    {
+      "codigo": "0114",
+      "nome": "Residencial",
+      "familia": "Casa e consumo",
+      "iof": 7.38,
+      "publico": "pf",
+      "premio_milhoes": 55.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.3, 0.3, 0.05, 0.02, 0.6],
+        "sinistro_menor": [0.24, 0.3, 0.05, 0.016, 0.6],
+        "sinistro_maior": [0.36, 0.3, 0.05, 0.024, 0.6],
+        "comissao_menor": [0.3, 0.24, 0.05, 0.02, 0.6],
+        "comissao_maior": [0.3, 0.36, 0.05, 0.02, 0.6]
+      }
+    },
+    {
+      "codigo": "0116",
+      "nome": "Condomínio",
+      "familia": "Casa e consumo",
+      "iof": 7.38,
+      "publico": "pf",
+      "premio_milhoes": 15.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.45, 0.25, 0.08, 0.03, 0.6],
+        "sinistro_menor": [0.36, 0.25, 0.08, 0.024, 0.6],
+        "sinistro_maior": [0.54, 0.25, 0.08, 0.036, 0.6],
+        "comissao_menor": [0.45, 0.2, 0.08, 0.03, 0.6],
+        "comissao_maior": [0.45, 0.3, 0.08, 0.03, 0.6]
+      }
+    },
+    {
+      "codigo": "0195",
+      "nome": "Garantia estendida",
+      "familia": "Casa e consumo",
+      "iof": 7.38,
+      "publico": "pf",
+      "premio_milhoes": 30.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.15, 0.6, 0.0, 0.0, 1.2],
+        "sinistro_menor": [0.12, 0.6, 0.0, 0.0, 1.2],
+        "sinistro_maior": [0.18, 0.6, 0.0, 0.0, 1.2],
+        "comissao_menor": [0.15, 0.48, 0.0, 0.0, 1.2],
+        "comissao_maior": [0.15, 0.72, 0.0, 0.0, 1.2]
+      }
+    },
+    {
+      "codigo": "0171",
+      "nome": "Riscos diversos",
+      "familia": "Casa e consumo",
+      "iof": 7.38,
+      "publico": "ambos",
+      "premio_milhoes": 35.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.25, 0.35, 0.1, 0.04, 0.6],
+        "sinistro_menor": [0.2, 0.35, 0.1, 0.032, 0.6],
+        "sinistro_maior": [0.3, 0.35, 0.1, 0.048, 0.6],
+        "comissao_menor": [0.25, 0.28, 0.1, 0.04, 0.6],
+        "comissao_maior": [0.25, 0.42, 0.1, 0.04, 0.6]
+      }
+    },
+    {
+      "codigo": "0746",
+      "nome": "Fiança locatícia",
+      "familia": "Casa e consumo",
+      "iof": 7.38,
+      "publico": "pf",
+      "premio_milhoes": 15.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.4, 0.2, 0.05, 0.03, 1.1],
+        "sinistro_menor": [0.32, 0.2, 0.05, 0.024, 1.1],
+        "sinistro_maior": [0.48, 0.2, 0.05, 0.036, 1.1],
+        "comissao_menor": [0.4, 0.16, 0.05, 0.03, 1.1],
+        "comissao_maior": [0.4, 0.24, 0.05, 0.03, 1.1]
+      }
+    },
+    {
+      "codigo": "0993",
+      "nome": "Vida em grupo",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 90.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.45, 0.25, 0.04, 0.02, 0.55],
+        "sinistro_menor": [0.36, 0.25, 0.04, 0.016, 0.55],
+        "sinistro_maior": [0.54, 0.25, 0.04, 0.024, 0.55],
+        "comissao_menor": [0.45, 0.2, 0.04, 0.02, 0.55],
+        "comissao_maior": [0.45, 0.3, 0.04, 0.02, 0.55]
+      }
+    },
+    {
+      "codigo": "0977",
+      "nome": "Prestamista coletivo",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 80.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.2, 0.4, 0.02, 0.01, 1.3],
+        "sinistro_menor": [0.16, 0.4, 0.02, 0.008, 1.3],
+        "sinistro_maior": [0.24, 0.4, 0.02, 0.012, 1.3],
+        "comissao_menor": [0.2, 0.32, 0.02, 0.01, 1.3],
+        "comissao_maior": [0.2, 0.48, 0.02, 0.01, 1.3]
+      }
+    },
+    {
+      "codigo": "1377",
+      "nome": "Prestamista individual",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 12.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.15, 0.45, 0.02, 0.01, 1.0],
+        "sinistro_menor": [0.12, 0.45, 0.02, 0.008, 1.0],
+        "sinistro_maior": [0.18, 0.45, 0.02, 0.012, 1.0],
+        "comissao_menor": [0.15, 0.36, 0.02, 0.01, 1.0],
+        "comissao_maior": [0.15, 0.54, 0.02, 0.01, 1.0]
+      }
+    },
+    {
+      "codigo": "0982",
+      "nome": "Acidentes pessoais coletivo",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 30.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.22, 0.35, 0.02, 0.01, 0.55],
+        "sinistro_menor": [0.176, 0.35, 0.02, 0.008, 0.55],
+        "sinistro_maior": [0.264, 0.35, 0.02, 0.012, 0.55],
+        "comissao_menor": [0.22, 0.28, 0.02, 0.01, 0.55],
+        "comissao_maior": [0.22, 0.42, 0.02, 0.01, 0.55]
+      }
+    },
+    {
+      "codigo": "1381",
+      "nome": "Acidentes pessoais individual",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 8.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.2, 0.3, 0.08, 0.03, 0.55],
+        "sinistro_menor": [0.16, 0.3, 0.08, 0.024, 0.55],
+        "sinistro_maior": [0.24, 0.3, 0.08, 0.036, 0.55],
+        "comissao_menor": [0.2, 0.24, 0.08, 0.03, 0.55],
+        "comissao_maior": [0.2, 0.36, 0.08, 0.03, 0.55]
+      }
+    },
+    {
+      "codigo": "0984",
+      "nome": "Doenças graves coletivo",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 7.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.25, 0.3, 0.1, 0.04, 0.5],
+        "sinistro_menor": [0.2, 0.3, 0.1, 0.032, 0.5],
+        "sinistro_maior": [0.3, 0.3, 0.1, 0.048, 0.5],
+        "comissao_menor": [0.25, 0.24, 0.1, 0.04, 0.5],
+        "comissao_maior": [0.25, 0.36, 0.1, 0.04, 0.5]
+      }
+    },
+    {
+      "codigo": "1384",
+      "nome": "Doenças graves individual",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 7.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.3, 0.35, 0.15, 0.06, 0.5],
+        "sinistro_menor": [0.24, 0.35, 0.15, 0.048, 0.5],
+        "sinistro_maior": [0.36, 0.35, 0.15, 0.072, 0.5],
+        "comissao_menor": [0.3, 0.28, 0.15, 0.06, 0.5],
+        "comissao_maior": [0.3, 0.42, 0.15, 0.06, 0.5]
+      }
+    },
+    {
+      "codigo": "0929",
+      "nome": "Funeral coletivo",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 6.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.2, 0.32, 0.01, 0.0, 0.4],
+        "sinistro_menor": [0.16, 0.32, 0.01, 0.0, 0.4],
+        "sinistro_maior": [0.24, 0.32, 0.01, 0.0, 0.4],
+        "comissao_menor": [0.2, 0.256, 0.01, 0.0, 0.4],
+        "comissao_maior": [0.2, 0.384, 0.01, 0.0, 0.4]
+      }
+    },
+    {
+      "codigo": "1329",
+      "nome": "Funeral individual",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 3.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.24, 0.34, 0.01, 0.0, 0.4],
+        "sinistro_menor": [0.192, 0.34, 0.01, 0.0, 0.4],
+        "sinistro_maior": [0.288, 0.34, 0.01, 0.0, 0.4],
+        "comissao_menor": [0.24, 0.272, 0.01, 0.0, 0.4],
+        "comissao_maior": [0.24, 0.408, 0.01, 0.0, 0.4]
+      }
+    },
+    {
+      "codigo": "1369",
+      "nome": "Viagem",
+      "familia": "Pessoas",
+      "iof": 0.38,
+      "publico": "pf",
+      "premio_milhoes": 5.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.6, 0.15, 0.2, 0.14, 0.6],
+        "sinistro_menor": [0.48, 0.15, 0.2, 0.112, 0.6],
+        "sinistro_maior": [0.72, 0.15, 0.2, 0.168, 0.6],
+        "comissao_menor": [0.6, 0.12, 0.2, 0.14, 0.6],
+        "comissao_maior": [0.6, 0.18, 0.2, 0.14, 0.6]
+      }
+    },
+    {
+      "codigo": "1061",
+      "nome": "Habitacional, morte e invalidez",
+      "familia": "Crédito e moradia",
+      "iof": 0.0,
+      "publico": "pf",
+      "premio_milhoes": 35.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.32, 0.14, 0.02, 0.01, 0.3],
+        "sinistro_menor": [0.256, 0.14, 0.02, 0.008, 0.3],
+        "sinistro_maior": [0.384, 0.14, 0.02, 0.012, 0.3],
+        "comissao_menor": [0.32, 0.112, 0.02, 0.01, 0.3],
+        "comissao_maior": [0.32, 0.168, 0.02, 0.01, 0.3]
+      }
+    },
+    {
+      "codigo": "1065",
+      "nome": "Habitacional, danos ao imóvel",
+      "familia": "Crédito e moradia",
+      "iof": 0.0,
+      "publico": "pf",
+      "premio_milhoes": 10.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.12, 0.14, 0.05, 0.02, 0.3],
+        "sinistro_menor": [0.096, 0.14, 0.05, 0.016, 0.3],
+        "sinistro_maior": [0.144, 0.14, 0.05, 0.024, 0.3],
+        "comissao_menor": [0.12, 0.112, 0.05, 0.02, 0.3],
+        "comissao_maior": [0.12, 0.168, 0.05, 0.02, 0.3]
+      }
+    },
+    {
+      "codigo": "1198",
+      "nome": "Vida do produtor rural",
+      "familia": "Rural",
+      "iof": 0.0,
+      "publico": "pf",
+      "premio_milhoes": 22.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.15, 0.3, 0.02, 0.01, 0.7],
+        "sinistro_menor": [0.12, 0.3, 0.02, 0.008, 0.7],
+        "sinistro_maior": [0.18, 0.3, 0.02, 0.012, 0.7],
+        "comissao_menor": [0.15, 0.24, 0.02, 0.01, 0.7],
+        "comissao_maior": [0.15, 0.36, 0.02, 0.01, 0.7]
+      }
+    },
+    {
+      "codigo": "1111",
+      "nome": "Agrícola",
+      "familia": "Rural",
+      "iof": 0.0,
+      "publico": "ambos",
+      "premio_milhoes": 20.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.5, 0.12, 0.6, 0.35, 0.65],
+        "sinistro_menor": [0.4, 0.12, 0.6, 0.28, 0.65],
+        "sinistro_maior": [0.6, 0.12, 0.6, 0.42, 0.65],
+        "comissao_menor": [0.5, 0.096, 0.6, 0.35, 0.65],
+        "comissao_maior": [0.5, 0.144, 0.6, 0.35, 0.65]
+      }
+    },
+    {
+      "codigo": "1162",
+      "nome": "Penhor rural",
+      "familia": "Rural",
+      "iof": 0.0,
+      "publico": "ambos",
+      "premio_milhoes": 12.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.25, 0.2, 0.05, 0.02, 0.7],
+        "sinistro_menor": [0.2, 0.2, 0.05, 0.016, 0.7],
+        "sinistro_maior": [0.3, 0.2, 0.05, 0.024, 0.7],
+        "comissao_menor": [0.25, 0.16, 0.05, 0.02, 0.7],
+        "comissao_maior": [0.25, 0.24, 0.05, 0.02, 0.7]
+      }
+    },
+    {
+      "codigo": "1130",
+      "nome": "Benfeitorias rurais",
+      "familia": "Rural",
+      "iof": 0.0,
+      "publico": "ambos",
+      "premio_milhoes": 6.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.6, 0.22, 0.1, 0.06, 0.8],
+        "sinistro_menor": [0.48, 0.22, 0.1, 0.048, 0.8],
+        "sinistro_maior": [0.72, 0.22, 0.1, 0.072, 0.8],
+        "comissao_menor": [0.6, 0.176, 0.1, 0.06, 0.8],
+        "comissao_maior": [0.6, 0.264, 0.1, 0.06, 0.8]
+      }
+    },
+    {
+      "codigo": "0118",
+      "nome": "Empresarial",
+      "familia": "Empresas",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 35.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.42, 0.26, 0.18, 0.09, 0.8],
+        "sinistro_menor": [0.336, 0.26, 0.18, 0.072, 0.8],
+        "sinistro_maior": [0.504, 0.26, 0.18, 0.108, 0.8],
+        "comissao_menor": [0.42, 0.208, 0.18, 0.09, 0.8],
+        "comissao_maior": [0.42, 0.312, 0.18, 0.09, 0.8]
+      }
+    },
+    {
+      "codigo": "0196",
+      "nome": "Riscos nomeados e operacionais",
+      "familia": "Empresas",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 40.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.35, 0.1, 0.75, 0.25, 1.2],
+        "sinistro_menor": [0.28, 0.1, 0.75, 0.2, 1.2],
+        "sinistro_maior": [0.42, 0.1, 0.75, 0.3, 1.2],
+        "comissao_menor": [0.35, 0.08, 0.75, 0.25, 1.2],
+        "comissao_maior": [0.35, 0.12, 0.75, 0.25, 1.2]
+      }
+    },
+    {
+      "codigo": "0167",
+      "nome": "Riscos de engenharia",
+      "familia": "Empresas",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 8.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.3, 0.14, 0.7, 0.2, 2.0],
+        "sinistro_menor": [0.24, 0.14, 0.7, 0.16, 2.0],
+        "sinistro_maior": [0.36, 0.14, 0.7, 0.24, 2.0],
+        "comissao_menor": [0.3, 0.112, 0.7, 0.2, 2.0],
+        "comissao_maior": [0.3, 0.168, 0.7, 0.2, 2.0]
+      }
+    },
+    {
+      "codigo": "0141",
+      "nome": "Lucros cessantes",
+      "familia": "Empresas",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 4.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.45, 0.08, 0.7, 0.32, 1.8],
+        "sinistro_menor": [0.36, 0.08, 0.7, 0.256, 1.8],
+        "sinistro_maior": [0.54, 0.08, 0.7, 0.384, 1.8],
+        "comissao_menor": [0.45, 0.064, 0.7, 0.32, 1.8],
+        "comissao_maior": [0.45, 0.096, 0.7, 0.32, 1.8]
+      }
+    },
+    {
+      "codigo": "0351",
+      "nome": "Responsabilidade civil geral",
+      "familia": "Empresas",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 12.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.38, 0.18, 0.45, 0.16, 2.5],
+        "sinistro_menor": [0.304, 0.18, 0.45, 0.128, 2.5],
+        "sinistro_maior": [0.456, 0.18, 0.45, 0.192, 2.5],
+        "comissao_menor": [0.38, 0.144, 0.45, 0.16, 2.5],
+        "comissao_maior": [0.38, 0.216, 0.45, 0.16, 2.5]
+      }
+    },
+    {
+      "codigo": "0378",
+      "nome": "Responsabilidade profissional",
+      "familia": "Empresas",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 7.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.35, 0.2, 0.25, 0.1, 1.8],
+        "sinistro_menor": [0.28, 0.2, 0.25, 0.08, 1.8],
+        "sinistro_maior": [0.42, 0.2, 0.25, 0.12, 1.8],
+        "comissao_menor": [0.35, 0.16, 0.25, 0.1, 1.8],
+        "comissao_maior": [0.35, 0.24, 0.25, 0.1, 1.8]
+      }
+    },
+    {
+      "codigo": "0310",
+      "nome": "Administradores e diretores",
+      "familia": "Empresas",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 6.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.15, 0.14, 0.7, 0.1, 1.8],
+        "sinistro_menor": [0.12, 0.14, 0.7, 0.08, 1.8],
+        "sinistro_maior": [0.18, 0.14, 0.7, 0.12, 1.8],
+        "comissao_menor": [0.15, 0.112, 0.7, 0.1, 1.8],
+        "comissao_maior": [0.15, 0.168, 0.7, 0.1, 1.8]
+      }
+    },
+    {
+      "codigo": "0775",
+      "nome": "Garantia, setor público",
+      "familia": "Garantia e crédito",
+      "iof": 0.0,
+      "publico": "pj",
+      "premio_milhoes": 30.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.18, 0.22, 0.65, 0.12, 2.5],
+        "sinistro_menor": [0.144, 0.22, 0.65, 0.096, 2.5],
+        "sinistro_maior": [0.216, 0.22, 0.65, 0.144, 2.5],
+        "comissao_menor": [0.18, 0.176, 0.65, 0.12, 2.5],
+        "comissao_maior": [0.18, 0.264, 0.65, 0.12, 2.5]
+      }
+    },
+    {
+      "codigo": "0776",
+      "nome": "Garantia, setor privado",
+      "familia": "Garantia e crédito",
+      "iof": 0.0,
+      "publico": "pj",
+      "premio_milhoes": 6.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.45, 0.22, 0.65, 0.32, 2.5],
+        "sinistro_menor": [0.36, 0.22, 0.65, 0.256, 2.5],
+        "sinistro_maior": [0.54, 0.22, 0.65, 0.384, 2.5],
+        "comissao_menor": [0.45, 0.176, 0.65, 0.32, 2.5],
+        "comissao_maior": [0.45, 0.264, 0.65, 0.32, 2.5]
+      }
+    },
+    {
+      "codigo": "0748",
+      "nome": "Crédito interno",
+      "familia": "Garantia e crédito",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 12.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.7, 0.18, 0.25, 0.2, 1.1],
+        "sinistro_menor": [0.56, 0.18, 0.25, 0.16, 1.1],
+        "sinistro_maior": [0.84, 0.18, 0.25, 0.24, 1.1],
+        "comissao_menor": [0.7, 0.144, 0.25, 0.2, 1.1],
+        "comissao_maior": [0.7, 0.216, 0.25, 0.2, 1.1]
+      }
+    },
+    {
+      "codigo": "0621",
+      "nome": "Transporte nacional",
+      "familia": "Transporte",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 9.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.5, 0.2, 0.4, 0.22, 0.85],
+        "sinistro_menor": [0.4, 0.2, 0.4, 0.176, 0.85],
+        "sinistro_maior": [0.6, 0.2, 0.4, 0.264, 0.85],
+        "comissao_menor": [0.5, 0.16, 0.4, 0.22, 0.85],
+        "comissao_maior": [0.5, 0.24, 0.4, 0.22, 0.85]
+      }
+    },
+    {
+      "codigo": "0622",
+      "nome": "Transporte internacional",
+      "familia": "Transporte",
+      "iof": 0.0,
+      "publico": "pj",
+      "premio_milhoes": 6.0,
+      "sinal": "sobe",
+      "cenarios": {
+        "base": [0.42, 0.22, 0.4, 0.18, 0.85],
+        "sinistro_menor": [0.336, 0.22, 0.4, 0.144, 0.85],
+        "sinistro_maior": [0.504, 0.22, 0.4, 0.216, 0.85],
+        "comissao_menor": [0.42, 0.176, 0.4, 0.18, 0.85],
+        "comissao_maior": [0.42, 0.264, 0.4, 0.18, 0.85]
+      }
+    },
+    {
+      "codigo": "0654",
+      "nome": "Transportador, acidentes",
+      "familia": "Transporte",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 10.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.75, 0.2, 0.2, 0.14, 0.5],
+        "sinistro_menor": [0.6, 0.2, 0.2, 0.112, 0.5],
+        "sinistro_maior": [0.9, 0.2, 0.2, 0.168, 0.5],
+        "comissao_menor": [0.75, 0.16, 0.2, 0.14, 0.5],
+        "comissao_maior": [0.75, 0.24, 0.2, 0.14, 0.5]
+      }
+    },
+    {
+      "codigo": "0655",
+      "nome": "Transportador, roubo de carga",
+      "familia": "Transporte",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 8.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.4, 0.22, 0.2, 0.09, 0.45],
+        "sinistro_menor": [0.32, 0.22, 0.2, 0.072, 0.45],
+        "sinistro_maior": [0.48, 0.22, 0.2, 0.108, 0.45],
+        "comissao_menor": [0.4, 0.176, 0.2, 0.09, 0.45],
+        "comissao_maior": [0.4, 0.264, 0.2, 0.09, 0.45]
+      }
+    },
+    {
+      "codigo": "1734",
+      "nome": "Petróleo",
+      "familia": "Grandes riscos",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 3.0,
+      "sinal": "depende",
+      "cenarios": {
+        "base": [0.25, 0.03, 0.95, 0.22, 1.5],
+        "sinistro_menor": [0.2, 0.03, 0.95, 0.176, 1.5],
+        "sinistro_maior": [0.3, 0.03, 0.95, 0.264, 1.5],
+        "comissao_menor": [0.25, 0.024, 0.95, 0.22, 1.5],
+        "comissao_maior": [0.25, 0.036, 0.95, 0.22, 1.5]
+      }
+    },
+    {
+      "codigo": "1433",
+      "nome": "Cascos marítimos",
+      "familia": "Grandes riscos",
+      "iof": 7.38,
+      "publico": "pj",
+      "premio_milhoes": 3.0,
+      "sinal": "cai",
+      "cenarios": {
+        "base": [0.65, 0.12, 0.45, 0.32, 1.5],
+        "sinistro_menor": [0.52, 0.12, 0.45, 0.256, 1.5],
+        "sinistro_maior": [0.78, 0.12, 0.45, 0.384, 1.5],
+        "comissao_menor": [0.65, 0.096, 0.45, 0.32, 1.5],
+        "comissao_maior": [0.65, 0.144, 0.45, 0.32, 1.5]
+      }
+    }
+  ]
+}

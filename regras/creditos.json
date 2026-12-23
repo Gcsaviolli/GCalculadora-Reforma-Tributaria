@@ -1,0 +1,1191 @@
+{
+  "matriz": {
+    "colunas": [
+      "A cada R$ 100 pagos",
+      "Segurado sem crédito",
+      "Empresa com crédito, identificada",
+      "Empresa com crédito, sem identificar"
+    ],
+    "linhas": [
+      {
+        "situacao": "Comissão, corretor no regime regular",
+        "destinos": [
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85"
+          },
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85, e o segurado credita R$ 7,76"
+          },
+          {
+            "tipo": "credita",
+            "texto": "Credita",
+            "detalhe": "R$ 7,76"
+          }
+        ]
+      },
+      {
+        "situacao": "Comissão, corretor no Simples",
+        "destinos": [
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85"
+          },
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85, e o segurado credita R$ 1,75"
+          },
+          {
+            "tipo": "credita",
+            "texto": "Credita",
+            "detalhe": "R$ 1,75"
+          }
+        ]
+      },
+      {
+        "situacao": "Sinistro pago em dinheiro",
+        "destinos": [
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85"
+          },
+          {
+            "tipo": "sem_efeito",
+            "texto": "Sem efeito"
+          },
+          {
+            "tipo": "sem_efeito",
+            "texto": "Sem efeito"
+          }
+        ]
+      },
+      {
+        "situacao": "Reparo contratado pela companhia",
+        "destinos": [
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85"
+          },
+          {
+            "tipo": "em_aberto",
+            "texto": "Em discussão",
+            "detalhe": "crédito de até R$ 9,50"
+          },
+          {
+            "tipo": "em_aberto",
+            "texto": "Em discussão",
+            "detalhe": "crédito de até R$ 9,50"
+          }
+        ]
+      },
+      {
+        "situacao": "Cosseguro cedido",
+        "destinos": [
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85"
+          },
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85"
+          },
+          {
+            "tipo": "deduz",
+            "texto": "Deduz",
+            "detalhe": "R$ 10,85"
+          }
+        ]
+      },
+      {
+        "situacao": "Resseguro cedido",
+        "destinos": [
+          {
+            "tipo": "sem_efeito",
+            "texto": "Sem efeito"
+          },
+          {
+            "tipo": "sem_efeito",
+            "texto": "Sem efeito"
+          },
+          {
+            "tipo": "sem_efeito",
+            "texto": "Sem efeito"
+          }
+        ]
+      },
+      {
+        "situacao": "Tecnologia, publicidade, consultoria",
+        "destinos": [
+          {
+            "tipo": "credita",
+            "texto": "Credita",
+            "detalhe": "até R$ 9,50"
+          },
+          {
+            "tipo": "credita",
+            "texto": "Credita",
+            "detalhe": "até R$ 9,50"
+          },
+          {
+            "tipo": "credita",
+            "texto": "Credita",
+            "detalhe": "até R$ 9,50"
+          }
+        ]
+      },
+      {
+        "situacao": "Folha de pagamento",
+        "destinos": [
+          {
+            "tipo": "sem_efeito",
+            "texto": "Sem efeito"
+          },
+          {
+            "tipo": "sem_efeito",
+            "texto": "Sem efeito"
+          },
+          {
+            "tipo": "sem_efeito",
+            "texto": "Sem efeito"
+          }
+        ]
+      }
+    ]
+  },
+  "tabelas": [
+    {
+      "id": "cor",
+      "titulo": "Qual comissão deduz e qual gera crédito",
+      "introducao": "O que decide é o tipo de segurado, a nota do corretor e a possibilidade de identificar o segurado na DeRE.",
+      "colunas": [
+        "Situação",
+        "Companhia",
+        "Segurado",
+        "Regra"
+      ],
+      "linhas": [
+        {
+          "situacao": "Segurado sem crédito",
+          "detalhe": "Corretor no regime regular",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não credita"
+            }
+          ],
+          "regra": "A comissão paga sai da base, desde que haja nota do corretor. O que foi deduzido não pode virar crédito.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, c",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 279",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Empresa com crédito, identificada",
+          "detalhe": "Corretor no regime regular",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            },
+            {
+              "tipo": "credita",
+              "texto": "Credita"
+            }
+          ],
+          "regra": "A companhia só deduz se informar o segurado na DeRE. O tributo pago pelo corretor vira crédito do segurado, e não da companhia.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, § 7º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 325, §§ 2º e 3º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Empresa com crédito, sem identificar",
+          "detalhe": "Corretor no regime regular",
+          "destinos": [
+            {
+              "tipo": "credita",
+              "texto": "Credita"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Só o do prêmio"
+            }
+          ],
+          "regra": "Quando o contrato não permite individualizar, a comissão não deduz e a companhia toma o crédito na mesma proporção. O texto fala em impossibilidade, e não em escolha.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, § 8º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Corretor no Simples, tudo no DAS",
+          "detalhe": "Qualquer segurado",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            },
+            {
+              "tipo": "credita",
+              "texto": "Credita pouco"
+            }
+          ],
+          "regra": "A dedução é a mesma. O crédito, de quem for, limita-se à fatia de IBS e CBS paga no DAS. Em corretora de R$ 600 mil por ano são R$ 1,75 a cada R$ 100.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "LC 214, art. 47, § 9º",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 325, § 1º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Corretor pessoa física dispensado de nota",
+          "detalhe": "Abaixo do limite de receita",
+          "destinos": [
+            {
+              "tipo": "em_aberto",
+              "texto": "Em aberto"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não credita"
+            }
+          ],
+          "regra": "A dedução pede documento fiscal idôneo emitido pelo intermediário. Não foi localizada regra que diga qual documento serve quando ele não é contribuinte.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, c",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "LC 214, art. 26, IV",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "VGBL e previdência",
+          "detalhe": "Seguro com sobrevivência",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não credita"
+            }
+          ],
+          "regra": "A companhia deduz a comissão com nota. O cliente não tem crédito do prêmio nem da corretagem.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 320, II, c",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 325, § 4º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Pró-labore de estipulante",
+          "detalhe": "Apólice coletiva",
+          "destinos": [
+            {
+              "tipo": "credita",
+              "texto": "Credita"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não credita"
+            }
+          ],
+          "regra": "Desde dezembro o serviço do estipulante segue as normas gerais. Fica fora da dedução de intermediação e, com nota e tributo pago, tende a dar crédito à companhia.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 325, § 5º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 279",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Campanha, bônus e premiação",
+          "detalhe": "Pagos ao corretor",
+          "destinos": [
+            {
+              "tipo": "em_aberto",
+              "texto": "Depende"
+            },
+            {
+              "tipo": "em_aberto",
+              "texto": "Depende"
+            }
+          ],
+          "regra": "Se remunera intermediação e vem com nota do corretor, deduz. Patrocínio e publicidade são outra compra e seguem a regra geral de crédito. O contrato precisa dizer qual é o caso.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, c",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 279",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Corretagem de resseguro",
+          "detalhe": "Paga na cessão",
+          "destinos": [
+            {
+              "tipo": "sem_efeito",
+              "texto": "Sem efeito"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não credita"
+            }
+          ],
+          "regra": "A intermediação segue a alíquota do que intermedeia, e a do resseguro é zero. Sem tributo pago, não há crédito.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 325",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 322",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sin",
+      "titulo": "Qual sinistro deduz e qual pode gerar crédito",
+      "introducao": "Duas perguntas resolvem quase todos os casos: o segurado toma crédito do prêmio? O gasto é indenização ou é compra da companhia?",
+      "colunas": [
+        "Como é pago",
+        "Segurado sem crédito",
+        "Empresa com crédito",
+        "Regra"
+      ],
+      "linhas": [
+        {
+          "situacao": "Indenização em dinheiro",
+          "detalhe": "Inclui reembolso ao segurado",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Sem efeito"
+            }
+          ],
+          "regra": "Deduz o valor pago, já sem salvados e ressarcimentos. Dinheiro entregue ao segurado não é compra, e por isso nunca gera crédito.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, a, e § 2º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Oficina e peças contratadas pela companhia",
+          "detalhe": "Nota em nome da companhia",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            },
+            {
+              "tipo": "em_aberto",
+              "texto": "Em discussão"
+            }
+          ],
+          "regra": "Para o segurado sem crédito, o gasto é indenização e deduz. Para a empresa com crédito não há dedução prevista, e a compra pode dar crédito pela regra geral. Sem ele, o tributo da oficina fica preso na cadeia. Não foi localizada posição oficial.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 279",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 319, II, a",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Guincho, carro reserva e assistência",
+          "detalhe": "Prestador pago pela companhia",
+          "destinos": [
+            {
+              "tipo": "em_aberto",
+              "texto": "Deduz ou credita"
+            },
+            {
+              "tipo": "em_aberto",
+              "texto": "Em discussão"
+            }
+          ],
+          "regra": "Como cobertura do contrato, acompanha o sinistro e deduz. Como serviço comprado, dá crédito. O mesmo gasto não admite os dois, e o critério precisa ser uniforme e documentado.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 279",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "LC 214, art. 303",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Perícia, regulação e honorários",
+          "detalhe": "Despesas com sinistros",
+          "destinos": [
+            {
+              "tipo": "credita",
+              "texto": "Credita"
+            },
+            {
+              "tipo": "credita",
+              "texto": "Credita"
+            }
+          ],
+          "regra": "É custo da companhia, e não indenização ao segurado. Pela leitura literal não deduz, e a nota do prestador dá crédito. Custas judiciais são taxa, sem IBS nem CBS.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, a",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 279",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Pagamento parcial",
+          "detalhe": "Sinistro já reconhecido",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Sem efeito"
+            }
+          ],
+          "regra": "Deduz a parte paga no mês. Não é preciso esperar o encerramento do sinistro.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, § 6º, III",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Sinistro avisado, IBNR e demais provisões",
+          "detalhe": "Ainda não pagos",
+          "destinos": [
+            {
+              "tipo": "sem_efeito",
+              "texto": "Sem efeito"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Sem efeito"
+            }
+          ],
+          "regra": "Só o pagamento conta. Provisão e estimativa ficam fora da base.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, § 6º, II",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Indenização a terceiro",
+          "detalhe": "Responsabilidade civil",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Sem efeito"
+            }
+          ],
+          "regra": "A regra olha o segurado, e não quem recebe. Vale o regime tributário de quem contratou o seguro.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, a",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Salvados e ressarcimentos",
+          "detalhe": "Venda do bem e cobrança do causador",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Reduz a dedução"
+            },
+            {
+              "tipo": "em_aberto",
+              "texto": "Em discussão"
+            }
+          ],
+          "regra": "O valor recebido abate a indenização dedutível. A Súmula Vinculante 32 afasta o ICMS na venda do salvado, mas não trata de IBS e CBS. Quando a indenização não deduz, não está claro se o valor recebido é tributado.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, a",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "STF, Súmula Vinculante 32",
+              "url": "https://jurisprudencia.stf.jus.br/pages/search/seq-sumula780/false"
+            },
+            {
+              "nome": "Artigo sobre salvados",
+              "url": "https://fabiogaraujo.adv.br/o-ibs-a-cbs-e-os-salvados-de-sinistro"
+            }
+          ]
+        },
+        {
+          "situacao": "Sinistro em cosseguro",
+          "detalhe": "Líder ou aceito",
+          "destinos": [
+            {
+              "tipo": "deduz",
+              "texto": "Só a sua parte"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Sem efeito"
+            }
+          ],
+          "regra": "Cada companhia usa o sinistro na proporção do risco que assumiu, seja ou não a líder.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, § 9º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Parcela recuperada do ressegurador",
+          "detalhe": "Recuperação de sinistro",
+          "destinos": [
+            {
+              "tipo": "em_aberto",
+              "texto": "Em aberto"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Sem efeito"
+            }
+          ],
+          "regra": "A lei manda subtrair salvados e demais ressarcimentos, sem citar a recuperação de resseguro. Como o prêmio cedido também não deduz, há argumento para deduzir o sinistro inteiro. Não foi localizada posição oficial.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, a",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 322",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seg",
+      "titulo": "Quem conta como segurado com crédito",
+      "introducao": "Não basta ter CNPJ. Importam o regime tributário e a finalidade do seguro, e os dois precisam ser conhecidos na contratação.",
+      "colunas": [
+        "Segurado",
+        "Toma crédito",
+        "Sinistro na companhia",
+        "Regra"
+      ],
+      "linhas": [
+        {
+          "situacao": "Pessoa física",
+          "destinos": [
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não"
+            },
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            }
+          ],
+          "regra": "Não é contribuinte pelo seguro que contrata para si.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, II, a",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Empresa no Simples, tudo no DAS",
+          "destinos": [
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não"
+            },
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            }
+          ],
+          "regra": "Quem paga IBS e CBS só no DAS não toma crédito de compras.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "LC 214, art. 47, § 9º",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 319, II, a",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Empresa no regime regular, seguro da atividade",
+          "detalhe": "Lucro presumido, lucro real ou Simples híbrido",
+          "destinos": [
+            {
+              "tipo": "credita",
+              "texto": "Sim"
+            },
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não deduz"
+            }
+          ],
+          "regra": "Recupera o tributo do prêmio, calculado depois das deduções ligadas ao contrato.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, § 1º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Empresa no regime regular, seguro de uso pessoal",
+          "detalhe": "Carro de sócio, por exemplo",
+          "destinos": [
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não"
+            },
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            }
+          ],
+          "regra": "Desde dezembro o sinistro deduz mesmo com segurado contribuinte, se a falta de crédito for identificável na contratação.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, § 6º, IV",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Decreto 12.955, art. 63, § 3º, II",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Vida em grupo para empregados",
+          "detalhe": "Benefício da empresa",
+          "destinos": [
+            {
+              "tipo": "em_aberto",
+              "texto": "Em regra, não"
+            },
+            {
+              "tipo": "em_aberto",
+              "texto": "Em regra, deduz"
+            }
+          ],
+          "regra": "Benefício a empregado é uso pessoal, e a lista de exceções cita plano de saúde e educação por acordo coletivo, mas não seguro de vida.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 63, III e § 1º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "LC 214, art. 57",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Vida exigida por lei trabalhista",
+          "detalhe": "Motorista profissional, por exemplo",
+          "destinos": [
+            {
+              "tipo": "em_aberto",
+              "texto": "Pode ter"
+            },
+            {
+              "tipo": "em_aberto",
+              "texto": "Pode não deduzir"
+            }
+          ],
+          "regra": "O regulamento tira do uso pessoal o que a legislação trabalhista obriga a fornecer. O seguro do motorista empregado é obrigação do empregador.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 63, § 2º, I",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Lei 13.103, art. 2º, V, c",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13103.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Condomínio, pequeno produtor rural, caminhoneiro autônomo",
+          "detalhe": "Produtor com receita abaixo de R$ 3,6 milhões",
+          "destinos": [
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não"
+            },
+            {
+              "tipo": "deduz",
+              "texto": "Deduz"
+            }
+          ],
+          "regra": "Não são contribuintes, salvo se optarem pelo regime regular. A opção muda o tratamento do sinistro.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "LC 214, art. 26",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            },
+            {
+              "nome": "LC 214, art. 164",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Tomador do garantia e estipulante",
+          "detalhe": "Pagam, mas não são segurados",
+          "destinos": [
+            {
+              "tipo": "em_aberto",
+              "texto": "Em aberto"
+            },
+            {
+              "tipo": "em_aberto",
+              "texto": "Em aberto"
+            }
+          ],
+          "regra": "O crédito é de quem adquire e é segurado. Pela letra da lei, quem paga o garantia ou a apólice coletiva fica sem ele. Há tese em sentido contrário.",
+          "graus": [
+            "interpretacao"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 319, § 1º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Tese sobre estipulantes e tomadores",
+              "url": "https://www.reformatributaria.com/opiniao/creditamento-no-segmento-de-seguros-o-legislador-esqueceu-dos-estipulantes-e-tomadores"
+            },
+            {
+              "nome": "Seguro garantia",
+              "url": "https://lexlegal.com.br/seguro-garantia-podera-ficar-mais-caro-com-a-reforma-tributaria"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com",
+      "titulo": "Outras compras da companhia",
+      "introducao": "",
+      "colunas": [
+        "Compra",
+        "Companhia",
+        "Regra"
+      ],
+      "linhas": [
+        {
+          "situacao": "Tecnologia, consultoria, publicidade, aluguel de empresa",
+          "destinos": [
+            {
+              "tipo": "credita",
+              "texto": "Credita"
+            }
+          ],
+          "regra": "Até R$ 9,50 a cada R$ 100 pagos, à alíquota geral de 10,5%. ICMS e ISS embutidos no preço diminuem o crédito.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 279",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "Cartilha da CBS",
+              "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas"
+            }
+          ]
+        },
+        {
+          "situacao": "Fornecedor no Simples, tudo no DAS",
+          "destinos": [
+            {
+              "tipo": "credita",
+              "texto": "Credita pouco"
+            }
+          ],
+          "regra": "Só a fatia de IBS e CBS do DAS dele. Pesa na escolha de oficinas e prestadores pequenos.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "LC 214, art. 47, § 9º",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Veículo, computador e telefone para a função",
+          "destinos": [
+            {
+              "tipo": "credita",
+              "texto": "Credita"
+            }
+          ],
+          "regra": "Desde que compatíveis com o cargo e na quantidade necessária.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 63, § 2º, II e III",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Plano de saúde dos empregados",
+          "destinos": [
+            {
+              "tipo": "em_aberto",
+              "texto": "Só com acordo coletivo"
+            }
+          ],
+          "regra": "Dá crédito quando a convenção ou o acordo coletivo obriga a oferecer.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 63, § 1º, VI",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Carro e moradia de sócio ou administrador",
+          "destinos": [
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não credita"
+            }
+          ],
+          "regra": "É uso pessoal, inclusive o seguro e o combustível do veículo.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "Decreto 12.955, art. 63, § 3º",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+            },
+            {
+              "nome": "LC 214, art. 57",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            }
+          ]
+        },
+        {
+          "situacao": "Salários, encargos e participações",
+          "destinos": [
+            {
+              "tipo": "sem_efeito",
+              "texto": "Não credita"
+            }
+          ],
+          "regra": "IBS e CBS não incidem sobre trabalho com vínculo de emprego, e sem tributo não há crédito.",
+          "graus": [
+            "norma"
+          ],
+          "fontes": [
+            {
+              "nome": "LC 214, art. 6º, I",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            },
+            {
+              "nome": "LC 214, art. 47",
+              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "particularidades": [
+    {
+      "titulo": "O crédito nasce do pagamento, e não da nota",
+      "texto": "A companhia credita quando o tributo do fornecedor é extinto e há documento fiscal. Crédito de CBS só abate CBS, e crédito de IBS só abate IBS.",
+      "graus": [
+        "norma"
+      ],
+      "fontes": [
+        {
+          "nome": "Decreto 12.955, art. 47, § 1º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        }
+      ]
+    },
+    {
+      "titulo": "O documento é informado no mês em que foi emitido",
+      "texto": "Nota que permite dedução entra na DeRE no mês da emissão, mesmo que a dedução seja usada depois. Crédito tomado por engano gera acréscimos, e a dedução posterior não corrige o erro.",
+      "graus": [
+        "norma"
+      ],
+      "fontes": [
+        {
+          "nome": "Decreto 12.955, art. 279, §§ 2º e 3º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        }
+      ]
+    },
+    {
+      "titulo": "Resseguro fica fora dos dois lados",
+      "texto": "Alíquota zero na cessão, inclusive para o exterior, e nenhuma dedução do prêmio cedido na lista da lei. Quem cede muito paga sobre margem que não reteve.",
+      "graus": [
+        "norma"
+      ],
+      "fontes": [
+        {
+          "nome": "Decreto 12.955, art. 322",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        },
+        {
+          "nome": "Decreto 12.955, art. 319, II",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        }
+      ]
+    },
+    {
+      "titulo": "Cancelamento devolve base",
+      "texto": "Prêmio restituído que já entrou como receita deduz no mês da devolução. A comissão estornada pelo corretor deve reduzir a dedução anterior, por coerência com a regra.",
+      "graus": [
+        "interpretacao"
+      ],
+      "fontes": [
+        {
+          "nome": "Decreto 12.955, art. 319, II, b",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        }
+      ]
+    },
+    {
+      "titulo": "Mês negativo vale por cinco anos",
+      "texto": "O excesso de dedução abate meses seguintes, sem correção e sem devolução em dinheiro. Quem parou de vender e só paga sinistro pode perder o saldo.",
+      "graus": [
+        "norma"
+      ],
+      "fontes": [
+        {
+          "nome": "Decreto 12.955, art. 278",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        },
+        {
+          "nome": "SUSEP, relatório, 2.4.5",
+          "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file"
+        }
+      ]
+    },
+    {
+      "titulo": "Rendimento de reserva só na parte sem crédito",
+      "texto": "O rendimento dos ativos garantidores entra na proporção dos prêmios de quem não toma crédito, quando o ativo é resgatado ou liquidado.",
+      "graus": [
+        "norma"
+      ],
+      "fontes": [
+        {
+          "nome": "Decreto 12.955, art. 319, I, b, e § 5º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        }
+      ]
+    },
+    {
+      "titulo": "Seguro de carga pode ser exportação",
+      "texto": "Seguro de carga ligado à exportação e serviço a residente no exterior são imunes. A dedução correspondente é revertida, e a parte que era compra volta como crédito no período seguinte.",
+      "graus": [
+        "norma"
+      ],
+      "fontes": [
+        {
+          "nome": "Decreto 12.955, art. 329, §§ 1º a 3º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        }
+      ]
+    },
+    {
+      "titulo": "Bem perdido estorna crédito do segurado",
+      "texto": "A empresa que credita a compra de um bem devolve esse crédito se ele for roubado ou destruído. A indenização não é tributada, mas a importância segurada talvez precise cobrir também esse tributo.",
+      "graus": [
+        "interpretacao"
+      ],
+      "fontes": [
+        {
+          "nome": "LC 214, art. 47, § 6º",
+          "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+        },
+        {
+          "nome": "Decreto 12.955, art. 319, § 2º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        }
+      ]
+    }
+  ]
+}

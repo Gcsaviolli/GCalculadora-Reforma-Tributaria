@@ -1,0 +1,95 @@
+{
+  "vertical": "seguradoras",
+  "titulo": "Seguradora",
+  "versao": "1.1.0",
+  "atualizado_em": "2026-12-23",
+  "selo": "contorno",
+  "base_legal": [
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 223",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223",
+      "nota": "Regime de caixa. Soma prêmios e parte do rendimento das reservas. Deduz sinistro pago de quem não toma crédito, restituição, intermediação e cosseguro cedido."
+    },
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 233",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233",
+      "nota": "Soma de IBS e CBS: 10,85% em 2027 e 2028, até 12,50% em 2033."
+    },
+    {
+      "norma": "Decreto 12.955/2026",
+      "artigos": "arts. 319 a 325",
+      "selo": "contorno",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm",
+      "nota": "Regulamenta base, dedução, identificação do segurado e crédito, com a redação do Decreto 13.194."
+    },
+    {
+      "norma": "CFC, OT 3/2026",
+      "artigos": "orientação técnica",
+      "selo": "contorno",
+      "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf",
+      "nota": "IBS e CBS não são receita. A orientação não é vinculante."
+    }
+  ],
+  "parametros": {
+    "iof": {
+      "geral": 0.0738,
+      "vida_e_acidentes": 0.0038,
+      "rural_garantia_habitacional": 0
+    },
+    "base_negativa_meses": 60
+  },
+  "pontos_interpretacao": [
+    {
+      "id": "seg-reparo",
+      "titulo": "Reparo de segurado que toma crédito",
+      "selo": "dourado",
+      "leitura_adotada": "A indenização não deduz. O crédito da compra em oficina aparece como em discussão e fica fora do resultado.",
+      "risco": "Não foi localizada posição oficial.",
+      "referencia": "Decreto 12.955, art. 279"
+    },
+    {
+      "id": "seg-assistencia",
+      "titulo": "Assistência, guincho e carro reserva",
+      "selo": "dourado",
+      "leitura_adotada": "O gasto deduz como sinistro ou credita como compra, nunca os dois.",
+      "risco": "Sem critério uniforme e documentado, pode haver glosa.",
+      "referencia": "Decreto 12.955, art. 279"
+    },
+    {
+      "id": "seg-salvados",
+      "titulo": "Salvados e resseguro quando a indenização não deduz",
+      "selo": "dourado",
+      "leitura_adotada": "O valor recebido não aumenta a base.",
+      "risco": "Falta regra expressa.",
+      "referencia": "Decreto 12.955, art. 319, II, a"
+    },
+    {
+      "id": "seg-garantia",
+      "titulo": "Garantia e apólice coletiva",
+      "selo": "dourado",
+      "leitura_adotada": "Quem paga sem ser o segurado fica sem crédito.",
+      "risco": "Há tese em sentido contrário.",
+      "referencia": "Decreto 12.955, art. 319, § 1º"
+    },
+    {
+      "id": "seg-vida-grupo",
+      "titulo": "Vida em grupo para empregados",
+      "selo": "dourado",
+      "leitura_adotada": "É uso pessoal, sem crédito para a empresa, e o sinistro deduz.",
+      "risco": "Obrigação trabalhista pode mudar o tratamento.",
+      "referencia": "Decreto 12.955, art. 63"
+    },
+    {
+      "id": "seg-comissao-hoje",
+      "titulo": "Comissão na base atual de PIS e Cofins",
+      "selo": "dourado",
+      "leitura_adotada": "Não deduz, como lê a Receita.",
+      "risco": "Há decisão no STJ em sentido contrário por razão processual.",
+      "referencia": "Lei 9.718, art. 3º"
+    }
+  ]
+}

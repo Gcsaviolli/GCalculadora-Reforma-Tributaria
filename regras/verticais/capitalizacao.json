@@ -1,0 +1,59 @@
+{
+  "vertical": "capitalizacao",
+  "titulo": "Capitalização",
+  "versao": "1.1.0",
+  "atualizado_em": "2026-12-23",
+  "selo": "contorno",
+  "base_legal": [
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 225",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225",
+      "nota": "Regime de caixa. Soma arrecadação, prescrição e penalidades. Deduz a parcela que vai para provisões, inclusive de sorteio, cancelamentos e intermediação."
+    },
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 225, §§ 1º a 4º",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225",
+      "nota": "Reversão de provisão retida entra na base. Rendimentos das aplicações ficam fora."
+    },
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 225, § 5º",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225",
+      "nota": "Empresa no regime regular toma crédito do tributo pago no título."
+    }
+  ],
+  "parametros": {
+    "credito_do_cliente": true
+  },
+  "pontos_interpretacao": [
+    {
+      "id": "cap-credito",
+      "titulo": "Crédito da empresa em título de garantia",
+      "selo": "dourado",
+      "leitura_adotada": "A empresa no regime regular credita o tributo cobrado, se for identificada.",
+      "risco": "Falta definir como dividir por título um tributo apurado no total do mês.",
+      "referencia": "LC 214, art. 225, § 5º"
+    },
+    {
+      "id": "cap-prescricao",
+      "titulo": "Prescrição de resgate e de sorteio",
+      "selo": "dourado",
+      "leitura_adotada": "Entra na base no mês em que vira receita.",
+      "risco": "A lei fala em recebimento, e a prescrição não movimenta caixa.",
+      "referencia": "LC 214, art. 225, I, b"
+    },
+    {
+      "id": "cap-por-fora",
+      "titulo": "Quem paga o tributo",
+      "selo": "dourado",
+      "leitura_adotada": "O exemplo soma o tributo ao valor cobrado do cliente.",
+      "risco": "O contrato pode prever que a sociedade absorva o tributo.",
+      "referencia": "LC 214, art. 225"
+    }
+  ]
+}

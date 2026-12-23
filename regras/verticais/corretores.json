@@ -1,0 +1,104 @@
+{
+  "vertical": "corretores",
+  "titulo": "Corretor de seguros",
+  "versao": "1.1.0",
+  "atualizado_em": "2026-12-23",
+  "selo": "contorno",
+  "base_legal": [
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 228",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art228",
+      "nota": "A intermediação segue a alíquota do serviço que intermedeia. O crédito do segurado depende da identificação dele."
+    },
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 233, §§ 9º e 10",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233",
+      "nota": "O ISS sai da base e a alíquota cai 2 pontos em 2027 e 2028, porque a corretagem também paga ISS. Resultado: 8,85%."
+    },
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 26, IV",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26",
+      "nota": "Pessoa física com receita abaixo do limite não é contribuinte."
+    },
+    {
+      "norma": "LC 123/2006",
+      "artigos": "Anexo III",
+      "selo": "contorno",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "nota": "Tabela do Simples por faixa de receita."
+    },
+    {
+      "norma": "LC 116/2003",
+      "artigos": "item 10.01",
+      "selo": "contorno",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
+      "nota": "ISS de 2% a 5% sobre a corretagem."
+    }
+  ],
+  "parametros": {
+    "nota_fiscal": {
+      "item_lc116": "10.01",
+      "nbs": "1.0906.11.00",
+      "classificacao_adotada": "010002",
+      "classificacao_base_receita": "000001",
+      "indicador": "100301"
+    },
+    "regimes": {
+      "pf": {
+        "nome": "Pessoa física",
+        "destaca": true,
+        "pis_cofins": 0
+      },
+      "simples": {
+        "nome": "Simples, tudo no DAS",
+        "destaca": false
+      },
+      "hibrido": {
+        "nome": "Simples híbrido, IBS e CBS por fora",
+        "destaca": true
+      },
+      "presumido": {
+        "nome": "Lucro presumido",
+        "destaca": true,
+        "pis_cofins": 0.0365
+      },
+      "real": {
+        "nome": "Lucro real",
+        "destaca": true,
+        "pis_cofins": 0.0925
+      }
+    }
+  },
+  "pontos_interpretacao": [
+    {
+      "id": "corr-codigo",
+      "titulo": "Código da corretagem na nota",
+      "selo": "dourado",
+      "leitura_adotada": "Adota 010002, serviços financeiros, como o Anexo VIII da nota nacional.",
+      "risco": "A base aberta da Receita indica 000001. Sistema que copiar só essa base pode aplicar a alíquota errada.",
+      "referencia": "Anexo VIII, versão 1.02, e base V0074 da Receita"
+    },
+    {
+      "id": "corr-por-fora",
+      "titulo": "Tributo somado à comissão",
+      "selo": "dourado",
+      "leitura_adotada": "A página abre com o tributo somado, porque a lei calcula sobre o valor sem ele.",
+      "risco": "O contrato pode manter o total pago. Nesse caso o tributo sai de dentro da comissão.",
+      "referencia": "LC 214, art. 233"
+    },
+    {
+      "id": "corr-nano",
+      "titulo": "Pessoa física entre R$ 40.500 e R$ 55 mil por ano",
+      "selo": "dourado",
+      "leitura_adotada": "Trata como fora de IBS e CBS, com aviso.",
+      "risco": "O limite maior depende da lei orçamentária.",
+      "referencia": "LC 214, art. 26, IV, e LC 238"
+    }
+  ]
+}

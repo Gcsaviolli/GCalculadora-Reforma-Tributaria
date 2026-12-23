@@ -1,0 +1,162 @@
+{
+  "decisoes": [
+    {
+      "decisao": "Perguntar o regime tributário e a finalidade do seguro na proposta",
+      "area": "Produto e comercial",
+      "motivo": "Define se o sinistro deduz e se o cliente credita. O regulamento olha o que era identificável na contratação."
+    },
+    {
+      "decisao": "Combinar com os corretores a nota e a identificação do segurado",
+      "area": "Comercial e fiscal",
+      "motivo": "Sem documento fiscal não há dedução da comissão."
+    },
+    {
+      "decisao": "Definir o tratamento de reparo, peças e assistência",
+      "area": "Sinistros e jurídico",
+      "motivo": "O mesmo gasto não pode deduzir e creditar. O critério afeta contrato com oficinas e sistema de pagamento."
+    },
+    {
+      "decisao": "Separar as parcelas emitidas antes da virada",
+      "area": "Fiscal e contabilidade",
+      "motivo": "Há duas leituras sobre a CBS nessas parcelas. As duas precisam ser mensuráveis."
+    },
+    {
+      "decisao": "Testar a DeRE com o documento no mês da emissão",
+      "area": "Fiscal e tecnologia",
+      "motivo": "A dedução depende desse registro mensal, e o crédito do cliente depende da declaração."
+    },
+    {
+      "decisao": "Refazer metas, índices e gatilhos contratuais",
+      "area": "Finanças",
+      "motivo": "Prêmio, PPNG e despesa com tributos mudam de tamanho sem mudança no negócio."
+    }
+  ],
+  "sem_resposta": [
+    "**Data de início.** O adiamento vale, mas depende do plenário do STF.",
+    "**Parcelas antigas.** SUSEP e CFC leem de modo diferente a parcela emitida antes e recebida depois.",
+    "**Reparo de segurado com crédito.** A lei tira a dedução e não diz se a compra em oficina gera crédito.",
+    "**Garantia e apólice coletiva.** Quem paga não é o segurado e, pela letra da lei, fica sem crédito.",
+    "**Salvados e recuperação de resseguro.** Falta definir o efeito quando a indenização não deduz.",
+    "**Código da corretagem.** Duas tabelas oficiais dão códigos diferentes para a mesma nota."
+  ],
+  "codigo_receita": [
+    {
+      "item": "Classificação de serviços, base V0074 de 26/11/2026",
+      "uso": "Banco reconstruído a partir dos arquivos SQL, de onde saem os códigos de seguro, resseguro e corretagem."
+    },
+    {
+      "item": "Regra de arredondamento e rateio",
+      "uso": "Regra transcrita para Python e para esta página. Os testes repetem os exemplos dos testes oficiais."
+    },
+    {
+      "item": "Atividades do Simples e partilha com ISS retido",
+      "uso": "Confirma Anexo III, sem fator R, para a corretagem."
+    },
+    {
+      "item": "Correlação entre serviço, nota e classe",
+      "uso": "Comparação com o Anexo VIII da nota nacional, que revelou o desacordo sobre a corretagem."
+    }
+  ],
+  "confianca": [
+    {
+      "titulo": "O que mudou até 22/12/2026",
+      "graus": [],
+      "paragrafos": [],
+      "itens": [
+        "O STF homologou em 21/12 o acordo que leva CBS, novas alíquotas do IBS e Imposto Seletivo para 1º de março. A decisão já vale, para todos. [AGU](https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1).",
+        "O pedido de destaque do ministro Flávio Dino, também em 21/12, levou o caso ao plenário presencial. Os três votos do julgamento virtual deixam de contar, e não há data. [Portal da Reforma Tributária](https://www.reformatributaria.com/dino-destaque-adiamento-reforma-tributaria-stf).",
+        "O Senado fixou a alíquota geral. A nota comum de 2027 terá 10,4% de CBS e 0,1% de IBS. [Resolução 61, de 10/12](https://legis.senado.leg.br/norma/44612226/publicacao/44616287).",
+        "A alíquota do seguro não mudou: 10,85%, sendo 10,75% de CBS e 0,10% de IBS. [Manual da DeRE 1.4.0](https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf).",
+        "O rendimento que entra na base foi definido: só o tempo em que o ativo garantiu provisões, tributado na liquidação ou no resgate. [Ato Conjunto 23](https://www.cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf).",
+        "Indenização de seguro de uso pessoal, ou que não dá crédito, deduz da base. [Decreto 13.194](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm).",
+        "A SUSEP vedou reajuste unilateral de contrato vigente e cobrança de tributo extinto. [Manifestação de 18/12](https://www.gov.br/susep/pt-br/relatorio-complementar.pdf/@@display-file/file)."
+      ]
+    },
+    {
+      "titulo": "De onde vêm os lançamentos",
+      "graus": [],
+      "paragrafos": [],
+      "itens": [
+        "**Norma em vigor.** [Manual de Práticas da SUSEP, nov/2026](https://legismap.com.br/images/normasronca2020/manual_de_praticas_e_procedimentos_contabeis_do_mercado_segurador_versao_novembro_2026.pdf). Ele ainda não trata de CBS nem de IBS.",
+        "**Proposta da SUSEP.** [Relatório do grupo de trabalho, 25/11](https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file). As contas 21167 e 21127 ainda precisam ser validadas.",
+        "**Orientação do CFC.** [OT 3, 19/12](https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf), não vinculante. Confirma que o tributo não é receita e que a PPNG é líquida dele.",
+        "O plano de contas de nov/2026 não abriu na consulta. Os códigos foram conferidos no manual vigente e na versão de jul/2025.",
+        "Não foi localizada conta proposta para o IBS de 0,10%. Aqui ele segue junto da CBS."
+      ]
+    },
+    {
+      "titulo": "O que está na lei",
+      "graus": [
+        "norma"
+      ],
+      "paragrafos": [],
+      "itens": [
+        "O seguro sai do IOF em 2027, agora em 1º de março. [EC 132, arts. 3º e 23](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm).",
+        "PIS e Cofins acabam em 2027, agora em 1º de março. ADCT, art. 126, na mesma emenda.",
+        "IBS mais CBS somam 10,85% em 2027 e 2028 e chegam a 12,50% em 2033. [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233).",
+        "A base deduz comissão e, para quem não tem crédito, sinistro pago. [LC 214, art. 223](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223).",
+        "Hoje o IOF é 7,38% na regra geral, 0,38% em vida e acidentes e zero em rural, garantia e habitacional do SFH. [Decreto 6.306, arts. 22 e 23](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm).",
+        "PIS e Cofins de hoje somam 4,65% e excluem resseguro cedido e sinistro. [Lei 9.701](https://www.planalto.gov.br/ccivil_03/leis/l9701.htm), [MP 2.158-35](https://www.planalto.gov.br/ccivil_03/mpv/2158-35.htm) e [Lei 10.684](https://www.planalto.gov.br/ccivil_03/leis/2003/l10.684.htm)."
+      ]
+    },
+    {
+      "titulo": "O que é nosso",
+      "graus": [
+        "exemplo",
+        "estimativa",
+        "interpretacao"
+      ],
+      "paragrafos": [],
+      "itens": [
+        "Todos os números de empresa, de produto e de carteira são inventados. Não use nenhum deles como média de mercado.",
+        "A conta por ramo usa o sinistro ocorrido, e não o pago, que é o que a lei manda deduzir.",
+        "Toda a comissão de exemplo entra como dedutível. Se parte da sua não for, o tributo de 2027 sobe.",
+        "O rendimento das reservas é a reserva média vezes um rendimento inventado de 12% ao ano, sem descontar prêmios a receber. É um teto: o Ato Conjunto 23 usa a necessidade de cobertura, já líquida desses redutores, e só tributa no resgate. Hoje esse rendimento fica fora do PIS e da Cofins, [como decidiu o STF](https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/) em setembro.",
+        "Habitacional entra todo como SFH, e vida do produtor como seguro rural, ambos sem IOF hoje.",
+        "Não há dedução de resseguro cedido em 2027, porque o art. 223 não a lista.",
+        "Corretor fora do Simples paga ISS de 5% e PIS e Cofins de 3,65% hoje, sem o ISS na base. No Simples puro, a hipótese é que nada muda."
+      ]
+    },
+    {
+      "titulo": "O que isto não diz",
+      "graus": [],
+      "paragrafos": [
+        "Tributo não é preço. A companhia pode repassar, absorver ou mudar o prêmio, e esta página não prevê qual. Ficam fora VGBL, previdência, vida resgatável, saúde e aeronáutico, que seguem outra regra ou misturam tratamentos."
+      ],
+      "itens": []
+    },
+    {
+      "titulo": "Como foi conferido",
+      "graus": [],
+      "paragrafos": [
+        "O motor em Python e o desta página são comparados campo a campo nos 41 ramos, em cinco cenários, a cada mudança. O sinal de um ramo só é dado como certo quando resiste a todos os cenários e a todas as opções da aba Ramos.",
+        "A DRE e o balanço da GCS Seguradora são a soma dos lançamentos. O programa que gera o exemplo para se um valor não fechar."
+      ],
+      "itens": []
+    },
+    {
+      "titulo": "Beta, aberto à avaliação",
+      "graus": [],
+      "paragrafos": [
+        "Esta é uma versão beta. Nenhum especialista validou o conteúdo ainda, e a avaliação pública é o próximo passo."
+      ],
+      "itens": [
+        "Aponte a visão, a aba e o que está errado.",
+        "Se for leitura de norma, cite o artigo ou o link.",
+        "Diga se falta um produto ou uma situação do seu dia a dia."
+      ]
+    }
+  ],
+  "nao_localizado": [
+    "Orientação da CVM própria para companhias de seguro. O único documento dela sobre IBS e CBS localizado trata de fundos, e o texto veio pela ANBIMA.",
+    "Norma ou consulta pública da SUSEP que já altere a Circular 648 por causa da CBS. O relatório é um plano, não uma regra.",
+    "Manifestação de SUSEP, CNseg ou CVM posterior ao adiamento de 21/12.",
+    "Estimativa da CNseg para o efeito em preço ou arrecadação."
+  ],
+  "fora_corretor": [
+    "Imposto de renda e INSS aparecem só nas demonstrações, porque a reforma não os altera.",
+    "Previdência, saúde e consultoria seguem outra alíquota ou outra classificação.",
+    "O pagamento dividido na liquidação ainda não tem cronograma para seguros, e por isso não entra no caixa.",
+    "A GCS Corretora é fictícia, com valores inventados. O ISS das demonstrações prontas é de 5% e não muda com o campo do topo."
+  ]
+}

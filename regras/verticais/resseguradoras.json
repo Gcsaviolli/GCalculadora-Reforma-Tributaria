@@ -1,0 +1,83 @@
+{
+  "vertical": "resseguradoras",
+  "titulo": "Resseguradora",
+  "versao": "1.1.0",
+  "atualizado_em": "2026-12-23",
+  "selo": "contorno",
+  "base_legal": [
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 223, § 4º",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223",
+      "nota": "Resseguro e retrocessão têm alíquota zero, inclusive quando o prêmio vai para o exterior."
+    },
+    {
+      "norma": "LC 214/2025",
+      "artigos": "art. 52",
+      "selo": "contorno",
+      "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art52",
+      "nota": "Operação com alíquota zero mantém o crédito das compras."
+    },
+    {
+      "norma": "Decreto 12.955/2026",
+      "artigos": "art. 322",
+      "selo": "contorno",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm",
+      "nota": "Repete a alíquota zero no regulamento."
+    },
+    {
+      "norma": "LC 126/2007",
+      "artigos": "art. 4º",
+      "selo": "contorno",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp126.htm",
+      "nota": "Define ressegurador local, admitido e eventual."
+    }
+  ],
+  "parametros": {
+    "aliquota": 0,
+    "tipos": {
+      "local": {
+        "nome": "Local, com sede no Brasil",
+        "credito_no_pais": true,
+        "pis_cofins": 0.0465
+      },
+      "admitida": {
+        "nome": "Admitida, com escritório no Brasil",
+        "credito_no_pais": false,
+        "pis_cofins": 0
+      },
+      "eventual": {
+        "nome": "Eventual, sem escritório no Brasil",
+        "credito_no_pais": false,
+        "pis_cofins": 0
+      }
+    }
+  },
+  "pontos_interpretacao": [
+    {
+      "id": "res-ressarcimento",
+      "titulo": "Devolução do saldo credor",
+      "selo": "dourado",
+      "leitura_adotada": "O saldo aparece como direito da resseguradora local. A conta não supõe prazo de devolução.",
+      "risco": "A lei mantém o crédito. Não foi localizada regra própria do resseguro para o prazo.",
+      "referencia": "LC 214, arts. 39 e 52"
+    },
+    {
+      "id": "res-exterior",
+      "titulo": "Compras no Brasil de admitida e eventual",
+      "selo": "dourado",
+      "leitura_adotada": "A conta não dá crédito a essas duas.",
+      "risco": "O escritório da admitida pode ter inscrição e compras próprias. Não foi localizada orientação para esse caso.",
+      "referencia": "LC 214, art. 47"
+    },
+    {
+      "id": "res-hoje",
+      "titulo": "PIS e Cofins de hoje na resseguradora local",
+      "selo": "dourado",
+      "leitura_adotada": "Usa 4,65% sobre o prêmio retido menos sinistro, sem deduzir comissão.",
+      "risco": "É a mesma leitura usada para a companhia de seguro.",
+      "referencia": "Lei 9.718, art. 3º, § 6º"
+    }
+  ]
+}

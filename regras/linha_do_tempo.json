@@ -1,0 +1,202 @@
+{
+  "titulo": "Linha do tempo da reforma no seguro",
+  "eventos": [
+    {
+      "ano": 2026,
+      "quando": "Todo o ano",
+      "titulo": "Ano de teste da reforma",
+      "texto": "IBS e CBS aparecem em documentos fiscais para testar os sistemas. IOF, PIS, Cofins e ISS seguem sendo cobrados.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "EC 132",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        }
+      ]
+    },
+    {
+      "ano": 2026,
+      "quando": "13/01/2026",
+      "titulo": "A lei fixa as alíquotas do seguro",
+      "texto": "A LC 227 reescreve o art. 233 da LC 214 e traz a soma de IBS e CBS de cada ano, de 2027 a 2033.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "LC 214, art. 233",
+          "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+        }
+      ]
+    },
+    {
+      "ano": 2026,
+      "quando": "29/04/2026",
+      "titulo": "Sai o regulamento da CBS",
+      "texto": "O Decreto 12.955 detalha bases, deduções e créditos do seguro, da previdência e da capitalização.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "Decreto 12.955",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        }
+      ]
+    },
+    {
+      "ano": 2026,
+      "quando": "21/12/2026",
+      "titulo": "O STF adia a cobrança",
+      "texto": "O acordo homologado leva o início para 1º de março de 2027. A decisão já vale, e a confirmação foi ao plenário presencial, sem data marcada.",
+      "grau": "jurisprudencia",
+      "fontes": [
+        {
+          "nome": "AGU, 21/12",
+          "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
+        },
+        {
+          "nome": "Portal da Reforma Tributária",
+          "url": "https://www.reformatributaria.com/dino-destaque-adiamento-reforma-tributaria-stf"
+        }
+      ]
+    },
+    {
+      "ano": 2027,
+      "quando": "Até 28/02/2027",
+      "titulo": "Últimos dois meses da regra atual",
+      "texto": "Janeiro e fevereiro seguem com IOF, PIS e Cofins.",
+      "grau": "jurisprudencia",
+      "fontes": [
+        {
+          "nome": "AGU, 21/12",
+          "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
+        }
+      ]
+    },
+    {
+      "ano": 2027,
+      "quando": "1º/03/2027",
+      "titulo": "IBS e CBS começam",
+      "texto": "O seguro paga 10,85% sobre a margem. A corretagem paga 8,85%, porque ainda convive com o ISS. O IOF do seguro acaba.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "LC 214, art. 233",
+          "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+        },
+        {
+          "nome": "AGU, 21/12",
+          "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
+        }
+      ]
+    },
+    {
+      "ano": 2027,
+      "quando": "Março de 2027",
+      "titulo": "Abre a janela do Simples híbrido",
+      "texto": "A corretora do Simples pode escolher pagar IBS e CBS por fora do DAS, com efeito em julho.",
+      "grau": "setor",
+      "fontes": [
+        {
+          "nome": "Fenacor, perguntas e respostas",
+          "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
+        }
+      ]
+    },
+    {
+      "ano": 2028,
+      "quando": "Todo o ano",
+      "titulo": "Nada muda nas alíquotas",
+      "texto": "A soma segue em 10,85% no seguro e em 8,85% na corretagem.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "LC 214, art. 233",
+          "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+        }
+      ]
+    },
+    {
+      "ano": 2029,
+      "quando": "Janeiro de 2029",
+      "titulo": "O ISS começa a cair",
+      "texto": "O corretor paga 90% do ISS. A soma no seguro vai a 11% e o desconto da corretagem diminui para 1,8 ponto.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "EC 132",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "nome": "LC 214, art. 233",
+          "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+        }
+      ]
+    },
+    {
+      "ano": 2030,
+      "quando": "Janeiro de 2030",
+      "titulo": "ISS em 80%",
+      "texto": "A soma no seguro vai a 11,15%. O desconto da corretagem cai para 1,6 ponto.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "EC 132",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "nome": "LC 214, art. 233",
+          "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+        }
+      ]
+    },
+    {
+      "ano": 2031,
+      "quando": "Janeiro de 2031",
+      "titulo": "ISS em 70%",
+      "texto": "A soma no seguro vai a 11,30%. O desconto da corretagem cai para 1,4 ponto.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "EC 132",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "nome": "LC 214, art. 233",
+          "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+        }
+      ]
+    },
+    {
+      "ano": 2032,
+      "quando": "Janeiro de 2032",
+      "titulo": "Último ano do ISS",
+      "texto": "O ISS fica em 60%. A soma no seguro vai a 11,50% e o desconto da corretagem cai para 1,2 ponto.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "EC 132",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "nome": "LC 214, art. 233",
+          "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+        }
+      ]
+    },
+    {
+      "ano": 2033,
+      "quando": "Janeiro de 2033",
+      "titulo": "O ISS acaba",
+      "texto": "Seguro e corretagem passam a pagar a mesma soma, de 12,50%. A lei mantém essa alíquota de 2034 em diante.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "EC 132",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+        },
+        {
+          "nome": "LC 214, art. 233",
+          "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+        }
+      ]
+    }
+  ]
+}

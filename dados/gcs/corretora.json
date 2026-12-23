@@ -1,0 +1,166 @@
+{
+  "aviso": "GCS Seguradora e GCS Corretora são fictícias. Todos os valores foram inventados para o exemplo. Nenhum vem de empresa, de base pública ou de média de mercado.",
+  "selo": "dourado",
+  "lucro_real": {
+    "dre": [
+      {"n": "Receita de serviços, líquida de cancelamentos", "l": 0, "v": [84000000, 96000000]},
+      {"n": "Tributos sobre serviços", "l": 0, "v": [-11130000, -12720000]},
+      {"n": "Receita líquida", "l": 0, "v": [72870000, 83280000]},
+      {"n": "Custos e despesas operacionais", "l": 0, "v": [-57800000, -65350000]},
+      {"n": "Repasse de comissão", "l": 1, "v": [-12000000, -14000000]},
+      {"n": "Pessoal, encargos e benefícios", "l": 1, "v": [-27000000, -30000000]},
+      {"n": "Comerciais", "l": 1, "v": [-3500000, -4000000]},
+      {"n": "Infraestrutura", "l": 1, "v": [-2500000, -2700000]},
+      {"n": "Institucionais e legais", "l": 1, "v": [-800000, -900000]},
+      {"n": "Serviços de terceiros", "l": 1, "v": [-9000000, -10500000]},
+      {"n": "Depreciação e amortização", "l": 1, "v": [-3200000, -3400000]},
+      {"n": "Perdas com contas a receber", "l": 1, "v": [-200000, -250000]},
+      {"n": "Outras receitas", "l": 1, "v": [900000, 1000000]},
+      {"n": "Outras despesas", "l": 1, "v": [-500000, -600000]},
+      {"n": "Resultado operacional", "l": 0, "v": [15070000, 17930000]},
+      {"n": "Resultado financeiro", "l": 0, "v": [-900000, -300000]},
+      {"n": "Despesas financeiras", "l": 1, "v": [-2400000, -2200000]},
+      {"n": "Receitas financeiras", "l": 1, "v": [1500000, 1900000]},
+      {"n": "Resultado antes dos tributos", "l": 0, "v": [14170000, 17630000]},
+      {"n": "Imposto de renda e contribuição social", "l": 0, "v": [-4817800, -5994200]},
+      {"n": "Lucro líquido", "l": 0, "v": [9352200, 11635800]}
+    ],
+    "ativo": [
+      {"n": "Circulante", "l": 0, "v": [24000000, 24885800]},
+      {"n": "Caixa e equivalentes", "l": 1, "v": [1500000, 1400000]},
+      {"n": "Títulos e valores mobiliários", "l": 1, "v": [12000000, 11585800]},
+      {"n": "Comissões a receber", "l": 1, "v": [9000000, 10300000]},
+      {"n": "Impostos a recuperar", "l": 1, "v": [600000, 650000]},
+      {"n": "Outros", "l": 1, "v": [900000, 950000]},
+      {"n": "Não circulante", "l": 0, "v": [26000000, 26450000]},
+      {"n": "Depósitos judiciais", "l": 1, "v": [500000, 550000]},
+      {"n": "Imobilizado", "l": 1, "v": [4000000, 4300000]},
+      {"n": "Direito de uso", "l": 1, "v": [3500000, 3100000]},
+      {"n": "Intangível e carteiras compradas", "l": 1, "v": [18000000, 18500000]},
+      {"n": "Total do ativo", "l": 0, "v": [50000000, 51335800]}
+    ],
+    "passivo": [
+      {"n": "Circulante", "l": 0, "v": [13000000, 13550000]},
+      {"n": "Fornecedores", "l": 1, "v": [2200000, 2500000]},
+      {"n": "Obrigações trabalhistas", "l": 1, "v": [3600000, 4000000]},
+      {"n": "IR e CSLL a pagar", "l": 1, "v": [700000, 800000]},
+      {"n": "Outras obrigações tributárias", "l": 1, "v": [1300000, 1500000]},
+      {"n": "Compra de corretoras a pagar", "l": 1, "v": [2000000, 1500000]},
+      {"n": "Arrendamento", "l": 1, "v": [900000, 900000]},
+      {"n": "Empréstimos", "l": 1, "v": [2000000, 2000000]},
+      {"n": "Outros", "l": 1, "v": [300000, 350000]},
+      {"n": "Não circulante", "l": 0, "v": [14200000, 10350000]},
+      {"n": "Demandas judiciais", "l": 1, "v": [500000, 550000]},
+      {"n": "Compra de corretoras a pagar", "l": 1, "v": [3000000, 1500000]},
+      {"n": "Arrendamento", "l": 1, "v": [2700000, 2300000]},
+      {"n": "Empréstimos", "l": 1, "v": [8000000, 6000000]},
+      {"n": "Patrimônio líquido", "l": 0, "v": [22800000, 27435800]},
+      {"n": "Capital social", "l": 1, "v": [12000000, 12000000]},
+      {"n": "Reservas de lucros", "l": 1, "v": [1447800, 3800000]},
+      {"n": "Resultado do exercício", "l": 1, "v": [9352200, 11635800]},
+      {"n": "Total do passivo", "l": 0, "v": [50000000, 51335800]}
+    ],
+    "ef": {"rec": 96000000, "trib": 12720000, "pc": 8880000, "iss": 3840000, "novo": 8156160}
+  },
+  "demais_regimes": {
+    "cols": ["Simples, 2026", "Simples, 2027", "Simples híbrido, 2027", "Presumido, 2026", "Presumido, 2027"],
+    "dre": [
+      {"n": "Comissões", "l": 0, "v": [612000.0, 612000.0, 612000.0, 612000.0, 612000.0]},
+      {"n": "Estornos de comissão", "l": 0, "v": [-12000.0, -12000.0, -12000.0, -12000.0, -12000.0]},
+      {"n": "Tributos sobre a receita", "l": 0, "v": [-63360.0, -63360.0, -52842.24, -50805.0, -30000.0]},
+      {"n": "Simples Nacional", "l": 1, "v": [-63360.0, -63360.0, -52842.24, 0.0, 0.0]},
+      {"n": "ISS", "l": 1, "v": [0.0, 0.0, 0.0, -30000.0, -30000.0]},
+      {"n": "PIS e Cofins", "l": 1, "v": [0.0, 0.0, 0.0, -20805.0, 0.0]},
+      {"n": "Receita líquida", "l": 0, "v": [536640.0, 536640.0, 547157.76, 549195.0, 570000.0]},
+      {"n": "Despesas", "l": 0, "v": [-436800.0, -436800.0, -436800.0, -490840.0, -490840.0]},
+      {"n": "Repasse a parceiros", "l": 1, "v": [-72000.0, -72000.0, -72000.0, -72000.0, -72000.0]},
+      {"n": "Salários, encargos e benefícios", "l": 1, "v": [-168000.0, -168000.0, -168000.0, -168000.0, -168000.0]},
+      {"n": "Pró-labore", "l": 1, "v": [-96000.0, -96000.0, -96000.0, -96000.0, -96000.0]},
+      {"n": "Aluguel", "l": 1, "v": [-36000.0, -36000.0, -36000.0, -36000.0, -36000.0]},
+      {"n": "Sistemas e telefonia", "l": 1, "v": [-24000.0, -24000.0, -24000.0, -24000.0, -24000.0]},
+      {"n": "Divulgação", "l": 1, "v": [-18000.0, -18000.0, -18000.0, -18000.0, -18000.0]},
+      {"n": "Contador", "l": 1, "v": [-14400.0, -14400.0, -14400.0, -14400.0, -14400.0]},
+      {"n": "Depreciação", "l": 1, "v": [-6000.0, -6000.0, -6000.0, -6000.0, -6000.0]},
+      {"n": "Despesas bancárias", "l": 1, "v": [-2400.0, -2400.0, -2400.0, -2400.0, -2400.0]},
+      {"n": "INSS patronal, fora do DAS", "l": 1, "v": [0.0, 0.0, 0.0, -54040.0, -54040.0]},
+      {"n": "Resultado antes de IRPJ e CSLL", "l": 0, "v": [99840.0, 99840.0, 110357.76, 58355.0, 79160.0]},
+      {"n": "IRPJ e CSLL", "l": 0, "v": [0.0, 0.0, 0.0, -46080.0, -46080.0]},
+      {"n": "Lucro líquido", "l": 0, "v": [99840.0, 99840.0, 110357.76, 12275.0, 33080.0]}
+    ],
+    "bal": {
+      "simples": {
+        "ativo": [
+          {"n": "Circulante", "l": 0, "v": [120000.0, 137840.0]},
+          {"n": "Caixa e bancos", "l": 1, "v": [78000.0, 95840.0]},
+          {"n": "Comissões a receber", "l": 1, "v": [42000.0, 42000.0]},
+          {"n": "Não circulante", "l": 0, "v": [18000.0, 12000.0]},
+          {"n": "Móveis e computadores", "l": 1, "v": [30000.0, 30000.0]},
+          {"n": "Depreciação acumulada", "l": 1, "v": [-12000.0, -18000.0]},
+          {"n": "Total do ativo", "l": 0, "v": [138000.0, 149840.0]}
+        ],
+        "passivo": [
+          {"n": "Circulante", "l": 0, "v": [38280.0, 30280.0]},
+          {"n": "Simples Nacional a recolher", "l": 1, "v": [5280.0, 5280.0]},
+          {"n": "Salários e encargos", "l": 1, "v": [14000.0, 14000.0]},
+          {"n": "Fornecedores", "l": 1, "v": [3000.0, 3000.0]},
+          {"n": "Empréstimo bancário", "l": 1, "v": [16000.0, 8000.0]},
+          {"n": "Patrimônio líquido", "l": 0, "v": [99720.0, 119560.0]},
+          {"n": "Capital social", "l": 1, "v": [50000.0, 50000.0]},
+          {"n": "Lucros acumulados", "l": 1, "v": [49720.0, 69560.0]},
+          {"n": "Total do passivo", "l": 0, "v": [138000.0, 149840.0]}
+        ],
+        "dist": 80000
+      },
+      "hibrido": {
+        "ativo": [
+          {"n": "Circulante", "l": 0, "v": [120000.0, 151754.41]},
+          {"n": "Caixa e bancos", "l": 1, "v": [78000.0, 106164.98]},
+          {"n": "Comissões a receber", "l": 1, "v": [42000.0, 45589.43]},
+          {"n": "Não circulante", "l": 0, "v": [18000.0, 12000.0]},
+          {"n": "Móveis e computadores", "l": 1, "v": [30000.0, 30000.0]},
+          {"n": "Depreciação acumulada", "l": 1, "v": [-12000.0, -18000.0]},
+          {"n": "Total do ativo", "l": 0, "v": [138000.0, 163754.41]}
+        ],
+        "passivo": [
+          {"n": "Circulante", "l": 0, "v": [38280.0, 33676.65]},
+          {"n": "Simples Nacional a recolher", "l": 1, "v": [5280.0, 4403.52]},
+          {"n": "IBS e CBS a recolher", "l": 1, "v": [0.0, 4273.13]},
+          {"n": "Salários e encargos", "l": 1, "v": [14000.0, 14000.0]},
+          {"n": "Fornecedores", "l": 1, "v": [3000.0, 3000.0]},
+          {"n": "Empréstimo bancário", "l": 1, "v": [16000.0, 8000.0]},
+          {"n": "Patrimônio líquido", "l": 0, "v": [99720.0, 130077.76]},
+          {"n": "Capital social", "l": 1, "v": [50000.0, 50000.0]},
+          {"n": "Lucros acumulados", "l": 1, "v": [49720.0, 80077.76]},
+          {"n": "Total do passivo", "l": 0, "v": [138000.0, 163754.41]}
+        ],
+        "dist": 80000
+      },
+      "presumido": {
+        "ativo": [
+          {"n": "Circulante", "l": 0, "v": [120000.0, 133550.0]},
+          {"n": "Caixa e bancos", "l": 1, "v": [78000.0, 88018.85]},
+          {"n": "Comissões a receber", "l": 1, "v": [42000.0, 45531.15]},
+          {"n": "Não circulante", "l": 0, "v": [18000.0, 12000.0]},
+          {"n": "Móveis e computadores", "l": 1, "v": [30000.0, 30000.0]},
+          {"n": "Depreciação acumulada", "l": 1, "v": [-12000.0, -18000.0]},
+          {"n": "Total do ativo", "l": 0, "v": [138000.0, 145550.0]}
+        ],
+        "passivo": [
+          {"n": "Circulante", "l": 0, "v": [53257.08, 47727.08]},
+          {"n": "ISS, INSS, IRPJ, CSLL, PIS e Cofins a recolher", "l": 1, "v": [20257.08, 18523.33]},
+          {"n": "IBS e CBS a recolher", "l": 1, "v": [0.0, 4203.75]},
+          {"n": "Salários e encargos", "l": 1, "v": [14000.0, 14000.0]},
+          {"n": "Fornecedores", "l": 1, "v": [3000.0, 3000.0]},
+          {"n": "Empréstimo bancário", "l": 1, "v": [16000.0, 8000.0]},
+          {"n": "Patrimônio líquido", "l": 0, "v": [84742.92, 97822.92]},
+          {"n": "Capital social", "l": 1, "v": [50000.0, 50000.0]},
+          {"n": "Lucros acumulados", "l": 1, "v": [34742.92, 47822.92]},
+          {"n": "Total do passivo", "l": 0, "v": [138000.0, 145550.0]}
+        ],
+        "dist": 20000
+      }
+    },
+    "por_fora": [0, 0, 51277.61, 0, 50445.0],
+    "lucro_absorvendo": [99840.0, 99840.0, 59080.15, 12275.0, -17365.0]
+  }
+}

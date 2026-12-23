@@ -1,0 +1,62 @@
+{
+  "norma": {
+    "rotulo": "Lei",
+    "selo": "contorno",
+    "significado": "Lei, decreto, resolução ou manual em vigor."
+  },
+  "jurisprudencia": {
+    "rotulo": "Julgado",
+    "selo": "contorno",
+    "significado": "Decisão do STF ou do STJ."
+  },
+  "orientacao": {
+    "rotulo": "Orientação oficial",
+    "selo": "contorno",
+    "significado": "Receita, SUSEP, CVM ou CFC dizem como aplicar. Não é lei."
+  },
+  "proposta": {
+    "rotulo": "Proposta oficial",
+    "selo": "contorno",
+    "significado": "A SUSEP já escreveu, mas ainda não obriga ninguém."
+  },
+  "publicado": {
+    "rotulo": "Dado oficial",
+    "selo": "contorno",
+    "significado": "Número ou tabela publicada por SUSEP, Receita ou prefeitura."
+  },
+  "codigo": {
+    "rotulo": "Código da Receita",
+    "selo": "contorno",
+    "significado": "Regra ou tabela do código aberto da Receita."
+  },
+  "setor": {
+    "rotulo": "Entidade do setor",
+    "selo": "contorno",
+    "significado": "Posição de CNseg, Fenacor ou sindicato."
+  },
+  "imprensa": {
+    "rotulo": "Imprensa",
+    "selo": "contorno",
+    "significado": "Notícia ou análise publicada, com link."
+  },
+  "interpretacao": {
+    "rotulo": "Interpretação nossa",
+    "selo": "dourado",
+    "significado": "Conclusão tirada da lei onde ela não responde de forma expressa."
+  },
+  "estimativa": {
+    "rotulo": "Estimativa nossa",
+    "selo": "dourado",
+    "significado": "Número que falta na fonte, calculado com hipótese declarada."
+  },
+  "projecao": {
+    "rotulo": "Projeção nossa",
+    "selo": "dourado",
+    "significado": "Como 2027 ficaria se 2026 se repetisse."
+  },
+  "exemplo": {
+    "rotulo": "Exemplo ilustrativo",
+    "selo": "dourado",
+    "significado": "GCS Seguradora, GCS Corretora e as demais entidades GCS são fictícias. Todos os valores foram inventados."
+  }
+}

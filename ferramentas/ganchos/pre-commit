@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Trava de seguranca: impede commit de arquivos em privado/ ou segredos
+staged=$(git diff --cached --name-only)
+
+if echo "$staged" | grep -E '(^|/)privado/' >/dev/null 2>&1; then
+  echo "BLOQUEADO: tentativa de commitar arquivo da pasta privado/." >&2
+  echo "Remova do stage com: git reset HEAD privado/" >&2
+  exit 1
+fi
+
+if echo "$staged" | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$' >/dev/null 2>&1; then
+  echo "BLOQUEADO: tentativa de commitar arquivo .env com credenciais." >&2
+  exit 1
+fi
+
+exit 0

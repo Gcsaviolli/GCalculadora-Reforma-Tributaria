@@ -1,0 +1,641 @@
+{
+  "descricao": "Contas refeitas à mão, fora do motor. O campo conta mostra a aritmética, para qualquer pessoa conferir na calculadora. Os testes de Python e de TypeScript leem este mesmo arquivo.",
+  "tolerancia": 0.005,
+  "casos": [
+    {
+      "id": "centavo-par-abaixo",
+      "funcao": "r2",
+      "entrada": {
+        "valor": 2.005
+      },
+      "esperado": 2.0,
+      "conta": "2,005 está na metade exata. O centavo par mais próximo é 2,00."
+    },
+    {
+      "id": "centavo-par-acima",
+      "funcao": "r2",
+      "entrada": {
+        "valor": 2.015
+      },
+      "esperado": 2.02,
+      "conta": "2,015 está na metade exata. O centavo par mais próximo é 2,02."
+    },
+    {
+      "id": "tributo-metade-exata",
+      "funcao": "tributo",
+      "entrada": {
+        "valor": 100,
+        "aliquota": 0.08405
+      },
+      "esperado": 8.4,
+      "conta": "100 × 8,405% = 8,405. Metade exata vai para o par: 8,40."
+    },
+    {
+      "id": "tributo-seguro",
+      "funcao": "tributo",
+      "entrada": {
+        "valor": 1234.56,
+        "aliquota": 0.1085
+      },
+      "esperado": 133.95,
+      "conta": "1.234,56 × 10,85% = 133,94976."
+    },
+    {
+      "id": "rateio-cem-por-tres",
+      "funcao": "dividir",
+      "entrada": {
+        "valor": 100,
+        "partes": 3
+      },
+      "esperado": [
+        33.34,
+        33.33,
+        33.33
+      ],
+      "conta": "100 ÷ 3 = 33,33 e sobra um centavo, que vai para a primeira parcela."
+    },
+    {
+      "id": "credito-de-compras",
+      "funcao": "credito_de_compras",
+      "entrada": {
+        "compras_pagas": 110500,
+        "fracao_regular": 0.8
+      },
+      "esperado": {
+        "total": 8400,
+        "cbs": 8320,
+        "ibs": 80
+      },
+      "conta": "Preço sem tributo: 110.500 ÷ 1,105 = 100.000. Tributo: 10,5% = 10.500, sendo 100 de IBS. Só 80% vem do regime regular: 8.400 e 80."
+    },
+    {
+      "id": "simples-terceira-faixa",
+      "funcao": "simples_nacional",
+      "entrada": {
+        "receita_anual": 600000,
+        "ano": 2027
+      },
+      "esperado": {
+        "faixa": 3,
+        "aliquota_efetiva": 0.1056,
+        "aliquota_iss": 0.03432,
+        "aliquota_ibs_cbs": 0.0175296
+      },
+      "conta": "(600.000 × 13,5% − 17.640) ÷ 600.000 = 10,56%. ISS: 32,5% disso. IBS e CBS: 16,41% + 0,19% = 16,60% disso.",
+      "tolerancia": 1e-09
+    },
+    {
+      "id": "simples-teto-do-iss",
+      "funcao": "simples_nacional",
+      "entrada": {
+        "receita_anual": 3600000,
+        "ano": 2027
+      },
+      "esperado": {
+        "faixa": 5,
+        "aliquota_efetiva": 0.1751,
+        "aliquota_iss": 0.05,
+        "aliquota_ibs_cbs": 0.02932978
+      },
+      "conta": "(3.600.000 × 21% − 125.640) ÷ 3.600.000 = 17,51%. O ISS seria 5,86585% e para em 5%. O excesso de 0,86585% vai para os tributos federais, e a CBS leva 15,43 ÷ 66,33 dele: 17,51% × 15,60% + 0,20142% = 2,932978%.",
+      "tolerancia": 1e-08
+    },
+    {
+      "id": "simples-sexta-faixa",
+      "funcao": "simples_nacional",
+      "entrada": {
+        "receita_anual": 4800000,
+        "ano": 2027
+      },
+      "esperado": {
+        "faixa": 6,
+        "aliquota_efetiva": 0.194,
+        "aliquota_iss": 0,
+        "aliquota_ibs_cbs": 0.0374226
+      },
+      "conta": "(4.800.000 × 32,9% − 648.000) ÷ 4.800.000 = 19,4%. CBS: 19,29% disso. ISS e IBS saem do DAS.",
+      "tolerancia": 1e-09
+    },
+    {
+      "id": "simples-acima-do-teto",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 400000.01,
+        "regime": "simples",
+        "ano": 2027
+      },
+      "esperado": null,
+      "conta": "400.000,01 × 12 passa do teto de 4.800.000 por ano da LC 123."
+    },
+    {
+      "id": "corretor-simples-50-mil",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 50000,
+        "regime": "simples",
+        "ano": 2027
+      },
+      "esperado": {
+        "guia": 5280,
+        "liquido": 44720,
+        "credito_cliente": 876.48,
+        "destaque": 0
+      },
+      "conta": "DAS: 50.000 × 10,56% = 5.280. Crédito de quem paga: 50.000 × 1,75296% = 876,48."
+    },
+    {
+      "id": "corretor-hibrido-50-mil",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 50000,
+        "regime": "hibrido",
+        "ano": 2027
+      },
+      "esperado": {
+        "guia": 4403.52,
+        "destaque": 4273.13,
+        "liquido": 45596.48,
+        "credito_cliente": 4273.13
+      },
+      "conta": "DAS sem IBS e CBS: 50.000 × (10,56% − 1,75296%) = 4.403,52. O ISS de 3,432% sai da base: 50.000 × 96,568% × 8,85% = 4.273,13."
+    },
+    {
+      "id": "corretor-presumido-1-mil",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 1000,
+        "regime": "presumido",
+        "ano": 2027,
+        "aliquota_iss": 0.05
+      },
+      "esperado": {
+        "iss": 50,
+        "destaque": 84.08,
+        "ibs": 0.95,
+        "carga": 134.08
+      },
+      "conta": "ISS: 50. Base: 950. 950 × 8,85% = 84,075, metade exata que vai para 84,08. IBS: 950 × 0,1% = 0,95."
+    },
+    {
+      "id": "corretor-presumido-por-fora",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 2000,
+        "regime": "presumido",
+        "ano": 2027,
+        "aliquota_iss": 0
+      },
+      "esperado": {
+        "valor": 2000,
+        "destaque": 177,
+        "total_pago": 2177
+      },
+      "conta": "2.000 × 8,85% = 177, somado à comissão."
+    },
+    {
+      "id": "corretor-presumido-por-dentro",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 2000,
+        "regime": "presumido",
+        "ano": 2027,
+        "aliquota_iss": 0,
+        "modo": "dentro"
+      },
+      "esperado": {
+        "valor": 1837.39,
+        "destaque": 162.61,
+        "total_pago": 2000
+      },
+      "conta": "2.000 ÷ 1,0885 = 1.837,39. O que falta para 2.000 é o tributo: 162,61."
+    },
+    {
+      "id": "corretor-presumido-2033",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 1000,
+        "regime": "presumido",
+        "ano": 2033
+      },
+      "esperado": {
+        "iss": 0,
+        "destaque": 125,
+        "carga": 125
+      },
+      "conta": "Sem ISS e sem redução: 1.000 × 12,5% = 125."
+    },
+    {
+      "id": "corretor-presumido-2029",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 1000,
+        "regime": "presumido",
+        "ano": 2029
+      },
+      "esperado": {
+        "iss": 45,
+        "destaque": 87.86,
+        "carga": 132.86
+      },
+      "conta": "ISS em 90%: 1.000 × 5% × 0,9 = 45. Base: 955. Alíquota: 11% − 1,8% = 9,2%. 955 × 9,2% = 87,86."
+    },
+    {
+      "id": "carga-presumido-2026",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 1000,
+        "regime": "presumido",
+        "ano": 2026
+      },
+      "esperado": {
+        "carga": 84.68
+      },
+      "conta": "ISS: 50. PIS e Cofins: 950 × 3,65% = 34,675, metade exata que vai para 34,68. Soma: 84,68."
+    },
+    {
+      "id": "carga-real-2026",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 1000,
+        "regime": "real",
+        "ano": 2026
+      },
+      "esperado": {
+        "carga": 137.88
+      },
+      "conta": "ISS: 50. PIS e Cofins: 950 × 9,25% = 87,875, metade exata que vai para 87,88. Soma: 137,88."
+    },
+    {
+      "id": "nota-presumido",
+      "funcao": "calcular_nota",
+      "entrada": {
+        "comissao": 1000,
+        "regime": "presumido",
+        "ano": 2027
+      },
+      "esperado": {
+        "iss": 50,
+        "base": 950,
+        "ibs": 0.95,
+        "cbs": 83.12,
+        "total": 1084.07
+      },
+      "conta": "Base: 950. IBS: 950 × 0,1% = 0,95. CBS: 950 × 8,75% = 83,125, metade exata que vai para 83,12. A nota arredonda cada tributo em separado."
+    },
+    {
+      "id": "estorno-fenacor",
+      "funcao": "calcular_estorno",
+      "entrada": {
+        "comissao": 1000,
+        "meses_de_vigencia": 4,
+        "iss_da_base": 0,
+        "ano": 2027
+      },
+      "esperado": {
+        "tributo_original": 88.5,
+        "tributo_restante": 29.5,
+        "pago_a_mais": 59
+      },
+      "conta": "1.000 × 8,85% = 88,50. Quatro de doze meses: 88,50 ÷ 3 = 29,50.",
+      "fonte": "Exemplo publicado pela Fenacor em perguntas e respostas sobre a reforma"
+    },
+    {
+      "id": "pf-6-mil-2026",
+      "funcao": "calcular_mes_pessoa_fisica",
+      "entrada": {
+        "comissao": 6000,
+        "ano": 2026,
+        "aliquota_iss": 0
+      },
+      "esperado": {
+        "inss": 660,
+        "ir": 380.02
+      },
+      "conta": "INSS: 11% = 660. IR: 5.340 × 27,5% − 908,73 = 559,77. Redução da Lei 15.270: 978,62 − 0,133145 × 6.000 = 179,75. Fica 380,02."
+    },
+    {
+      "id": "pf-8-mil-2027",
+      "funcao": "calcular_mes_pessoa_fisica",
+      "entrada": {
+        "comissao": 8000,
+        "ano": 2027,
+        "aliquota_iss": 0.05
+      },
+      "esperado": {
+        "inss": 880,
+        "ir": 1049.27,
+        "recebido": 8672.6,
+        "ibs_cbs": 672.6,
+        "sobra": 5670.73
+      },
+      "conta": "IBS e CBS: 7.600 × 8,85% = 672,60. INSS: 880. IR: 7.120 × 27,5% − 908,73 = 1.049,27. Sobra: 8.000 − 400 de ISS − 880 − 1.049,27. A tabela de 2026 é estimativa para 2027."
+    },
+    {
+      "id": "ramo-hoje",
+      "funcao": "ramo_hoje",
+      "entrada": {
+        "indices": [
+          0.6,
+          0.2,
+          0.05,
+          0.03,
+          0.55
+        ],
+        "iof": 0.0738
+      },
+      "esperado": {
+        "iof": 0.0738,
+        "pis_cofins": 0.01767,
+        "total": 0.09147
+      },
+      "conta": "PIS e Cofins: (1 − 0,05 − (0,60 − 0,03)) × 4,65% = 0,38 × 4,65% = 1,767%. Com o IOF de 7,38%: 9,147%.",
+      "tolerancia": 1e-09
+    },
+    {
+      "id": "ramo-novo-sem-credito",
+      "funcao": "ramo_novo",
+      "entrada": {
+        "indices": [
+          0.6,
+          0.2,
+          0.05,
+          0.03,
+          0.55
+        ],
+        "ano": 2027
+      },
+      "esperado": {
+        "rendimento": 0.0627,
+        "margem": 0.2627,
+        "tributo": 0.02850295
+      },
+      "conta": "Rendimento: 0,55 × 0,95 × 12% = 0,0627. Margem: 1 + 0,0627 − 0,60 − 0,20 = 0,2627. Vezes 10,85%.",
+      "tolerancia": 1e-09
+    },
+    {
+      "id": "ramo-novo-com-credito",
+      "funcao": "ramo_novo",
+      "entrada": {
+        "indices": [
+          0.6,
+          0.2,
+          0.05,
+          0.03,
+          0.55
+        ],
+        "ano": 2027,
+        "credito": true
+      },
+      "esperado": {
+        "margem": 0.8,
+        "tributo": 0.0868
+      },
+      "conta": "Segurado que toma crédito: o sinistro não deduz e o rendimento não entra. (1 − 0,20) × 10,85% = 8,68%.",
+      "tolerancia": 1e-09
+    },
+    {
+      "id": "ramo-novo-2033",
+      "funcao": "ramo_novo",
+      "entrada": {
+        "indices": [
+          0.6,
+          0.2,
+          0.05,
+          0.03,
+          0.55
+        ],
+        "ano": 2033,
+        "reserva": false
+      },
+      "esperado": {
+        "margem": 0.2,
+        "tributo": 0.025
+      },
+      "conta": "Sem o rendimento: (1 − 0,60 − 0,20) × 12,5% = 2,5%.",
+      "tolerancia": 1e-09
+    },
+    {
+      "id": "apolice-3-mil",
+      "funcao": "calcular_apolice",
+      "entrada": {
+        "premio": 3000,
+        "indices": [
+          0.6,
+          0.2,
+          0.05,
+          0.03,
+          0.55
+        ],
+        "iof": 0.0738
+      },
+      "esperado": {
+        "tributo": 85.51,
+        "iof": 221.4,
+        "pis_cofins": 53.01,
+        "sinistro": 1800,
+        "comissao": 600,
+        "resseguro_liquido": 60,
+        "rendimento": 188.1,
+        "base": 788.1,
+        "sobra_hoje": 486.99,
+        "sobra_nova": 540
+      },
+      "conta": "Os índices do ramo vezes 3.000. Tributo: 788,10 × 10,85% = 85,51. Sobra nova: 3.000 − 1.800 − 600 − 60 = 540. Sobra hoje: 540 − 53,01."
+    },
+    {
+      "id": "contrato-segurado-sem-credito",
+      "funcao": "simular_contrato",
+      "entrada": {
+        "premio": 1000,
+        "sinistro": 500,
+        "comissao": 200
+      },
+      "esperado": {
+        "base": 300,
+        "debito": 32.55,
+        "segurado_credita": 0,
+        "custo_segurado": 1032.55
+      },
+      "conta": "(1.000 − 500 − 200) × 10,85% = 32,55. O segurado paga 1.032,55 e não recupera nada."
+    },
+    {
+      "id": "contrato-segurado-com-credito",
+      "funcao": "simular_contrato",
+      "entrada": {
+        "premio": 1000,
+        "sinistro": 500,
+        "comissao": 200,
+        "segurado_com_credito": true
+      },
+      "esperado": {
+        "base": 800,
+        "debito": 86.8,
+        "tributo_comissao": 15.51,
+        "segurado_credita": 102.31,
+        "custo_segurado": 984.49
+      },
+      "conta": "(1.000 − 200) × 10,85% = 86,80. Tributo dentro da comissão: 200 × 8,4075% ÷ 1,084075 = 15,51. O segurado identificado recupera os dois: 102,31."
+    },
+    {
+      "id": "contrato-sem-identificar",
+      "funcao": "simular_contrato",
+      "entrada": {
+        "premio": 1000,
+        "sinistro": 500,
+        "comissao": 200,
+        "segurado_com_credito": true,
+        "identificado": false
+      },
+      "esperado": {
+        "base": 1000,
+        "debito": 108.5,
+        "credito_companhia": 15.51,
+        "a_recolher": 92.99,
+        "segurado_credita": 108.5
+      },
+      "conta": "Sem identificar o segurado, a comissão não deduz: 1.000 × 10,85% = 108,50. A companhia toma o crédito de 15,51 da comissão."
+    },
+    {
+      "id": "seguradora-exemplo",
+      "funcao": "calcular_seguradora",
+      "entrada": {
+        "premios": 1000000,
+        "sinistros_sem_credito": 480000,
+        "comissoes": 180000,
+        "rendimento_reservas": 60000,
+        "compras_pagas": 80000,
+        "ano": 2027,
+        "resseguro_cedido": 40000
+      },
+      "esperado": {
+        "base": 400000,
+        "tributo": 43400,
+        "credito_compras": 6081.45,
+        "a_recolher": 37318.55,
+        "hoje": 96120
+      },
+      "conta": "Margem: 1.000.000 + 60.000 − 480.000 − 180.000 = 400.000. Tributo: 43.400. Crédito: 80.000 × 80% × 10,5% ÷ 1,105 = 6.081,45. Hoje: 73.800 de IOF + (1.000.000 − 40.000 − 480.000) × 4,65% = 22.320."
+    },
+    {
+      "id": "seguradora-base-negativa",
+      "funcao": "calcular_seguradora",
+      "entrada": {
+        "premios": 100000,
+        "sinistros_sem_credito": 90000,
+        "comissoes": 20000,
+        "compras_pagas": 0,
+        "ano": 2027
+      },
+      "esperado": {
+        "margem": -10000,
+        "base": 0,
+        "tributo": 0,
+        "base_negativa_a_transportar": 10000
+      },
+      "conta": "100.000 − 90.000 − 20.000 = −10.000. Não há tributo, e os 10.000 abatem a base dos meses seguintes."
+    },
+    {
+      "id": "resseguradora-local",
+      "funcao": "calcular_resseguradora",
+      "entrada": {
+        "premios_aceitos": 1000000,
+        "retrocessao": 200000,
+        "sinistros": 500000,
+        "comissoes": 100000,
+        "compras_pagas": 110500,
+        "fracao_regular": 1
+      },
+      "esperado": {
+        "premio_retido": 800000,
+        "resultado_tecnico": 200000,
+        "tributo": 0,
+        "credito_compras": 10500,
+        "hoje": 13950,
+        "efeito_liquido": -10500,
+        "diferenca": -24450
+      },
+      "conta": "Alíquota zero: tributo 0. Crédito das compras: 110.500 ÷ 1,105 × 10,5% = 10.500. Hoje: (800.000 − 500.000) × 4,65% = 13.950."
+    },
+    {
+      "id": "resseguradora-eventual",
+      "funcao": "calcular_resseguradora",
+      "entrada": {
+        "premios_aceitos": 1000000,
+        "sinistros": 400000,
+        "compras_pagas": 110500,
+        "tipo": "eventual"
+      },
+      "esperado": {
+        "tributo": 0,
+        "credito_compras": 0,
+        "hoje": 0
+      },
+      "conta": "Sem estabelecimento no Brasil não há crédito aqui, e a página não calcula PIS e Cofins de quem opera do exterior."
+    },
+    {
+      "id": "previdencia-vgbl",
+      "funcao": "calcular_previdencia",
+      "entrada": {
+        "contribuicoes": 1000000,
+        "fracao_provisao": 0.98,
+        "encargo_fundo": 10000,
+        "beneficios_risco": 3000,
+        "intermediacao": 5000,
+        "modalidade": "vgbl"
+      },
+      "esperado": {
+        "receitas": 1010000,
+        "provisao": 980000,
+        "beneficio_dedutivel": 0,
+        "base": 25000,
+        "tributo": 2712.5,
+        "hoje": 1395
+      },
+      "conta": "1.010.000 − 980.000 − 5.000 = 25.000. Vezes 10,85% = 2.712,50. No VGBL o benefício não deduz. Hoje: 30.000 × 4,65% = 1.395."
+    },
+    {
+      "id": "previdencia-pgbl",
+      "funcao": "calcular_previdencia",
+      "entrada": {
+        "contribuicoes": 1000000,
+        "fracao_provisao": 0.98,
+        "encargo_fundo": 10000,
+        "beneficios_risco": 3000,
+        "intermediacao": 5000,
+        "modalidade": "pgbl"
+      },
+      "esperado": {
+        "beneficio_dedutivel": 3000,
+        "base": 22000,
+        "tributo": 2387
+      },
+      "conta": "No PGBL o benefício deduz: 25.000 − 3.000 = 22.000. Vezes 10,85% = 2.387."
+    },
+    {
+      "id": "capitalizacao-com-saldo-credor",
+      "funcao": "calcular_capitalizacao",
+      "entrada": {
+        "arrecadacao": 1000000,
+        "cota_capitalizacao": 0.85,
+        "cota_sorteio": 0.05,
+        "prescricao_penalidades": 4000,
+        "cancelamentos": 5000,
+        "intermediacao": 20000,
+        "compras_pagas": 110500,
+        "fracao_regular": 1,
+        "cliente_com_credito": true
+      },
+      "esperado": {
+        "provisao": 900000,
+        "base": 79000,
+        "tributo": 8571.5,
+        "credito_compras": 10500,
+        "a_recolher": 0,
+        "saldo_credor": 1928.5,
+        "hoje": 4603.5,
+        "credito_cliente": 8571.5
+      },
+      "conta": "1.004.000 − 900.000 − 5.000 − 20.000 = 79.000. Vezes 10,85% = 8.571,50. O crédito de 10.500 cobre tudo e sobram 1.928,50. Hoje: (1.004.000 − 900.000 − 5.000) × 4,65% = 4.603,50."
+    }
+  ]
+}

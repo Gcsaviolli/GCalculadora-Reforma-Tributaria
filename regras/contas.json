@@ -1,0 +1,158 @@
+{
+  "selo": "dourado",
+  "nota": "As contas do corretor seguem o plano sugerido pelo CFC para empresas pequenas. As das demais verticais são nomes, sem código, porque o plano da SUSEP ainda não traz conta em vigor para IBS e CBS.",
+  "corretor": {
+    "cx": {
+      "codigo": "1.1.1.02.01",
+      "nome": "Bancos",
+      "tipo": "ativo"
+    },
+    "cr": {
+      "codigo": "1.1.2.01.01",
+      "nome": "Contas a receber",
+      "tipo": "ativo"
+    },
+    "ri": {
+      "codigo": "1.1.2.04.01",
+      "nome": "IBS a recuperar",
+      "tipo": "ativo"
+    },
+    "rc": {
+      "codigo": "1.1.2.04.02",
+      "nome": "CBS a recuperar",
+      "tipo": "ativo"
+    },
+    "fo": {
+      "codigo": "2.1.2.01.01",
+      "nome": "Fornecedores",
+      "tipo": "passivo"
+    },
+    "sn": {
+      "codigo": "2.1.4.01.01",
+      "nome": "Simples Nacional a pagar",
+      "tipo": "passivo"
+    },
+    "mu": {
+      "codigo": "2.1.4.01.02",
+      "nome": "ISS a pagar",
+      "tipo": "passivo"
+    },
+    "ib": {
+      "codigo": "2.1.4.01.03",
+      "nome": "IBS a recolher",
+      "tipo": "passivo"
+    },
+    "cb": {
+      "codigo": "2.1.4.01.04",
+      "nome": "CBS a recolher",
+      "tipo": "passivo"
+    },
+    "pc": {
+      "codigo": "acrescida",
+      "nome": "PIS e Cofins a pagar",
+      "tipo": "passivo"
+    },
+    "sv": {
+      "codigo": "3.1.1.01.01",
+      "nome": "Serviços prestados",
+      "tipo": "resultado"
+    },
+    "ds": {
+      "codigo": "3.1.2.01.01",
+      "nome": "Simples Nacional, dedução",
+      "tipo": "resultado"
+    },
+    "di": {
+      "codigo": "3.1.2.01.03",
+      "nome": "ISS, dedução",
+      "tipo": "resultado"
+    },
+    "dp": {
+      "codigo": "3.1.2.01.04 e 05",
+      "nome": "PIS e Cofins, dedução",
+      "tipo": "resultado"
+    },
+    "dv": {
+      "codigo": "3.1.2.02.02",
+      "nome": "Comissões estornadas",
+      "tipo": "resultado"
+    }
+  },
+  "demais_verticais": {
+    "bancos": {
+      "codigo": "",
+      "nome": "Bancos",
+      "tipo": "ativo"
+    },
+    "recuperar": {
+      "codigo": "",
+      "nome": "IBS e CBS a recuperar",
+      "tipo": "ativo"
+    },
+    "recolher": {
+      "codigo": "",
+      "nome": "IBS e CBS a recolher",
+      "tipo": "passivo"
+    },
+    "provisoes": {
+      "codigo": "",
+      "nome": "Provisões técnicas",
+      "tipo": "passivo"
+    },
+    "premios": {
+      "codigo": "",
+      "nome": "Prêmios",
+      "tipo": "resultado"
+    },
+    "contribuicoes": {
+      "codigo": "",
+      "nome": "Contribuições e arrecadação",
+      "tipo": "resultado"
+    },
+    "financeiro": {
+      "codigo": "",
+      "nome": "Rendimento das reservas",
+      "tipo": "resultado"
+    },
+    "encargos": {
+      "codigo": "",
+      "nome": "Encargo do fundo",
+      "tipo": "resultado"
+    },
+    "reversao": {
+      "codigo": "",
+      "nome": "Reversão, prescrição e penalidade",
+      "tipo": "resultado"
+    },
+    "cedido": {
+      "codigo": "",
+      "nome": "Cosseguro, resseguro e retrocessão cedidos",
+      "tipo": "resultado"
+    },
+    "sinistros": {
+      "codigo": "",
+      "nome": "Sinistros",
+      "tipo": "resultado"
+    },
+    "beneficios": {
+      "codigo": "",
+      "nome": "Benefícios de risco",
+      "tipo": "resultado"
+    },
+    "provisoes_resultado": {
+      "codigo": "",
+      "nome": "Variação das provisões",
+      "tipo": "resultado"
+    },
+    "comissoes": {
+      "codigo": "",
+      "nome": "Comissões e intermediação",
+      "tipo": "resultado"
+    },
+    "despesas": {
+      "codigo": "",
+      "nome": "Despesas administrativas",
+      "tipo": "resultado"
+    }
+  }
+}
