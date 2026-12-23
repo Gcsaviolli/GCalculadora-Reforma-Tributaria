@@ -315,6 +315,8 @@ def test_data_vem_da_fonte_ou_fica_desconhecida(textos: tuple, esperado: str | N
 
 def test_titulo_sai_limpo() -> None:
     assert limpar_titulo("Ato Conjunto RFB CGIBS 23 (18 12) DOU (1) (.pdf 630,93 KBytes)") == "Ato Conjunto RFB CGIBS 23 (18/12)"
+    assert limpar_titulo("Ato Conjunto RFB CGIBS 9 (01 12)docx (.pdf 386,03 KBytes)") == "Ato Conjunto RFB CGIBS 9 (01/12)"
+    assert limpar_titulo("Ato Conjunto RFB CGIBS 11 (09 12 2026) DOU (1)") == "Ato Conjunto RFB CGIBS 11 (09/12/2026)"
     assert limpar_titulo("Ato Conjunto RFB CGIBS n%C2%BA 5 2026") == "Ato Conjunto RFB CGIBS nº 5 2026"
     cartao = "12/12/2025 - Mercado\nCNseg prevê expansão do mercado\nMesmo diante dos efeitos do IOF"
     assert separar_cartao(cartao) == ("CNseg prevê expansão do mercado", "Mesmo diante dos efeitos do IOF")

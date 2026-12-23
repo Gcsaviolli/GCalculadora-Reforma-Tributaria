@@ -51,6 +51,10 @@ Em *Actions*, *Agente diário da newsletter*, *Run workflow*, marque *Ensaio*. A
 
 Em *Settings*, *Actions*, *General*, marque *Allow GitHub Actions to create and approve pull requests*. Sem isso, a coleta roda, mas o GitHub não deixa abrir o pull request da edição.
 
+## Quando uma fonte não responde
+
+Portais do governo recusam parte das conexões vindas do GitHub. O agente tenta de novo, segue com as outras fontes e registra a falha na tabela *Status das fontes coletadas*. Na revisão, confira à mão a fonte que aparecer com aviso ou erro.
+
 ## Travas
 
 1. **Conteúdo de site é dado, não instrução.** Texto coletado não comanda o agente.

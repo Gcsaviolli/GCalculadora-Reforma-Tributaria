@@ -54,7 +54,7 @@
     },
     {
       "id": "dou_inlabs",
-      "nome": "Diario Oficial da Uniao (INLabs XML + Fallback)",
+      "nome": "Diário Oficial da União (INLabs)",
       "tier": 1,
       "tipo_coletor": "inlabs_dou",
       "url": "https://inlabs.in.gov.br/",
@@ -105,7 +105,7 @@
     },
     {
       "id": "cgibs_portal",
-      "nome": "Comite Gestor do IBS (CG-IBS)",
+      "nome": "Comitê Gestor do IBS (CGIBS)",
       "tier": 1,
       "tipo_coletor": "cgibs_cfc",
       "url": "https://cgibs.gov.br/atos-conjuntos",

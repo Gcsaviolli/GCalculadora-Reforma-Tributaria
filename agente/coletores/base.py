@@ -53,7 +53,8 @@ def limpar_titulo(texto: str) -> str:
     """Nome de arquivo vira título: sem tamanho, sem código de endereço e sem a marca do Diário Oficial no fim."""
     limpo = re.sub(r"\s*\(\.\w+ [\d.,]+ [KMG]?Bytes\)\s*$", "", unquote(texto))
     limpo = re.sub(r"\s+DOU\b[\d\s()]*$", "", limpo)
-    return re.sub(r"\((\d{1,2}) (\d{1,2})\)", r"(\1/\2)", limpo).strip()
+    limpo = re.sub(r"\)\s*docx$", ")", limpo)
+    return re.sub(r"\((\d{1,2}) (\d{1,2})( \d{4})?\)", lambda m: "(" + m[0][1:-1].replace(" ", "/") + ")", limpo).strip()
 
 
 def separar_cartao(texto: str) -> tuple[str, str]:
@@ -78,7 +79,9 @@ def sha256_texto(texto: str) -> str:
 
 
 def criar_cliente_http(timeout: float = 20.0) -> httpx.Client:
+    """IPv4 e novas tentativas de conexão, porque os portais gov.br recusam parte das conexões do GitHub."""
     return httpx.Client(
+        transport=httpx.HTTPTransport(retries=2, local_address="0.0.0.0"),
         headers=DEFAULT_HEADERS,
         timeout=httpx.Timeout(timeout, connect=10.0),
         follow_redirects=True,
