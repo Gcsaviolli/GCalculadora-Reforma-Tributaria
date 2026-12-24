@@ -26,6 +26,17 @@
       "selo": "contorno"
     },
     {
+      "data": "2027-02-15",
+      "rotulo": "15/02/2027",
+      "titulo": "Primeira entrega da relação de deduções na DeRE, sobre janeiro.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf",
+      "verticais": [
+        "seguradoras",
+        "previdencia_eapc"
+      ],
+      "selo": "contorno"
+    },
+    {
       "data": "2027-03-01",
       "rotulo": "1º/03/2027",
       "titulo": "Começa a cobrança de IBS e CBS no seguro, na corretagem e na previdência. IOF, PIS e Cofins param.",
@@ -40,6 +51,16 @@
     },
     {
       "data": "2027-03-01",
+      "rotulo": "1º/03/2027",
+      "titulo": "Corretora no Simples passa a ter de emitir a nota pelas regras novas.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf",
+      "verticais": [
+        "corretores"
+      ],
+      "selo": "contorno"
+    },
+    {
+      "data": "2027-03-01",
       "rotulo": "Março de 2027",
       "titulo": "Abre a próxima janela do Simples híbrido, com efeito em julho.",
       "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria",
@@ -47,686 +68,21 @@
         "corretores"
       ],
       "selo": "contorno"
+    },
+    {
+      "data": "2027-04-30",
+      "rotulo": "30/04/2027",
+      "titulo": "Fora do DAS, vencem o IBS de março e a CBS estimada de março. O prazo pode ser ajustado ao adiamento.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "previdencia_eapc"
+      ],
+      "selo": "contorno"
     }
   ],
   "itens": [
-    {
-      "id": "auto-2026-11-26-ce60880a6233",
-      "data": "2026-11-26",
-      "data_texto": "26/11",
-      "fonte_id": "rfb_github_rtc",
-      "fonte_nome": "Receita Federal, calculadoras no GitHub",
-      "tier": 1,
-      "titulo": "Nova release Receita Federal (ReceitaFederal/calculadora-rtc-regime-regular): 1.7.3",
-      "resumo": "Atualização detectada em Receita Federal, calculadoras no GitHub: Nova release Receita Federal (ReceitaFederal/calculadora-rtc-regime-regular): 1.7.3",
-      "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/releases/tag/1.7.3",
-      "fontes": [
-        {
-          "nome": "Receita Federal, calculadoras no GitHub",
-          "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/releases/tag/1.7.3"
-        }
-      ],
-      "grau": "codigo",
-      "grupo": "dado",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-23-ddefaec03d7f",
-      "data": "2026-12-23",
-      "data_texto": "23/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 27pdf 261223 212048",
-      "resumo": "Ato Conjunto RFB CGIBS 27pdf 261223 212048 (.pdf 361,04 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-23-e9dda07e65f3",
-      "data": "2026-12-23",
-      "data_texto": "23/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Minuta Ato Conjunto RFB CGIBS 26 (2212)pdf 261223 212037",
-      "resumo": "Minuta Ato Conjunto RFB CGIBS 26 (2212)pdf 261223 212037 (.pdf 382,30 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/23212129-minuta-ato-conjunto-rfb-cgibs-26-2212-pdf-261223-212037.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/23212129-minuta-ato-conjunto-rfb-cgibs-26-2212-pdf-261223-212037.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-23-d474d83d1a9b",
-      "data": "2026-12-23",
-      "data_texto": "23/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Minuta Ato Conjunto RFB CGIBS 25 assinado 261223 211904",
-      "resumo": "Minuta Ato Conjunto RFB CGIBS 25 assinado 261223 211904 (.pdf 374,60 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/23212139-minuta-ato-conjunto-rfb-cgibs-25-assinado-261223-211904.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/23212139-minuta-ato-conjunto-rfb-cgibs-25-assinado-261223-211904.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-23-6cebc90ef844",
-      "data": "2026-12-23",
-      "data_texto": "23/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "CGIBS 24 (2212) assinado 261223 211848",
-      "resumo": "CGIBS 24 (2212) assinado 261223 211848 (.pdf 359,50 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/23212108-cgibs-24-2212-assinado-261223-211848.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/23212108-cgibs-24-2212-assinado-261223-211848.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-22-0e2b9df39ed8",
-      "data": "2026-12-22",
-      "data_texto": "22/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 23 (18/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 23 (18 12) DOU (1) (.pdf 630,93 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-22-3c7858b75bb8",
-      "data": "2026-12-22",
-      "data_texto": "22/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 22 (18/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 22 (18 12) DOU 1 (.pdf 639,55 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/22064509-ato-conjunto-rfb-cgibs-22-18-12-dou-1.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/22064509-ato-conjunto-rfb-cgibs-22-18-12-dou-1.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-22-3c38da4093e8",
-      "data": "2026-12-22",
-      "data_texto": "22/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 21 (18/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 21 (18 12) DOU (1) (.pdf 649,77 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/22064508-ato-conjunto-rfb-cgibs-21-18-12-dou-1.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/22064508-ato-conjunto-rfb-cgibs-21-18-12-dou-1.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-22-35f439cb4482",
-      "data": "2026-12-22",
-      "data_texto": "22/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 20 (18/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 20 (18 12) DOU (1) (.pdf 637,88 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/22064508-ato-conjunto-rfb-cgibs-20-18-12-dou-1.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/22064508-ato-conjunto-rfb-cgibs-20-18-12-dou-1.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-22-7e0ffb2b5502",
-      "data": "2026-12-22",
-      "data_texto": "22/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 19 (18/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 19 (18 12) DOU (1) (.pdf 641,23 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/22064506-ato-conjunto-rfb-cgibs-19-18-12-dou-1.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/22064506-ato-conjunto-rfb-cgibs-19-18-12-dou-1.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-17-333f0f4d5cf2",
-      "data": "2026-12-17",
-      "data_texto": "17/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato conjunto RFB CGIBS 18 (15/12)",
-      "resumo": "Ato conjunto RFB CGIBS 18 (15 12) DOU 1 (.pdf 647,45 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/17142125-ato-conjunto-rfb-cgibs-18-15-12-dou-1.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/17142125-ato-conjunto-rfb-cgibs-18-15-12-dou-1.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-17-6342ffa3948e",
-      "data": "2026-12-17",
-      "data_texto": "17/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato conjunto RFB CGIBS 17 (15/12)",
-      "resumo": "Ato conjunto RFB CGIBS 17 (15 12) DOU (.pdf 631,08 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/17142122-ato-conjunto-rfb-cgibs-17-15-12-dou.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/17142122-ato-conjunto-rfb-cgibs-17-15-12-dou.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-17-e1ed85219bb8",
-      "data": "2026-12-17",
-      "data_texto": "17/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato conjunto RFB CGIBS 16 (15/12)",
-      "resumo": "Ato conjunto RFB CGIBS 16 (15 12) DOU (.pdf 665,01 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/17142120-ato-conjunto-rfb-cgibs-16-15-12-dou.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/17142120-ato-conjunto-rfb-cgibs-16-15-12-dou.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-16-b03cf7ab1a32",
-      "data": "2026-12-16",
-      "data_texto": "16/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 15 (14/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 15 (14 12) DOU (.pdf 643,74 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-16-614c6137937e",
-      "data": "2026-12-16",
-      "data_texto": "16/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 14",
-      "resumo": "Ato Conjunto RFB CGIBS 14 (.pdf 1,92 MBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-15-818bc6239e4e",
-      "data": "2026-12-15",
-      "data_texto": "15/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "ato conjunto rfb cgibs 13",
-      "resumo": "ato conjunto rfb cgibs 13 (.pdf 1,93 MBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/15064906-ato-conjunto-rfb-cgibs-13.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/15064906-ato-conjunto-rfb-cgibs-13.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-14-a026de2ede50",
-      "data": "2026-12-14",
-      "data_texto": "14/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 12 (09/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 12 (09 12) DOU 958751507 0 (1) (.pdf 1,56 MBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-11-ec30ce38dc0f",
-      "data": "2026-12-11",
-      "data_texto": "11/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 11 (09/12/2026)",
-      "resumo": "Ato Conjunto RFB CGIBS 11 (09 12 2026) DOU (1) (.pdf 657,15 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/11072133-ato-conjunto-rfb-cgibs-11-09-12-2026-dou-1.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/11072133-ato-conjunto-rfb-cgibs-11-09-12-2026-dou-1.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-08-7a10aacf7134",
-      "data": "2026-12-08",
-      "data_texto": "08/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 10 (4/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 10 (4 12) DOU 261208 111217 (.pdf 340,46 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/08111234-ato-conjunto-rfb-cgibs-10-4-12-dou-261208-111217.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/08111234-ato-conjunto-rfb-cgibs-10-4-12-dou-261208-111217.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-01-c72390ef3d1a",
-      "data": "2026-12-01",
-      "data_texto": "01/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS (CGIBS)",
-      "tier": 1,
-      "titulo": "Ato Conjunto RFB CGIBS 9 (01/12)",
-      "resumo": "Ato Conjunto RFB CGIBS 9 (01 12)docx (.pdf 386,03 KBytes)",
-      "url": "https://cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS (CGIBS)",
-          "url": "https://cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-11-7bb89bc9b2e3",
-      "data": "2026-12-11",
-      "data_texto": "11/12",
-      "fonte_id": "susep_noticias",
-      "fonte_nome": "SUSEP, notícias",
-      "tier": 1,
-      "titulo": "Susep participa de debate sobre impactos da Reforma Tributária nos setores regulados",
-      "resumo": "Evento ocorreu nesta sexta-feira (11), no Rio de Janeiro",
-      "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-participa-de-debate-sobre-impactos-da-reforma-tributaria-nos-setores-regulados",
-      "fontes": [
-        {
-          "nome": "SUSEP, notícias",
-          "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-participa-de-debate-sobre-impactos-da-reforma-tributaria-nos-setores-regulados"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "seguradoras"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "auto-2026-12-22-455dc6010801",
-      "data": "2026-12-22",
-      "data_texto": "22/12",
-      "fonte_id": "susep_noticias",
-      "fonte_nome": "SUSEP, notícias",
-      "tier": 1,
-      "titulo": "Susep publica norma que atualiza regras para corretores de seguros e entidades autorreguladoras",
-      "resumo": "Resolução consolida disposições sobre habilitação profissional, registro e atividade de corretagem",
-      "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-publica-norma-que-atualiza-regras-para-corretores-de-seguros-e-entidades-autorreguladoras",
-      "fontes": [
-        {
-          "nome": "SUSEP, notícias",
-          "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-publica-norma-que-atualiza-regras-para-corretores-de-seguros-e-entidades-autorreguladoras"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras"
-      ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Nenhuma conta muda. Rascunho automático, com o efeito ainda por revisar.",
-      "aba": null,
-      "normas": [],
-      "selo": "contorno",
-      "checagem_manual": false
-    },
     {
       "id": "ed0-susep-manual",
       "data": "2026-12-24",
@@ -798,6 +154,68 @@
       ]
     },
     {
+      "id": "ed0-ato-27",
+      "data": "2026-12-22",
+      "data_texto": "22/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 27",
+      "tier": 1,
+      "titulo": "Corretora no Simples tem até 1º de março para a nota com IBS e CBS",
+      "resumo": "Quem paga tudo no DAS só passa a ter a obrigação em 1º de março de 2027. Fora do Simples, a nota de serviço pelas regras novas já é obrigatória desde 1º de outubro de 2026.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 27",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf"
+        },
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 4",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Nenhuma conta muda. As notas de exemplo já são de março de 2027.",
+      "aba": "corretor/nota",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-27"
+      ]
+    },
+    {
+      "id": "ed0-susep-111",
+      "data": "2026-12-22",
+      "data_texto": "22/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "SUSEP, notícias",
+      "tier": 1,
+      "titulo": "SUSEP atualiza as regras do registro de corretores",
+      "resumo": "A Resolução SUSEP 111 trata de habilitação, registro, prepostos e pagamento de comissão. Vigora um ano depois da publicação. Não é norma de tributo.",
+      "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-publica-norma-que-atualiza-regras-para-corretores-de-seguros-e-entidades-autorreguladoras",
+      "fontes": [
+        {
+          "nome": "SUSEP, notícias",
+          "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-publica-norma-que-atualiza-regras-para-corretores-de-seguros-e-entidades-autorreguladoras"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Vigora em um ano",
+      "efeito_pagina": "Nenhuma conta muda. Esta edição leu a notícia da SUSEP, e não o texto da resolução.",
+      "aba": null,
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": []
+    },
+    {
       "id": "ed0-sincor-obrigacoes",
       "data": "2026-12-22",
       "data_texto": "22/12",
@@ -819,12 +237,13 @@
         "corretores"
       ],
       "situacao": "Informativo",
-      "efeito_pagina": "Nenhuma conta muda. A aba da nota segue calculando de março em diante.",
+      "efeito_pagina": "Nenhuma conta muda. O Ato Conjunto 27 e o comunicado de 24/12 responderam depois a parte da dúvida.",
       "aba": "corretor/nota",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
-        "fenacor-faq"
+        "fenacor-faq",
+        "ato-conjunto-27"
       ]
     },
     {
@@ -1032,33 +451,141 @@
       ]
     },
     {
-      "id": "ed0-rfb-cgibs-2026-12-14-dfe",
+      "id": "ed0-ato-15",
       "data": "2026-12-14",
       "data_texto": "14/12",
-      "fonte_id": "rfb_noticias",
-      "fonte_nome": "Receita, notícias",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 15",
       "tier": 1,
-      "titulo": "Receita e Comitê Gestor consolidam regras de documentos fiscais",
-      "resumo": "Ato conjunto reúne as regras de documentos fiscais eletrônicos para IBS e CBS.",
-      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/reforma-tributaria-receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos",
+      "titulo": "IBS e CBS ganham prazos próprios de pagamento em 2027",
+      "resumo": "O saldo da CBS vence no segundo mês depois do mês apurado, mas o valor estimado é pago já no mês seguinte. O IBS de março vence no fim de abril. Quem paga tudo no mês seguinte não precisa estimar.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf",
       "fontes": [
         {
-          "nome": "Receita, notícias",
-          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/reforma-tributaria-receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos"
+          "nome": "Ato Conjunto RFB/CGIBS 15",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf"
+        },
+        {
+          "nome": "Receita e Comitê Gestor, 24/12",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
         }
       ],
       "grau": "norma",
       "grupo": "lei",
       "verticais": [
         "corretores",
-        "seguradoras"
+        "seguradoras",
+        "previdencia_eapc"
       ],
-      "situacao": "Publicado",
-      "efeito_pagina": "Serve de referência para os campos da nota.",
+      "situacao": "Em vigor",
+      "efeito_pagina": "Nenhum valor muda. Os lançamentos seguem o caminho de pagar tudo no mês seguinte. O ato é anterior ao adiamento, e a Receita avisou que vai ajustar os atos já publicados.",
+      "aba": "newsletter/calendario",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-15"
+      ]
+    },
+    {
+      "id": "ed0-ato-14",
+      "data": "2026-12-14",
+      "data_texto": "14/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 14",
+      "tier": 1,
+      "titulo": "Seguro contratado no exterior terá margem presumida de 42%",
+      "resumo": "Na importação, IBS e CBS incidem sobre uma parte fixa da receita da companhia de fora. São 42% no seguro e 21% na previdência e na vida com sobrevivência.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 14",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "seguradoras",
+        "previdencia_eapc"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Nenhuma conta muda. Não há contrato de exemplo com seguro importado, e o resseguro segue com alíquota zero.",
+      "aba": "seguradora/creditos",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-14"
+      ]
+    },
+    {
+      "id": "ed0-ato-12-dere",
+      "data": "2026-12-14",
+      "data_texto": "14/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 12",
+      "tier": 1,
+      "titulo": "DeRE tem entrega mensal e entrega ao longo do mês",
+      "resumo": "Balancete, rendimentos e deduções vão até o dia 15 do mês seguinte. A identificação de quem comprou é enviada em cinco períodos por mês. Quem só faz resseguro com alíquota zero envia apenas o cadastro.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 12, arts. 161 a 179",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf"
+        },
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 7",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Nenhuma conta muda. É a DeRE que comprova as deduções usadas nos exemplos.",
+      "aba": "seguradora/creditos",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-12",
+        "dere-manual"
+      ]
+    },
+    {
+      "id": "ed0-rfb-cgibs-2026-12-14-dfe",
+      "data": "2026-12-14",
+      "data_texto": "14/12",
+      "fonte_id": "rfb_noticias",
+      "fonte_nome": "Receita, notícias",
+      "tier": 1,
+      "titulo": "Quem só intermedeia seguro emite a nota nacional, e não a DeRE",
+      "resumo": "O Ato Conjunto 12 reúne as regras de 18 documentos fiscais. A comissão vai na nota de serviço. A corretora do Simples usa o emissor nacional, mesmo que a prefeitura tenha o seu.",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/reforma-tributaria-receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos",
+      "fontes": [
+        {
+          "nome": "Receita, notícias",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/reforma-tributaria-receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos"
+        },
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 12, arts. 26 e 28",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Nenhuma conta muda. Confirma a nota de serviço como o documento da comissão.",
       "aba": "corretor/nota",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
+        "ato-conjunto-12",
         "receita-perguntas"
       ]
     },
@@ -1124,6 +651,39 @@
       "checagem_manual": false,
       "normas": [
         "decreto-13194"
+      ]
+    },
+    {
+      "id": "ed0-ato-9",
+      "data": "2026-12-01",
+      "data_texto": "01/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 9",
+      "tier": 1,
+      "titulo": "Leitura fundamentada não gera multa por obrigação acessória em 2027",
+      "resumo": "O programa de conformidade inclui todos os contribuintes. Quem segue uma leitura razoável e fundamentada, em ponto que a norma não resolve, não é multado por obrigação acessória. O ato não trata do tributo em si.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 9",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc"
+      ],
+      "situacao": "Vale até 31/12/2027",
+      "efeito_pagina": "Nenhuma conta muda. O programa interessa aos pontos com selo dourado, em que a norma ainda não responde.",
+      "aba": "newsletter/normas",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-9"
       ]
     },
     {

@@ -55,9 +55,9 @@ function Coluna({ titulo, c, x }: { titulo: string; c: Cenario; x: ResultadoCorr
 const FUNDAMENTOS_REGIME: Record<Regime, string[]> = {
   pf: ['pessoa-fisica-hoje', 'nanoempreendedor', 'aliquota-da-corretagem', 'iss-fora-da-base', 'somado-ou-contido'],
   simples: ['simples-aliquota', 'simples-iss-retido', 'credito-de-quem-paga-comissao'],
-  hibrido: ['simples-aliquota', 'aliquota-da-corretagem', 'iss-fora-da-base', 'somado-ou-contido', 'credito-de-quem-paga-comissao', 'creditos-das-compras', 'simples-iss-retido'],
-  presumido: ['pis-cofins-presumido', 'iss-fora-da-base', 'aliquota-da-corretagem', 'somado-ou-contido', 'creditos-das-compras', 'credito-de-quem-paga-comissao'],
-  real: ['pis-cofins-real', 'iss-fora-da-base', 'aliquota-da-corretagem', 'somado-ou-contido', 'creditos-das-compras', 'credito-de-quem-paga-comissao'],
+  hibrido: ['simples-aliquota', 'aliquota-da-corretagem', 'iss-fora-da-base', 'somado-ou-contido', 'credito-de-quem-paga-comissao', 'creditos-das-compras', 'simples-iss-retido', 'prazo-de-pagamento'],
+  presumido: ['pis-cofins-presumido', 'iss-fora-da-base', 'aliquota-da-corretagem', 'somado-ou-contido', 'creditos-das-compras', 'credito-de-quem-paga-comissao', 'prazo-de-pagamento'],
+  real: ['pis-cofins-real', 'iss-fora-da-base', 'aliquota-da-corretagem', 'somado-ou-contido', 'creditos-das-compras', 'credito-de-quem-paga-comissao', 'prazo-de-pagamento'],
 };
 
 const PISO = 70;

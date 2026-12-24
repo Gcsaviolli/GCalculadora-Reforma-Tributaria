@@ -61,6 +61,51 @@
     "url": "https://www.cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf"
   },
   {
+    "id": "ato-conjunto-27",
+    "nome": "Ato Conjunto RFB/CGIBS 27",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "22/12/2026",
+    "define": "Muda o calendário dos documentos fiscais do Ato Conjunto 4. No Simples, a nota pelas regras novas começa em 1º de março de 2027.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf"
+  },
+  {
+    "id": "ato-conjunto-15",
+    "nome": "Ato Conjunto RFB/CGIBS 15",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "14/12/2026",
+    "define": "Fixa os prazos de pagamento de IBS e CBS de janeiro a outubro de 2027.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf"
+  },
+  {
+    "id": "ato-conjunto-14",
+    "nome": "Ato Conjunto RFB/CGIBS 14",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "14/12/2026",
+    "define": "Fixa a margem presumida do seguro e da previdência contratados no exterior.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf"
+  },
+  {
+    "id": "ato-conjunto-12",
+    "nome": "Ato Conjunto RFB/CGIBS 12",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "09/12/2026",
+    "define": "Diz quem emite a nota de serviço, quem entrega a DeRE e em que prazo.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf"
+  },
+  {
+    "id": "ato-conjunto-9",
+    "nome": "Ato Conjunto RFB/CGIBS 9",
+    "tipo": "lei",
+    "situacao": "Até 31/12/2027",
+    "quando": "01/12/2026",
+    "define": "Cria o programa de conformidade de 2027, que afasta multa por obrigação acessória em dúvida real de interpretação.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf"
+  },
+  {
     "id": "stf-adiamento",
     "nome": "STF, adiamento da cobrança",
     "tipo": "julgado",

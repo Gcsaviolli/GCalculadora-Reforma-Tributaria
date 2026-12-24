@@ -24,6 +24,24 @@ Lidos em 24/12/2026, nos arquivos da versão de dezembro de 2026, com vigência 
 
 Não foi localizada notícia da SUSEP com a data em que os arquivos foram publicados. A newsletter mostra só o mês.
 
+## O que foi lido nos Atos Conjuntos RFB/CGIBS
+
+Lidos em 24/12/2026, na página de [atos conjuntos](https://www.cgibs.gov.br/atos-conjuntos) do Comitê Gestor.
+
+| Ato | O que define aqui | Leitura |
+|---|---|---|
+| 4, 7 e 27 | Quando cada documento fiscal passa a ser obrigatório | Inteiros |
+| 9 | Programa de conformidade de 2027 | Inteiro |
+| 12 | Quem emite a nota de serviço, quem entrega a DeRE e em que prazo | Arts. 23 a 40 e 161 a 208 |
+| 14 | Margem presumida do seguro e da previdência contratados no exterior | Inteiro |
+| 15 | Prazos de pagamento de janeiro a outubro de 2027 | Inteiro |
+
+Os atos 13 e 24 também foram lidos inteiros. Os atos 10, 11, 16 a 22, 25 e 26 foram vistos pela ementa e por trechos. Tratam de imóveis, comércio exterior, incentivos, automóvel de pessoa com deficiência e petroquímica, e ficaram fora da newsletter.
+
+A Resolução SUSEP 111, sobre corretores, foi conhecida pela notícia da SUSEP. O texto da resolução não foi lido.
+
+O Ato 15 é anterior ao adiamento da cobrança. O comunicado de 24/12/2026 avisa que os atos já publicados serão ajustados à nova data.
+
 ## O que foi conferido por pesquisa
 
 | Assunto | Fonte |

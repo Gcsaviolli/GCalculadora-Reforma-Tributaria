@@ -23,9 +23,9 @@ const regrasDe = (frente: Frente, p: Produto) => {
   return [...new Set(usadas.flatMap((m) => [m.regra, m.regra_hoje ?? m.regra]))];
 };
 const EXTRAS: Record<Frente, string[]> = {
-  seguradora: ['credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas', 'exemplos-ficticios'],
-  resseguradora: ['tipos-de-resseguradora', 'contas-da-cbs', 'leitura-das-contas', 'exemplos-ficticios'],
-  previdencia: ['aliquota-do-seguro', 'previdencia-sem-credito', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas', 'exemplos-ficticios'],
+  seguradora: ['credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'estimar-e-aferir', 'prazo-de-pagamento', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
+  resseguradora: ['tipos-de-resseguradora', 'contas-da-cbs', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
+  previdencia: ['aliquota-do-seguro', 'previdencia-sem-credito', 'contas-da-cbs', 'estimar-e-aferir', 'prazo-de-pagamento', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
 };
 const COLUNAS = ['O que aconteceu', 'Valor', 'Efeito hoje', 'Efeito na regra nova', 'Por quê'];
 

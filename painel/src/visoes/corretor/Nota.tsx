@@ -89,7 +89,7 @@ export function Nota({ c }: { c: Cenario }) {
           <p>Esta página adota o {CAMPOS.classificacao_adotada}, porque a lei põe a corretagem entre os serviços financeiros e lhe dá a alíquota do seguro. Se o seu sistema copiar só a base do GitHub, ele pode aplicar a alíquota geral.</p>
         </div>
       </div>
-      <DeOndeVem ids={['aliquota-da-corretagem', 'iss-fora-da-base', 'arredondamento', 'codigo-da-corretagem', 'uma-nota-por-negocio', 'estorno-de-comissao', 'credito-de-quem-paga-comissao']} />
+      <DeOndeVem ids={['aliquota-da-corretagem', 'iss-fora-da-base', 'arredondamento', 'codigo-da-corretagem', 'uma-nota-por-negocio', 'documento-da-comissao', 'estorno-de-comissao', 'credito-de-quem-paga-comissao']} />
     </>
   );
 }

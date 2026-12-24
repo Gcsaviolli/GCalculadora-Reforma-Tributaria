@@ -4,7 +4,7 @@ import resseguradoras from '@regras/verticais/resseguradoras.json';
 import seguradoras from '@regras/verticais/seguradoras.json';
 import { useEffect, useState } from 'react';
 import { Campo, ItensFundamento, Segmento, Selo } from '../../componentes/ui';
-import { FUNDAMENTOS, NORMAS, type Norma, type TipoNorma, type Vertical } from '../../comum/catalogos';
+import { FUNDAMENTOS, fundamento, NORMAS, type Norma, type TipoNorma, type Vertical } from '../../comum/catalogos';
 import { NOTICIAS } from '../../comum/noticias';
 import { PUBLICOS, semAcento, TERMOS } from '../../comum/publicos';
 import { visaoDe, type Abrir } from '../../comum/rotas';
@@ -144,6 +144,7 @@ export function LeisENormas({ area = '', item, abrir }: { area?: Vertical | ''; 
       <div className="grupo">
         <h3>O que a norma ainda não responde</h3>
         <p>Aqui a plataforma precisou escolher uma leitura. Se sair orientação, a conta muda.</p>
+        <ItensFundamento itens={[fundamento('programa-de-conformidade')]} />
         {ABERTO.map(([nome, r]) => (
           <details className="de-onde-vem" key={nome}>
             <summary>{nome}, {r.pontos_interpretacao.length} pontos</summary>

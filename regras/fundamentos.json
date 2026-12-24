@@ -225,6 +225,33 @@
     ]
   },
   {
+    "id": "entregas-da-dere",
+    "titulo": "O que a companhia informa na DeRE",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras",
+      "resseguradoras",
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "ato-conjunto-12",
+      "dere-manual"
+    ],
+    "explicacao": "Balancete, rendimentos das reservas e relação de deduções vão até o dia 15 do mês seguinte. A identificação de quem comprou vai até o sétimo dia depois de cada um dos cinco períodos do mês. No seguro, o segurado que é contribuinte é informado até o dia 6 do mês seguinte. O ressegurador que só opera com alíquota zero envia apenas o cadastro.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Ato Conjunto 12, arts. 164, 170, 172 e 174",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf"
+      },
+      {
+        "nome": "Ato Conjunto 7, datas de início",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf"
+      }
+    ]
+  },
+  {
     "id": "iss-fora-da-base",
     "titulo": "ISS fora da base",
     "grau": "jurisprudencia",
@@ -565,6 +592,35 @@
     ]
   },
   {
+    "id": "documento-da-comissao",
+    "titulo": "A comissão vai na nota de serviço",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "ato-conjunto-12",
+      "ato-conjunto-27"
+    ],
+    "explicacao": "Quem só intermedeia seguro, resseguro ou previdência emite a nota de serviço, e não a DeRE. A corretora do Simples usa o emissor nacional. Se ela paga tudo no DAS, a obrigação pelas regras novas começa em 1º de março de 2027. Esse prazo não alcança o híbrido. Fora do Simples, a obrigação começou em 1º de outubro de 2026.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Ato Conjunto 12, arts. 26 e 28",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf"
+      },
+      {
+        "nome": "Ato Conjunto 27",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf"
+      },
+      {
+        "nome": "Ato Conjunto 4, art. 1º, III, d",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf"
+      }
+    ]
+  },
+  {
     "id": "estorno-de-comissao",
     "titulo": "Estorno de comissão",
     "grau": "interpretacao",
@@ -608,6 +664,32 @@
       {
         "nome": "Pedido de destaque",
         "url": "https://www.reformatributaria.com/dino-destaque-adiamento-reforma-tributaria-stf"
+      },
+      {
+        "nome": "Receita e Comitê Gestor, 24/12",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "prazo-de-pagamento",
+    "titulo": "Pagamento no mês seguinte, com regra própria em 2027",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "ato-conjunto-15"
+    ],
+    "explicacao": "De janeiro a outubro de 2027, o saldo vence no segundo mês depois do mês apurado, e o valor estimado é pago no mês seguinte. O IBS de janeiro a março tem uma data só, no fim de abril. Quem paga o saldo inteiro no mês seguinte não precisa estimar, e é esse o caminho dos exemplos. O ato é anterior ao adiamento e pode ser ajustado.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Ato Conjunto 15, arts. 2º a 4º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf"
       },
       {
         "nome": "Receita e Comitê Gestor, 24/12",
@@ -972,6 +1054,27 @@
     ]
   },
   {
+    "id": "seguro-do-exterior",
+    "titulo": "Seguro contratado no exterior",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras",
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "ato-conjunto-14"
+    ],
+    "explicacao": "Na importação, a base é uma margem presumida sobre a receita da companhia de fora: 42% no seguro e 21% na previdência e na vida com sobrevivência. Os contratos de exemplo não têm seguro importado.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Ato Conjunto 14, art. 1º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf"
+      }
+    ]
+  },
+  {
     "id": "resseguro-aliquota-zero",
     "titulo": "Resseguro e retrocessão com alíquota zero",
     "grau": "norma",
@@ -1278,6 +1381,29 @@
       {
         "nome": "LC 214, art. 224",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224"
+      }
+    ]
+  },
+  {
+    "id": "programa-de-conformidade",
+    "titulo": "Dúvida real não gera multa por obrigação acessória",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras",
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "ato-conjunto-9"
+    ],
+    "explicacao": "Em 2027, quem segue uma leitura razoável e fundamentada não é multado por obrigação acessória, se a norma não resolvia o ponto e nada foi omitido. Entidades representativas e o CFC podem levar a dúvida à Receita e ao Comitê Gestor. O ato não trata do tributo em si.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Ato Conjunto 9, arts. 3º, 6º e 8º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf"
       }
     ]
   },
