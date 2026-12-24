@@ -67,7 +67,7 @@ Portais do governo recusam parte das conexões vindas do GitHub. O agente tenta 
 
 1. Abra o pull request *Newsletter: próxima edição*.
 2. Leia a fonte de cada item.
-3. Ajuste título, resumo, efeito e a tela ligada, no campo `aba`, como `corretor/nota`.
+3. Ajuste título, resumo, efeito e a tela ligada, no campo `aba`, como `corretor/nota` ou `seguradora/vida/automovel`. Em `normas`, ponha as normas de `regras/normas.json` que a notícia trata. Se a norma é nova, crie o item lá primeiro.
 4. Apague o que não serve.
 5. Rode a conferência na branch, em *Actions*, *Conferir e publicar*, *Run workflow*. O GitHub não a dispara sozinho em pull request aberto pelo próprio Actions.
 6. Aprove.

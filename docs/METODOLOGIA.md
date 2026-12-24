@@ -2,17 +2,19 @@
 
 > Este arquivo é escrito pelo próprio código, com as mesmas funções que a página usa. Um teste falha se o texto e a conta se separarem. Para atualizar: `npm --prefix painel run metodologia`.
 
-Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, todos inventados, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Comece aqui*, *A conta, passo a passo*.
+Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, todos inventados, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Calcular um mês*.
 
 ## A ideia central
 
-- **Base.** No seguro, na previdência e na capitalização, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.
+- **Base.** No seguro e na previdência, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.
 
 - **Por fora.** O tributo se soma ao preço. Não é receita nem despesa e passa só pelo balanço.
 
 - **Caixa.** Conta o que foi recebido e pago no mês, e não o que foi emitido.
 
 - **Dedução ou crédito.** O mesmo gasto nunca faz as duas coisas.
+
+- **Vida do contrato.** Cada exemplo soma as etapas, da contratação ao encerramento, com a alíquota do ano em que o dinheiro entra ou sai. Etapa que reduz a base aparece com sinal negativo, porque abate o tributo de outros contratos no total do mês.
 
 ## Alíquotas
 
@@ -32,45 +34,59 @@ Os valores ficam em [`regras/aliquotas.json`](../regras/aliquotas.json). Nenhum 
 
 ## As contas, com exemplo
 
-### Seguro, automóvel, casco
+### Do início ao fim, automóvel
 
-Carro de passeio de uso particular, vigência de um ano. Um mês da GCS Seguradora neste ramo.
+Uma motorista segura o carro de passeio por um ano. O IOF de 7,38% desaparece, e a batida passa a reduzir a base de IBS e CBS.
+
+| Quando | Movimento | Valor | Efeito hoje | Efeito na regra nova |
+|---|---|---|---|---|
+| Abril de 2027 | Prêmio recebido | R$ 3.200,00 | R$ 384,96 | R$ 347,20 |
+| Abril de 2027 | Compra de fornecedor | R$ 110,50 | R$ 0,00 | − R$ 10,50 |
+| Maio de 2027 | Comissão ao corretor | R$ 640,00 | R$ 0,00 | − R$ 69,44 |
+| Agosto de 2027 | Indenização paga | R$ 1.920,00 | − R$ 89,28 | − R$ 208,32 |
+| Setembro de 2027 | Venda do salvado | R$ 120,00 | R$ 5,58 | R$ 13,02 |
+| Março de 2028 | Rendimento das reservas | R$ 190,00 | R$ 0,00 | R$ 20,62 |
+| **Fim** | **Vida inteira** | | **R$ 301,26** | **R$ 92,58** |
+
+### Seguro, o mesmo contrato em um mês só
+
+As telas de cálculo apuram um mês. Aqui, a soma do contrato entra inteira em 2027.
 
 **Pela regra nova**
 
 1. **Some o que entra na base.** Entram os prêmios recebidos no mês e a parte do rendimento das reservas ligada a quem não toma crédito.
 
-   R$ 15.000.000,00 (prêmios recebidos) + R$ 990.000,00 (rendimento das reservas) = **R$ 15.990.000,00**
+   R$ 3.200,00 (prêmios recebidos) + R$ 190,00 (rendimento das reservas) = **R$ 3.390,00**
 
    <sub>Lei: [LC 214, art. 223](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223), [LC 214, art. 301](https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm)</sub>
 
 2. **Some o que a lei deixa deduzir.** O sinistro só deduz quando o segurado não toma crédito, e já sem salvados. A comissão precisa de nota do corretor.
 
-   R$ 8.280.000,00 (sinistros dedutíveis) + R$ 3.000.000,00 (comissões) + R$ 150.000,00 (prêmios devolvidos) = **R$ 11.430.000,00**
+   R$ 1.800,00 (sinistros dedutíveis) + R$ 640,00 (comissões) = **R$ 2.440,00**
 
    <sub>Lei: [LC 214, art. 223](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223), [LC 214, art. 301](https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm)</sub>
 
 3. **Tire as deduções e chegue à margem.** É sobre a margem que IBS e CBS incidem, conforme o art. 223 da LC 214. Despesa administrativa não entra na conta.
 
-   R$ 15.990.000,00 (entra na base) − R$ 11.430.000,00 (deduções) = **R$ 4.560.000,00**
+   R$ 3.390,00 (entra na base) − R$ 2.440,00 (deduções) = **R$ 950,00**
 
    <sub>Lei: [LC 214, art. 223](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223), [LC 214, art. 301](https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm)</sub>
 
 4. **Aplique a alíquota do ano.** A soma de IBS e CBS de 2027 está no art. 233 da LC 214. O tributo é cobrado por fora: ele se soma ao preço e não entra na receita.
 
-   R$ 4.560.000,00 (margem) × 10,85% (alíquota de 2027) = **R$ 494.760,00**
+   R$ 950,00 (margem) × 10,85% (alíquota de 2027) = **R$ 103,08**
 
-   <sub>Lei: [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233)</sub>
+   <sub>Lei: [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233), [Manual da DeRE 1.4.0](https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf)</sub>
 
 5. **Separe o crédito das compras.** O valor pago ao fornecedor já traz o tributo dentro. Por isso a conta multiplica por 10,5% e divide por 1,105. Só vale a parte comprada de fornecedor no regime regular.
 
-   R$ 750.000,00 (compras pagas) × 80% (fornecedores regulares) × 10,5% (alíquota geral) ÷ 1,105 (1 mais a alíquota geral) = **R$ 57.013,57**
+   R$ 110,50 (compras pagas) × 100% (fornecedores regulares) × 10,5% (alíquota geral) ÷ 1,105 (1 mais a alíquota geral) = **R$ 10,50**
 
    <sub>Estimativa nossa: [Resolução do Senado 61](https://legis.senado.leg.br/norma/44612226/publicacao/44616287), [Cartilha da CBS](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas)</sub>
 
 6. **Abata o crédito e recolha a diferença.** Crédito de CBS só abate CBS, e crédito de IBS só abate IBS. O que não couber fica como saldo para os meses seguintes.
 
-   R$ 494.760,00 (tributo do mês) − R$ 57.013,57 (crédito usado) = **R$ 437.746,43**
+   R$ 103,08 (tributo do mês) − R$ 10,50 (crédito usado) = **R$ 92,58**
 
    <sub>Lei: [Decreto 12.955, art. 47, § 1º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm)</sub>
 
@@ -78,25 +94,25 @@ Carro de passeio de uso particular, vigência de um ano. Um mês da GCS Segurado
 
 1. **Calcule o IOF.** O IOF incide sobre o prêmio inteiro, sem dedução. Em 1º de março ele acaba para seguros.
 
-   R$ 15.000.000,00 (prêmios recebidos) − R$ 150.000,00 (prêmios devolvidos) × 7,38% (alíquota do ramo) = **R$ 1.095.930,00**
+   R$ 3.200,00 (prêmios recebidos) × 7,38% (alíquota do ramo) = **R$ 236,16**
 
    <sub>Lei: [Decreto 6.306, arts. 22 e 23](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm), [EC 132](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm)</sub>
 
 2. **Ache a base de PIS e Cofins.** É o prêmio que ficou com a companhia menos o sinistro que ela pagou por conta própria. A comissão não deduz, pela leitura da Receita.
 
-   R$ 15.000.000,00 (prêmios recebidos) − R$ 150.000,00 (prêmios devolvidos) − R$ 750.000,00 (resseguro cedido) − R$ 7.830.000,00 (sinistro retido) = **R$ 6.270.000,00**
+   R$ 3.200,00 (prêmios recebidos) − R$ 1.800,00 (sinistro retido) = **R$ 1.400,00**
 
    <sub>Lei: [Lei 9.701](https://www.planalto.gov.br/ccivil_03/leis/l9701.htm), [Lei 10.684](https://www.planalto.gov.br/ccivil_03/leis/2003/l10.684.htm)</sub>
 
 3. **Aplique PIS e Cofins.** São 0,65% de PIS e 4% de Cofins.
 
-   R$ 6.270.000,00 (base de hoje) × 4,65% (PIS e Cofins) = **R$ 291.555,00**
+   R$ 1.400,00 (base de hoje) × 4,65% (PIS e Cofins) = **R$ 65,10**
 
    <sub>Lei: [Lei 9.701](https://www.planalto.gov.br/ccivil_03/leis/l9701.htm), [Lei 10.684](https://www.planalto.gov.br/ccivil_03/leis/2003/l10.684.htm)</sub>
 
 4. **Some os dois.** É o tributo do mês pela regra que vale até fevereiro de 2027.
 
-   R$ 1.095.930,00 (IOF) + R$ 291.555,00 (PIS e Cofins) = **R$ 1.387.485,00**
+   R$ 236,16 (IOF) + R$ 65,10 (PIS e Cofins) = **R$ 301,26**
 
    <sub>Lei: [Decreto 6.306, arts. 22 e 23](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm), [EC 132](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm)</sub>
 
@@ -194,133 +210,65 @@ Comissão de R$ 10.000,00 no mês, com ISS de 5%.
 
    <sub>Lei: [LC 123](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm), [Resolução CGSN 196](https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719)</sub>
 
-### Previdência, VGBL individual
+### Previdência, VGBL
 
-Quem declara no modelo simplificado e aporta todo mês.
+Uma professora guarda R$ 500 por mês e resgata tudo em 2033. Soma do contrato, como se fosse um mês de 2027.
 
 **Pela regra nova**
 
 1. **Some o que entra na base.** Entram as contribuições, os prêmios com cobertura por sobrevivência e o encargo do fundo. O rendimento das aplicações fica fora.
 
-   R$ 1.000.000,00 (contribuições e prêmios) + R$ 45.000,00 (encargo do fundo) = **R$ 1.045.000,00**
+   R$ 41.000,00 (contribuições e prêmios) + R$ 1.605,00 (encargo do fundo) = **R$ 42.605,00**
 
    <sub>Lei: [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224)</sub>
 
 2. **Some o que a lei deixa deduzir.** A parte da contribuição que vira provisão é do participante, e por isso sai da base. O benefício de risco só deduz em previdência complementar.
 
-   R$ 980.000,00 (vai para provisão) + R$ 12.000,00 (intermediação) = **R$ 992.000,00**
+   R$ 40.180,00 (vai para provisão) + R$ 410,00 (intermediação) = **R$ 40.590,00**
 
    <sub>Lei: [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224)</sub>
 
 3. **Tire as deduções e chegue à margem.** É sobre a margem que IBS e CBS incidem, conforme o art. 224 da LC 214. Despesa administrativa não entra na conta.
 
-   R$ 1.045.000,00 (entra na base) − R$ 992.000,00 (deduções) = **R$ 53.000,00**
+   R$ 42.605,00 (entra na base) − R$ 40.590,00 (deduções) = **R$ 2.015,00**
 
    <sub>Lei: [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224)</sub>
 
 4. **Aplique a alíquota do ano.** A soma de IBS e CBS de 2027 está no art. 233 da LC 214. O tributo é cobrado por fora: ele se soma ao preço e não entra na receita.
 
-   R$ 53.000,00 (margem) × 10,85% (alíquota de 2027) = **R$ 5.750,50**
+   R$ 2.015,00 (margem) × 10,85% (alíquota de 2027) = **R$ 218,63**
 
-   <sub>Lei: [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233)</sub>
-
-5. **Separe o crédito das compras.** O valor pago ao fornecedor já traz o tributo dentro. Por isso a conta multiplica por 10,5% e divide por 1,105. Só vale a parte comprada de fornecedor no regime regular.
-
-   R$ 20.000,00 (compras pagas) × 80% (fornecedores regulares) × 10,5% (alíquota geral) ÷ 1,105 (1 mais a alíquota geral) = **R$ 1.520,36**
-
-   <sub>Estimativa nossa: [Resolução do Senado 61](https://legis.senado.leg.br/norma/44612226/publicacao/44616287), [Cartilha da CBS](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas)</sub>
-
-6. **Abata o crédito e recolha a diferença.** Crédito de CBS só abate CBS, e crédito de IBS só abate IBS. O que não couber fica como saldo para os meses seguintes.
-
-   R$ 5.750,50 (tributo do mês) − R$ 1.520,36 (crédito usado) = **R$ 4.230,14**
-
-   <sub>Lei: [Decreto 12.955, art. 47, § 1º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm)</sub>
+   <sub>Lei: [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233), [Manual da DeRE 1.4.0](https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf)</sub>
 
 **Pela regra atual**
 
 1. **Ache a base de PIS e Cofins.** A parcela que vai para provisões sai da base. Intermediação não deduz nesta leitura, porque não foi localizada previsão expressa.
 
-   R$ 1.045.000,00 (receitas) − R$ 980.000,00 (vai para provisão) = **R$ 65.000,00**
+   R$ 42.605,00 (receitas) − R$ 40.180,00 (vai para provisão) = **R$ 2.425,00**
 
    <sub>Interpretação nossa: [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
 
 2. **Aplique PIS e Cofins.** São 0,65% de PIS e 4% de Cofins.
 
-   R$ 65.000,00 (base de hoje) × 4,65% (PIS e Cofins) = **R$ 3.022,50**
+   R$ 2.425,00 (base de hoje) × 4,65% (PIS e Cofins) = **R$ 112,76**
 
    <sub>Lei: [Lei 9.701, art. 1º](https://www.planalto.gov.br/ccivil_03/leis/l9701.htm), [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
 
-### Capitalização, tradicional, pagamento único
+### Resseguro, quota-parte
 
-Cliente do banco paga R$ 1.000 de uma vez e resgata ao fim do prazo.
-
-**Pela regra nova**
-
-1. **Some o que entra na base.** Entram a arrecadação com os títulos e o que ficou com a sociedade por prescrição ou penalidade.
-
-   R$ 400.000,00 (arrecadação) + R$ 4.000,00 (prescrição e penalidade) = **R$ 404.000,00**
-
-   <sub>Lei: [LC 214, art. 225](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225)</sub>
-
-2. **Some o que a lei deixa deduzir.** As parcelas que formam a reserva de resgate e a de sorteio pertencem ao cliente e saem da base.
-
-   R$ 340.000,00 (provisão de resgate) + R$ 20.000,00 (provisão de sorteio) + R$ 5.000,00 (cancelamentos) + R$ 8.000,00 (intermediação) = **R$ 373.000,00**
-
-   <sub>Lei: [LC 214, art. 225](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225)</sub>
-
-3. **Tire as deduções e chegue à margem.** É sobre a margem que IBS e CBS incidem, conforme o art. 225 da LC 214. Despesa administrativa não entra na conta.
-
-   R$ 404.000,00 (entra na base) − R$ 373.000,00 (deduções) = **R$ 31.000,00**
-
-   <sub>Lei: [LC 214, art. 225](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225)</sub>
-
-4. **Aplique a alíquota do ano.** A soma de IBS e CBS de 2027 está no art. 233 da LC 214. O tributo é cobrado por fora: ele se soma ao preço e não entra na receita.
-
-   R$ 31.000,00 (margem) × 10,85% (alíquota de 2027) = **R$ 3.363,50**
-
-   <sub>Lei: [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233)</sub>
-
-5. **Separe o crédito das compras.** O valor pago ao fornecedor já traz o tributo dentro. Por isso a conta multiplica por 10,5% e divide por 1,105. Só vale a parte comprada de fornecedor no regime regular.
-
-   R$ 12.000,00 (compras pagas) × 80% (fornecedores regulares) × 10,5% (alíquota geral) ÷ 1,105 (1 mais a alíquota geral) = **R$ 912,22**
-
-   <sub>Estimativa nossa: [Resolução do Senado 61](https://legis.senado.leg.br/norma/44612226/publicacao/44616287), [Cartilha da CBS](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas)</sub>
-
-6. **Abata o crédito e recolha a diferença.** Crédito de CBS só abate CBS, e crédito de IBS só abate IBS. O que não couber fica como saldo para os meses seguintes.
-
-   R$ 3.363,50 (tributo do mês) − R$ 912,22 (crédito usado) = **R$ 2.451,28**
-
-   <sub>Lei: [Decreto 12.955, art. 47, § 1º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm)</sub>
-
-**Pela regra atual**
-
-1. **Ache a base de PIS e Cofins.** A parcela que vai para provisões sai da base. Intermediação não deduz nesta leitura, porque não foi localizada previsão expressa.
-
-   R$ 404.000,00 (receitas) − R$ 360.000,00 (provisões) − R$ 5.000,00 (cancelamentos) = **R$ 39.000,00**
-
-   <sub>Interpretação nossa: [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
-
-2. **Aplique PIS e Cofins.** São 0,65% de PIS e 4% de Cofins.
-
-   R$ 39.000,00 (base de hoje) × 4,65% (PIS e Cofins) = **R$ 1.813,50**
-
-   <sub>Lei: [Lei 9.701, art. 1º](https://www.planalto.gov.br/ccivil_03/leis/l9701.htm), [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
-
-### Resseguro, quota-parte de automóvel
-
-Resseguradora local. A cedente repassa 20% de cada apólice e de cada sinistro.
+A GCS Seguradora repassa 60% de toda a carteira agrícola. Soma do contrato.
 
 **Pela regra nova**
 
 1. **Aplique a alíquota zero.** Resseguro e retrocessão ficam sujeitos a IBS e CBS com alíquota zero, inclusive quando o prêmio vai ao exterior.
 
-   R$ 500.000,00 (prêmio aceito) × 0% (alíquota zero) = **R$ 0,00**
+   R$ 1.080.000,00 (prêmio aceito) × 0% (alíquota zero) = **R$ 0,00**
 
    <sub>Lei: [LC 214, art. 223, § 4º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223), [Decreto 12.955, art. 322](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm)</sub>
 
 2. **Separe o crédito das compras.** Alíquota zero não é isenção: o crédito continua. O valor pago já traz o tributo dentro, e por isso a conta divide por 1,105.
 
-   R$ 20.000,00 (compras pagas) × 80% (fornecedores regulares) × 10,5% (alíquota geral) ÷ 1,105 (1 mais a alíquota geral) = **R$ 1.520,36**
+   R$ 22.100,00 (compras pagas) × 100% (fornecedores regulares) × 10,5% (alíquota geral) ÷ 1,105 (1 mais a alíquota geral) = **R$ 2.100,00**
 
    <sub>Lei: [LC 214, art. 52](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art52), [LC 214, art. 51](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art51)</sub>
 
@@ -328,33 +276,35 @@ Resseguradora local. A cedente repassa 20% de cada apólice e de cada sinistro.
 
 1. **Ache o que ficou com a resseguradora.** É o prêmio aceito menos o que foi repassado em retrocessão.
 
-   R$ 500.000,00 (prêmio aceito) − R$ 50.000,00 (retrocessão) = **R$ 450.000,00**
+   R$ 1.080.000,00 (prêmio aceito) − R$ 324.000,00 (retrocessão) = **R$ 756.000,00**
 
    <sub>Lei: [Lei 9.701, art. 1º](https://www.planalto.gov.br/ccivil_03/leis/l9701.htm), [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
 
 2. **Tire os sinistros e aplique PIS e Cofins.** A comissão à cedente não deduz nesta leitura.
 
-   R$ 150.000,00 (retido menos sinistros) × 4,65% (PIS e Cofins) = **R$ 6.975,00**
+   R$ 336.000,00 (retido menos sinistros) × 4,65% (PIS e Cofins) = **R$ 15.624,00**
 
    <sub>Interpretação nossa: [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
 
 ## Arredondamento
 
-Cada valor em reais fecha em centavos. Metade exata vai para o centavo par, como no código aberto da Receita: 2,005 vira 2,00 e 2,015 vira 2,02. Em rateio, os centavos que sobram vão um a um para as primeiras parcelas.
+Cada valor em reais fecha em centavos. Metade exata vai para o centavo par, como no código aberto da Receita: 2,005 vira 2,00 e 2,015 vira 2,02. 
 
 A nota fiscal arredonda CBS e IBS em separado. A apuração arredonda a soma. Por isso podem diferir em um centavo.
 
 ## O que é estimativa
 
-- Rendimento das reservas: 12% ao ano, inventado.
+- Rendimento das reservas: valor inventado em cada exemplo.
 
-- Fornecedores no regime regular: 80% das compras.
+- Preço: o prêmio sem tributo é igual nas duas regras. A companhia pode reprecificar, e o exemplo não prevê isso.
+
+- Tributo cobrado do cliente na contratação: uma parte inventada do prêmio, porque o sinistro ainda não é conhecido. O fim da história mostra os dois valores.
+
+- Fornecedores: os exemplos supõem todos no regime regular.
 
 - Corretora no Simples: receita de R$ 600.000,00 por ano, usada para estimar o crédito que vem do DAS.
 
 - Alíquota geral depois de 2027: repete a de 2027, porque a dos anos seguintes não foi localizada.
-
-- Imposto de renda e INSS da pessoa física em 2027: repetem as tabelas de 2026.
 
 ## O que a conta não faz
 
@@ -362,7 +312,7 @@ A nota fiscal arredonda CBS e IBS em separado. A apuração arredonda a soma. Po
 
 - Não soma multa, juros nem obrigação acessória.
 
-- Não trata parcela emitida antes da virada como regra fechada. Há duas leituras e a página mostra as duas.
+- Não trata a parcela emitida antes da virada e recebida depois. SUSEP e CFC leem o caso de modo diferente.
 
 - Não substitui a calculadora oficial da Receita nem o parecer de um profissional.
 

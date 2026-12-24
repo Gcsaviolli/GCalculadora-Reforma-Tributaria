@@ -1,11 +1,11 @@
 // Escreve docs/METODOLOGIA.md a partir das mesmas funções que a página usa.
 // Para atualizar o arquivo depois de mudar uma regra: npm --prefix painel run metodologia
-import { fundamento, GRAUS, produto, ramo } from '../comum/catalogos';
+import { fundamento, GRAUS } from '../comum/catalogos';
 import { NOMES_REGIME } from '../comum/comissao';
-import { PLANOS, RESSEGUROS, TITULOS } from '../comum/exemplos';
-import { escrever, passosDaCapitalizacao, passosDaPrevidencia, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, REGRAS, type Passo } from '../comum/passos';
-import { mesDoProduto } from '../comum/ramos';
+import { escrever, passosDaPrevidencia, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, REGRAS, type Passo } from '../comum/passos';
+import { escolher, mesDaPrevidencia, mesDaResseguradora, mesDaSeguradora, produtosDe, vidaDe, type Produto } from '../comum/vidas';
 import type { Regime } from '../motor/corretor';
+import { MOVIMENTOS } from '../motor/vida';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, ANOS, fracaoIss, seis } from '../motor/regras';
 
 const pct = (x: number) => escrever(x, 'pct');
@@ -27,11 +27,19 @@ function exemplo(titulo: string, contexto: string, passos: Passo[]): string {
   return [`### ${titulo}`, contexto, ...lados.filter(Boolean)].join('\n\n');
 }
 
-/** fracao_regular é a parte das compras que vem de fornecedor no regime regular. */
-const comuns = { fracao_regular: 0.8, ano: 2027 };
+/** A vida inteira de um contrato, etapa por etapa. */
+function vida(p: Produto): string {
+  const x = vidaDe('seguradora', p);
+  const linhas = p.etapas.flatMap((e, i) =>
+    x.etapas[i].movimentos.map((m) => `| ${e.quando} | ${MOVIMENTOS.seguradora.movimentos[m.classe].nome} | ${escrever(m.valor)} | ${escrever(m.pis_cofins + m.iof)} | ${escrever(m.novo - m.credito)} |`),
+  );
+  return [`### Do início ao fim, ${p.nome.toLowerCase()}`, `${p.quem}. ${p.licao}`, ['| Quando | Movimento | Valor | Efeito hoje | Efeito na regra nova |', '|---|---|---|---|---|', ...linhas, `| **Fim** | **Vida inteira** | | **${escrever(x.hoje)}** | **${escrever(x.liquido)}** |`].join('\n')].join('\n\n');
+}
 
 export function metodologia(): string {
-  const [auto, plano, titulo, contrato] = ['0531', PLANOS[0], TITULOS[0], RESSEGUROS[0]] as const;
+  const auto = escolher(produtosDe('seguradora'), 'automovel');
+  const plano = escolher(produtosDe('previdencia'), 'vgbl');
+  const contrato = escolher(produtosDe('resseguradora'), 'quota-parte');
   const corretor = (regime: Regime) =>
     exemplo(`Corretagem, ${NOMES_REGIME[regime]}`, 'Comissão de R$ 10.000,00 no mês, com ISS de 5%.', passosDoCorretor({ comissao: 10_000, regime, ano: 2027, aliquota_iss: 0.05, modo: 'fora', credito_compras: 0, credito_pis_cofins: 0 }));
   const { cbs, ibs, total } = ALIQUOTAS.aliquota_geral;
@@ -39,37 +47,39 @@ export function metodologia(): string {
     [
       '# Metodologia',
       '> Este arquivo é escrito pelo próprio código, com as mesmas funções que a página usa. Um teste falha se o texto e a conta se separarem. Para atualizar: `npm --prefix painel run metodologia`.',
-      'Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, todos inventados, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Comece aqui*, *A conta, passo a passo*.',
+      'Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, todos inventados, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Calcular um mês*.',
       '## A ideia central',
-      '- **Base.** No seguro, na previdência e na capitalização, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.',
+      '- **Base.** No seguro e na previdência, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.',
       '- **Por fora.** O tributo se soma ao preço. Não é receita nem despesa e passa só pelo balanço.',
       '- **Caixa.** Conta o que foi recebido e pago no mês, e não o que foi emitido.',
       '- **Dedução ou crédito.** O mesmo gasto nunca faz as duas coisas.',
+      '- **Vida do contrato.** Cada exemplo soma as etapas, da contratação ao encerramento, com a alíquota do ano em que o dinheiro entra ou sai. Etapa que reduz a base aparece com sinal negativo, porque abate o tributo de outros contratos no total do mês.',
       '## Alíquotas',
       '| Ano | Seguro | Redução da corretagem | Corretagem | ISS que resta |\n|---|---|---|---|---|\n' +
         ANOS.map((a) => `| ${a} | ${pct(aliquotaFinanceira(a).total)} | ${escrever(seis((aliquotaFinanceira(a).total - aliquotaCorretagem(a)) * 100), 'num')} p.p. | ${pct(aliquotaCorretagem(a))} | ${pct(fracaoIss(a))} |`).join('\n'),
       `Fonte: LC 214, art. 233 e § 10, na redação da LC 227. A divisão entre CBS e IBS só está definida para 2027 e 2028: ${pct(aliquotaFinanceira(2027).cbs!)} e ${pct(aliquotaFinanceira(2027).ibs!)} no seguro. Compras comuns seguem a alíquota geral de ${pct(total)}, sendo ${pct(cbs)} de CBS e ${pct(ibs)} de IBS.`,
       'Os valores ficam em [`regras/aliquotas.json`](../regras/aliquotas.json). Nenhum deles está escrito dentro do código.',
       '## As contas, com exemplo',
-      exemplo(`Seguro, ${ramo(auto).nome.toLowerCase()}`, `${produto(auto).contexto}. Um mês da GCS Seguradora neste ramo.`, passosDaSeguradora({ ...mesDoProduto(auto), cosseguro_cedido: 0, base_negativa_anterior: 0, iof: seis(ramo(auto).iof / 100), ...comuns })),
+      vida(auto),
+      exemplo('Seguro, o mesmo contrato em um mês só', 'As telas de cálculo apuram um mês. Aqui, a soma do contrato entra inteira em 2027.', passosDaSeguradora(mesDaSeguradora(auto))),
       corretor('presumido'),
       corretor('simples'),
-      exemplo(`Previdência, ${plano.nome}`, `${plano.contexto}.`, passosDaPrevidencia({ ...plano, ...comuns })),
-      exemplo(`Capitalização, ${titulo.nome.toLowerCase()}`, `${titulo.contexto}.`, passosDaCapitalizacao({ ...titulo, ...comuns })),
-      exemplo(`Resseguro, ${contrato.nome.toLowerCase()}`, `${contrato.contexto}.`, passosDaResseguradora({ ...contrato, fracao_regular: comuns.fracao_regular })),
+      exemplo(`Previdência, ${plano.nome}`, `${plano.quem}. Soma do contrato, como se fosse um mês de 2027.`, passosDaPrevidencia(mesDaPrevidencia(plano))),
+      exemplo(`Resseguro, ${contrato.nome.toLowerCase()}`, `${contrato.quem}. Soma do contrato.`, passosDaResseguradora(mesDaResseguradora(contrato))),
       '## Arredondamento',
-      'Cada valor em reais fecha em centavos. Metade exata vai para o centavo par, como no código aberto da Receita: 2,005 vira 2,00 e 2,015 vira 2,02. Em rateio, os centavos que sobram vão um a um para as primeiras parcelas.',
+      'Cada valor em reais fecha em centavos. Metade exata vai para o centavo par, como no código aberto da Receita: 2,005 vira 2,00 e 2,015 vira 2,02. ',
       'A nota fiscal arredonda CBS e IBS em separado. A apuração arredonda a soma. Por isso podem diferir em um centavo.',
       '## O que é estimativa',
-      `- Rendimento das reservas: ${pct(ALIQUOTAS.estimativas.rendimento_anual_das_reservas)} ao ano, inventado.`,
-      `- Fornecedores no regime regular: ${pct(comuns.fracao_regular)} das compras.`,
+      '- Rendimento das reservas: valor inventado em cada exemplo.',
+      '- Preço: o prêmio sem tributo é igual nas duas regras. A companhia pode reprecificar, e o exemplo não prevê isso.',
+      '- Tributo cobrado do cliente na contratação: uma parte inventada do prêmio, porque o sinistro ainda não é conhecido. O fim da história mostra os dois valores.',
+      '- Fornecedores: os exemplos supõem todos no regime regular.',
       `- Corretora no Simples: receita de ${escrever(ALIQUOTAS.estimativas.receita_anual_corretora_simples)} por ano, usada para estimar o crédito que vem do DAS.`,
       '- Alíquota geral depois de 2027: repete a de 2027, porque a dos anos seguintes não foi localizada.',
-      '- Imposto de renda e INSS da pessoa física em 2027: repetem as tabelas de 2026.',
       '## O que a conta não faz',
       '- Não calcula IRPJ e CSLL da companhia.',
       '- Não soma multa, juros nem obrigação acessória.',
-      '- Não trata parcela emitida antes da virada como regra fechada. Há duas leituras e a página mostra as duas.',
+      '- Não trata a parcela emitida antes da virada e recebida depois. SUSEP e CFC leem o caso de modo diferente.',
       '- Não substitui a calculadora oficial da Receita nem o parecer de um profissional.',
       '## Como os números são conferidos',
       '1. **Casos feitos à mão.** [`testes/casos.json`](../testes/casos.json) traz a aritmética escrita de cada um, e todas as contas do motor têm pelo menos um.',

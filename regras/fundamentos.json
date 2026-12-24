@@ -7,6 +7,10 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "decreto-6306",
+      "ec-132"
+    ],
     "explicacao": "Incide sobre o prêmio: 7,38% na regra geral, 0,38% em vida e acidentes, zero em rural, garantia e habitacional do SFH. Acaba para seguros em 1º de março.",
     "codigo_oficial": null,
     "fontes": [
@@ -28,6 +32,9 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "lei-9718"
+    ],
     "explicacao": "São 4,65% sobre o prêmio retido menos o sinistro retido. Resseguro cedido e provisões ficam fora da base.",
     "codigo_oficial": null,
     "fontes": [
@@ -42,29 +49,16 @@
     ]
   },
   {
-    "id": "premio-e-faturamento",
-    "titulo": "Prêmio é faturamento",
-    "grau": "jurisprudencia",
-    "selo": "contorno",
-    "verticais": [
-      "seguradoras"
-    ],
-    "explicacao": "O STF decidiu que o prêmio de seguro integra o faturamento e pode ser tributado por PIS e Cofins. É o que sustenta a base usada aqui para a regra atual.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "STF, RE 400.479, citado no RE 1.479.774",
-        "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?id=15392085055&ext=.pdf"
-      }
-    ]
-  },
-  {
     "id": "comissao-nao-reduz-pis-cofins",
     "titulo": "Comissão não reduz PIS e Cofins hoje",
     "grau": "interpretacao",
     "selo": "dourado",
     "verticais": [
       "seguradoras"
+    ],
+    "normas": [
+      "stj-comissao",
+      "lc-214"
     ],
     "explicacao": "A página segue a leitura da Receita, de que a comissão não é dedutível. Há decisão no STJ que manteve entendimento contrário por razão processual, sem fixar tese. Em 2027 a dúvida acaba, porque a lei manda deduzir.",
     "codigo_oficial": null,
@@ -87,6 +81,9 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "lc-214"
+    ],
     "explicacao": "Prêmio recebido mais rendimento dos ativos garantidores, menos comissão com nota, cosseguro cedido, devolução e, quando o segurado não toma crédito, sinistro pago. Margem negativa passa para os meses seguintes.",
     "codigo_oficial": null,
     "fontes": [
@@ -107,8 +104,12 @@
     "selo": "contorno",
     "verticais": [
       "seguradoras",
-      "previdencia_eapc",
-      "capitalizacao"
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "lc-227",
+      "lc-214",
+      "dere-manual"
     ],
     "explicacao": "Em 2027 e 2028 são 10,75% de CBS e 0,10% de IBS. Sobe até 12,50% em 2033. A redução de dois pontos vale onde há ISS, e seguro não paga ISS.",
     "codigo_oficial": null,
@@ -116,18 +117,27 @@
       {
         "nome": "LC 214, art. 233",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+      },
+      {
+        "nome": "Manual da DeRE 1.4.0",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
       }
     ]
   },
   {
     "id": "rendimento-das-reservas",
     "titulo": "Rendimento das reservas",
-    "grau": "estimativa",
-    "selo": "dourado",
+    "grau": "norma",
+    "selo": "contorno",
     "verticais": [
       "seguradoras"
     ],
-    "explicacao": "Reserva média vezes um rendimento inventado de 12% ao ano, um teto. Hoje esse rendimento está fora de PIS e Cofins por decisão do STF. Em 2027 entra na base, na liquidação ou no resgate.",
+    "normas": [
+      "ato-conjunto-23",
+      "stf-reservas",
+      "lc-214"
+    ],
+    "explicacao": "O rendimento dos ativos que garantem as provisões entra na base na liquidação ou no resgate, e só pelo tempo em que serviu de garantia. Hoje ele está fora de PIS e Cofins por decisão do STF.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -141,29 +151,15 @@
     ]
   },
   {
-    "id": "sinistro-ocorrido",
-    "titulo": "Sinistro ocorrido no lugar do pago",
-    "grau": "estimativa",
-    "selo": "dourado",
-    "verticais": [
-      "seguradoras"
-    ],
-    "explicacao": "A lei fala em indenização paga. A base pública por ramo traz a ocorrida. Em carteira estável os dois se aproximam.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "LC 214, art. 223, II, a",
-        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
-      }
-    ]
-  },
-  {
     "id": "credito-do-segurado",
     "titulo": "Crédito do segurado empresa",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
       "seguradoras"
+    ],
+    "normas": [
+      "lc-214"
     ],
     "explicacao": "Quem está no regime regular recupera o tributo do prêmio. Em troca, a companhia não deduz o sinistro desse contrato.",
     "codigo_oficial": "Na base da Receita, 010002 marca crédito ao adquirente igual a 1.",
@@ -175,46 +171,16 @@
     ]
   },
   {
-    "id": "codigo-do-seguro",
-    "titulo": "Código oficial do seguro",
-    "grau": "codigo",
-    "selo": "contorno",
-    "verticais": [
-      "seguradoras"
-    ],
-    "explicacao": "A classe 010002, serviços financeiros, usa alíquota uniforme setorial e aceita a DeRE como documento. Resseguro tem código próprio, 200018, com redução de 100%. A base não liga nenhum serviço de seguro a um código, e a alíquota de 2027 também não está lá. Por isso a conta da margem precisa ser feita fora da calculadora oficial.",
-    "codigo_oficial": "Base V0074, de 26/11/2026.",
-    "fontes": [
-      {
-        "nome": "Repositório da Receita",
-        "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular"
-      }
-    ]
-  },
-  {
-    "id": "contas-susep",
-    "titulo": "Contas e lançamentos de hoje",
-    "grau": "norma",
-    "selo": "contorno",
-    "verticais": [
-      "seguradoras"
-    ],
-    "explicacao": "Emissão, comissão, provisões e sinistros seguem o plano de contas e o manual da SUSEP em vigor.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "Manual da SUSEP, nov/2026",
-        "url": "https://legismap.com.br/images/normasronca2020/manual_de_praticas_e_procedimentos_contabeis_do_mercado_segurador_versao_novembro_2026.pdf"
-      }
-    ]
-  },
-  {
     "id": "contas-da-cbs",
     "titulo": "Contas da CBS",
     "grau": "proposta",
     "selo": "contorno",
     "verticais": [
       "seguradoras"
+    ],
+    "normas": [
+      "cfc-ot3",
+      "susep-relatorio"
     ],
     "explicacao": "As contas 21167 e 21127 são proposta do grupo de trabalho da SUSEP. O plano de contas ainda não mudou. O CFC orienta a tratar o tributo fora da receita.",
     "codigo_oficial": null,
@@ -230,48 +196,6 @@
     ]
   },
   {
-    "id": "indices-dos-ramos",
-    "titulo": "Índices de cada ramo",
-    "grau": "exemplo",
-    "selo": "dourado",
-    "verticais": [
-      "corretores",
-      "seguradoras"
-    ],
-    "explicacao": "Prêmio, sinistro, comissão, resseguro e reserva foram inventados em números redondos. Não são média de mercado nem dado de companhia. Servem para mostrar como a regra age em cada tipo de produto.",
-    "codigo_oficial": null,
-    "fontes": []
-  },
-  {
-    "id": "gcs-seguradora",
-    "titulo": "GCS Seguradora",
-    "grau": "exemplo",
-    "selo": "dourado",
-    "verticais": [
-      "seguradoras"
-    ],
-    "explicacao": "Companhia fictícia. As premissas foram inventadas e tudo o mais sai de partidas dobradas. A DRE, o balanço e os lançamentos fecham entre si. O formato das linhas segue os quadros da SUSEP.",
-    "codigo_oficial": null,
-    "fontes": []
-  },
-  {
-    "id": "projecao-2027",
-    "titulo": "Projeção de 2027",
-    "grau": "projecao",
-    "selo": "dourado",
-    "verticais": [
-      "seguradoras"
-    ],
-    "explicacao": "O ano repete o ritmo de janeiro a outubro de 2026, sem crescimento. Prêmio ganho igual ao emitido, provisões paradas, IR e CSLL na proporção de 2026. Só tributos, caixa, prêmios a receber e lucro se movem no balanço. O lucro sobe porque a hipótese é que o prêmio não cai quando PIS e Cofins somem.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "Relatório da SUSEP",
-        "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file"
-      }
-    ]
-  },
-  {
     "id": "iss-fora-da-base",
     "titulo": "ISS fora da base",
     "grau": "jurisprudencia",
@@ -279,6 +203,11 @@
     "verticais": [
       "corretores",
       "seguradoras"
+    ],
+    "normas": [
+      "stf-tema-118",
+      "lc-214",
+      "lc-116"
     ],
     "explicacao": "O STF tirou o ISS da base de PIS e Cofins em outubro de 2026. A LC 214 exclui o ISS da base de IBS e CBS nos serviços financeiros.",
     "codigo_oficial": null,
@@ -301,6 +230,10 @@
     "verticais": [
       "corretores"
     ],
+    "normas": [
+      "lc-214",
+      "lc-227"
+    ],
     "explicacao": "A corretagem segue a alíquota do seguro que intermedeia, com redução de dois pontos em 2027 e 2028. São 8,75% de CBS e 0,10% de IBS. A redução diminui a cada ano até acabar com o ISS em 2033.",
     "codigo_oficial": null,
     "fontes": [
@@ -322,6 +255,9 @@
     "verticais": [
       "corretores"
     ],
+    "normas": [
+      "stj-tema-729"
+    ],
     "explicacao": "O STJ separou corretora de seguros de sociedade corretora. A Cofins é de 3%, não de 4%.",
     "codigo_oficial": null,
     "fontes": [
@@ -338,6 +274,9 @@
     "selo": "contorno",
     "verticais": [
       "corretores"
+    ],
+    "normas": [
+      "cosit-174"
     ],
     "explicacao": "A Receita aplica a regra não cumulativa à corretora no lucro real. É solução de consulta, que vincula o fisco, e não julgado.",
     "codigo_oficial": null,
@@ -360,6 +299,9 @@
     "verticais": [
       "corretores"
     ],
+    "normas": [
+      "lc-123"
+    ],
     "explicacao": "Anexo III. A receita de 12 meses vezes a alíquota da faixa, menos a parcela a deduzir, dividida pela receita. Aqui, 12 vezes a comissão do mês.",
     "codigo_oficial": "Atividade 07: Anexo III, sem fator R, com ISS dentro do DAS.",
     "fontes": [
@@ -381,6 +323,9 @@
     "verticais": [
       "corretores"
     ],
+    "normas": [
+      "receita-codigo"
+    ],
     "explicacao": "Se a companhia retém o ISS, ele sai do DAS e a partilha dos demais tributos não é refeita. Esta página supõe ISS sem retenção.",
     "codigo_oficial": "EscolhaParAliquotasService.java",
     "fontes": [
@@ -398,6 +343,9 @@
     "verticais": [
       "corretores"
     ],
+    "normas": [
+      "cgsn-140"
+    ],
     "explicacao": "A lista de ocupações do MEI não inclui corretagem de seguros. Por isso não há essa opção no topo.",
     "codigo_oficial": null,
     "fontes": [
@@ -414,6 +362,9 @@
     "selo": "contorno",
     "verticais": [
       "corretores"
+    ],
+    "normas": [
+      "lc-214"
     ],
     "explicacao": "Não é contribuinte quem recebe menos da metade do limite do MEI. O valor maior, R$ 55 mil, depende da lei orçamentária.",
     "codigo_oficial": null,
@@ -436,6 +387,9 @@
     "verticais": [
       "corretores"
     ],
+    "normas": [
+      "lc-116"
+    ],
     "explicacao": "Não paga PIS nem Cofins sobre a comissão. ISS conforme o município, que pode cobrar valor fixo. IR e INSS não mudam com esta reforma.",
     "codigo_oficial": null,
     "fontes": [
@@ -452,6 +406,9 @@
     "selo": "dourado",
     "verticais": [
       "corretores"
+    ],
+    "normas": [
+      "fenacor-faq"
     ],
     "explicacao": "Por fora, a comissão combinada fica inteira e a companhia paga o tributo além dela. Por dentro, o total é dividido por 1 mais a alíquota efetiva.",
     "codigo_oficial": null,
@@ -470,6 +427,10 @@
     "verticais": [
       "corretores"
     ],
+    "normas": [
+      "fenacor-faq",
+      "lc-214"
+    ],
     "explicacao": "No regime regular é o tributo destacado. No Simples é só a fatia de IBS e CBS do DAS. A conta reproduz os três valores publicados pela Fenacor para comissão de R$ 2.000.",
     "codigo_oficial": null,
     "fontes": [
@@ -487,7 +448,10 @@
     "verticais": [
       "corretores"
     ],
-    "explicacao": "O valor é informado no topo, porque depende das notas recebidas. Folha e pró-labore não geram crédito.",
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "O valor é informado por quem consulta, porque depende das notas recebidas. Folha e pró-labore não geram crédito.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -503,6 +467,11 @@
     "selo": "dourado",
     "verticais": [
       "corretores"
+    ],
+    "normas": [
+      "nfse-anexo8",
+      "receita-codigo",
+      "lc-214"
     ],
     "explicacao": "A página adota o 010002, do Anexo VIII da nota nacional, porque combina com a lei. A base do GitHub ainda liga o mesmo serviço ao 000001. São duas fontes oficiais em desacordo.",
     "codigo_oficial": "V0061: item 10.01, NBS 1.0906.11.00, código 000001, indicador 100301.",
@@ -529,6 +498,9 @@
     "verticais": [
       "corretores"
     ],
+    "normas": [
+      "receita-codigo"
+    ],
     "explicacao": "Cada valor publicado é arredondado uma única vez, com meio centavo indo para o par. A soma usa os valores já arredondados. Na divisão, os centavos que sobram vão para os maiores restos. O próprio código avisa que nenhuma lei fixa esse modo.",
     "codigo_oficial": "ArredondamentoUtils.java, funções arredondarValorFiscal e ratearValorFiscal.",
     "fontes": [
@@ -545,6 +517,10 @@
     "selo": "contorno",
     "verticais": [
       "corretores"
+    ],
+    "normas": [
+      "receita-perguntas",
+      "fenacor-faq"
     ],
     "explicacao": "Companhia como tomadora, segurado como destinatário, valor cheio da comissão.",
     "codigo_oficial": null,
@@ -565,7 +541,11 @@
     "grau": "interpretacao",
     "selo": "dourado",
     "verticais": [
-      "corretores"
+      "corretores",
+      "seguradoras"
+    ],
+    "normas": [
+      "fenacor-faq"
     ],
     "explicacao": "O tributo devido acompanha a comissão que ficou. Falta documento próprio para recuperar o excesso.",
     "codigo_oficial": null,
@@ -577,72 +557,6 @@
     ]
   },
   {
-    "id": "contas-do-corretor",
-    "titulo": "Contas do corretor",
-    "grau": "norma",
-    "selo": "contorno",
-    "verticais": [
-      "corretores"
-    ],
-    "explicacao": "O corretor não usa o plano da SUSEP. As contas vêm do plano sugerido para microentidade e da proposta do CFC para IBS e CBS. As marcadas como acrescidas foram criadas aqui.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "ITG 1000, Anexo 11",
-        "url": "https://www1.cfc.org.br/sisweb/SRE/docs/ITG%201000.pdf"
-      },
-      {
-        "nome": "CFC, OT 4/2026",
-        "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_04-2026_micro_e_pequenas_entidades.pdf"
-      }
-    ]
-  },
-  {
-    "id": "gcs-corretora-pequena",
-    "titulo": "GCS Corretora no Simples e no presumido",
-    "grau": "exemplo",
-    "selo": "dourado",
-    "verticais": [
-      "corretores"
-    ],
-    "explicacao": "Corretora fictícia, com valores inventados: R$ 51 mil por mês antes de estornos. Despesas são hipótese. Tributos saem da tabela legal.",
-    "codigo_oficial": null,
-    "fontes": []
-  },
-  {
-    "id": "gcs-corretora-lucro-real",
-    "titulo": "GCS Corretora no lucro real",
-    "grau": "exemplo",
-    "selo": "dourado",
-    "verticais": [
-      "corretores"
-    ],
-    "explicacao": "Corretora fictícia, com valores inventados. A DRE e o balanço fecham entre si.",
-    "codigo_oficial": null,
-    "fontes": []
-  },
-  {
-    "id": "efeito-na-gcs-corretora",
-    "titulo": "Efeito da virada na GCS Corretora",
-    "grau": "estimativa",
-    "selo": "dourado",
-    "verticais": [
-      "corretores"
-    ],
-    "explicacao": "A demonstração traz os tributos em uma linha só. A divisão é nossa: PIS e Cofins a 9,25% da receita e o restante como ISS. O ano 2 foi recalculado com 8,85% sobre a receita sem ISS, sem créditos.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "Cosit 174/2017",
-        "url": "https://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=43349"
-      },
-      {
-        "nome": "LC 214, art. 233",
-        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
-      }
-    ]
-  },
-  {
     "id": "inicio-em-marco",
     "titulo": "Começo em 1º de março",
     "grau": "jurisprudencia",
@@ -650,6 +564,9 @@
     "verticais": [
       "corretores",
       "seguradoras"
+    ],
+    "normas": [
+      "stf-adiamento"
     ],
     "explicacao": "O STF homologou o adiamento em 21/12, e a decisão já vale para todos. O pedido de destaque do ministro Flávio Dino levou a confirmação ao plenário presencial, sem data marcada.",
     "codigo_oficial": null,
@@ -673,8 +590,10 @@
       "corretores",
       "seguradoras",
       "resseguradoras",
-      "previdencia_eapc",
-      "capitalizacao"
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "senado-61"
     ],
     "explicacao": "O Senado fixou a alíquota da nota comum: 10,4% de CBS e 0,1% de IBS. Ela vale para oficina, peças, tecnologia e demais compras. O seguro tem alíquota própria, de 10,85%.",
     "codigo_oficial": null,
@@ -697,6 +616,10 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "decreto-12955",
+      "lc-214"
+    ],
     "explicacao": "A companhia credita as compras pela regra geral, salvo quando o gasto tem dedução prevista. O que foi deduzido não gera crédito, e nada se deduz duas vezes.",
     "codigo_oficial": null,
     "fontes": [
@@ -717,6 +640,11 @@
     "selo": "contorno",
     "verticais": [
       "seguradoras"
+    ],
+    "normas": [
+      "decreto-13194",
+      "decreto-12955",
+      "lc-214"
     ],
     "explicacao": "Deduz a indenização paga a segurado fora do regime regular, sem salvados e ressarcimentos. Seguro de uso pessoal, ou sem crédito por motivo identificável na contratação, recebe o mesmo tratamento.",
     "codigo_oficial": null,
@@ -739,6 +667,9 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "decreto-12955"
+    ],
     "explicacao": "A dedução exige individualizar o segurado na DeRE. Sem individualização possível, a companhia toma o crédito da parte da comissão que não deduziu.",
     "codigo_oficial": null,
     "fontes": [
@@ -755,6 +686,10 @@
     "selo": "contorno",
     "verticais": [
       "seguradoras"
+    ],
+    "normas": [
+      "decreto-12955",
+      "lc-214"
     ],
     "explicacao": "O destinatário da corretagem é o segurado. Se estiver no regime regular e for identificado pelo corretor, ele credita o tributo que o corretor pagou. Não há crédito em sobrevivência, previdência e uso pessoal.",
     "codigo_oficial": null,
@@ -777,6 +712,10 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "decreto-13194",
+      "decreto-12955"
+    ],
     "explicacao": "Segue as normas gerais desde o Decreto 13.194. Que isso o tire da dedução de intermediação e abra crédito à companhia é interpretação desta página.",
     "codigo_oficial": null,
     "fontes": [
@@ -794,6 +733,9 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "decreto-12955"
+    ],
     "explicacao": "Para segurado com crédito, o texto só veda o crédito onde há dedução prevista, e aqui não há. Em sentido contrário, pode-se alegar que o conserto é indenização e não compra própria. Não foi localizada manifestação da Receita, da SUSEP ou da CNseg.",
     "codigo_oficial": null,
     "fontes": [
@@ -810,6 +752,11 @@
     "selo": "contorno",
     "verticais": [
       "seguradoras"
+    ],
+    "normas": [
+      "decreto-13194",
+      "decreto-12955",
+      "lc-214"
     ],
     "explicacao": "Bem ou serviço dado a sócio, administrador ou empregado é uso pessoal e não gera crédito, com exceções listadas. O texto cita o seguro do veículo. O enquadramento do seguro de vida em grupo é interpretação.",
     "codigo_oficial": null,
@@ -832,6 +779,9 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "decreto-12955"
+    ],
     "explicacao": "O crédito é de quem adquire e é segurado. Tomador e estipulante pagam sem ser segurados. A leitura literal nega o crédito, e há artigos que defendem o contrário.",
     "codigo_oficial": null,
     "fontes": [
@@ -852,6 +802,9 @@
     "selo": "dourado",
     "verticais": [
       "seguradoras"
+    ],
+    "normas": [
+      "decreto-12955"
     ],
     "explicacao": "Reduzem a indenização dedutível, conforme o texto. O STF afastou o ICMS na venda porque ela integra a operação de seguro. A extensão desse raciocínio a IBS e CBS é tese, e não decisão.",
     "codigo_oficial": null,
@@ -874,6 +827,10 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
     "explicacao": "Resseguro e retrocessão têm alíquota zero, inclusive na cessão ao exterior. O prêmio cedido não está na lista de deduções, e sem tributo pago não há crédito.",
     "codigo_oficial": "Classe 200018, com redução de 100% e sem crédito ao adquirente.",
     "fontes": [
@@ -894,6 +851,10 @@
     "selo": "contorno",
     "verticais": [
       "seguradoras"
+    ],
+    "normas": [
+      "decreto-12955",
+      "lc-214"
     ],
     "explicacao": "O excesso de dedução abate bases positivas seguintes por até cinco anos, sem correção.",
     "codigo_oficial": null,
@@ -917,8 +878,11 @@
       "corretores",
       "seguradoras",
       "resseguradoras",
-      "previdencia_eapc",
-      "capitalizacao"
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "decreto-12955",
+      "lc-214"
     ],
     "explicacao": "Na extinção do débito do fornecedor, com documento fiscal. CBS e IBS correm separados e não se compensam entre si.",
     "codigo_oficial": null,
@@ -941,6 +905,9 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "decreto-12955"
+    ],
     "explicacao": "A fórmula do regulamento parte do total cobrado, com tributo, e divide por 1,1085. Deduzir R$ 100 com o total já fechado reduz R$ 9,79. Se o preço acompanha, reduz R$ 10,85. O crédito é o tributo contido no valor pago.",
     "codigo_oficial": null,
     "fontes": [
@@ -958,6 +925,9 @@
     "verticais": [
       "seguradoras"
     ],
+    "normas": [
+      "decreto-12955"
+    ],
     "explicacao": "Serviço a residente no exterior e seguro de carga ligado à exportação são imunes. A dedução é revertida na proporção exportada, e a parte que era compra vira crédito no período seguinte.",
     "codigo_oficial": null,
     "fontes": [
@@ -974,6 +944,10 @@
     "selo": "contorno",
     "verticais": [
       "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
     ],
     "explicacao": "A lei sujeita as duas operações a IBS e CBS, com alíquota zero. Vale também para prêmio cedido ao exterior.",
     "codigo_oficial": null,
@@ -996,6 +970,9 @@
     "verticais": [
       "resseguradoras"
     ],
+    "normas": [
+      "lc-214"
+    ],
     "explicacao": "Quem vende com alíquota zero mantém os créditos do que comprou. É diferente de isenção, que anula o crédito.",
     "codigo_oficial": null,
     "fontes": [
@@ -1016,6 +993,9 @@
     "selo": "contorno",
     "verticais": [
       "resseguradoras"
+    ],
+    "normas": [
+      "lc-214"
     ],
     "explicacao": "Operação com alíquota zero não dá crédito ao comprador. Para a companhia que cede, o prêmio também não está na lista de deduções.",
     "codigo_oficial": null,
@@ -1038,6 +1018,10 @@
     "verticais": [
       "resseguradoras"
     ],
+    "normas": [
+      "lc-126",
+      "lc-214"
+    ],
     "explicacao": "A conta só dá crédito de compras no Brasil à resseguradora local. Para as outras duas, não foi localizada orientação.",
     "codigo_oficial": null,
     "fontes": [
@@ -1059,7 +1043,10 @@
     "verticais": [
       "previdencia_eapc"
     ],
-    "explicacao": "Contribuições, prêmios com sobrevivência e encargo do fundo, menos provisões, restituições, intermediação e benefício de risco pago.",
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "Contribuições, prêmios com sobrevivência e encargo do fundo, menos provisões, restituições, intermediação e benefício de risco pago. Resgate e renda saem da reserva do participante e não estão na lista.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1075,6 +1062,9 @@
     "selo": "contorno",
     "verticais": [
       "previdencia_eapc"
+    ],
+    "normas": [
+      "lc-214"
     ],
     "explicacao": "O rendimento das aplicações fica fora da base. A provisão que a entidade reverte e retém como receita própria entra.",
     "codigo_oficial": null,
@@ -1093,6 +1083,9 @@
     "verticais": [
       "previdencia_eapc"
     ],
+    "normas": [
+      "decreto-12955"
+    ],
     "explicacao": "O regulamento nega o crédito em previdência e em seguro com sobrevivência.",
     "codigo_oficial": null,
     "fontes": [
@@ -1103,67 +1096,18 @@
     ]
   },
   {
-    "id": "base-da-capitalizacao",
-    "titulo": "Base da capitalização",
-    "grau": "norma",
-    "selo": "contorno",
-    "verticais": [
-      "capitalizacao"
-    ],
-    "explicacao": "Arrecadação, prescrição e penalidades, menos provisões de resgate e sorteio, cancelamentos e intermediação.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "LC 214, art. 225",
-        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225"
-      }
-    ]
-  },
-  {
-    "id": "capitalizacao-rendimento",
-    "titulo": "Rendimento não entra, reversão entra",
-    "grau": "norma",
-    "selo": "contorno",
-    "verticais": [
-      "capitalizacao"
-    ],
-    "explicacao": "O rendimento das aplicações fica fora da base. A provisão revertida e retida como receita própria entra.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "LC 214, art. 225, §§ 1º a 4º",
-        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225"
-      }
-    ]
-  },
-  {
-    "id": "capitalizacao-com-credito",
-    "titulo": "A empresa pode tomar crédito do título",
-    "grau": "norma",
-    "selo": "contorno",
-    "verticais": [
-      "capitalizacao"
-    ],
-    "explicacao": "Quem está no regime regular credita o tributo pago sobre o serviço.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "LC 214, art. 225, § 5º",
-        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225"
-      }
-    ]
-  },
-  {
     "id": "pis-cofins-supervisionadas",
     "titulo": "PIS e Cofins de hoje",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
       "resseguradoras",
-      "previdencia_eapc",
-      "capitalizacao"
+      "previdencia_eapc"
     ],
-    "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado. A parcela que vai para provisões sai da base na previdência e na capitalização.",
+    "normas": [
+      "lei-9718"
+    ],
+    "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado. Na previdência, a parcela que vai para provisões sai da base.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1187,8 +1131,10 @@
     "selo": "dourado",
     "verticais": [
       "resseguradoras",
-      "previdencia_eapc",
-      "capitalizacao"
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "lei-9718"
     ],
     "explicacao": "A conta não deduz intermediação nem benefício pago de PIS e Cofins, porque não foi localizada previsão expressa para essas entidades.",
     "codigo_oficial": null,
@@ -1204,34 +1150,19 @@
     ]
   },
   {
-    "id": "percentuais-das-modalidades",
-    "titulo": "Percentuais de cada modalidade",
-    "grau": "exemplo",
-    "selo": "dourado",
-    "verticais": [
-      "previdencia_eapc",
-      "capitalizacao"
-    ],
-    "explicacao": "As cotas que abrem na tela são exemplos construídos, e não médias de mercado. Troque pelos percentuais do seu produto.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "SUSEP",
-        "url": "https://www.gov.br/susep/pt-br"
-      }
-    ]
-  },
-  {
     "id": "lancamentos-sem-codigo",
     "titulo": "Lançamentos sem código de conta",
     "grau": "interpretacao",
     "selo": "dourado",
     "verticais": [
+      "seguradoras",
       "resseguradoras",
-      "previdencia_eapc",
-      "capitalizacao"
+      "previdencia_eapc"
     ],
-    "explicacao": "A lógica segue o CFC: IBS e CBS ficam no passivo, fora do resultado. Não foi localizada conta própria para estas entidades, por isso as linhas trazem só o nome.",
+    "normas": [
+      "cfc-ot3"
+    ],
+    "explicacao": "A lógica segue o CFC: IBS e CBS ficam no passivo, fora do resultado. Não foi localizada conta própria já aprovada, por isso as linhas trazem só o nome.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1248,8 +1179,10 @@
     "verticais": [
       "seguradoras",
       "resseguradoras",
-      "previdencia_eapc",
-      "capitalizacao"
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "decreto-12955"
     ],
     "explicacao": "Cada tributo se compensa com ele mesmo. Por isso a conta separa CBS e IBS em 2027 e 2028.",
     "codigo_oficial": null,
@@ -1269,8 +1202,11 @@
       "corretores",
       "seguradoras",
       "resseguradoras",
-      "previdencia_eapc",
-      "capitalizacao"
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "lc-227",
+      "lc-214"
     ],
     "explicacao": "A lei fixa a soma de cada ano. A divisão de 2029 em diante depende de ato que não foi localizado. A página mostra só a soma nesses anos.",
     "codigo_oficial": null,
@@ -1280,5 +1216,41 @@
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
       }
     ]
+  },
+  {
+    "id": "portabilidade",
+    "titulo": "Portabilidade fora da conta",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "A reserva que muda de entidade não é receita nem restituição, e por isso fica fora da base. Não foi localizada regra expressa.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 224",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224"
+      }
+    ]
+  },
+  {
+    "id": "exemplos-ficticios",
+    "titulo": "Pessoas, contratos e valores",
+    "grau": "exemplo",
+    "selo": "dourado",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras",
+      "previdencia_eapc"
+    ],
+    "normas": [],
+    "explicacao": "Foram inventados em números redondos. Não são média de mercado nem dado de empresa. O prêmio sem tributo é igual nas duas regras, por hipótese.",
+    "codigo_oficial": null,
+    "fontes": []
   }
 ]

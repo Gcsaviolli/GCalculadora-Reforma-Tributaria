@@ -256,6 +256,8 @@ def executar_pipeline(raiz: Path = RAIZ, dry_run: bool = False, sem_llm: bool = 
                     "situacao": clf.situacao,
                     "efeito_pagina": clf.efeito_pagina,
                     "aba": None,
+                    # Quem revisa liga a notícia às normas de regras/normas.json.
+                    "normas": [],
                     "selo": graus[grau]["selo"],
                     "checagem_manual": item.checagem_manual,
                 },

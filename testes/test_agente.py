@@ -70,14 +70,14 @@ def test_extrator_xml_inlabs_filtra_orgao_relevante() -> None:
         tipo_coletor="inlabs_dou",
         url="https://inlabs.in.gov.br/",
         url_publica="https://inlabs.in.gov.br/",
-        verticais=["seguradoras", "capitalizacao"],
+        verticais=["seguradoras", "previdencia_eapc"],
     )
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as zf:
         zf.writestr(
             "ato_susep.xml",
             """<xml><article artCategory="Ministerio da Fazenda/Superintendencia de Seguros Privados" pubDate="22/12/2026" pdfPage="https://in.gov.br/ato1">
-            <body><Identifica>RESOLUCAO SUSEP N 115</Identifica><Ementa>Dispoe sobre DeRE e IBS/CBS na capitalizacao.</Ementa><Texto>Texto oficial.</Texto></body>
+            <body><Identifica>RESOLUCAO SUSEP N 115</Identifica><Ementa>Dispoe sobre DeRE e IBS/CBS no seguro.</Ementa><Texto>Texto oficial.</Texto></body>
             </article></xml>""",
         )
         zf.writestr(
@@ -96,7 +96,7 @@ def test_triagem_filtra_ruido_e_duplicidades() -> None:
         fonte_id="susep_noticias",
         fonte_nome="SUSEP",
         tier=1,
-        titulo="CG-IBS e Receita Federal regulamentam IBS e CBS para previdencia EAPC e capitalizacao",
+        titulo="CG-IBS e Receita Federal regulamentam IBS e CBS para previdencia EAPC e resseguro",
         resumo_bruto="Define regras de provisoes tecnicas na LC 214.",
         url="https://example.org/novo-ato",
         data="2026-12-22",
@@ -116,7 +116,7 @@ def test_triagem_filtra_ruido_e_duplicidades() -> None:
     filtrados = filtrar_novidades([relevante, ruido], {"urls_vistas": []}, {"itens": []})
     assert len(filtrados) == 1
     assert "previdencia_eapc" in filtrados[0].verticais_sugeridas
-    assert "capitalizacao" in filtrados[0].verticais_sugeridas
+    assert "resseguradoras" in filtrados[0].verticais_sugeridas
 
 
 def test_trava_tier2_nunca_gera_patch_de_regra(monkeypatch: pytest.MonkeyPatch) -> None:

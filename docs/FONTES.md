@@ -1,6 +1,6 @@
 # Fontes e pontos em aberto
 
-Este documento diz o que foi lido, quando, e o que ainda não tem resposta. Situação em 23/12/2026.
+Este documento diz o que foi lido, quando, e o que ainda não tem resposta. Situação em 23/12/2026. Em 24/12/2026 a plataforma foi reorganizada sem nova leitura do texto da lei. Só a data de início foi conferida de novo, por pesquisa.
 
 ## O que foi lido no texto da lei
 
@@ -11,7 +11,6 @@ Lido palavra por palavra em 23/12/2026, no Planalto, na Câmara e em normas.leg.
 | [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233) e § 10 | A soma de IBS e CBS de 2027 a 2033 e a redução para a corretagem |
 | [LC 214, art. 223](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223) | A base do seguro e a alíquota zero do resseguro (§ 4º) |
 | [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224) | A base da previdência complementar |
-| [LC 214, art. 225](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225) | A base da capitalização |
 | [LC 214, art. 228](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art228) | O crédito de quem contrata |
 
 ## O que foi conferido por pesquisa
@@ -22,19 +21,17 @@ Lido palavra por palavra em 23/12/2026, no Planalto, na Câmara e em normas.leg.
 | Bases, deduções e créditos em detalhe | [Decreto 12.955/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm) |
 | Alíquota geral de 2027 | Resolução do Senado 61 |
 | Simples Nacional a partir de 2027 | LC 123, Anexo III |
-| Imposto de renda e INSS de 2026 | Receita Federal, INSS e Lei 15.270 |
 | PIS e Cofins de 4,65% da companhia | Leis 9.701, 9.718 e 10.684 |
 | ISS fora da base de PIS e Cofins | STF, Tema 118 |
 | Início em 1º/03/2027 | AGU, 21/12/2026 |
 | Registro contábil de IBS e CBS | CFC, orientações técnicas 3 e 4 de 2026 |
-| Arredondamento e códigos | Calculadora de código aberto da Receita, licença MIT |
+| Arredondamento e códigos | Calculadora de código aberto da Receita, base V0074, licença MIT, Copyright (c) 2026 Receita Federal do Brasil |
 
-A lista completa, com link para cada regra, está em [`regras/fundamentos.json`](../regras/fundamentos.json) e na aba *Regras e fontes* de cada visão.
+A lista completa, com link para cada regra, está em [`regras/normas.json`](../regras/normas.json), em [`regras/fundamentos.json`](../regras/fundamentos.json) e na aba *Leis e normas* da newsletter.
 
 ## O que não foi localizado
 
 - Divisão entre CBS e IBS no regime financeiro de 2029 em diante. A página mostra só a soma.
-- Tabelas de imposto de renda e de INSS para 2027. A página repete as de 2026 e avisa.
 - Alíquota geral de 2028 em diante. A página repete a de 2027 e marca como estimativa.
 
 ## O que depende de decisão
@@ -55,10 +52,9 @@ São os pontos em que a lei não responde de forma expressa. Na página, todos l
 8. **Parcela emitida antes da virada** e recebida depois.
 9. **Resseguro.** O alcance do crédito em despesa ligada só a operação com alíquota zero.
 10. **Previdência.** A fronteira entre encargo do fundo e taxa de gestão.
-11. **Capitalização.** Como identificar a empresa que compra título de garantia e quer o crédito.
 
 ## Números de exemplo
 
-GCS Seguradora, GCS Corretora e as demais entidades GCS não existem. Todo valor de empresa, apólice, plano, título ou carteira foi inventado. As premissas estão em [`dados/gcs/premissas.json`](../dados/gcs/premissas.json) e o [gerador](../ferramentas/gerar_exemplos.py) monta tudo por partidas dobradas.
+As entidades com o nome GCS não existem. Todo valor de contrato, plano, comissão ou empresa foi inventado e está em [`dados/vidas.json`](../dados/vidas.json).
 
-Os sinais por ramo, como automóvel cair e habitacional subir, dependem desses índices. Para avaliar, olhe o mecanismo e não o valor.
+O resultado de cada produto, como automóvel cair e habitacional subir, depende desses valores. Para avaliar, olhe o mecanismo e não o valor.

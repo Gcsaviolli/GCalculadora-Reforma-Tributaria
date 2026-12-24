@@ -2,7 +2,7 @@
 """Abre todas as abas da página pronta (painel/dist) no computador e no celular e aponta o que quebrou.
 
 Confere: erro de console, pedido a servidor de fora, estouro de largura, aba vazia, "NaN" ou "undefined" no texto,
-id repetido e campo ou botão sem nome. Passa por todas as opções de cada lista da aba e, em cada aba, roda o axe-core
+id repetido e campo ou botão sem nome. Passa por todas as opções de cada lista e por todos os produtos da aba, com os blocos fechados e abertos, e, em cada aba, roda o axe-core
 com as regras de acessibilidade WCAG 2.1 A e AA (contraste, nomes, papéis, ordem dos títulos).
 
 Preparo: pip install -e ".[browser]"  e  python -m playwright install chromium
@@ -29,7 +29,7 @@ TELAS = {
 }
 EXAME = r"""() => {
   const achados = [];
-  const visivel = (e) => e.getClientRects().length > 0;
+  const visivel = (e) => e.checkVisibility() && e.getClientRects().length > 0;
   const largura = document.documentElement.clientWidth;
   const rola = (e) => { for (; e; e = e.parentElement) if (['auto', 'scroll'].includes(getComputedStyle(e).overflowX)) return true; return false; };
   // O body corta o que passa da borda, então a conta olha cada elemento e não só a rolagem.
@@ -100,6 +100,17 @@ def conferir(navegador: Any, endereco: str, tela: str, visao: str, capturas: Pat
                 lista.select_option(valor)
                 for achado in pagina.evaluate(EXAME):
                     anotar(f"lista {i + 1} em {valor!r}: {achado}")
+        # Cada produto troca a história inteira, e cada bloco fechado guarda conteúdo que também precisa caber na tela.
+        for i in range(pagina.locator(f"{painel} button.produto:visible").count()):
+            botao = pagina.locator(f"{painel} button.produto:visible").nth(i)
+            botao.click()
+            pagina.eval_on_selector_all(f"{painel} details", "blocos => blocos.forEach(d => { d.open = true })")
+            for achado in pagina.evaluate(EXAME):
+                anotar(f"produto {i + 1}: {achado}")
+        pagina.eval_on_selector_all(f"{painel} details", "blocos => blocos.forEach(d => { d.open = true })")
+        pagina.wait_for_timeout(60)
+        for achado in [*pagina.evaluate(EXAME), *pagina.evaluate(ACESSIBILIDADE, "body")]:
+            anotar(f"tudo aberto: {achado}")
     pagina.context.close()
     return len(abas), problemas
 

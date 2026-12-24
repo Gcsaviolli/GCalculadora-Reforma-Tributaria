@@ -203,62 +203,7 @@
         "nome": "LC 238",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
       }
-    ],
-    "retencoes": {
-      "vigencia": "2026",
-      "selo": "contorno",
-      "nota": "Tabelas de 2026, usadas também em 2027 porque a de 2027 não foi localizada. A conta usa o maior entre INSS e desconto simplificado e não considera ISS nem livro-caixa como dedução.",
-      "inss": 0.11,
-      "teto_inss": 8475.55,
-      "desconto_simplificado": 607.2,
-      "ir": [
-        {
-          "ate": 2428.8,
-          "aliquota": 0,
-          "deducao": 0
-        },
-        {
-          "ate": 2826.65,
-          "aliquota": 0.075,
-          "deducao": 182.16
-        },
-        {
-          "ate": 3751.05,
-          "aliquota": 0.15,
-          "deducao": 394.16
-        },
-        {
-          "ate": 4664.68,
-          "aliquota": 0.225,
-          "deducao": 675.49
-        },
-        {
-          "ate": null,
-          "aliquota": 0.275,
-          "deducao": 908.73
-        }
-      ],
-      "reducao_ir": {
-        "isento_ate": 5000,
-        "ate": 7350,
-        "constante": 978.62,
-        "fator": 0.133145
-      },
-      "fontes": [
-        {
-          "nome": "Receita Federal, tributação de 2026",
-          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
-        },
-        {
-          "nome": "Receita Federal, contribuições da pessoa física",
-          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/tributos/contribuicoes-previdenciarias-pf"
-        },
-        {
-          "nome": "INSS, tabela de contribuição mensal",
-          "url": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
-        }
-      ]
-    }
+    ]
   },
   "regra_atual": {
     "selo": "contorno",
@@ -285,8 +230,7 @@
   },
   "estimativas": {
     "selo": "dourado",
-    "rendimento_anual_das_reservas": 0.12,
     "receita_anual_corretora_simples": 600000,
-    "nota": "Rendimento inventado de 12% ao ano sobre a reserva média, que é um teto do rendimento tributável. Receita da corretora usada para estimar o crédito que vem do DAS."
+    "nota": "Receita da corretora usada para estimar o crédito que vem do DAS."
   }
 }

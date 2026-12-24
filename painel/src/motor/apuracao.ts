@@ -194,38 +194,3 @@ export function calcularPrevidencia({ contribuicoes, fracao_provisao = 0.98, enc
   ]);
   return { ...a, provisao, beneficio_dedutivel, credito_cliente: 0, ...comparar(a, hoje, contribuicoes), lancamentos };
 }
-
-export interface EntradaCapitalizacao {
-  arrecadacao: number;
-  cota_capitalizacao?: number;
-  cota_sorteio?: number;
-  prescricao_penalidades?: number;
-  reversao_retida?: number;
-  cancelamentos?: number;
-  intermediacao?: number;
-  compras_pagas?: number;
-  fracao_regular?: number;
-  cliente_com_credito?: boolean;
-  ano?: number;
-}
-
-/** Art. 225 da LC 214. */
-export function calcularCapitalizacao({ arrecadacao, cota_capitalizacao = 0.85, cota_sorteio = 0.05, prescricao_penalidades = 0, reversao_retida = 0, cancelamentos = 0, intermediacao = 0, compras_pagas = 0, fracao_regular = 0.8, cliente_com_credito = false, ano = 2027 }: EntradaCapitalizacao) {
-  if (cota_capitalizacao < 0 || cota_sorteio < 0 || cota_capitalizacao + cota_sorteio > 1 + 1e-9) throw new Error('As cotas não podem ser negativas nem passar de 100%');
-  const resgate = r2(arrecadacao * cota_capitalizacao);
-  const sorteio = r2(arrecadacao * cota_sorteio);
-  const provisao = r2(resgate + sorteio);
-  const proprias = r2(prescricao_penalidades + reversao_retida);
-  const receitas = r2(arrecadacao + proprias);
-  const a = apurar(receitas, r2(provisao + cancelamentos + intermediacao), ano, creditoDeCompras({ compras_pagas, fracao_regular }));
-  const hoje = r2(Math.max(0, receitas - provisao - cancelamentos) * ALIQUOTAS.regra_atual.pis_cofins_companhia);
-  const lancamentos = diario([
-    lancamento('Arrecadação', 'O tributo entra junto e fica no passivo.', [['bancos', r2(arrecadacao + a.tributo)]], [['contribuicoes', arrecadacao], ['recolher', a.tributo]]),
-    lancamento('Provisões de resgate e de sorteio', 'Fora da base.', [['provisoes_resultado', provisao]], [['provisoes', provisao]]),
-    lancamento('Prescrição, penalidade e reversão', 'Receita própria, dentro da base.', [['provisoes', proprias]], [['reversao', proprias]]),
-    lancamento('Cancelamentos', 'Valor devolvido que já tinha entrado como receita.', [['contribuicoes', cancelamentos]], [['bancos', cancelamentos]]),
-    lancamento('Intermediação paga', 'Com nota do intermediário.', [['comissoes', intermediacao]], [['bancos', intermediacao]]),
-    ...fechamento(a, compras_pagas),
-  ]);
-  return { ...a, resgate, sorteio, provisao, credito_cliente: cliente_com_credito ? a.tributo : 0, ...comparar(a, hoje, arrecadacao), lancamentos };
-}

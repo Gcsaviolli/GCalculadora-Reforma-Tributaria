@@ -1,6 +1,6 @@
 import { Barras, LegendaPontos, LinhaPontos } from '../../componentes/graficos';
 import { PassoAPasso } from '../../componentes/PassoAPasso';
-import { DeOndeVem, Destaques, Linha, Origem, Secao } from '../../componentes/ui';
+import { DeOndeVem, Destaques, Linha, Secao } from '../../componentes/ui';
 import { REGIMES, simplesNacional, type Regime, type ResultadoCorretor } from '../../motor/corretor';
 import { ALIQUOTAS, ANOS } from '../../motor/regras';
 import { calcularMes, FAIXAS, noSimples, NOMES_REGIME, type Cenario } from '../../comum/comissao';
@@ -40,7 +40,7 @@ function Coluna({ titulo, c, x }: { titulo: string; c: Cenario; x: ResultadoCorr
         <Linha nome={destaca && c.modo === 'dentro' ? 'Comissão sem o tributo' : 'Comissão'} valor={reais(x.valor)} />
         {destaca && <Linha nome="IBS e CBS destacados, 8,85%" valor={mais(x.destaque)} graus={['norma']} nota="sobre a comissão sem o ISS" />}
         {destaca && <Linha nome="Companhia paga ao todo" valor={reais(x.total_pago)} total />}
-        {x.iss > 0 && <Linha nome={`ISS, ${pct(c.iss, 2)}`} valor={menos(x.iss)} nota="alíquota que você informou no topo" />}
+        {x.iss > 0 && <Linha nome={`ISS, ${pct(c.iss, 2)}`} valor={menos(x.iss)} nota="alíquota que você informou acima" />}
         {simples && <Linha nome={nomeGuia} valor={menos(x.guia)} graus={['norma']} nota={`faixa ${x.faixa}, ${FAIXAS[x.faixa! - 1]}, alíquota efetiva de ${pct(x.aliquota_efetiva, 2)}`} />}
         {!simples && !regraNova && pis && <Linha nome="PIS e Cofins" valor={x.guia ? menos(x.guia) : 'não paga'} graus={[pis[0]]} nota={pis[1]} />}
         {destaca && <Linha nome="IBS e CBS a recolher" valor={menos(x.recolhe)} nota={x.credito_usado ? `destacado menos ${reais(x.credito_usado)} de créditos` : 'todo o destacado, sem créditos'} />}
@@ -73,7 +73,6 @@ export function SeuRegime({ c }: { c: Cenario }) {
     <>
       <h2>{titulo}</h2>
       <p>{texto}</p>
-      <Origem id="regime" />
       <Destaques
         itens={[
           { valor: `${reais(hoje.liquido)} para ${reais(novo.liquido)}`, texto: 'ficam com você por mês, hoje e em março de 2027' },

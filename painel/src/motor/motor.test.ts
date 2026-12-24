@@ -2,11 +2,8 @@ import ouro from '@casos/casos.json';
 import { describe, expect, it } from 'vitest';
 import { r2 } from './base';
 import { calcularCorretor } from './corretor';
-import { conferirProposta } from './proposta';
 import { FUNCOES } from './registro';
-import { aliquotaFinanceira } from './regras';
-import { ramoNovo } from './companhia';
-import { RAMOS } from '../comum/catalogos';
+import { calcularVida } from './vida';
 
 interface Caso {
   id: string;
@@ -38,20 +35,7 @@ it('recusa entrada fora da regra', () => {
   expect(() => calcularCorretor({ comissao: 100, aliquota_iss: 0.06 })).toThrow();
 });
 
-describe('conferência de proposta', () => {
-  const ramo = RAMOS.find((r) => r.codigo === '0531')!;
-  const comum = { premio: 1000, cenarios: ramo.cenarios, ano: 2027, credito: false };
-  const cheio = 1000 * aliquotaFinanceira(2027).total;
-  const esperado = 1000 * ramoNovo({ indices: ramo.cenarios.base, ano: 2027 }).tributo;
-  it.each([
-    ['acima', cheio * 1.1],
-    ['cheio', cheio],
-    ['dentro', esperado],
-    ['baixo', 0],
-  ])('lê como %s', (leitura, tributo) => {
-    expect(conferirProposta({ ...comum, tributo }).leitura).toBe(leitura);
-  });
-  it('não aponta diferença quando a base é a do ramo', () => {
-    expect(conferirProposta({ ...comum, tributo: esperado }).diferenca).toBeCloseTo(0, 9);
-  });
+it('a vida recusa frente e perfil que não existem', () => {
+  expect(() => calcularVida({ frente: 'seguradora', perfil: 'vgbl', etapas: [] })).toThrow();
+  expect(() => calcularVida({ frente: 'capitalizacao' as never, perfil: 'local', etapas: [] })).toThrow();
 });

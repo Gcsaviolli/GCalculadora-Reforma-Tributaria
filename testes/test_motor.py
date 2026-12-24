@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from motor.base import desequilibrados, dividir, r2, totais, tributo
+from motor.base import desequilibrados, r2, totais, tributo
 from motor.regras import ANOS, aliquota_corretagem, aliquota_financeira
-from motor.registro import FUNCOES, calcular_corretor, calcular_seguradora, ramo_hoje, ramo_novo, simples_nacional, simular_contrato
+from motor.registro import FUNCOES, calcular_corretor, calcular_seguradora, calcular_vida, calcular_vida_corretor, simples_nacional
 from motor.corretor import REGIMES
 
 RAIZ = Path(__file__).resolve().parent.parent
 OURO = json.loads((RAIZ / "testes/casos.json").read_text(encoding="utf-8"))
-RAMOS = json.loads((RAIZ / "dados/ramos.json").read_text(encoding="utf-8"))
+VIDAS = json.loads((RAIZ / "dados/vidas.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("caso", OURO["casos"], ids=lambda c: c["id"])
@@ -37,14 +37,6 @@ def test_toda_conta_tem_caso_feito_a_mao() -> None:
 @pytest.mark.parametrize(("valor", "esperado"), [(2.005, 2.00), (2.015, 2.02), (224.774999995, 224.77), (-2.005, -2.00), (0, 0)])
 def test_metade_exata_vai_para_o_centavo_par(valor: float, esperado: float) -> None:
     assert r2(valor) == esperado
-
-
-def test_rateio_preserva_a_soma() -> None:
-    assert dividir(100, 3) == [33.34, 33.33, 33.33]
-    for partes in range(1, 61):
-        assert r2(sum(dividir(1234.57, partes))) == 1234.57
-    with pytest.raises(ValueError):
-        dividir(10, 0)
 
 
 def test_aliquotas_do_artigo_233() -> None:
@@ -85,11 +77,32 @@ def test_corretor_recusa_entrada_invalida(entrada: dict) -> None:
 
 
 def test_cem_reais_de_sinistro_ou_comissao_deduzem_10_85() -> None:
-    base = simular_contrato(1000, 500, 200)["debito"]
-    assert r2(base - simular_contrato(1000, 600, 200)["debito"]) == 10.85
-    assert r2(base - simular_contrato(1000, 500, 300)["debito"]) == 10.85
-    com_credito = simular_contrato(1000, 500, 200, segurado_com_credito=True)
-    assert com_credito["deduz_sinistro"] == 0
+    base = calcular_seguradora(1000, 500, comissoes=200)["tributo"]
+    assert r2(base - calcular_seguradora(1000, 600, comissoes=200)["tributo"]) == 10.85
+    assert r2(base - calcular_seguradora(1000, 500, comissoes=300)["tributo"]) == 10.85
+    assert calcular_seguradora(1000, 0, 500, comissoes=200)["tributo"] == r2(base + 54.25)
+
+
+@pytest.mark.parametrize("frente", ["seguradora", "resseguradora", "previdencia"])
+def test_vida_soma_as_etapas_e_fecha_o_diario(frente: str) -> None:
+    for p in VIDAS[frente]:
+        etapas = [{"ano": e["ano"], "movimentos": e["movimentos"]} for e in p["etapas"]]
+        x = calcular_vida(frente, p["perfil"], etapas, p.get("iof", 0), p.get("margem_estimada"))
+        assert x["etapas"][-1]["acumulado_hoje"] == x["hoje"] and x["etapas"][-1]["acumulado_novo"] == x["liquido"], p["id"]
+        assert x["liquido"] == r2(x["novo"] - x["credito"]) and x["diferenca"] == r2(x["liquido"] - x["hoje"]), p["id"]
+        for e in x["etapas"]:
+            assert desequilibrados(e["lancamentos"]) == [], p["id"]
+
+
+@pytest.mark.parametrize("etapas", [[{"ano": 2027, "movimentos": [["inexistente", 10]]}], [{"ano": 2034, "movimentos": [["premio", 10]]}]])
+def test_vida_recusa_movimento_e_ano_que_nao_existem(etapas: list) -> None:
+    with pytest.raises((ValueError, KeyError)):
+        calcular_vida("seguradora", "sem_credito", etapas)
+
+
+def test_comissao_devolvida_desfaz_o_tributo() -> None:
+    x = calcular_vida_corretor([{"ano": 2027, "movimentos": [1000]}, {"ano": 2028, "movimentos": [-1000]}], "presumido", 50000)
+    assert (x["comissao"], x["hoje"], x["novo"], x["diferenca"]) == (0, 0, 0, 0)
 
 
 def test_seguradora_transporta_margem_negativa() -> None:
@@ -102,22 +115,12 @@ def test_verticais_fecham_o_diario() -> None:
         "calcular_seguradora": {"premios": 1e6, "sinistros_sem_credito": 4e5, "sinistros_com_credito": 8e4, "salvados": 1e4, "comissoes": 1.8e5, "restituicoes": 5e3, "cosseguro_cedido": 2e4, "resseguro_cedido": 4e4, "recuperacao_resseguro": 1.5e4, "rendimento_reservas": 6e4},
         "calcular_resseguradora": {"premios_aceitos": 5e5, "retrocessao": 1.2e5, "sinistros": 2.1e5, "comissoes": 6e4},
         "calcular_previdencia": {"contribuicoes": 8e5, "encargo_fundo": 2e4, "beneficios_risco": 1e4, "intermediacao": 1e4},
-        "calcular_capitalizacao": {"arrecadacao": 4e5, "cota_capitalizacao": 0.85, "cota_sorteio": 0.05, "cancelamentos": 5e3, "intermediacao": 8e3},
     }
     for nome, entrada in entradas.items():
         x = FUNCOES[nome](**entrada, compras_pagas=33333.33)
         debito, credito = totais(x["lancamentos"])
         assert debito == credito > 0, nome
         assert desequilibrados(x["lancamentos"]) == [], nome
-
-
-def test_carteira_de_ramos_mostrada_na_pagina() -> None:
-    """Para quem não toma crédito, com os índices inventados da GCS Seguradora. Filtro de painel/src/comum/ramos.ts."""
-    ramos = [r for r in RAMOS["ramos"] if r["publico"] in ("pf", "ambos")]
-    pares = [(ramo_hoje(r["cenarios"]["base"], r["iof"] / 100)["total"], ramo_novo(r["cenarios"]["base"], 2027)["total"], r["premio_milhoes"]) for r in ramos]
-    assert (len(pares), sum(novo < hoje for hoje, novo, _ in pares)) == (25, 8)
-    assert round(sum(h * p for h, _, p in pares), 1) == 54.6
-    assert round(sum(n * p for _, n, p in pares), 1) == 35.4
 
 
 def test_tributo_usa_aliquota_com_seis_casas() -> None:

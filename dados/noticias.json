@@ -21,22 +21,20 @@
         "corretores",
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "selo": "contorno"
     },
     {
       "data": "2027-03-01",
       "rotulo": "1º/03/2027",
-      "titulo": "Começa a cobrança de IBS e CBS no seguro, na corretagem, na previdência e na capitalização. IOF, PIS e Cofins param.",
+      "titulo": "Começa a cobrança de IBS e CBS no seguro, na corretagem e na previdência. IOF, PIS e Cofins param.",
       "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1",
       "verticais": [
         "corretores",
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "selo": "contorno"
     },
@@ -74,37 +72,13 @@
         "corretores"
       ],
       "situacao": "Informativo",
-      "efeito_pagina": "Nenhuma conta muda. A aba Nota segue calculando notas de março em diante.",
+      "efeito_pagina": "Nenhuma conta muda. A aba da nota segue calculando de março em diante.",
       "aba": "corretor/nota",
       "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "ed0-susep-2026-12-22-corretores",
-      "data": "2026-12-22",
-      "data_texto": "22/12",
-      "fonte_id": "susep_noticias",
-      "fonte_nome": "SUSEP, notícias",
-      "tier": 1,
-      "titulo": "SUSEP atualiza regras para corretores e autorreguladoras",
-      "resumo": "Item da primeira coleta. O link leva à lista de notícias, e a página da norma ainda não foi conferida.",
-      "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias",
-      "fontes": [
-        {
-          "nome": "SUSEP, notícias",
-          "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias"
-        }
-      ],
-      "grau": "norma",
-      "grupo": "lei",
-      "verticais": [
-        "corretores"
-      ],
-      "situacao": "A conferir",
-      "efeito_pagina": "Nenhuma conta muda.",
-      "aba": null,
-      "selo": "contorno",
-      "checagem_manual": true
+      "checagem_manual": false,
+      "normas": [
+        "fenacor-faq"
+      ]
     },
     {
       "id": "ed0-stf-destaque",
@@ -132,14 +106,16 @@
         "corretores",
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "situacao": "Em aberto",
-      "efeito_pagina": "Se o plenário derrubar o acordo, a data de início muda e as contas de janeiro e fevereiro precisam ser refeitas.",
-      "aba": "seguradora/fontes",
+      "efeito_pagina": "Se o plenário derrubar o acordo, a data de início muda e os exemplos precisam ser refeitos.",
+      "aba": "newsletter/calendario",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "stf-adiamento"
+      ]
     },
     {
       "id": "ed0-stf-adiamento",
@@ -163,14 +139,16 @@
         "corretores",
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "A página inteira usa IOF, PIS e Cofins em janeiro e fevereiro, e IBS e CBS de março em diante.",
-      "aba": "seguradora/resumo",
+      "efeito_pagina": "Todos os exemplos começam de março de 2027 em diante.",
+      "aba": "newsletter/calendario",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "stf-adiamento"
+      ]
     },
     {
       "id": "ed0-cfc-ot3",
@@ -198,45 +176,16 @@
         "corretores",
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "situacao": "Orientação",
-      "efeito_pagina": "Os lançamentos registram o tributo no passivo, fora do resultado.",
-      "aba": "seguradora/lancamentos",
+      "efeito_pagina": "Os lançamentos de cada etapa põem o tributo no passivo, fora do resultado.",
+      "aba": "seguradora/vida/automovel",
       "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "ed0-cgibs-2026-12-19-acordo",
-      "data": "2026-12-19",
-      "data_texto": "19/12",
-      "fonte_id": "cgibs_portal",
-      "fonte_nome": "Comitê Gestor do IBS",
-      "tier": 1,
-      "titulo": "Comitê Gestor, Fazenda e AGU preparavam acordo de adiamento",
-      "resumo": "Nota publicada dois dias antes da homologação pelo STF.",
-      "url": "https://cgibs.gov.br/mni",
-      "fontes": [
-        {
-          "nome": "Comitê Gestor do IBS",
-          "url": "https://cgibs.gov.br/mni"
-        }
-      ],
-      "grau": "orientacao",
-      "grupo": "orientacao",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
-      ],
-      "situacao": "Superado",
-      "efeito_pagina": "Nada. O acordo foi homologado em 21/12.",
-      "aba": null,
-      "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "cfc-ot3"
+      ]
     },
     {
       "id": "ed0-ato-23",
@@ -260,10 +209,13 @@
         "seguradoras"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "A comparação por ramo usa a reserva cheia vezes um rendimento inventado, que é um teto. A conta exata depende da carteira de cada companhia.",
-      "aba": "seguradora/ramos",
+      "efeito_pagina": "O rendimento aparece como etapa própria e soma na base do seguro.",
+      "aba": "seguradora/vida/residencial",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-23"
+      ]
     },
     {
       "id": "ed0-susep-contratos",
@@ -291,45 +243,16 @@
         "corretores",
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "situacao": "Orientação",
-      "efeito_pagina": "Está nos pontos de impacto e na baixa do IOF das parcelas a vencer, nos lançamentos de 2027.",
-      "aba": "seguradora/impactos",
+      "efeito_pagina": "Os exemplos tratam de contratos novos. O prêmio de contrato antigo não pode subir sem aceite.",
+      "aba": "seguradora/vida/automovel",
       "selo": "contorno",
-      "checagem_manual": false
-    },
-    {
-      "id": "ed0-stf-negativa",
-      "data": "2026-12-18",
-      "data_texto": "18/12",
-      "fonte_id": "curadoria",
-      "fonte_nome": "STF",
-      "tier": 1,
-      "titulo": "Três dias antes, o plenário tinha mantido 1º de janeiro",
-      "resumo": "Por 7 votos a 3, o STF negou a suspensão do início da cobrança. O acordo homologado em 21/12 mudou a data.",
-      "url": "https://noticias.stf.jus.br/postsnoticias/stf-confirma-inicio-da-cobranca-de-cbs-e-ibs-em-janeiro-de-2027",
-      "fontes": [
-        {
-          "nome": "STF",
-          "url": "https://noticias.stf.jus.br/postsnoticias/stf-confirma-inicio-da-cobranca-de-cbs-e-ibs-em-janeiro-de-2027"
-        }
-      ],
-      "grau": "jurisprudencia",
-      "grupo": "lei",
-      "verticais": [
-        "corretores",
-        "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
-      ],
-      "situacao": "Superado",
-      "efeito_pagina": "Nada. Explica por que tantos documentos desta semana ainda falam em janeiro.",
-      "aba": "seguradora/fontes",
-      "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "susep-relatorio"
+      ]
     },
     {
       "id": "ed0-receita-nota",
@@ -353,10 +276,13 @@
         "corretores"
       ],
       "situacao": "Orientação",
-      "efeito_pagina": "A aba Nota calcula cada apólice em separado e soma os centavos já arredondados.",
+      "efeito_pagina": "Cada produto vira uma nota própria, com o segurado como destinatário.",
       "aba": "corretor/nota",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "receita-perguntas"
+      ]
     },
     {
       "id": "ed0-rfb-cgibs-2026-12-14-dfe",
@@ -381,10 +307,13 @@
         "seguradoras"
       ],
       "situacao": "Publicado",
-      "efeito_pagina": "Serve de referência para os campos da aba Nota.",
-      "aba": null,
+      "efeito_pagina": "Serve de referência para os campos da nota.",
+      "aba": "corretor/nota",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "receita-perguntas"
+      ]
     },
     {
       "id": "ed0-senado-aliquota",
@@ -408,14 +337,16 @@
         "corretores",
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Define o valor do crédito das compras: até R$ 9,50 a cada R$ 100 pagos.",
       "aba": "seguradora/creditos",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "senado-61"
+      ]
     },
     {
       "id": "ed0-decreto-13194",
@@ -440,10 +371,13 @@
         "seguradoras"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "Mudou as tabelas de segurado e de comissão em Créditos e deduções.",
-      "aba": "seguradora/creditos",
+      "efeito_pagina": "No seguro de vida em grupo, a morte de um empregado reduz a base.",
+      "aba": "seguradora/vida/vida-em-grupo",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "decreto-13194"
+      ]
     },
     {
       "id": "ed0-dere-140",
@@ -466,14 +400,17 @@
       "verticais": [
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "situacao": "Orientação",
-      "efeito_pagina": "Confirma a alíquota usada em todas as contas da visão Seguradora.",
-      "aba": "seguradora/fontes",
+      "efeito_pagina": "Confirma a alíquota usada em todas as etapas de 2027.",
+      "aba": "seguradora/vida/habitacional",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "dere-manual",
+        "lc-227"
+      ]
     },
     {
       "id": "ed0-receita-codigo",
@@ -504,7 +441,11 @@
       "efeito_pagina": "A página adota o 010002, que combina com a lei. Sistema que copiar só a base aberta pode aplicar a alíquota errada.",
       "aba": "corretor/nota",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "receita-codigo",
+        "nfse-anexo8"
+      ]
     },
     {
       "id": "ed0-susep-relatorio",
@@ -527,14 +468,16 @@
       "verticais": [
         "seguradoras",
         "resseguradoras",
-        "previdencia_eapc",
-        "capitalizacao"
+        "previdencia_eapc"
       ],
       "situacao": "Proposta",
-      "efeito_pagina": "Os lançamentos de 2027 usam essas contas com o selo Proposta oficial.",
-      "aba": "seguradora/lancamentos",
+      "efeito_pagina": "Os lançamentos trazem o nome da conta, sem código, até o plano mudar.",
+      "aba": "seguradora/vida/automovel",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "susep-relatorio"
+      ]
     },
     {
       "id": "ed0-cgsn-196",
@@ -562,10 +505,13 @@
         "corretores"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "Entrou como ponto de impacto para quem está no Simples. As contas da página já usam a comissão do mês, recebida ou não.",
-      "aba": "corretor/impactos",
+      "efeito_pagina": "As contas do Simples já usam a comissão do mês, recebida ou não.",
+      "aba": "corretor/calcular",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "lc-123"
+      ]
     },
     {
       "id": "ed0-nfse-anexo8",
@@ -589,10 +535,13 @@
         "corretores"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "É a base dos campos da aba Nota.",
+      "efeito_pagina": "É a base dos campos da nota.",
       "aba": "corretor/nota",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "nfse-anexo8"
+      ]
     },
     {
       "id": "ed0-stf-iss",
@@ -617,9 +566,12 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "A conta de hoje do corretor já desconta o ISS. A LC 214 faz o mesmo com IBS e CBS.",
-      "aba": "corretor/regime",
+      "aba": "corretor/calcular",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "stf-tema-118"
+      ]
     },
     {
       "id": "ed0-stf-reservas",
@@ -643,10 +595,13 @@
         "seguradoras"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "Até fevereiro ele fica fora da conta. De março em diante, a LC 214 manda somar à base.",
-      "aba": "seguradora/ramos",
+      "efeito_pagina": "Hoje o rendimento fica fora da conta. De março em diante, soma na base.",
+      "aba": "seguradora/vida/residencial",
       "selo": "contorno",
-      "checagem_manual": false
+      "checagem_manual": false,
+      "normas": [
+        "stf-reservas"
+      ]
     }
   ]
 }

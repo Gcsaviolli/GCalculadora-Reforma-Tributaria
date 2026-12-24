@@ -106,7 +106,7 @@
     },
     "contribuicoes": {
       "codigo": "",
-      "nome": "Contribuições e arrecadação",
+      "nome": "Contribuições",
       "tipo": "resultado"
     },
     "financeiro": {
@@ -121,7 +121,7 @@
     },
     "reversao": {
       "codigo": "",
-      "nome": "Reversão, prescrição e penalidade",
+      "nome": "Reversão de provisão",
       "tipo": "resultado"
     },
     "cedido": {
@@ -153,6 +153,11 @@
       "codigo": "",
       "nome": "Despesas administrativas",
       "tipo": "resultado"
+    },
+    "estimado": {
+      "codigo": "",
+      "nome": "IBS e CBS cobrados, a apurar",
+      "tipo": "passivo"
     }
   }
 }

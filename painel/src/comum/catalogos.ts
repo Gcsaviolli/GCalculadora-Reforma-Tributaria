@@ -1,10 +1,7 @@
 import fundamentosJson from '@regras/fundamentos.json';
 import grausJson from '@regras/graus.json';
 import guiasJson from '@regras/guias.json';
-import origensJson from '@regras/origens.json';
-import ramosJson from '@dados/ramos.json';
-import produtosJson from '@dados/produtos.json';
-import { r2 } from '../motor/base';
+import normasJson from '@regras/normas.json';
 
 export interface Fonte {
   nome: string;
@@ -13,7 +10,7 @@ export interface Fonte {
 export type Grau = keyof typeof grausJson;
 export const GRAUS = grausJson as Record<Grau, { rotulo: string; selo: string; significado: string }>;
 
-export type Vertical = 'corretores' | 'seguradoras' | 'resseguradoras' | 'previdencia_eapc' | 'capitalizacao';
+export type Vertical = 'corretores' | 'seguradoras' | 'resseguradoras' | 'previdencia_eapc';
 
 export interface Fundamento {
   id: string;
@@ -21,6 +18,8 @@ export interface Fundamento {
   grau: Grau;
   selo: string;
   verticais: Vertical[];
+  /** Identificadores em regras/normas.json, da mais importante para a menos. */
+  normas: string[];
   explicacao: string;
   codigo_oficial: string | null;
   fontes: Fonte[];
@@ -44,34 +43,22 @@ export interface CampoGuia {
 export type GuiaId = keyof typeof guiasJson;
 export const GUIAS = guiasJson as unknown as Record<GuiaId, { titulo: string; campos: CampoGuia[] }>;
 
-export type OrigemId = keyof typeof origensJson;
-export const ORIGENS = origensJson as Record<OrigemId, { grau: Grau; texto: string }[]>;
-
-export const CENARIOS = { base: 'Caso-base', sinistro_menor: 'Sinistro 20% menor', sinistro_maior: 'Sinistro 20% maior', comissao_menor: 'Comissão 20% menor', comissao_maior: 'Comissão 20% maior' } as const;
-export type Cenario = keyof typeof CENARIOS;
-export interface Ramo {
-  codigo: string;
+export type TipoNorma = 'lei' | 'julgado' | 'orientacao' | 'setor' | 'hoje';
+export interface Norma {
+  id: string;
   nome: string;
-  familia: string;
-  iof: number;
-  publico: 'pf' | 'pj' | 'ambos';
-  premio_milhoes: number;
-  sinal: 'cai' | 'sobe' | 'depende';
-  /** Sinistro, comissão, cessão, recuperação e provisão média, em fração do prêmio, em cinco cenários inventados. */
-  cenarios: Record<Cenario, number[]>;
+  tipo: TipoNorma;
+  situacao: string;
+  quando?: string;
+  define: string;
+  url: string;
 }
-export const RAMOS = ramosJson.ramos as unknown as Ramo[];
-export const FAMILIAS = [...new Set(RAMOS.map((r) => r.familia))];
-export function ramo(codigo: string): Ramo {
-  const r = RAMOS.find((x) => x.codigo === codigo);
-  if (!r) throw new Error(`Ramo ${codigo} não está em dados/ramos.json`);
-  return r;
+export const NORMAS = normasJson as Norma[];
+const normaPorId = new Map(NORMAS.map((n) => [n.id, n]));
+export function norma(id: string): Norma {
+  const n = normaPorId.get(id);
+  if (!n) throw new Error(`Norma ${id} não está em regras/normas.json`);
+  return n;
 }
-export const PRODUTOS = produtosJson.produtos;
-export function produto(codigo: string) {
-  const p = PRODUTOS.find((x) => x.ramo === codigo);
-  if (!p) throw new Error(`Ramo ${codigo} não está em dados/produtos.json`);
-  return p;
-}
-/** Comissão da apólice de exemplo deste ramo. */
-export const comissaoDaApolice = (codigo: string) => r2(produto(codigo).premio * ramo(codigo).cenarios.base[1]);
+/** Normas citadas por uma lista de regras, sem repetir. */
+export const normasDe = (regras: string[]) => [...new Set(regras.flatMap((r) => fundamento(r).normas))].map(norma);

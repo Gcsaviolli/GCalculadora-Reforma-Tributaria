@@ -1,5 +1,5 @@
 import { Fragment, useId, useState, type ReactNode } from 'react';
-import { FUNDAMENTOS, GRAUS, GUIAS, ORIGENS, fundamento, type Fonte, type Fundamento, type Grau, type GuiaId, type OrigemId, type Vertical } from '../comum/catalogos';
+import { GRAUS, GUIAS, fundamento, type Fonte, type Fundamento, type Grau, type GuiaId } from '../comum/catalogos';
 
 export function Selo({ grau }: { grau: Grau }) {
   const g = GRAUS[grau];
@@ -35,32 +35,6 @@ export function Fontes({ fontes }: { fontes: Fonte[] }) {
   );
 }
 
-/** Texto de catálogo com link e negrito no formato Markdown. */
-export function Rico({ texto }: { texto: string }) {
-  return (
-    <>
-      {texto.split(/(\[[^\]]+\]\([^\s)]+\)|\*\*[^*]+\*\*)/).map((t, i) => {
-        const link = /^\[([^\]]+)\]\(([^\s)]+)\)$/.exec(t);
-        if (link) return <a key={i} href={link[2]} target="_blank" rel="noreferrer">{link[1]}</a>;
-        if (t.startsWith('**')) return <b key={i}>{t.slice(2, -2)}</b>;
-        return t;
-      })}
-    </>
-  );
-}
-
-export function Lista({ itens }: { itens: string[] }) {
-  return (
-    <ul>
-      {itens.map((t) => (
-        <li key={t}>
-          <Rico texto={t} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function Colunas({ itens }: { itens: { grau: Grau; texto: string }[] }) {
   const lado = (selo: string, titulo: string) => {
     const lista = itens.filter((x) => GRAUS[x.grau].selo === selo);
@@ -87,19 +61,12 @@ function Colunas({ itens }: { itens: { grau: Grau; texto: string }[] }) {
   );
 }
 
-/** Diz o que nesta seção vem de fora e o que é leitura ou conta da página. */
-export function Origem({ id }: { id: OrigemId }) {
-  return <Colunas itens={ORIGENS[id]} />;
-}
-
 /** O que cada selo quer dizer. */
-export const LegendaAberta = () => <Colunas itens={(Object.keys(GRAUS) as Grau[]).map((grau) => ({ grau, texto: GRAUS[grau].significado }))} />;
-
 export function Legenda() {
   return (
     <details className="como-ler">
       <summary>Como ler: contorno é lei ou fonte externa, dourado é conta ou leitura nossa</summary>
-      <LegendaAberta />
+      <Colunas itens={(Object.keys(GRAUS) as Grau[]).map((grau) => ({ grau, texto: GRAUS[grau].significado }))} />
     </details>
   );
 }
@@ -112,7 +79,7 @@ export function Guia({ id }: { id: GuiaId }) {
       <div className="guia-grade">
         {g.campos.map((c) => (
           <div className="guia-item" key={c.titulo}>
-            <h4>{c.titulo}</h4>
+            <h3>{c.titulo}</h3>
             <p>{c.o_que_e}</p>
             <p>
               <b>Como decidir.</b> {c.como_decidir}
@@ -131,7 +98,7 @@ export function Guia({ id }: { id: GuiaId }) {
   );
 }
 
-function ItensFundamento({ itens }: { itens: Fundamento[] }) {
+export function ItensFundamento({ itens }: { itens: Fundamento[] }) {
   return (
     <ul>
       {itens.map((f) => (
@@ -155,25 +122,6 @@ export function DeOndeVem({ ids }: { ids: string[] }) {
       <summary>De onde vem esta conta</summary>
       <ItensFundamento itens={[...new Set(ids)].map(fundamento)} />
     </details>
-  );
-}
-
-export function TodasAsRegras({ vertical }: { vertical: Vertical }) {
-  return (
-    <>
-      {(Object.keys(GRAUS) as Grau[]).map((grau) => {
-        const itens = FUNDAMENTOS.filter((f) => f.grau === grau && f.verticais.includes(vertical));
-        if (!itens.length) return null;
-        return (
-          <details className="de-onde-vem" key={grau} open>
-            <summary>
-              {GRAUS[grau].rotulo}, {itens.length}
-            </summary>
-            <ItensFundamento itens={itens} />
-          </details>
-        );
-      })}
-    </>
   );
 }
 
@@ -254,15 +202,6 @@ export function Segmento<T extends string>({ titulo, dica, valor, opcoes, mudar,
         </small>
       )}
     </fieldset>
-  );
-}
-
-export function Marcar({ rotulo, valor, mudar }: { rotulo: string; valor: boolean; mudar: (v: boolean) => void }) {
-  return (
-    <label className="marcar">
-      <input type="checkbox" checked={valor} onChange={(e) => mudar(e.target.checked)} />
-      {rotulo}
-    </label>
   );
 }
 

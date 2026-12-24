@@ -1,16 +1,15 @@
 import contas from '@regras/contas.json';
-import glossario from '@regras/glossario.json';
 import { describe, expect, it } from 'vitest';
+import { calcularPrevidencia, calcularResseguradora, calcularSeguradora } from '../motor/apuracao';
 import { calcularCorretor, type Regime } from '../motor/corretor';
-import { calcularCapitalizacao, calcularPrevidencia, calcularSeguradora } from '../motor/apuracao';
+import { FUNDAMENTOS, NORMAS, normasDe } from './catalogos';
 import { montarCenario } from './comissao';
-import { comissaoDaApolice, ramo, RAMOS } from './catalogos';
-import { demonstrar, escalarDiario } from './contabil';
-import { carteira, compararRamo, mesDoProduto, PADRAO, TODOS } from './ramos';
-import { PLANOS, RESSEGUROS, TITULOS } from './exemplos';
+import { demonstrar } from './contabil';
 import { diasAte } from './formato';
-import { avaliar, passosDaCapitalizacao, passosDaPrevidencia, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
+import { HISTORIA, NOTICIAS } from './noticias';
+import { avaliar, passosDaPrevidencia, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
 import { abasDe, escreverEndereco, lerEndereco, LINKS, VISOES } from './rotas';
+import { escolher, etapasDoCorretor, FRENTES, mesDaPrevidencia, mesDaResseguradora, mesDaSeguradora, produtosDe, produtosDoCorretor, vidaDe, vidaDoCorretor } from './vidas';
 
 describe('demonstrações tiradas dos lançamentos', () => {
   it.each(['simples', 'hibrido', 'presumido', 'real'] as Regime[])('ativo igual a passivo mais resultado, %s', (regime) => {
@@ -38,60 +37,107 @@ describe('cenário do corretor', () => {
   });
 });
 
-it('carteira mostrada na página, com índices inventados', () => {
-  const x = carteira(PADRAO);
-  expect([x.itens.length, x.menores]).toEqual([25, 8]);
-  expect(x.hoje).toBeCloseTo(54.6, 1);
-  expect(x.novo).toBeCloseTo(35.4, 1);
-});
+describe('vida dos contratos', () => {
+  const vida = (frente: (typeof FRENTES)[number], id: string) => vidaDe(frente, escolher(produtosDe(frente), id));
 
-describe('exemplo de cada produto', () => {
-  it('o destaque da página: automóvel cai a um terço e habitacional dobra', () => {
-    const razao = (codigo: string) => {
-      const x = compararRamo(ramo(codigo), PADRAO);
-      return x.novo.total / x.hoje.total;
-    };
-    expect(razao('0531')).toBeCloseTo(1 / 3, 1);
-    expect(razao('1061')).toBeCloseTo(2, 1);
+  it('o que a página afirma sobre cada produto é o que o motor calcula', () => {
+    const cai = ['automovel', 'residencial', 'responsabilidade'];
+    const sobe = ['vida-em-grupo', 'prestamista', 'viagem', 'habitacional', 'garantia'];
+    for (const id of cai) expect(vida('seguradora', id).diferenca, id).toBeLessThan(0);
+    for (const id of sobe) expect(vida('seguradora', id).diferenca, id).toBeGreaterThan(0);
+    expect(vida('seguradora', 'agricola').base).toBeLessThan(0);
+    for (const p of produtosDe('resseguradora')) expect(vidaDe('resseguradora', p).novo, p.id).toBe(0);
   });
-  it('o mês de cada ramo abre a apuração e o diário fecha', () => {
-    for (const codigo of [TODOS, ...RAMOS.map((r) => r.codigo)]) {
-      const { iof: _, ...mes } = mesDoProduto(codigo);
-      const d = demonstrar(calcularSeguradora(mes).lancamentos, contas.demais_verticais);
-      expect(d.totalAtivo).toBeCloseTo(d.totalPassivo, 2);
+  it('contrato em um ano só dá o mesmo resultado na vida e na apuração do mês', () => {
+    for (const p of produtosDe('seguradora')) {
+      const e = { ...p, etapas: p.etapas.map((x) => ({ ...x, ano: 2027 })) };
+      const v = vidaDe('seguradora', e);
+      if (v.base < 0) continue;
+      const m = calcularSeguradora(mesDaSeguradora(p));
+      // Cada etapa arredonda os próprios centavos, e o mês arredonda uma vez.
+      expect(m.base, p.id).toBeCloseTo(v.base, 2);
+      expect(Math.abs(m.tributo - v.novo), p.id).toBeLessThan(0.05);
+      expect(Math.abs(m.hoje - v.hoje), p.id).toBeLessThan(0.05);
+    }
+    for (const p of produtosDe('previdencia')) {
+      const v = vidaDe('previdencia', { ...p, etapas: p.etapas.map((x) => ({ ...x, ano: 2027 })) });
+      const m = calcularPrevidencia(mesDaPrevidencia(p));
+      expect(m.base, p.id).toBeCloseTo(v.base, 1);
+      expect(Math.abs(m.tributo - v.novo), p.id).toBeLessThan(0.1);
+    }
+    for (const p of produtosDe('resseguradora')) {
+      const m = calcularResseguradora(mesDaResseguradora(p));
+      expect([m.hoje, m.saldo_credor], p.id).toEqual([vidaDe('resseguradora', p).hoje, vidaDe('resseguradora', p).credito]);
     }
   });
-  it('o diário da apólice, em proporção, continua fechado', () => {
-    const c = calcularCorretor({ comissao: 5000, regime: 'presumido', ano: 2027, credito_compras: 50 })!;
-    for (const r of RAMOS) {
-      for (const x of escalarDiario(c.lancamentos, comissaoDaApolice(r.codigo) / 5000)) {
-        const soma = (l: [string, number][]) => l.reduce((s, [, v]) => s + v, 0);
-        expect(soma(x.debitos)).toBeCloseTo(soma(x.creditos), 2);
+  it('quem toma crédito recupera o tributo inteiro da vida', () => {
+    for (const p of produtosDe('seguradora').filter((x) => x.perfil === 'com_credito')) {
+      const v = vidaDe('seguradora', p);
+      expect(v.credito_do_cliente, p.id).toBeCloseTo(v.novo, 2);
+    }
+  });
+  it('a obra do galpão tem o mesmo valor na companhia e na resseguradora', () => {
+    const soma = (frente: 'seguradora' | 'resseguradora', id: string, classe: string) => escolher(produtosDe(frente), id).etapas.flatMap((e) => e.movimentos).reduce((s, [c, v]) => (c === classe ? s + v : s), 0);
+    expect(soma('resseguradora', 'facultativo', 'premio_aceito')).toBe(soma('seguradora', 'engenharia', 'resseguro'));
+  });
+  it('a comissão do corretor é a mesma que a companhia pagou, em todos os regimes', () => {
+    for (const p of produtosDoCorretor())
+      for (const regime of ['simples', 'hibrido', 'presumido', 'real'] as Regime[]) {
+        const x = vidaDoCorretor(p, regime, 50_000)!;
+        const paga = p.etapas.flatMap((e) => e.movimentos).reduce((s, [c, v]) => s + (c === 'comissao' || c === 'intermediacao' ? v : c === 'estorno_comissao' ? -v : 0), 0);
+        expect(x.comissao, p.id).toBeCloseTo(paga, 2);
+        expect(x.etapas).toHaveLength(etapasDoCorretor(p).length);
       }
+  });
+});
+
+describe('tudo deriva da newsletter', () => {
+  it('toda regra que vem de fora cita uma norma, e toda norma sustenta alguma regra', () => {
+    for (const f of FUNDAMENTOS) {
+      if (f.grau !== 'exemplo') expect(f.normas.length, f.id).toBeGreaterThan(0);
+      expect(normasDe([f.id]).map((n) => n.id)).toEqual(f.normas);
+    }
+    expect(new Set(FUNDAMENTOS.flatMap((f) => f.normas))).toEqual(new Set(NORMAS.map((n) => n.id)));
+  });
+  it('a história cita publicações, normas e contratos que existem', () => {
+    const noticias = NOTICIAS.itens.map((n) => n.id);
+    for (const c of HISTORIA) {
+      expect(NORMAS.map((n) => n.id), c.titulo).toEqual(expect.arrayContaining(c.normas));
+      expect(noticias, c.titulo).toEqual(expect.arrayContaining(c.noticias));
+      if (!c.exemplo) expect(escreverEndereco(lerEndereco(c.tela!))).toBe(`#${c.tela}`);
+      else {
+        const [frente, id] = c.exemplo;
+        const lista = frente === 'corretor' ? produtosDoCorretor() : produtosDe(frente);
+        expect(lista.map((p) => p.id), c.titulo).toContain(id);
+      }
+    }
+    // As quatro frentes aparecem na história.
+    expect(new Set(HISTORIA.map((c) => c.exemplo?.[0]).filter(Boolean))).toEqual(new Set([...FRENTES, 'corretor']));
+  });
+  it('a ligação entre contratos leva ao contrato certo', () => {
+    for (const p of FRENTES.flatMap(produtosDe).filter((x) => x.liga)) {
+      const e = lerEndereco(p.liga!.tela);
+      expect(produtosDe(e.visao as 'seguradora').map((x) => x.id), p.id).toContain(e.item);
     }
   });
 });
 
 describe('endereços', () => {
   it('abre a primeira aba quando o endereço não existe', () => {
-    expect(lerEndereco('')).toEqual({ visao: 'inicio', aba: 'panorama' });
-    expect(lerEndereco('#nada/nota')).toEqual({ visao: 'inicio', aba: 'panorama' });
-    expect(lerEndereco('#seguradora/xyz')).toEqual({ visao: 'seguradora', aba: 'resumo' });
-    expect(lerEndereco('#newsletter/xyz')).toEqual({ visao: 'newsletter', aba: '' });
+    expect(lerEndereco('')).toEqual({ visao: 'newsletter', aba: 'edicao' });
+    expect(lerEndereco('#nada/nota')).toEqual({ visao: 'newsletter', aba: 'edicao' });
+    expect(lerEndereco('#seguradora/xyz/automovel')).toEqual({ visao: 'seguradora', aba: 'vida' });
   });
-  it('ida e volta sem perda, em todas as abas', () => {
+  it('ida e volta sem perda, com e sem item', () => {
     for (const { id } of VISOES) {
       const abas = abasDe(id).map(([a]) => a);
       expect(new Set(abas).size).toBe(abas.length);
-      for (const aba of abas.length ? abas : ['']) expect(lerEndereco(escreverEndereco({ visao: id, aba }))).toEqual({ visao: id, aba });
+      for (const aba of abas) for (const e of [{ visao: id, aba }, { visao: id, aba, item: 'automovel' }]) expect(lerEndereco(escreverEndereco(e))).toEqual(e);
     }
   });
   it('o apontamento leva a tela de onde partiu', () => {
-    const url = new URL(LINKS.apontar({ visao: 'corretor', aba: 'nota' }));
-    expect(url.searchParams.get('onde')).toBe('corretor/nota');
-  });
-  it('todo termo do glossário leva a uma tela que existe', () => {
-    for (const g of glossario) expect(escreverEndereco(lerEndereco(g.ver)), g.termo).toBe(`#${g.ver}`);
+    const url = new URL(LINKS.apontar({ visao: 'seguradora', aba: 'vida', item: 'automovel' }));
+    expect(url.searchParams.get('onde')).toBe('seguradora/vida/automovel');
   });
 });
 
@@ -112,33 +158,26 @@ describe('conta passo a passo', () => {
   };
   const ultimo = (passos: Passo[], regra: Passo['regra']) => passos.filter((p) => p.regra === regra).at(-1)!.resultado;
 
-  it('seguro, em todos os ramos e anos', () => {
-    for (const codigo of [TODOS, ...RAMOS.map((r) => r.codigo)])
+  it('seguro, em todos os produtos e anos', () => {
+    for (const p of produtosDe('seguradora'))
       for (const ano of [2027, 2029, 2033])
         for (const base_negativa_anterior of [0, 1234.56]) {
-          const e = { ...mesDoProduto(codigo), cosseguro_cedido: 100, base_negativa_anterior, fracao_regular: 0.73, ano };
+          const e = { ...mesDaSeguradora(p), cosseguro_cedido: 100, base_negativa_anterior, fracao_regular: 0.73, ano };
           const passos = passosDaSeguradora(e);
           const x = calcularSeguradora(e);
           conferir(passos);
           expect([ultimo(passos, 'nova'), ultimo(passos, 'hoje')]).toEqual([x.a_recolher, x.hoje]);
         }
   });
-  it('previdência, capitalização e resseguro, em todos os exemplos', () => {
-    for (const ano of [2027, 2033]) {
-      for (const p of PLANOS) {
-        const e = { ...p, fracao_regular: 0.8, ano };
+  it('previdência e resseguro, em todos os exemplos', () => {
+    for (const ano of [2027, 2033])
+      for (const p of produtosDe('previdencia')) {
+        const e = { ...mesDaPrevidencia(p), restituicoes: 50, compras_pagas: 1000, fracao_regular: 0.8, ano };
         const passos = passosDaPrevidencia(e);
         conferir(passos);
         expect([ultimo(passos, 'nova'), ultimo(passos, 'hoje')]).toEqual([calcularPrevidencia(e).a_recolher, calcularPrevidencia(e).hoje]);
       }
-      for (const t of TITULOS) {
-        const e = { ...t, fracao_regular: 0.8, ano };
-        const passos = passosDaCapitalizacao(e);
-        conferir(passos);
-        expect([ultimo(passos, 'nova'), ultimo(passos, 'hoje')]).toEqual([calcularCapitalizacao(e).a_recolher, calcularCapitalizacao(e).hoje]);
-      }
-    }
-    for (const r of RESSEGUROS) conferir(passosDaResseguradora({ ...r, fracao_regular: 0.8 }));
+    for (const p of produtosDe('resseguradora')) conferir(passosDaResseguradora({ ...mesDaResseguradora(p), fracao_regular: 0.8 }));
   });
   it('corretor, em todos os regimes, faixas e modos', () => {
     for (const regime of ['simples', 'hibrido', 'presumido', 'real', 'pf'] as Regime[])
