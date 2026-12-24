@@ -32,141 +32,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  coletar-e-propor:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
+  # Os portais gov.br barram algumas máquinas do GitHub. Cada job roda em uma máquina nova.
+  primeira:
+    name: Primeira máquina
+    uses: ./.github/workflows/coleta.yml
+    with:
+      sem_llm: ${{ inputs.sem_llm == 'true' }}
+      ensaio: ${{ inputs.ensaio || false }}
+    secrets: inherit
 
-      - name: Configurar Python 3.12
-        uses: actions/setup-python@v7.1.0
-        with:
-          python-version: "3.12"
+  segunda:
+    name: Segunda máquina
+    needs: primeira
+    if: ${{ needs.primeira.outputs.fontes_fora != '' }}
+    uses: ./.github/workflows/coleta.yml
+    with:
+      sem_llm: ${{ inputs.sem_llm == 'true' }}
+      ensaio: ${{ inputs.ensaio || false }}
+    secrets: inherit
 
-      - name: Instalar dependencias do agente
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev,browser]"
-          python -m playwright install chromium --with-deps
-
-      - name: Preparar a branch da próxima edição
-        if: ${{ !inputs.ensaio }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config user.name "gcalc-newsletter-bot[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Só continua uma edição que tenha pull request aberto. Sem ele, a branch é sobra e a coleta parte de main.
-          ABERTO=$(gh pr list --head newsletter/proxima-edicao --base main --state open --json number --jq 'length')
-          if [ "$ABERTO" != "0" ]; then
-            git fetch origin newsletter/proxima-edicao
-            git checkout -B newsletter/proxima-edicao origin/newsletter/proxima-edicao
-            if ! git rebase origin/main; then
-              git rebase --abort
-              # Edição que alguém já revisou nunca é descartada. A coleta para e pede ajuda.
-              if git log --format=%ae origin/main..origin/newsletter/proxima-edicao | grep -qv 'github-actions\[bot\]@'; then
-                echo "::error::A edição em aberto já foi revisada e conflita com main. Resolva o conflito na branch newsletter/proxima-edicao e rode de novo."
-                exit 1
-              fi
-              echo "::warning::A edição em aberto conflita com main. Os commits antigos seguem no histórico do PR, e esta coleta recomeça de main."
-              git checkout -B newsletter/proxima-edicao origin/main
-            fi
-          else
-            git checkout -B newsletter/proxima-edicao origin/main
-          fi
-
-      - name: Executar agente diario
-        env:
-          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'gemini' }}
-          LLM_MODEL: ${{ vars.LLM_MODEL }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
-          INLABS_PASSWORD: ${{ secrets.INLABS_PASSWORD }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SEM_LLM: ${{ github.event.inputs.sem_llm }}
-          ENSAIO: ${{ inputs.ensaio }}
-        run: |
-          EXTRA_ARGS=""
-          if [ "$ENSAIO" = "true" ]; then
-            set -o pipefail
-            python -m agente.executar --dry-run --sem-llm | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [ "$SEM_LLM" = "true" ]; then
-            EXTRA_ARGS="--sem-llm"
-          fi
-          python -m agente.executar $EXTRA_ARGS
-
-      - name: Rodar testes obrigatorios antes do commit
-        if: ${{ !inputs.ensaio }}
-        run: |
-          if pytest -q testes; then exit 0; fi
-          if git diff --quiet -- regras/; then exit 1; fi
-          echo "::warning::A mudança de regra derrubou testes. Ela sai desta edição e fica só no relatório."
-          git diff -- regras/ > /tmp/regras.patch
-          git checkout -- regras/
-          {
-            echo
-            echo "## Proposta de regra retirada"
-            echo
-            echo "Os testes não passaram com ela. A regra e o caso-ouro precisam mudar juntos, à mão."
-            echo
-            echo '```diff'
-            cat /tmp/regras.patch
-            echo '```'
-          } >> agente_relatorio_pr.md
-          pytest -q testes
-
-      - name: Commit separado (Newsletter e opcionalmente Regras) e Pull Request acumulativo
-        if: ${{ !inputs.ensaio }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          DATA_HOJE=$(date -u +%Y-%m-%d)
-          HOUVE_PATCH_REGRA="false"
-
-          if git diff --quiet -- dados/noticias.json regras/; then
-            echo "Nenhuma novidade hoje. A edição em aberto, se houver, fica como está."
-            exit 0
-          fi
-
-          if ! git diff --quiet -- dados/noticias.json dados/estado_agente.json; then
-            git add dados/noticias.json dados/estado_agente.json
-            git commit -m "chore(newsletter): coleta diaria ${DATA_HOJE}"
-          fi
-
-          if ! git diff --quiet -- regras/; then
-            git add regras/
-            git commit -m "chore(regras): proposta normativa automatica ${DATA_HOJE}"
-            HOUVE_PATCH_REGRA="true"
-          fi
-
-          git push --force-with-lease -u origin newsletter/proxima-edicao
-
-          PR_NUM=$(gh pr list --head newsletter/proxima-edicao --base main --state open --json number --jq '.[0].number // empty')
-          TITULO="Newsletter: próxima edição (atualização diária)"
-          if [ "$HOUVE_PATCH_REGRA" = "true" ]; then
-            TITULO="[REVISÃO NORMATIVA OBRIGATÓRIA] Newsletter: próxima edição"
-          fi
-
-          if [ -z "$PR_NUM" ]; then
-            if ! gh pr create \
-              --base main \
-              --head newsletter/proxima-edicao \
-              --title "$TITULO" \
-              --body-file agente_relatorio_pr.md; then
-              echo "::error::A coleta terminou, mas o GitHub não deixou o Actions abrir o pull request. Ligue em Settings, Actions, General: Allow GitHub Actions to create and approve pull requests."
-              exit 1
-            fi
-          else
-            # O texto do PR pode já ter sido revisado. O relatório do dia entra como comentário.
-            gh pr comment "$PR_NUM" --body-file agente_relatorio_pr.md
-            if [ "$HOUVE_PATCH_REGRA" = "true" ]; then
-              gh pr edit "$PR_NUM" --title "$TITULO"
-            fi
-          fi
+  terceira:
+    name: Terceira máquina
+    needs: segunda
+    if: ${{ needs.segunda.outputs.fontes_fora != '' }}
+    uses: ./.github/workflows/coleta.yml
+    with:
+      sem_llm: ${{ inputs.sem_llm == 'true' }}
+      ensaio: ${{ inputs.ensaio || false }}
+      ultima: true
+    secrets: inherit

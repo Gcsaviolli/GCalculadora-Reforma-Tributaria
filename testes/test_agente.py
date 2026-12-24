@@ -10,7 +10,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from agente.coletores.base import encontrar_data, limpar_titulo, sanitizar_texto, separar_cartao
+from agente.coletores.base import TransporteIPv4, criar_cliente_http, encontrar_data, limpar_titulo, sanitizar_texto, separar_cartao
 from agente.coletores.inlabs_dou import extrair_atos_de_zip_inlabs
 from agente.coletores.plone_api import ColetorPloneAPI
 from agente import executar, llm_adapter
@@ -359,3 +359,39 @@ def test_acervo_sem_data_so_e_registrado_na_primeira_leitura(copia: Path, monkey
     assert executar.executar_pipeline(raiz=copia, sem_llm=True)["novidades"] == 1
     nova = json.loads((copia / "dados/noticias.json").read_text(encoding="utf-8"))["itens"][0]
     assert nova["url"].endswith("/a3") and nova["data_texto"].startswith("Visto em ")
+
+
+def test_portal_que_recusa_a_maquina_e_avisado_e_nao_e_insistido(copia: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    tentativas: list[str] = []
+
+    def conectar(self: httpx.HTTPTransport, request: httpx.Request) -> httpx.Response:
+        tentativas.append(request.url.host)
+        if request.url.host == "www.gov.br":
+            raise httpx.ConnectError("[Errno -9] Address family for hostname not supported")
+        if request.url.host == "www.planalto.gov.br":
+            raise httpx.RemoteProtocolError("Server disconnected without sending a response.")
+        return httpx.Response(200, html="<a href='/x'>Página sem assunto da casa</a>", request=request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", conectar)
+    # Fora do GitHub pode haver proxy no ambiente, e ele passaria por cima do transporte.
+    monkeypatch.setattr(executar, "criar_cliente_http", lambda transporte: httpx.Client(transport=transporte, trust_env=False))
+    fontes = [
+        {"id": "a", "nome": "SUSEP", "tier": 1, "tipo_coletor": "plone_api", "url": "https://www.gov.br/susep", "url_publica": ATO},
+        {"id": "b", "nome": "Receita", "tier": 1, "tipo_coletor": "cgibs_cfc", "url": "https://www.gov.br/rfb", "url_publica": ATO},
+        {"id": "c", "nome": "Planalto", "tier": 1, "tipo_coletor": "planalto_diff", "url": "https://www.planalto.gov.br/lc", "url_publica": ATO},
+        {"id": "d", "nome": "Comitê", "tier": 1, "tipo_coletor": "cgibs_cfc", "url": "https://cgibs.gov.br/atos", "url_publica": ATO},
+    ]
+    (copia / "dados").mkdir()
+    (copia / "dados/fontes.json").write_text(json.dumps({"fontes": fontes}), encoding="utf-8")
+    (copia / "dados/noticias.json").write_text('{"itens": []}', encoding="utf-8")
+    (copia / "dados/estado_agente.json").write_text("{}", encoding="utf-8")
+
+    saida = executar.executar_pipeline(raiz=copia, sem_llm=True)
+    assert saida["fontes_fora"] == ["SUSEP", "Receita"]
+    assert tentativas == ["www.gov.br", "www.planalto.gov.br", "cgibs.gov.br"]
+    assert "Coleta incompleta" in saida["relatorio"] and "Address family" not in saida["relatorio"]
+
+
+def test_coleta_completa_nao_traz_aviso() -> None:
+    assert "Coleta incompleta" not in executar.gerar_relatorio_pr([], [], [], [], dry_run=False, fontes_fora=[])
+    assert isinstance(criar_cliente_http()._transport, TransporteIPv4)
