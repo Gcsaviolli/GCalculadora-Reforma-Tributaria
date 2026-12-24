@@ -1,12 +1,8 @@
-import contas from '@regras/contas.json';
 import type { Lancamento } from '../motor/base';
-import { demonstrar } from '../comum/contabil';
+import { demonstrar, type ContaDoPlano } from '../comum/contabil';
 import { num, reais } from '../comum/formato';
 import { Diario } from './graficos';
 import { Linha } from './ui';
-
-const PLANO = contas.demais_verticais;
-const conta = (k: string) => PLANO[k as keyof typeof PLANO];
 
 function Grupo({ titulo, itens, rotuloTotal, total }: { titulo: string; itens: { nome: string; valor: number }[]; rotuloTotal: string; total: number }) {
   return (
@@ -21,11 +17,11 @@ function Grupo({ titulo, itens, rotuloTotal, total }: { titulo: string; itens: {
 }
 
 /** Lançamentos do mês e, a partir deles, o resultado e o que mudou no balanço. */
-export function ResultadoDoMes({ itens }: { itens: Lancamento[] }) {
-  const d = demonstrar(itens, PLANO);
+export function ResultadoDoMes({ itens, plano }: { itens: Lancamento[]; plano: Record<string, ContaDoPlano> }) {
+  const d = demonstrar(itens, plano);
   return (
     <>
-      <Diario itens={itens} conta={conta} formato={(x) => num(x, 2)} />
+      <Diario itens={itens} conta={(k) => plano[k]} formato={(x) => num(x, 2)} />
       <div className="lado secao">
         <Grupo titulo="Resultado do mês" itens={d.resultado} rotuloTotal="Resultado, antes de IR e contribuição social" total={d.lucro} />
         <div>
@@ -35,7 +31,7 @@ export function ResultadoDoMes({ itens }: { itens: Lancamento[] }) {
           </div>
         </div>
       </div>
-      <p className="apoio">Resultado e balanço saem dos lançamentos acima. IBS e CBS não aparecem no resultado, porque não são receita nem despesa.</p>
+      <p className="apoio">Resultado e balanço saem dos lançamentos acima. IBS e CBS não aparecem no resultado, porque não são receita nem despesa. Os códigos são do elenco da SUSEP de dezembro de 2026.</p>
     </>
   );
 }

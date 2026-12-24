@@ -1,9 +1,17 @@
+import contas from '@regras/contas.json';
 import { r2, type Lancamento } from '../motor/base';
+import type { Frente } from '../motor/vida';
 
 export interface ContaDoPlano {
   codigo: string;
   nome: string;
   tipo: string;
+}
+
+/** Contas da frente, com o código do elenco da SUSEP. VGBL é seguro e usa as contas de seguro. */
+export function planoDe(frente: Frente, perfil?: string): Record<string, ContaDoPlano> {
+  const coluna = perfil === 'vgbl' ? 'vgbl' : frente;
+  return Object.fromEntries(Object.entries(contas.demais_verticais).map(([k, { codigos, ...c }]) => [k, { ...c, codigo: (codigos as Record<string, string>)[coluna] ?? '' }]));
 }
 
 /** Débitos menos créditos da conta. Receita e passivo saem negativos. */
@@ -23,23 +31,4 @@ export function demonstrar(itens: Lancamento[], plano: Record<string, ContaDoPla
   const ativo = grupo('ativo', 1);
   const passivo = grupo('passivo', -1);
   return { resultado, ativo, passivo, lucro: somar(resultado), totalAtivo: somar(ativo), totalPassivo: r2(somar(passivo) + somar(resultado)) };
-}
-
-/** Leva o diário do mês à proporção de um produto. O centavo que sobra vai para a maior parcela do lado que não fecha. */
-export function escalarDiario(itens: Lancamento[], fator: number): Lancamento[] {
-  const somar = (lado: Lancamento['debitos']) => r2(lado.reduce((s, [, v]) => s + v, 0));
-  return itens
-    .map((x) => {
-      const levar = (lado: Lancamento['debitos']) => lado.map(([k, v]): [string, number] => [k, r2(v * fator)]);
-      const [debitos, creditos] = [levar(x.debitos), levar(x.creditos)];
-      const ajustar = (lado: Lancamento['debitos'], falta: number) => {
-        const maior = lado.reduce((a, b) => (b[1] > a[1] ? b : a));
-        maior[1] = r2(maior[1] + falta);
-      };
-      const diferenca = r2(somar(debitos) - somar(creditos));
-      if (diferenca > 0) ajustar(creditos, diferenca);
-      else if (diferenca < 0) ajustar(debitos, -diferenca);
-      return { ...x, debitos: debitos.filter(([, v]) => v), creditos: creditos.filter(([, v]) => v) };
-    })
-    .filter((x) => x.debitos.length > 0);
 }

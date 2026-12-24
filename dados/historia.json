@@ -1,0 +1,158 @@
+[
+  {
+    "titulo": "Tudo começa em 1º de março de 2027",
+    "texto": "O acordo homologado pelo STF adiou a cobrança por dois meses. Até 28 de fevereiro valem IOF, PIS e Cofins. O plenário ainda vai confirmar a data.",
+    "normas": [
+      "stf-adiamento",
+      "comunicado-24-12",
+      "ec-132"
+    ],
+    "noticias": [
+      "ed0-comunicado-24-12",
+      "ed0-stf-adiamento",
+      "ed0-stf-destaque"
+    ],
+    "exemplo": null,
+    "tela": "newsletter/calendario",
+    "chamada": "Ver o calendário até 2033",
+    "publicos": [
+      "seguradora",
+      "resseguradora",
+      "corretor",
+      "previdencia"
+    ]
+  },
+  {
+    "titulo": "O seguro deixa de pagar sobre o prêmio e passa a pagar sobre a margem",
+    "texto": "O IOF incide sobre o prêmio inteiro. IBS e CBS incidem sobre o que sobra depois da comissão e do sinistro. Quem pagava 7,38% de IOF tende a pagar menos.",
+    "normas": [
+      "lc-214",
+      "ato-conjunto-23"
+    ],
+    "noticias": [
+      "ed0-ato-23",
+      "ed0-stf-reservas"
+    ],
+    "exemplo": [
+      "seguradora",
+      "automovel"
+    ],
+    "publicos": [
+      "seguradora"
+    ]
+  },
+  {
+    "titulo": "A alíquota já está escrita até 2033, e ela sobe",
+    "texto": "São 10,85% em 2027 e 12,50% em 2033. Um contrato longo atravessa todos os degraus. O habitacional do SFH, que hoje não paga IOF, sente mais.",
+    "normas": [
+      "lc-227",
+      "dere-manual"
+    ],
+    "noticias": [
+      "ed0-dere-140"
+    ],
+    "exemplo": [
+      "seguradora",
+      "habitacional"
+    ],
+    "publicos": [
+      "seguradora",
+      "previdencia"
+    ]
+  },
+  {
+    "titulo": "Quem é o cliente muda a conta da companhia",
+    "texto": "Empresa no regime regular recupera o tributo do prêmio. Em troca, o sinistro dela não reduz a base. Pessoa física e seguro de uso pessoal seguem o caminho contrário.",
+    "normas": [
+      "decreto-13194",
+      "decreto-12955"
+    ],
+    "noticias": [
+      "ed0-decreto-13194",
+      "ed0-senado-aliquota"
+    ],
+    "exemplo": [
+      "seguradora",
+      "empresarial"
+    ],
+    "publicos": [
+      "seguradora",
+      "corretor"
+    ]
+  },
+  {
+    "titulo": "O tributo do cliente ganha conta própria e nunca passa pelo resultado",
+    "texto": "No seguro de pessoa física, o sinistro ainda não aconteceu quando o prêmio entra. A SUSEP manda estimar a CBS, aferir depois e levar a diferença para as estimativas seguintes. No automóvel do exemplo, dá para seguir isso lançamento por lançamento.",
+    "normas": [
+      "susep-manual",
+      "susep-elenco",
+      "cfc-ot3"
+    ],
+    "noticias": [
+      "ed0-susep-manual",
+      "ed0-cfc-ot3"
+    ],
+    "exemplo": null,
+    "tela": "seguradora/vida/automovel",
+    "chamada": "Ver os lançamentos do automóvel",
+    "publicos": [
+      "seguradora",
+      "previdencia"
+    ]
+  },
+  {
+    "titulo": "O resseguro fica com alíquota zero",
+    "texto": "A resseguradora não paga IBS nem CBS e a local ainda guarda o crédito das compras. Do outro lado, a companhia perde a redução que tinha em PIS e Cofins ao ceder o risco.",
+    "normas": [
+      "lc-214",
+      "lc-126"
+    ],
+    "noticias": [],
+    "exemplo": [
+      "resseguradora",
+      "quota-parte"
+    ],
+    "publicos": [
+      "seguradora",
+      "resseguradora"
+    ]
+  },
+  {
+    "titulo": "Na previdência, a reserva fica fora. A taxa entra",
+    "texto": "O dinheiro do participante não é tributado por IBS e CBS na entrada, no rendimento nem no resgate. O tributo recai sobre o carregamento e a taxa que ficam com a entidade.",
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "noticias": [],
+    "exemplo": [
+      "previdencia",
+      "vgbl"
+    ],
+    "publicos": [
+      "previdencia"
+    ]
+  },
+  {
+    "titulo": "O corretor vira peça da conta dos outros",
+    "texto": "Sem a nota do corretor, a companhia não reduz a base. Sem o segurado na nota, a empresa cliente perde crédito. Quanto o corretor paga depende do regime dele.",
+    "normas": [
+      "receita-perguntas",
+      "nfse-anexo8",
+      "lc-123"
+    ],
+    "noticias": [
+      "ed0-receita-nota",
+      "ed0-receita-codigo"
+    ],
+    "exemplo": [
+      "corretor",
+      "automovel"
+    ],
+    "publicos": [
+      "corretor",
+      "seguradora",
+      "previdencia"
+    ]
+  }
+]

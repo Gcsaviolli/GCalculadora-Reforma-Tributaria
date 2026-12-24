@@ -1,0 +1,2209 @@
+{
+  "selo": "dourado",
+  "aviso": "As entidades GCS são fictícias. Pessoas, contratos e valores foram inventados para o exemplo. O prêmio é igual nas duas regras, por hipótese.",
+  "seguradora": [
+    {
+      "id": "automovel",
+      "nome": "Automóvel",
+      "familia": "Automóvel",
+      "quem": "Uma motorista segura o carro de passeio por um ano",
+      "perfil": "sem_credito",
+      "licao": "O IOF de 7,38% desaparece, e a batida passa a reduzir a base de IBS e CBS.",
+      "iof": 0.0738,
+      "margem_estimada": 0.26,
+      "etapas": [
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "A motorista paga o prêmio à vista. A companhia contrata a vistoria do carro.",
+          "movimentos": [
+            [
+              "premio",
+              3200
+            ],
+            [
+              "compra",
+              110.5
+            ]
+          ]
+        },
+        {
+          "quando": "Maio de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "A companhia paga o corretor, que emite a nota.",
+          "movimentos": [
+            [
+              "comissao",
+              640
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Agosto de 2027",
+          "ano": 2027,
+          "titulo": "Batida",
+          "texto": "A motorista bate o carro. A companhia paga o conserto, já sem a franquia.",
+          "movimentos": [
+            [
+              "sinistro",
+              1920
+            ]
+          ],
+          "corretor": "O sinistro não mexe na comissão."
+        },
+        {
+          "quando": "Setembro de 2027",
+          "ano": 2027,
+          "titulo": "Venda do salvado",
+          "texto": "A companhia vende as peças trocadas.",
+          "movimentos": [
+            [
+              "salvados",
+              120
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Rendimento do ano",
+          "texto": "A reserva do contrato ficou aplicada durante a vigência.",
+          "movimentos": [
+            [
+              "rendimento",
+              190
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2028",
+          "ano": 2028,
+          "titulo": "Fim da vigência",
+          "texto": "O seguro vence. Nada mais entra na base. Se a motorista renovar, começa outro contrato, com nova apuração.",
+          "movimentos": [],
+          "corretor": "Sem renovação, não há nova comissão nem nova nota."
+        }
+      ]
+    },
+    {
+      "id": "residencial",
+      "nome": "Residencial",
+      "familia": "Casa",
+      "quem": "Uma família segura o apartamento contra incêndio e roubo",
+      "perfil": "sem_credito",
+      "licao": "Sem sinistro para deduzir, a base fica maior. Mesmo assim o tributo cai, porque o IOF acaba.",
+      "iof": 0.0738,
+      "margem_estimada": 0.46,
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "A família paga o prêmio do ano em uma parcela.",
+          "movimentos": [
+            [
+              "premio",
+              650
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O corretor recebe a comissão e emite a nota.",
+          "movimentos": [
+            [
+              "comissao",
+              195
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Fevereiro de 2028",
+          "ano": 2028,
+          "titulo": "Rendimento do ano",
+          "texto": "A reserva rendeu durante a vigência.",
+          "movimentos": [
+            [
+              "rendimento",
+              39
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Fim sem sinistro",
+          "texto": "O contrato vence sem uso. A margem inteira já foi tributada.",
+          "movimentos": [],
+          "corretor": "O contrato termina sem devolução de comissão."
+        }
+      ]
+    },
+    {
+      "id": "vida-em-grupo",
+      "nome": "Vida em grupo",
+      "familia": "Pessoas",
+      "quem": "A GCS Têxtil segura 200 empregados",
+      "perfil": "sem_credito",
+      "licao": "O IOF de hoje é de só 0,38%. Como há pouco imposto para sair, a conta nova tende a subir.",
+      "iof": 0.0038,
+      "margem_estimada": 0.36,
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "A empresa paga o prêmio do ano. O seguro de vida é tratado aqui como uso pessoal do empregado, sem crédito para a empresa.",
+          "movimentos": [
+            [
+              "premio",
+              120000
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O corretor recebe pela apólice inteira.",
+          "movimentos": [
+            [
+              "comissao",
+              30000
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Agosto de 2027",
+          "ano": 2027,
+          "titulo": "Morte de um empregado",
+          "texto": "A companhia paga o capital segurado à família.",
+          "movimentos": [
+            [
+              "sinistro",
+              50000
+            ]
+          ],
+          "corretor": "O pagamento à família não mexe na comissão."
+        },
+        {
+          "quando": "Outubro de 2027",
+          "ano": 2027,
+          "titulo": "Saída de empregados",
+          "texto": "Duas pessoas deixam a empresa. A companhia devolve o prêmio dos meses que faltavam, e o corretor devolve a parte dele.",
+          "movimentos": [
+            [
+              "restituicao",
+              1200
+            ],
+            [
+              "estorno_comissao",
+              300
+            ]
+          ],
+          "corretor": "Parte da comissão volta para a companhia. O tributo acompanha o que ficou, mas ainda falta documento próprio para o ajuste."
+        },
+        {
+          "quando": "Fevereiro de 2028",
+          "ano": 2028,
+          "titulo": "Rendimento do ano",
+          "texto": "A reserva rendeu durante a vigência.",
+          "movimentos": [
+            [
+              "rendimento",
+              7200
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Fim da vigência",
+          "texto": "A apólice vence e a empresa negocia a renovação.",
+          "movimentos": [],
+          "corretor": "A renovação gera nova comissão e nova nota."
+        }
+      ]
+    },
+    {
+      "id": "prestamista",
+      "nome": "Prestamista",
+      "familia": "Pessoas",
+      "quem": "Um cliente segura o empréstimo de 24 meses",
+      "perfil": "sem_credito",
+      "licao": "O empréstimo é quitado antes da hora. O cancelamento devolve prêmio e comissão, e desfaz parte do tributo.",
+      "iof": 0.0038,
+      "margem_estimada": 0.5,
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "O cliente paga o prêmio único junto com o empréstimo.",
+          "movimentos": [
+            [
+              "premio",
+              800
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O intermediário recebe a comissão e emite a nota.",
+          "movimentos": [
+            [
+              "comissao",
+              320
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Rendimento",
+          "texto": "A reserva rendeu enquanto o seguro valeu.",
+          "movimentos": [
+            [
+              "rendimento",
+              40
+            ]
+          ]
+        },
+        {
+          "quando": "Janeiro de 2028",
+          "ano": 2028,
+          "titulo": "Quitação e cancelamento",
+          "texto": "O cliente quita a dívida no décimo mês. Voltam 14 dos 24 meses de prêmio e de comissão. O contrato acaba aqui.",
+          "movimentos": [
+            [
+              "restituicao",
+              466.67
+            ],
+            [
+              "estorno_comissao",
+              186.67
+            ]
+          ],
+          "corretor": "A comissão dos 14 meses que faltavam volta para a companhia. É o fim do contrato."
+        }
+      ]
+    },
+    {
+      "id": "viagem",
+      "nome": "Viagem",
+      "familia": "Pessoas",
+      "quem": "Um casal viaja quinze dias ao exterior",
+      "perfil": "sem_credito",
+      "licao": "A vida inteira cabe em um mês. Prêmio, comissão e despesa médica entram na mesma apuração.",
+      "iof": 0.0038,
+      "margem_estimada": 0.25,
+      "etapas": [
+        {
+          "quando": "5 de julho de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "O casal paga o seguro antes do embarque.",
+          "movimentos": [
+            [
+              "premio",
+              320
+            ]
+          ]
+        },
+        {
+          "quando": "8 de julho de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O corretor recebe a comissão e emite a nota.",
+          "movimentos": [
+            [
+              "comissao",
+              48
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "15 de julho de 2027",
+          "ano": 2027,
+          "titulo": "Atendimento médico",
+          "texto": "A companhia reembolsa uma consulta no exterior.",
+          "movimentos": [
+            [
+              "sinistro",
+              180
+            ]
+          ],
+          "corretor": "O reembolso não mexe na comissão."
+        },
+        {
+          "quando": "22 de julho de 2027",
+          "ano": 2027,
+          "titulo": "Volta para casa",
+          "texto": "A cobertura acaba no desembarque. Não há mais nada a apurar.",
+          "movimentos": [],
+          "corretor": "O contrato termina. Não há comissão a devolver."
+        }
+      ]
+    },
+    {
+      "id": "habitacional",
+      "nome": "Habitacional",
+      "familia": "Moradia",
+      "quem": "Uma família financia a casa pelo SFH e paga o seguro todo mês",
+      "perfil": "sem_credito",
+      "licao": "Hoje não há IOF. A conta nova parte de um valor maior e ainda sobe com a alíquota, até 2033.",
+      "iof": 0,
+      "margem_estimada": 0.58,
+      "etapas": [
+        {
+          "quando": "Março a dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Primeiras parcelas",
+          "texto": "Dez parcelas de R$ 75. A comissão acompanha cada uma.",
+          "movimentos": [
+            [
+              "premio",
+              750
+            ],
+            [
+              "comissao",
+              105
+            ]
+          ],
+          "corretor": "A comissão vem em parcelas, junto com o prêmio."
+        },
+        {
+          "quando": "2028",
+          "ano": 2028,
+          "titulo": "Alíquota igual",
+          "texto": "Doze parcelas. A soma de IBS e CBS segue em 10,85%.",
+          "movimentos": [
+            [
+              "premio",
+              900
+            ],
+            [
+              "comissao",
+              126
+            ]
+          ],
+          "corretor": "Nada muda para o corretor neste ano."
+        },
+        {
+          "quando": "2029",
+          "ano": 2029,
+          "titulo": "A alíquota sobe para 11%",
+          "texto": "O mesmo seguro paga um pouco mais.",
+          "movimentos": [
+            [
+              "premio",
+              900
+            ],
+            [
+              "comissao",
+              126
+            ]
+          ],
+          "corretor": "Fora do Simples, o ISS começa a cair e a alíquota de IBS e CBS sobe."
+        },
+        {
+          "quando": "2030",
+          "ano": 2030,
+          "titulo": "Alíquota de 11,15%",
+          "texto": "O valor da parcela não muda. O tributo muda.",
+          "movimentos": [
+            [
+              "premio",
+              900
+            ],
+            [
+              "comissao",
+              126
+            ]
+          ],
+          "corretor": "Fora do Simples, o ISS cai para 80% do valor de hoje."
+        },
+        {
+          "quando": "2031",
+          "ano": 2031,
+          "titulo": "Alíquota de 11,30%",
+          "texto": "Mais um degrau da transição.",
+          "movimentos": [
+            [
+              "premio",
+              900
+            ],
+            [
+              "comissao",
+              126
+            ]
+          ],
+          "corretor": "Fora do Simples, o ISS cai para 70%."
+        },
+        {
+          "quando": "2032",
+          "ano": 2032,
+          "titulo": "Alíquota de 11,50%",
+          "texto": "Último ano antes da alíquota final.",
+          "movimentos": [
+            [
+              "premio",
+              900
+            ],
+            [
+              "comissao",
+              126
+            ]
+          ],
+          "corretor": "Fora do Simples, o ISS cai para 60%, no último ano em que existe."
+        },
+        {
+          "quando": "2033",
+          "ano": 2033,
+          "titulo": "Quitação da casa",
+          "texto": "A família quita o financiamento no fim do ano, já com a alíquota de 12,50%. O seguro termina junto com a dívida.",
+          "movimentos": [
+            [
+              "premio",
+              900
+            ],
+            [
+              "comissao",
+              126
+            ]
+          ],
+          "corretor": "O ISS acaba. Fora do Simples, a corretagem paga a mesma alíquota do seguro. O contrato termina."
+        }
+      ]
+    },
+    {
+      "id": "agricola",
+      "nome": "Agrícola",
+      "familia": "Rural",
+      "quem": "Um produtor segura cem hectares de soja contra a seca",
+      "perfil": "sem_credito",
+      "licao": "A seca faz a indenização passar do prêmio. A base negativa abate a de outros contratos, e o resseguro não entra na conta nova.",
+      "iof": 0,
+      "margem_estimada": 0.38,
+      "liga": {
+        "tela": "resseguradora/vida/quota-parte",
+        "texto": "Ver o mesmo risco na resseguradora"
+      },
+      "etapas": [
+        {
+          "quando": "Setembro de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "O produtor paga o prêmio antes do plantio.",
+          "movimentos": [
+            [
+              "premio",
+              18000
+            ]
+          ]
+        },
+        {
+          "quando": "Outubro de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O corretor recebe a comissão e emite a nota.",
+          "movimentos": [
+            [
+              "comissao",
+              2160
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Novembro de 2027",
+          "ano": 2027,
+          "titulo": "Resseguro",
+          "texto": "A companhia repassa 60% do risco. Hoje isso reduz PIS e Cofins. Na regra nova não reduz nada.",
+          "movimentos": [
+            [
+              "resseguro",
+              10800
+            ]
+          ]
+        },
+        {
+          "quando": "Fevereiro de 2028",
+          "ano": 2028,
+          "titulo": "Seca e indenização",
+          "texto": "A lavoura perde parte da produção. A companhia paga o produtor e recebe a parte da resseguradora.",
+          "movimentos": [
+            [
+              "sinistro",
+              30000
+            ],
+            [
+              "recuperacao",
+              18000
+            ]
+          ],
+          "corretor": "O sinistro não mexe na comissão."
+        },
+        {
+          "quando": "Abril de 2028",
+          "ano": 2028,
+          "titulo": "Fim da safra",
+          "texto": "A colheita encerra a cobertura. O que faltou de base abate outros contratos do mês ou os meses seguintes, por até cinco anos.",
+          "movimentos": [],
+          "corretor": "A próxima safra gera outro contrato e outra comissão."
+        }
+      ]
+    },
+    {
+      "id": "empresarial",
+      "nome": "Empresarial",
+      "familia": "Empresas",
+      "quem": "A GCS Móveis segura a loja contra incêndio e roubo",
+      "perfil": "com_credito",
+      "licao": "A empresa recupera todo o tributo do prêmio. Em troca, o sinistro não reduz a base da companhia.",
+      "iof": 0.0738,
+      "margem_estimada": 0.74,
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "A loja está no regime regular e paga o prêmio do ano.",
+          "movimentos": [
+            [
+              "premio",
+              8000
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O corretor identifica a loja na nota. Assim a comissão reduz a base e a loja credita o tributo do corretor.",
+          "movimentos": [
+            [
+              "comissao",
+              2080
+            ]
+          ],
+          "corretor": "Aqui a nota vale mais: sem identificar o segurado, a loja perde o crédito da corretagem."
+        },
+        {
+          "quando": "Setembro de 2027",
+          "ano": 2027,
+          "titulo": "Curto-circuito",
+          "texto": "A companhia paga o prejuízo da loja e contrata o laudo do perito.",
+          "movimentos": [
+            [
+              "sinistro",
+              3000
+            ],
+            [
+              "compra",
+              552.5
+            ]
+          ],
+          "corretor": "O sinistro não mexe na comissão."
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Fim da vigência",
+          "texto": "O contrato vence. A loja já recuperou como crédito o tributo que pagou.",
+          "movimentos": [],
+          "corretor": "A renovação gera nova comissão e nova nota."
+        }
+      ]
+    },
+    {
+      "id": "engenharia",
+      "nome": "Riscos de engenharia",
+      "familia": "Empresas",
+      "quem": "A GCS Construções segura a obra de um galpão por dois anos",
+      "perfil": "com_credito",
+      "licao": "A obra atrasa e o contrato é prorrogado. Quase todo o risco vai para o resseguro, que deixa de reduzir a base.",
+      "iof": 0.0738,
+      "margem_estimada": 0.86,
+      "liga": {
+        "tela": "resseguradora/vida/facultativo",
+        "texto": "Ver a mesma obra na resseguradora"
+      },
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "A construtora paga o prêmio de toda a obra. A companhia contrata a inspeção do canteiro.",
+          "movimentos": [
+            [
+              "premio",
+              60000
+            ],
+            [
+              "compra",
+              2210
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O corretor recebe a comissão e identifica a construtora na nota.",
+          "movimentos": [
+            [
+              "comissao",
+              8400
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Maio de 2027",
+          "ano": 2027,
+          "titulo": "Resseguro facultativo",
+          "texto": "A companhia repassa 70% do risco desta obra.",
+          "movimentos": [
+            [
+              "resseguro",
+              42000
+            ]
+          ]
+        },
+        {
+          "quando": "Agosto de 2028",
+          "ano": 2028,
+          "titulo": "Prorrogação",
+          "texto": "A obra atrasa seis meses. Um endosso cobra mais prêmio, com comissão e resseguro na mesma proporção.",
+          "movimentos": [
+            [
+              "premio",
+              6000
+            ],
+            [
+              "comissao",
+              840
+            ],
+            [
+              "resseguro",
+              4200
+            ]
+          ],
+          "corretor": "O endosso é outro negócio. O corretor emite outra nota."
+        },
+        {
+          "quando": "Março de 2029",
+          "ano": 2029,
+          "titulo": "Entrega do galpão",
+          "texto": "A obra termina sem sinistro e a cobertura acaba.",
+          "movimentos": [],
+          "corretor": "O contrato termina sem devolução de comissão."
+        }
+      ]
+    },
+    {
+      "id": "responsabilidade",
+      "nome": "Responsabilidade profissional",
+      "familia": "Empresas",
+      "quem": "Uma clínica do Simples se protege contra erro de procedimento",
+      "perfil": "sem_credito",
+      "licao": "O prêmio é tributado em 2027 e a reclamação só chega em 2029. A dedução vale a alíquota do ano em que o dinheiro sai.",
+      "iof": 0.0738,
+      "margem_estimada": 0.55,
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "A clínica paga o prêmio. Como está no Simples, não toma crédito.",
+          "movimentos": [
+            [
+              "premio",
+              6000
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O corretor recebe a comissão e emite a nota.",
+          "movimentos": [
+            [
+              "comissao",
+              1200
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Fim da vigência",
+          "texto": "O contrato vence, mas aceita reclamação posterior sobre fato ocorrido no período. A reserva continua aplicada.",
+          "movimentos": [
+            [
+              "rendimento",
+              600
+            ]
+          ],
+          "corretor": "Para o corretor, a vida do contrato acaba aqui."
+        },
+        {
+          "quando": "Maio de 2029",
+          "ano": 2029,
+          "titulo": "Acordo com o paciente",
+          "texto": "A companhia paga a indenização. A dedução sai a 11%, e o prêmio tinha sido tributado a 10,85%.",
+          "movimentos": [
+            [
+              "sinistro",
+              2100
+            ]
+          ]
+        },
+        {
+          "quando": "Junho de 2029",
+          "ano": 2029,
+          "titulo": "Encerramento",
+          "texto": "O processo é arquivado e não resta reserva.",
+          "movimentos": []
+        }
+      ]
+    },
+    {
+      "id": "garantia",
+      "nome": "Garantia",
+      "familia": "Garantia",
+      "quem": "A GCS Construções garante ao município a entrega de uma escola",
+      "perfil": "sem_credito",
+      "licao": "Hoje não há IOF e o resseguro reduz PIS e Cofins. Na regra nova, a base passa a ser quase todo o prêmio.",
+      "iof": 0,
+      "margem_estimada": 0.82,
+      "etapas": [
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Contratação",
+          "texto": "A construtora paga o prêmio, mas o segurado é o município. A leitura literal nega o crédito à construtora.",
+          "movimentos": [
+            [
+              "premio",
+              20000
+            ]
+          ]
+        },
+        {
+          "quando": "Maio de 2027",
+          "ano": 2027,
+          "titulo": "Comissão",
+          "texto": "O corretor recebe a comissão e emite a nota.",
+          "movimentos": [
+            [
+              "comissao",
+              4400
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Junho de 2027",
+          "ano": 2027,
+          "titulo": "Resseguro",
+          "texto": "A companhia repassa 65% do risco.",
+          "movimentos": [
+            [
+              "resseguro",
+              13000
+            ]
+          ]
+        },
+        {
+          "quando": "Dezembro de 2028",
+          "ano": 2028,
+          "titulo": "Rendimento",
+          "texto": "A reserva rendeu durante a obra.",
+          "movimentos": [
+            [
+              "rendimento",
+              1500
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2029",
+          "ano": 2029,
+          "titulo": "Escola entregue",
+          "texto": "O município recebe a obra e libera a garantia. O contrato acaba sem indenização.",
+          "movimentos": [],
+          "corretor": "A garantia é liberada. Não há comissão a devolver."
+        }
+      ]
+    },
+    {
+      "id": "transporte",
+      "nome": "Transporte de carga",
+      "familia": "Transporte",
+      "quem": "A GCS Eletrônicos segura as entregas por rodovia",
+      "perfil": "com_credito",
+      "licao": "O prêmio acompanha as viagens. No fechamento, a companhia devolve o que cobrou a mais, e o crédito da empresa diminui.",
+      "iof": 0.0738,
+      "margem_estimada": 0.8,
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Prêmio de depósito",
+          "texto": "A empresa paga uma estimativa das viagens do ano.",
+          "movimentos": [
+            [
+              "premio",
+              12000
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão e resseguro",
+          "texto": "O corretor recebe a comissão, e a companhia repassa 40% do risco.",
+          "movimentos": [
+            [
+              "comissao",
+              2400
+            ],
+            [
+              "resseguro",
+              4800
+            ]
+          ],
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+        },
+        {
+          "quando": "Outubro de 2027",
+          "ano": 2027,
+          "titulo": "Roubo de carga",
+          "texto": "A companhia paga a carga e recebe a parte do resseguro.",
+          "movimentos": [
+            [
+              "sinistro",
+              6000
+            ],
+            [
+              "recuperacao",
+              2400
+            ]
+          ],
+          "corretor": "O roubo não mexe na comissão."
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Acerto e fim do contrato",
+          "texto": "Houve menos viagens que o previsto. A companhia devolve parte do prêmio e o corretor, parte da comissão.",
+          "movimentos": [
+            [
+              "restituicao",
+              1500
+            ],
+            [
+              "estorno_comissao",
+              300
+            ]
+          ],
+          "corretor": "A comissão volta na mesma proporção do prêmio. O contrato termina."
+        }
+      ]
+    }
+  ],
+  "resseguradora": [
+    {
+      "id": "quota-parte",
+      "nome": "Quota-parte",
+      "familia": "Proporcional",
+      "quem": "A GCS Seguradora repassa 60% de toda a carteira agrícola",
+      "perfil": "local",
+      "licao": "O prêmio aceito não paga nada. O crédito das compras vira direito a receber.",
+      "liga": {
+        "tela": "seguradora/vida/agricola",
+        "texto": "Ver o contrato do produtor"
+      },
+      "etapas": [
+        {
+          "quando": "Julho de 2027",
+          "ano": 2027,
+          "titulo": "Contrato anual",
+          "texto": "A cedente repassa 60% dos prêmios de cem produtores. Entre eles está o da visão Seguradora.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              1080000
+            ]
+          ]
+        },
+        {
+          "quando": "Agosto de 2027",
+          "ano": 2027,
+          "titulo": "Comissão à cedente",
+          "texto": "A resseguradora paga parte do custo de venda da companhia.",
+          "movimentos": [
+            [
+              "comissao",
+              129600
+            ]
+          ]
+        },
+        {
+          "quando": "Setembro de 2027",
+          "ano": 2027,
+          "titulo": "Retrocessão",
+          "texto": "A resseguradora repassa 30% a outra empresa.",
+          "movimentos": [
+            [
+              "retrocessao",
+              324000
+            ]
+          ]
+        },
+        {
+          "quando": "Dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Compras do contrato",
+          "texto": "Paga satélite, dados de clima e auditoria de lavouras.",
+          "movimentos": [
+            [
+              "compra",
+              22100
+            ]
+          ]
+        },
+        {
+          "quando": "Fevereiro de 2028",
+          "ano": 2028,
+          "titulo": "Seca",
+          "texto": "Paga 60% das indenizações, já sem a parte da retrocessão.",
+          "movimentos": [
+            [
+              "sinistro",
+              420000
+            ]
+          ]
+        },
+        {
+          "quando": "Julho de 2028",
+          "ano": 2028,
+          "titulo": "Prestação de contas",
+          "texto": "As partes acertam as contas e o contrato termina. Sobra o crédito das compras.",
+          "movimentos": []
+        }
+      ]
+    },
+    {
+      "id": "excedente",
+      "nome": "Excedente de responsabilidade",
+      "familia": "Proporcional",
+      "quem": "A cedente repassa só a parte de cada prédio que passa do limite dela",
+      "perfil": "local",
+      "licao": "Cada imóvel cede uma fração diferente. Para IBS e CBS isso não importa: a alíquota é zero em todos.",
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Contrato anual",
+          "texto": "A cedente informa os imóveis acima do limite e repassa o prêmio.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              400000
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão e retrocessão",
+          "texto": "A resseguradora paga a comissão e repassa 30% do que aceitou.",
+          "movimentos": [
+            [
+              "comissao",
+              90000
+            ],
+            [
+              "retrocessao",
+              120000
+            ]
+          ]
+        },
+        {
+          "quando": "Agosto de 2027",
+          "ano": 2027,
+          "titulo": "Compras do contrato",
+          "texto": "Contrata sistema de mapeamento dos imóveis.",
+          "movimentos": [
+            [
+              "compra",
+              11050
+            ]
+          ]
+        },
+        {
+          "quando": "Novembro de 2027",
+          "ano": 2027,
+          "titulo": "Incêndio em um condomínio",
+          "texto": "Paga a parte que cabe ao excedente.",
+          "movimentos": [
+            [
+              "sinistro",
+              140000
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Encerramento",
+          "texto": "A carteira volta para a cedente e as contas são fechadas.",
+          "movimentos": []
+        }
+      ]
+    },
+    {
+      "id": "excesso-por-risco",
+      "nome": "Excesso de danos por risco",
+      "familia": "Não proporcional",
+      "quem": "A resseguradora paga o que passar de R$ 5 milhões no incêndio de uma fábrica",
+      "perfil": "admitida",
+      "licao": "A resseguradora admitida tem alíquota zero. A conta não lhe dá crédito de compras, porque não foi localizada orientação.",
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Prêmio de depósito",
+          "texto": "A cedente paga a parcela mínima do ano.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              600000
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Compras do contrato",
+          "texto": "O escritório no Brasil contrata a inspeção das fábricas.",
+          "movimentos": [
+            [
+              "compra",
+              22100
+            ]
+          ]
+        },
+        {
+          "quando": "Outubro de 2027",
+          "ano": 2027,
+          "titulo": "Incêndio",
+          "texto": "Uma perda de R$ 5,4 milhões passa do limite. A resseguradora paga a diferença.",
+          "movimentos": [
+            [
+              "sinistro",
+              400000
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Ajuste e fim",
+          "texto": "A cedente vendeu mais que o previsto e completa o prêmio. O contrato termina.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              30000
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catastrofe",
+      "nome": "Excesso de danos por catástrofe",
+      "familia": "Não proporcional",
+      "quem": "Um vendaval soma centenas de casas e passa do limite da cedente",
+      "perfil": "eventual",
+      "licao": "O prêmio vai para o exterior e também tem alíquota zero.",
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Prêmio do ano",
+          "texto": "A cedente paga a resseguradora no exterior.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              300000
+            ]
+          ]
+        },
+        {
+          "quando": "Junho de 2027",
+          "ano": 2027,
+          "titulo": "Vendaval",
+          "texto": "A soma das casas atingidas passa do limite. A resseguradora paga o excesso.",
+          "movimentos": [
+            [
+              "sinistro",
+              250000
+            ]
+          ]
+        },
+        {
+          "quando": "Julho de 2027",
+          "ano": 2027,
+          "titulo": "Reintegração",
+          "texto": "A cedente paga prêmio adicional para ter o limite de volta.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              60000
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Fim do contrato",
+          "texto": "O ano termina sem outro evento.",
+          "movimentos": []
+        }
+      ]
+    },
+    {
+      "id": "stop-loss",
+      "nome": "Limite de sinistralidade",
+      "familia": "Não proporcional",
+      "quem": "A resseguradora paga quando o sinistro da carteira passa de 90% do prêmio",
+      "perfil": "local",
+      "licao": "O resultado só se conhece no fim do ano. A alíquota zero vale do começo ao fim.",
+      "etapas": [
+        {
+          "quando": "Julho de 2027",
+          "ano": 2027,
+          "titulo": "Prêmio do ano",
+          "texto": "A cedente paga pela proteção da carteira inteira.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              800000
+            ]
+          ]
+        },
+        {
+          "quando": "Agosto de 2027",
+          "ano": 2027,
+          "titulo": "Retrocessão e compras",
+          "texto": "A resseguradora repassa 40% e contrata modelos de clima.",
+          "movimentos": [
+            [
+              "retrocessao",
+              320000
+            ],
+            [
+              "compra",
+              33150
+            ]
+          ]
+        },
+        {
+          "quando": "Julho de 2028",
+          "ano": 2028,
+          "titulo": "Apuração da carteira",
+          "texto": "O sinistro chega a 97% do prêmio. A resseguradora paga o que passou de 90%.",
+          "movimentos": [
+            [
+              "sinistro",
+              210000
+            ]
+          ]
+        },
+        {
+          "quando": "Agosto de 2028",
+          "ano": 2028,
+          "titulo": "Quitação",
+          "texto": "A cedente dá quitação e o contrato acaba.",
+          "movimentos": []
+        }
+      ]
+    },
+    {
+      "id": "facultativo",
+      "nome": "Facultativo",
+      "familia": "Caso a caso",
+      "quem": "Um contrato só para a obra do galpão da GCS Construções",
+      "perfil": "admitida",
+      "licao": "É a outra ponta do seguro de engenharia. O que a companhia cedeu chega aqui com alíquota zero.",
+      "liga": {
+        "tela": "seguradora/vida/engenharia",
+        "texto": "Ver a mesma obra na companhia"
+      },
+      "etapas": [
+        {
+          "quando": "Maio de 2027",
+          "ano": 2027,
+          "titulo": "Aceitação da obra",
+          "texto": "A resseguradora analisa o projeto e aceita 70% do risco.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              42000
+            ]
+          ]
+        },
+        {
+          "quando": "Junho de 2027",
+          "ano": 2027,
+          "titulo": "Comissão à cedente",
+          "texto": "Paga parte do custo de venda.",
+          "movimentos": [
+            [
+              "comissao",
+              4200
+            ]
+          ]
+        },
+        {
+          "quando": "Agosto de 2028",
+          "ano": 2028,
+          "titulo": "Prorrogação",
+          "texto": "A obra atrasa. A cedente repassa 70% do prêmio adicional.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              4200
+            ],
+            [
+              "comissao",
+              420
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2029",
+          "ano": 2029,
+          "titulo": "Entrega do galpão",
+          "texto": "A obra termina sem sinistro e o contrato se encerra.",
+          "movimentos": []
+        }
+      ]
+    },
+    {
+      "id": "retrocessao-aceita",
+      "nome": "Retrocessão aceita",
+      "familia": "Retrocessão",
+      "quem": "A GCS Resseguradora assume risco que outra resseguradora já tinha aceitado",
+      "perfil": "local",
+      "licao": "É o resseguro do resseguro. A alíquota zero alcança também este degrau.",
+      "etapas": [
+        {
+          "quando": "Março de 2027",
+          "ano": 2027,
+          "titulo": "Aceitação",
+          "texto": "A outra resseguradora repassa parte dos contratos dela.",
+          "movimentos": [
+            [
+              "premio_aceito",
+              350000
+            ]
+          ]
+        },
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Comissão e compras",
+          "texto": "Paga a comissão combinada e contrata a análise dos contratos.",
+          "movimentos": [
+            [
+              "comissao",
+              50000
+            ],
+            [
+              "compra",
+              16575
+            ]
+          ]
+        },
+        {
+          "quando": "Dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Sinistros",
+          "texto": "Paga a parte que lhe cabe.",
+          "movimentos": [
+            [
+              "sinistro",
+              140000
+            ]
+          ]
+        },
+        {
+          "quando": "Março de 2028",
+          "ano": 2028,
+          "titulo": "Encerramento",
+          "texto": "As contas são fechadas entre as duas resseguradoras.",
+          "movimentos": []
+        }
+      ]
+    }
+  ],
+  "previdencia": [
+    {
+      "id": "vgbl",
+      "nome": "VGBL",
+      "familia": "Acumulação",
+      "quem": "Uma professora guarda R$ 500 por mês e resgata tudo em 2033",
+      "perfil": "vgbl",
+      "licao": "O tributo recai sobre o carregamento e a taxa do fundo. A reserva e o rendimento ficam fora do começo ao fim.",
+      "etapas": [
+        {
+          "quando": "Março a dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Primeiros aportes",
+          "texto": "Dez aportes. De cada R$ 100, R$ 98 viram reserva da professora.",
+          "movimentos": [
+            [
+              "contribuicao",
+              5000
+            ],
+            [
+              "provisao",
+              4900.0
+            ],
+            [
+              "encargo",
+              25
+            ],
+            [
+              "intermediacao",
+              50
+            ],
+            [
+              "rendimento",
+              110
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes."
+        },
+        {
+          "quando": "2028",
+          "ano": 2028,
+          "titulo": "Reserva em formação",
+          "texto": "A taxa do fundo cresce junto com o saldo.",
+          "movimentos": [
+            [
+              "contribuicao",
+              6000
+            ],
+            [
+              "provisao",
+              5880.0
+            ],
+            [
+              "encargo",
+              80
+            ],
+            [
+              "intermediacao",
+              60
+            ],
+            [
+              "rendimento",
+              520
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "2029",
+          "ano": 2029,
+          "titulo": "A alíquota sobe para 11%",
+          "texto": "O tributo continua só sobre o que fica com a entidade.",
+          "movimentos": [
+            [
+              "contribuicao",
+              6000
+            ],
+            [
+              "provisao",
+              5880.0
+            ],
+            [
+              "encargo",
+              150
+            ],
+            [
+              "intermediacao",
+              60
+            ],
+            [
+              "rendimento",
+              1070
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "2030",
+          "ano": 2030,
+          "titulo": "Alíquota de 11,15%",
+          "texto": "O rendimento segue fora da base.",
+          "movimentos": [
+            [
+              "contribuicao",
+              6000
+            ],
+            [
+              "provisao",
+              5880.0
+            ],
+            [
+              "encargo",
+              220
+            ],
+            [
+              "intermediacao",
+              60
+            ],
+            [
+              "rendimento",
+              1660
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "2031",
+          "ano": 2031,
+          "titulo": "Alíquota de 11,30%",
+          "texto": "A taxa do fundo já pesa mais que o carregamento.",
+          "movimentos": [
+            [
+              "contribuicao",
+              6000
+            ],
+            [
+              "provisao",
+              5880.0
+            ],
+            [
+              "encargo",
+              295
+            ],
+            [
+              "intermediacao",
+              60
+            ],
+            [
+              "rendimento",
+              2310
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "2032",
+          "ano": 2032,
+          "titulo": "Alíquota de 11,50%",
+          "texto": "Último ano antes da alíquota final.",
+          "movimentos": [
+            [
+              "contribuicao",
+              6000
+            ],
+            [
+              "provisao",
+              5880.0
+            ],
+            [
+              "encargo",
+              375
+            ],
+            [
+              "intermediacao",
+              60
+            ],
+            [
+              "rendimento",
+              3030
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "Janeiro a novembro de 2033",
+          "ano": 2033,
+          "titulo": "Últimos aportes",
+          "texto": "A alíquota chega a 12,50%.",
+          "movimentos": [
+            [
+              "contribuicao",
+              6000
+            ],
+            [
+              "provisao",
+              5880.0
+            ],
+            [
+              "encargo",
+              460
+            ],
+            [
+              "intermediacao",
+              60
+            ],
+            [
+              "rendimento",
+              3820
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "Dezembro de 2033",
+          "ano": 2033,
+          "titulo": "Resgate",
+          "texto": "A professora resgata tudo. O dinheiro já era dela, e por isso IBS e CBS não alcançam o resgate. O imposto de renda segue as regras próprias.",
+          "movimentos": [
+            [
+              "resgate",
+              52700.0
+            ]
+          ],
+          "corretor": "O plano acaba e a comissão também."
+        }
+      ]
+    },
+    {
+      "id": "pgbl",
+      "nome": "PGBL com renda vitalícia",
+      "familia": "Acumulação e renda",
+      "quem": "Um engenheiro acumula, vive da renda e deixa saldo na reserva",
+      "perfil": "pgbl",
+      "licao": "A renda sai da reserva e não é tributada por IBS e CBS. O que sobra para a entidade no fim vira receita e paga.",
+      "etapas": [
+        {
+          "quando": "Abril de 2027",
+          "ano": 2027,
+          "titulo": "Aporte da poupança antiga",
+          "texto": "Traz de uma vez as economias da carreira.",
+          "movimentos": [
+            [
+              "contribuicao",
+              150000
+            ],
+            [
+              "provisao",
+              147750.0
+            ],
+            [
+              "encargo",
+              900
+            ],
+            [
+              "intermediacao",
+              1500
+            ],
+            [
+              "rendimento",
+              6500
+            ]
+          ],
+          "corretor": "A comissão vem quase toda no primeiro aporte."
+        },
+        {
+          "quando": "2028",
+          "ano": 2028,
+          "titulo": "Aportes mensais",
+          "texto": "Deposita R$ 1.000 por mês.",
+          "movimentos": [
+            [
+              "contribuicao",
+              12000
+            ],
+            [
+              "provisao",
+              11820.0
+            ],
+            [
+              "encargo",
+              1650
+            ],
+            [
+              "intermediacao",
+              120
+            ],
+            [
+              "rendimento",
+              13200
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "2029",
+          "ano": 2029,
+          "titulo": "Último ano de aportes",
+          "texto": "Prepara a aposentadoria.",
+          "movimentos": [
+            [
+              "contribuicao",
+              12000
+            ],
+            [
+              "provisao",
+              11820.0
+            ],
+            [
+              "encargo",
+              1900
+            ],
+            [
+              "intermediacao",
+              120
+            ],
+            [
+              "rendimento",
+              14900
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "2030",
+          "ano": 2030,
+          "titulo": "Começa a renda",
+          "texto": "O engenheiro se aposenta e recebe R$ 2 mil por mês.",
+          "movimentos": [
+            [
+              "renda",
+              24000
+            ],
+            [
+              "encargo",
+              1950
+            ],
+            [
+              "rendimento",
+              15200
+            ]
+          ],
+          "corretor": "Sem novos aportes, a comissão termina."
+        },
+        {
+          "quando": "2031",
+          "ano": 2031,
+          "titulo": "Renda mensal",
+          "texto": "A reserva paga a renda e continua aplicada.",
+          "movimentos": [
+            [
+              "renda",
+              24000
+            ],
+            [
+              "encargo",
+              1880
+            ],
+            [
+              "rendimento",
+              14600
+            ]
+          ]
+        },
+        {
+          "quando": "2032",
+          "ano": 2032,
+          "titulo": "Renda mensal",
+          "texto": "Nada muda na forma da conta.",
+          "movimentos": [
+            [
+              "renda",
+              24000
+            ],
+            [
+              "encargo",
+              1800
+            ],
+            [
+              "rendimento",
+              13900
+            ]
+          ]
+        },
+        {
+          "quando": "Junho de 2033",
+          "ano": 2033,
+          "titulo": "Morte do participante",
+          "texto": "A renda era vitalícia e sem beneficiário. A reserva que sobrou fica com a entidade, vira receita própria e paga IBS e CBS.",
+          "movimentos": [
+            [
+              "reversao",
+              177690.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pgbl-empresa",
+      "nome": "PGBL da empresa",
+      "familia": "Plano coletivo",
+      "quem": "A GCS Têxtil contribui com o empregado, que muda de emprego em 2030",
+      "perfil": "pgbl",
+      "licao": "A empresa também não toma crédito. Na portabilidade, a reserva segue com o empregado e não entra na conta.",
+      "etapas": [
+        {
+          "quando": "Março a dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Entrada no plano",
+          "texto": "Empresa e empregado depositam R$ 500 cada um por mês.",
+          "movimentos": [
+            [
+              "contribuicao",
+              10000
+            ],
+            [
+              "provisao",
+              9950.0
+            ],
+            [
+              "encargo",
+              50
+            ],
+            [
+              "intermediacao",
+              50
+            ],
+            [
+              "rendimento",
+              300
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes da empresa e do empregado."
+        },
+        {
+          "quando": "2028",
+          "ano": 2028,
+          "titulo": "Aportes dos dois",
+          "texto": "O carregamento é menor que no plano individual.",
+          "movimentos": [
+            [
+              "contribuicao",
+              12000
+            ],
+            [
+              "provisao",
+              11940.0
+            ],
+            [
+              "encargo",
+              160
+            ],
+            [
+              "intermediacao",
+              60
+            ],
+            [
+              "rendimento",
+              1500
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "2029",
+          "ano": 2029,
+          "titulo": "A alíquota sobe para 11%",
+          "texto": "A base continua sendo a taxa e o carregamento.",
+          "movimentos": [
+            [
+              "contribuicao",
+              12000
+            ],
+            [
+              "provisao",
+              11940.0
+            ],
+            [
+              "encargo",
+              290
+            ],
+            [
+              "intermediacao",
+              60
+            ],
+            [
+              "rendimento",
+              2700
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "Janeiro a maio de 2030",
+          "ano": 2030,
+          "titulo": "Último aporte",
+          "texto": "O empregado pede demissão em maio.",
+          "movimentos": [
+            [
+              "contribuicao",
+              5000
+            ],
+            [
+              "provisao",
+              4975.0
+            ],
+            [
+              "encargo",
+              170
+            ],
+            [
+              "intermediacao",
+              25
+            ],
+            [
+              "rendimento",
+              1700
+            ]
+          ],
+          "corretor": "A comissão acompanha os aportes do período."
+        },
+        {
+          "quando": "Junho de 2030",
+          "ano": 2030,
+          "titulo": "Portabilidade",
+          "texto": "O empregado leva a reserva para outra entidade. O vínculo com este plano termina.",
+          "movimentos": [
+            [
+              "portabilidade",
+              45005.0
+            ]
+          ],
+          "corretor": "A reserva sai do plano e a comissão termina."
+        }
+      ]
+    },
+    {
+      "id": "peculio",
+      "nome": "Pecúlio por morte",
+      "familia": "Risco",
+      "quem": "Uma associação protege cem famílias com pagamento único",
+      "perfil": "risco",
+      "licao": "O pecúlio pago reduz a base. Hoje ele não reduz PIS e Cofins, nesta leitura.",
+      "margem_estimada": 0.4,
+      "etapas": [
+        {
+          "quando": "Março a dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Adesão do grupo",
+          "texto": "Cem associados pagam R$ 50 por mês. Uma parte pequena vira reserva.",
+          "movimentos": [
+            [
+              "contribuicao",
+              50000
+            ],
+            [
+              "provisao",
+              5000
+            ],
+            [
+              "intermediacao",
+              10000
+            ]
+          ],
+          "corretor": "A comissão acompanha as mensalidades."
+        },
+        {
+          "quando": "Agosto de 2028",
+          "ano": 2028,
+          "titulo": "Morte de um associado",
+          "texto": "A família recebe o pecúlio de uma vez.",
+          "movimentos": [
+            [
+              "contribuicao",
+              60000
+            ],
+            [
+              "provisao",
+              6000
+            ],
+            [
+              "intermediacao",
+              12000
+            ],
+            [
+              "beneficio",
+              30000
+            ]
+          ],
+          "corretor": "O pagamento à família não mexe na comissão."
+        },
+        {
+          "quando": "Março de 2029",
+          "ano": 2029,
+          "titulo": "Fim do plano",
+          "texto": "A associação troca de plano. A reserva sem uso fica com a entidade e entra na base.",
+          "movimentos": [
+            [
+              "contribuicao",
+              15000
+            ],
+            [
+              "provisao",
+              1500
+            ],
+            [
+              "intermediacao",
+              3000
+            ],
+            [
+              "reversao",
+              12500
+            ]
+          ],
+          "corretor": "O plano termina junto com a comissão."
+        }
+      ]
+    },
+    {
+      "id": "pensao",
+      "nome": "Pensão por morte",
+      "familia": "Risco",
+      "quem": "Um grupo de servidores garante renda ao cônjuge por quatro anos",
+      "perfil": "risco",
+      "licao": "O benefício é pago aos poucos. Cada ano reduz a base pela alíquota daquele ano.",
+      "margem_estimada": 0.4,
+      "etapas": [
+        {
+          "quando": "Março a dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Contribuições do grupo",
+          "texto": "A reserva é maior, porque a renda dura mais.",
+          "movimentos": [
+            [
+              "contribuicao",
+              80000
+            ],
+            [
+              "provisao",
+              28000
+            ],
+            [
+              "intermediacao",
+              12800
+            ]
+          ],
+          "corretor": "A comissão acompanha as contribuições."
+        },
+        {
+          "quando": "2028",
+          "ano": 2028,
+          "titulo": "Morte e primeira pensão",
+          "texto": "Um servidor morre em janeiro. O cônjuge passa a receber R$ 1.500 por mês.",
+          "movimentos": [
+            [
+              "contribuicao",
+              96000
+            ],
+            [
+              "provisao",
+              33600
+            ],
+            [
+              "intermediacao",
+              15360
+            ],
+            [
+              "beneficio",
+              18000
+            ]
+          ],
+          "corretor": "A pensão não mexe na comissão."
+        },
+        {
+          "quando": "2029",
+          "ano": 2029,
+          "titulo": "Segundo ano de pensão",
+          "texto": "A dedução passa a valer 11%.",
+          "movimentos": [
+            [
+              "contribuicao",
+              96000
+            ],
+            [
+              "provisao",
+              33600
+            ],
+            [
+              "intermediacao",
+              15360
+            ],
+            [
+              "beneficio",
+              18000
+            ]
+          ],
+          "corretor": "A comissão continua no segundo ano de pensão."
+        },
+        {
+          "quando": "2030",
+          "ano": 2030,
+          "titulo": "Terceiro ano de pensão",
+          "texto": "O grupo continua contribuindo.",
+          "movimentos": [
+            [
+              "contribuicao",
+              96000
+            ],
+            [
+              "provisao",
+              33600
+            ],
+            [
+              "intermediacao",
+              15360
+            ],
+            [
+              "beneficio",
+              18000
+            ]
+          ],
+          "corretor": "A comissão segue enquanto o grupo contribui."
+        },
+        {
+          "quando": "2031",
+          "ano": 2031,
+          "titulo": "Última pensão e fim do plano",
+          "texto": "O prazo da renda acaba e o grupo encerra o plano. A reserva sem uso vira receita da entidade.",
+          "movimentos": [
+            [
+              "contribuicao",
+              96000
+            ],
+            [
+              "provisao",
+              33600
+            ],
+            [
+              "intermediacao",
+              15360
+            ],
+            [
+              "beneficio",
+              18000
+            ],
+            [
+              "reversao",
+              162400
+            ]
+          ],
+          "corretor": "O plano termina junto com a comissão."
+        }
+      ]
+    },
+    {
+      "id": "invalidez",
+      "nome": "Renda por invalidez",
+      "familia": "Risco",
+      "quem": "Um grupo de motoristas se protege contra a perda da capacidade de trabalho",
+      "perfil": "risco",
+      "licao": "O participante se recupera e a renda para. A reserva que sobra muda de lado e entra na base.",
+      "margem_estimada": 0.4,
+      "etapas": [
+        {
+          "quando": "Março a dezembro de 2027",
+          "ano": 2027,
+          "titulo": "Contribuições do grupo",
+          "texto": "Os motoristas contribuem todo mês.",
+          "movimentos": [
+            [
+              "contribuicao",
+              60000
+            ],
+            [
+              "provisao",
+              18000
+            ],
+            [
+              "intermediacao",
+              10800
+            ]
+          ],
+          "corretor": "A comissão acompanha as contribuições."
+        },
+        {
+          "quando": "2028",
+          "ano": 2028,
+          "titulo": "Acidente e renda",
+          "texto": "Um motorista fica sem trabalhar e recebe R$ 2 mil por mês.",
+          "movimentos": [
+            [
+              "contribuicao",
+              72000
+            ],
+            [
+              "provisao",
+              21600
+            ],
+            [
+              "intermediacao",
+              12960
+            ],
+            [
+              "beneficio",
+              24000
+            ]
+          ],
+          "corretor": "A renda não mexe na comissão."
+        },
+        {
+          "quando": "2029",
+          "ano": 2029,
+          "titulo": "Alta médica e fim do plano",
+          "texto": "A renda para em junho, com a alta. O grupo não renova, e a reserva sem uso vira receita da entidade.",
+          "movimentos": [
+            [
+              "contribuicao",
+              36000
+            ],
+            [
+              "provisao",
+              10800
+            ],
+            [
+              "intermediacao",
+              6480
+            ],
+            [
+              "beneficio",
+              12000
+            ],
+            [
+              "reversao",
+              50400
+            ]
+          ],
+          "corretor": "O plano termina junto com a comissão."
+        }
+      ]
+    }
+  ]
+}

@@ -22,15 +22,6 @@ def tributo(valor: float, aliquota: float) -> float:
     return float(exato.quantize(CENTAVO, rounding=ROUND_HALF_EVEN)) + 0.0
 
 
-def dividir(valor: float, partes: int) -> list[float]:
-    """Divide em parcelas iguais. Os centavos que sobram vão um a um às primeiras."""
-    if partes < 1:
-        raise ValueError("O número de partes deve ser maior que zero")
-    centavos = int(Decimal(str(r2(valor))) * 100)
-    base, sobra = divmod(centavos, partes)
-    return [(base + (1 if i < sobra else 0)) / 100 for i in range(partes)]
-
-
 def lancamento(evento: str, base: str, debitos: list[Partida], creditos: list[Partida]) -> dict[str, Any]:
     """Monta um lançamento e descarta linhas sem valor."""
 

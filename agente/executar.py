@@ -19,7 +19,6 @@ from agente.coletores.outros import (
     ColetorCNsegPlaywright,
     ColetorGitHubRFB,
     ColetorPlanaltoDiff,
-    ColetorTribunaisAlerta,
 )
 from agente.coletores.plone_api import ColetorPloneAPI
 from agente.llm_adapter import classificar_item
@@ -36,7 +35,6 @@ COLETORES = {
     "cgibs_cfc": ColetorCGIBSCFC(),
     "github_rfb": ColetorGitHubRFB(),
     "cnseg_playwright": ColetorCNsegPlaywright(),
-    "tribunais_alerta": ColetorTribunaisAlerta(),
 }
 
 
@@ -92,10 +90,10 @@ def _celula(texto: str) -> str:
 
 def _grau_e_grupo(item: ItemColetado, clf: ClassificacaoNoticia) -> tuple[str, str]:
     """Etiqueta usada na página. O agente nunca promove notícia a lei por conta própria."""
-    if clf.selo == "dourado" and not item.checagem_manual:
-        return "interpretacao", "imprensa"
     if item.tier == 2:
         return ("setor", "imprensa") if item.fonte_id.startswith("cnseg") else ("imprensa", "imprensa")
+    if clf.selo == "dourado" and not item.checagem_manual:
+        return "interpretacao", "imprensa"
     if item.fonte_id == "rfb_github_rtc":
         return "codigo", "dado"
     if item.fonte_id == "planalto_lc214" or (item.fonte_id == "dou_inlabs" and clf.ato_oficial_confirmado):
@@ -205,6 +203,12 @@ def executar_pipeline(raiz: Path = RAIZ, dry_run: bool = False, sem_llm: bool = 
             if res.novas_releases_rfb:
                 estado.setdefault("releases_rfb_vistas", {}).update(res.novas_releases_rfb)
 
+    # Na primeira leitura de uma fonte, o que não tem data é acervo e não novidade: fica só registrado.
+    lidas = set(estado.get("fontes_lidas", []))
+    acervo = {i.url for i in todos_itens if not i.data_conhecida and i.fonte_id not in lidas}
+    estado["urls_vistas"] = sorted({*estado.get("urls_vistas", []), *acervo})
+    estado["fontes_lidas"] = sorted(lidas | {r.fonte_id for r in resultados if r.status == "ok"})
+
     candidatos = filtrar_novidades(todos_itens, estado, noticias)
 
     novidades_aprovadas: list[tuple[ItemColetado, ClassificacaoNoticia]] = []
@@ -238,7 +242,7 @@ def executar_pipeline(raiz: Path = RAIZ, dry_run: bool = False, sem_llm: bool = 
                 {
                     "id": f"auto-{item.data}-{uid}",
                     "data": item.data,
-                    "data_texto": f"{item.data[8:10]}/{item.data[5:7]}",
+                    "data_texto": f"{item.data[8:10]}/{item.data[5:7]}" if item.data_conhecida else f"Visto em {item.data[8:10]}/{item.data[5:7]}",
                     "fonte_id": item.fonte_id,
                     "fonte_nome": item.fonte_nome,
                     "tier": item.tier,
@@ -252,6 +256,8 @@ def executar_pipeline(raiz: Path = RAIZ, dry_run: bool = False, sem_llm: bool = 
                     "situacao": clf.situacao,
                     "efeito_pagina": clf.efeito_pagina,
                     "aba": None,
+                    # Quem revisa liga a notícia às normas de regras/normas.json.
+                    "normas": [],
                     "selo": graus[grau]["selo"],
                     "checagem_manual": item.checagem_manual,
                 },

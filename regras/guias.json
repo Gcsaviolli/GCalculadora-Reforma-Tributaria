@@ -1,6 +1,6 @@
 {
   "corretor": {
-    "titulo": "Como escolher cada campo do topo",
+    "titulo": "Como escolher cada campo",
     "campos": [
       {
         "titulo": "Regime tributário",
@@ -114,529 +114,6 @@
       }
     ]
   },
-  "corretor-produtos": {
-    "titulo": "Como usar esta lista",
-    "campos": [
-      {
-        "titulo": "Tipo de seguro",
-        "o_que_e": "Filtra a lista por família, de automóvel a grandes riscos.",
-        "como_decidir": "Escolha a família que você mais vende. Toque num produto para ver a apólice, a nota e os lançamentos.",
-        "valor_inicial": "Todos os 41 produtos.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": []
-      }
-    ]
-  },
-  "nota": {
-    "titulo": "Como preencher esta tela",
-    "campos": [
-      {
-        "titulo": "Comissão de cada apólice",
-        "o_que_e": "É a comissão bruta de um negócio. Cada linha vira uma nota.",
-        "como_decidir": "No extrato da companhia, uma linha por apólice ou endosso. Não use o total do mês nem o valor já sem estornos.",
-        "valor_inicial": "Uma comissão inventada para cada produto da família escolhida.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": []
-      },
-      {
-        "titulo": "Comissão do contrato",
-        "o_que_e": "Comissão de um contrato com vários segurados, que precisa ser dividida entre eles.",
-        "como_decidir": "No contrato ou na fatura do seguro coletivo.",
-        "valor_inicial": "R$ 1.000, número redondo para conferir de cabeça.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "Fenacor, perguntas e respostas",
-            "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
-          }
-        ]
-      },
-      {
-        "titulo": "Segurados",
-        "o_que_e": "Em quantas partes a comissão será dividida. A soma das partes sempre volta ao total.",
-        "como_decidir": "Na relação de segurados do contrato. O limite de 60 é só desta tela.",
-        "valor_inicial": "7, porque a divisão deixa centavos sobrando e mostra a regra de rateio.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "Fenacor, perguntas e respostas",
-            "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
-          }
-        ]
-      },
-      {
-        "titulo": "Comissão recebida",
-        "o_que_e": "Comissão paga na venda, antes do cancelamento.",
-        "como_decidir": "Na nota original da apólice cancelada.",
-        "valor_inicial": "R$ 1.000, o mesmo número do exemplo da Fenacor.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "Fenacor, perguntas e respostas",
-            "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
-          }
-        ]
-      },
-      {
-        "titulo": "Meses de vigência até cancelar",
-        "o_que_e": "Quantos meses o seguro valeu. A comissão dos meses que faltavam é devolvida.",
-        "como_decidir": "Conte do início da vigência até o endosso de cancelamento. A conta usa proporção por mês, e o contrato pode ter outra tabela.",
-        "valor_inicial": "4, como no exemplo da Fenacor.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "Fenacor, perguntas e respostas",
-            "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
-          }
-        ]
-      }
-    ]
-  },
-  "corretor-lancamentos": {
-    "titulo": "Como escolher a regra",
-    "campos": [
-      {
-        "titulo": "Regra",
-        "o_que_e": "Mostra o mesmo mês pela regra atual ou pela nova.",
-        "como_decidir": "Comissões de janeiro e fevereiro de 2027 usam a primeira opção. De março em diante, a segunda. Regime, comissão, ISS e créditos vêm do topo.",
-        "valor_inicial": "De março em diante, porque é o que muda.",
-        "graus": [
-          "norma"
-        ],
-        "fontes": [
-          {
-            "nome": "AGU, 21/12",
-            "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
-          }
-        ]
-      }
-    ]
-  },
-  "simulador": {
-    "titulo": "Como preencher o simulador",
-    "campos": [
-      {
-        "titulo": "Prêmio sem tributo",
-        "o_que_e": "É o preço do seguro antes dos tributos cobrados por fora.",
-        "como_decidir": "Na proposta ou na fatura, linha prêmio líquido.",
-        "valor_inicial": "Muda com o produto. O valor é inventado.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 223",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
-          }
-        ]
-      },
-      {
-        "titulo": "Sinistro pago",
-        "o_que_e": "É a indenização paga pela companhia, já sem o que ela recuperou com salvados e ressarcimentos.",
-        "como_decidir": "No histórico do contrato. Use o que foi pago, e não o avisado.",
-        "valor_inicial": "Muda com o produto. O valor é inventado.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 223",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
-          }
-        ]
-      },
-      {
-        "titulo": "Comissão paga",
-        "o_que_e": "Entra com o tributo do corretor dentro, como aparece na nota.",
-        "como_decidir": "Na nota do corretor.",
-        "valor_inicial": "Muda com o produto. O valor é inventado.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "Decreto 12.955, arts. 279, 319 e 325",
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
-          }
-        ]
-      },
-      {
-        "titulo": "Segurado",
-        "o_que_e": "Define se o sinistro deduz e quem fica com o crédito. Pessoa física, empresa no Simples pelo DAS, condomínio e seguro de uso pessoal ficam em Sem crédito.",
-        "como_decidir": "Pergunte o regime tributário e a finalidade do seguro na proposta. Ter CNPJ não basta.",
-        "valor_inicial": "Empresa com crédito, o caso com mais efeitos.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "Decreto 12.955, arts. 279, 319 e 325",
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
-          }
-        ]
-      },
-      {
-        "titulo": "Segurado na DeRE",
-        "o_que_e": "A companhia só deduz a comissão de contrato com empresa que credita se informar quem é o segurado.",
-        "como_decidir": "Escolha a segunda opção só quando o contrato impede saber quem é, como em algumas apólices abertas. O texto fala em impossibilidade, e não em preferência.",
-        "valor_inicial": "Identificado, que é a regra.",
-        "graus": [
-          "norma"
-        ],
-        "fontes": [
-          {
-            "nome": "Decreto 12.955, arts. 279, 319 e 325",
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
-          }
-        ]
-      },
-      {
-        "titulo": "Corretor",
-        "o_que_e": "O regime do corretor define o tamanho do crédito da comissão. No Simples pelo DAS ele é bem menor.",
-        "como_decidir": "A nota do regime regular destaca IBS e CBS. A do Simples só informa o crédito. A conta do Simples supõe corretora de R$ 600 mil por ano e a do regime regular supõe ISS de 5%.",
-        "valor_inicial": "Regime regular, para mostrar o crédito cheio.",
-        "graus": [
-          "estimativa"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 123",
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
-          },
-          {
-            "nome": "Decreto 12.955, arts. 279, 319 e 325",
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
-          }
-        ]
-      },
-      {
-        "titulo": "Sinistro pago em",
-        "o_que_e": "Dinheiro ao segurado nunca gera crédito. Reparo com nota em nome da companhia é um ponto sem resposta oficial.",
-        "como_decidir": "Veja quem contratou a oficina e em nome de quem saiu a nota.",
-        "valor_inicial": "Dinheiro, o caso sem dúvida.",
-        "graus": [
-          "norma"
-        ],
-        "fontes": [
-          {
-            "nome": "Decreto 12.955, arts. 279, 319 e 325",
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
-          }
-        ]
-      }
-    ]
-  },
-  "ramos": {
-    "titulo": "Como escolher as opções",
-    "campos": [
-      {
-        "titulo": "Quem contrata",
-        "o_que_e": "Muda a base da companhia. Se o cliente toma crédito, o sinistro não deduz, o tributo da apólice sobe e o cliente recupera tudo.",
-        "como_decidir": "Pessoa física, Simples pelo DAS e condomínio: primeira opção. Empresa no lucro presumido, real ou Simples híbrido, com seguro da atividade: segunda.",
-        "valor_inicial": "Pessoa ou sem crédito, que é a maior parte dos ramos de varejo.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 223",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
-          }
-        ]
-      },
-      {
-        "titulo": "Comparar a regra atual com",
-        "o_que_e": "Troca a alíquota: 10,85% em 2027 e 2028, subindo até 12,50% em 2033. Os índices do ramo ficam parados.",
-        "como_decidir": "Use 2027 para orçamento e 2033 para ver a regra completa.",
-        "valor_inicial": "2027, de março em diante.",
-        "graus": [
-          "norma"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 233",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
-          }
-        ]
-      },
-      {
-        "titulo": "Rendimento das reservas",
-        "o_que_e": "A lei manda somar à base o rendimento dos ativos que garantem as provisões. Aqui ele é a reserva média vezes um rendimento inventado de 12% ao ano.",
-        "como_decidir": "Deixe ligado para ver o teto. Desligue para ver o ramo sem esse efeito. O valor real depende da carteira de ativos e do momento do resgate.",
-        "valor_inicial": "Ligado, porque a lei inclui. O número é estimativa.",
-        "graus": [
-          "estimativa"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 223",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
-          }
-        ]
-      },
-      {
-        "titulo": "Corretor fora do Simples",
-        "o_que_e": "Soma o tributo do corretor ao da companhia, para ver a cadeia inteira. Supõe ISS de 5%.",
-        "como_decidir": "Ligue se o seu canal é de corretoras no lucro presumido ou de pessoas físicas acima do limite.",
-        "valor_inicial": "Desligado, porque a página não sabe o perfil do seu canal. No Simples a carga não muda.",
-        "graus": [
-          "estimativa"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 233",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
-          },
-          {
-            "nome": "LC 116, arts. 7º, 8º e 8º-A",
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm"
-          }
-        ]
-      }
-    ]
-  },
-  "apolice": {
-    "titulo": "Como escolher a apólice",
-    "campos": [
-      {
-        "titulo": "Produto",
-        "o_que_e": "Carrega a apólice de exemplo, o IOF do ramo e os índices inventados de sinistro, comissão, resseguro e reserva.",
-        "como_decidir": "A lista traz os 41 ramos, separados por família.",
-        "valor_inicial": "Automóvel, o ramo mais conhecido.",
-        "graus": [
-          "norma",
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "Decreto 6.306",
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm"
-          }
-        ]
-      },
-      {
-        "titulo": "Prêmio sem tributos",
-        "o_que_e": "É o preço do seguro sem IOF e sem CBS.",
-        "como_decidir": "Na proposta, linha prêmio líquido.",
-        "valor_inicial": "Um valor de exemplo por produto. Troque pelo da sua apólice.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": []
-      }
-    ]
-  },
-  "demonstracoes": {
-    "titulo": "Como navegar",
-    "campos": [
-      {
-        "titulo": "Demonstração",
-        "o_que_e": "DRE mostra o resultado. Balanço mostra o que a companhia tem e deve.",
-        "como_decidir": "Na DRE, veja a linha de tributos. No balanço, veja as contas de CBS.",
-        "valor_inicial": "DRE, onde o efeito aparece primeiro.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "SUSEP, base SES",
-            "url": "https://www2.susep.gov.br/menuestatistica/SES/principal.aspx"
-          }
-        ]
-      },
-      {
-        "titulo": "Gráfico de",
-        "o_que_e": "Escolhe o período do gráfico. A tabela mostra todos.",
-        "como_decidir": "Compare as duas colunas de 2027 para isolar o efeito do tributo.",
-        "valor_inicial": "2027 com CBS.",
-        "graus": [
-          "projecao"
-        ],
-        "fontes": [
-          {
-            "nome": "SUSEP, base SES",
-            "url": "https://www2.susep.gov.br/menuestatistica/SES/principal.aspx"
-          }
-        ]
-      },
-      {
-        "titulo": "Abrir subcontas",
-        "o_que_e": "Mostra todas as linhas do quadro da SUSEP.",
-        "como_decidir": "Ligue para conferir com o seu próprio quadro 22A, 22P ou 23.",
-        "valor_inicial": "Desligado, para ler o resumo.",
-        "graus": [
-          "norma"
-        ],
-        "fontes": [
-          {
-            "nome": "SUSEP, base SES",
-            "url": "https://www2.susep.gov.br/menuestatistica/SES/principal.aspx"
-          }
-        ]
-      }
-    ]
-  },
-  "impactos": {
-    "titulo": "Como usar o filtro",
-    "campos": [
-      {
-        "titulo": "Ver o que vem de",
-        "o_que_e": "Mostra só os pontos em que aquele órgão se manifestou. Um ponto pode ter mais de uma fonte.",
-        "como_decidir": "SUSEP para regra contábil e prudencial, CNseg para a visão do setor, CVM para companhia aberta.",
-        "valor_inicial": "Todos.",
-        "graus": [
-          "orientacao"
-        ],
-        "fontes": []
-      }
-    ]
-  },
-  "lancamentos": {
-    "titulo": "Como escolher o exercício",
-    "campos": [
-      {
-        "titulo": "Exercício",
-        "o_que_e": "2025 e 2026 mostram a regra atual com os valores inventados da GCS Seguradora. 2027 mostra janeiro e fevereiro pela regra atual e março a dezembro com CBS.",
-        "como_decidir": "Comece por 2027. Volte a 2025 para comparar com um ano cheio.",
-        "valor_inicial": "2027, que é a novidade.",
-        "graus": [
-          "projecao"
-        ],
-        "fontes": []
-      },
-      {
-        "titulo": "Parcela emitida antes e recebida depois",
-        "o_que_e": "É o prêmio de apólice antiga que entra no caixa depois de 1º de março. A lei e a SUSEP não dizem o mesmo.",
-        "como_decidir": "Sem CBS segue o art. 408 e a leitura do CFC. Com CBS segue o relatório da SUSEP. Enquanto não houver resposta, meça as duas.",
-        "valor_inicial": "Sem CBS, a leitura mais próxima do texto da lei.",
-        "graus": [
-          "interpretacao"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214",
-            "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
-          },
-          {
-            "nome": "CFC, OT 3",
-            "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf"
-          }
-        ]
-      }
-    ]
-  },
-  "conferir": {
-    "titulo": "Como preencher com a sua proposta",
-    "campos": [
-      {
-        "titulo": "Ramo",
-        "o_que_e": "Define a margem de exemplo usada na comparação e preenche a proposta.",
-        "como_decidir": "Procure o nome ou o código do ramo na primeira página da proposta.",
-        "valor_inicial": "Automóvel, casco.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": []
-      },
-      {
-        "titulo": "Prêmio sem tributos",
-        "o_que_e": "É o valor do seguro antes dos tributos.",
-        "como_decidir": "Na proposta. Se só houver o total, desconte o IBS e a CBS.",
-        "valor_inicial": "O prêmio da apólice de exemplo do ramo.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 223",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
-          }
-        ]
-      },
-      {
-        "titulo": "IBS e CBS cobrados",
-        "o_que_e": "É o tributo que a companhia destacou.",
-        "como_decidir": "Na proposta ou na fatura, campos IBS e CBS.",
-        "valor_inicial": "10,85% do prêmio inteiro. É o caso que mais gera dúvida.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "Fenacor, perguntas e respostas",
-            "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
-          }
-        ]
-      },
-      {
-        "titulo": "Quem é o segurado",
-        "o_que_e": "Se for empresa com crédito, a base não desconta o sinistro, e a cobrança pode mesmo ficar perto da alíquota cheia.",
-        "como_decidir": "Empresa no regime regular, com seguro da atividade, toma crédito. Os demais, não.",
-        "valor_inicial": "Pessoa ou sem crédito.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 223",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
-          }
-        ]
-      },
-      {
-        "titulo": "Quando o prêmio é pago",
-        "o_que_e": "Até fevereiro de 2027 vale o IOF. De março em diante, IBS e CBS.",
-        "como_decidir": "Veja o vencimento da parcela.",
-        "valor_inicial": "2027, de março em diante.",
-        "graus": [
-          "norma"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 233",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
-          }
-        ]
-      }
-    ]
-  },
-  "newsletter": {
-    "titulo": "Como usar os filtros",
-    "campos": [
-      {
-        "titulo": "Interessa a",
-        "o_que_e": "Mostra só o que afeta corretor ou companhia.",
-        "como_decidir": "Itens gerais, como a data de início, aparecem nos dois.",
-        "valor_inicial": "Todos.",
-        "graus": [
-          "interpretacao"
-        ],
-        "fontes": []
-      },
-      {
-        "titulo": "Tipo de fonte",
-        "o_que_e": "Separa o que obriga do que informa.",
-        "como_decidir": "Para decidir, comece por Lei e julgado.",
-        "valor_inicial": "Todas.",
-        "graus": [
-          "interpretacao"
-        ],
-        "fontes": []
-      }
-    ]
-  },
   "apuracao": {
     "titulo": "Como preencher a apuração do mês",
     "campos": [
@@ -644,7 +121,7 @@
         "titulo": "Prêmios recebidos",
         "o_que_e": "É o prêmio comercial que entrou no caixa no mês, sem IOF nem CBS.",
         "como_decidir": "No relatório de cobrança. Prêmio emitido e não pago fica fora.",
-        "valor_inicial": "Um mês inventado do produto escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -659,7 +136,7 @@
         "titulo": "Sinistros de quem não toma crédito",
         "o_que_e": "É a indenização paga no mês a pessoa física, empresa no Simples e demais segurados sem crédito.",
         "como_decidir": "No relatório de pagamentos, separado pelo regime tributário do segurado.",
-        "valor_inicial": "Um mês inventado do produto escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -674,7 +151,7 @@
         "titulo": "Sinistros de quem toma crédito",
         "o_que_e": "É a indenização paga a empresa no regime regular. Não deduz da base nova.",
         "como_decidir": "Mesmo relatório. O campo existe para a conta de hoje, que deduz todos.",
-        "valor_inicial": "Um mês inventado do produto escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -689,7 +166,7 @@
         "titulo": "Comissões com nota",
         "o_que_e": "É o valor pago a corretores com documento fiscal e segurado identificado.",
         "como_decidir": "No extrato de comissões pagas do mês.",
-        "valor_inicial": "Um mês inventado do produto escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -704,7 +181,7 @@
         "titulo": "Rendimento das reservas",
         "o_que_e": "É o rendimento realizado dos ativos que garantem provisões. Só entra a parte ligada a segurados sem crédito.",
         "como_decidir": "Na carteira de ativos garantidores, no mês da liquidação ou do resgate.",
-        "valor_inicial": "Um mês inventado do produto escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -734,7 +211,7 @@
         "titulo": "Compras pagas",
         "o_que_e": "É o total pago no mês a fornecedores de tecnologia, publicidade, aluguel de empresa e consultoria, já com o tributo dentro.",
         "como_decidir": "No contas a pagar do mês, sem folha e sem compra de pessoa física.",
-        "valor_inicial": "Valor de exemplo, sem relação com empresa real.",
+        "valor_inicial": "A compra do contrato de exemplo escolhido.",
         "graus": [
           "exemplo"
         ],
@@ -753,7 +230,7 @@
         "titulo": "Fornecedores no regime regular",
         "o_que_e": "É a parte dessas compras que traz IBS e CBS cheios na nota. Fornecedor no Simples, com tudo no DAS, passa um crédito bem menor, que esta conta não soma.",
         "como_decidir": "Some as notas com IBS e CBS destacados e divida pelo total de compras.",
-        "valor_inicial": "80%, hipótese da página.",
+        "valor_inicial": "100%, hipótese da página.",
         "graus": [
           "estimativa"
         ],
@@ -803,7 +280,7 @@
         "titulo": "Prêmio aceito e retrocessão",
         "o_que_e": "Aceito é o prêmio que vem das cedentes. Retrocessão é a parte repassada a outra resseguradora.",
         "como_decidir": "Nas contas técnicas do mês.",
-        "valor_inicial": "Valor inventado, muda com o exemplo escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -818,7 +295,7 @@
         "titulo": "Compras pagas",
         "o_que_e": "É o total pago no mês a fornecedores de tecnologia, publicidade, aluguel de empresa e consultoria, já com o tributo dentro.",
         "como_decidir": "No contas a pagar do mês, sem folha e sem compra de pessoa física.",
-        "valor_inicial": "Valor de exemplo, sem relação com empresa real.",
+        "valor_inicial": "A compra do contrato de exemplo escolhido.",
         "graus": [
           "exemplo"
         ],
@@ -837,7 +314,7 @@
         "titulo": "Fornecedores no regime regular",
         "o_que_e": "É a parte dessas compras que traz IBS e CBS cheios na nota. Fornecedor no Simples, com tudo no DAS, passa um crédito bem menor, que esta conta não soma.",
         "como_decidir": "Some as notas com IBS e CBS destacados e divida pelo total de compras.",
-        "valor_inicial": "80%, hipótese da página.",
+        "valor_inicial": "100%, hipótese da página.",
         "graus": [
           "estimativa"
         ],
@@ -854,25 +331,10 @@
     "titulo": "Como preencher a apuração do mês",
     "campos": [
       {
-        "titulo": "Modalidade",
-        "o_que_e": "Muda o percentual de provisão e a dedução de benefício de risco.",
-        "como_decidir": "No regulamento do plano.",
-        "valor_inicial": "VGBL, exemplo.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 224",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224"
-          }
-        ]
-      },
-      {
         "titulo": "Contribuições e prêmios",
         "o_que_e": "É o que entrou no caixa no mês.",
         "como_decidir": "No relatório de arrecadação.",
-        "valor_inicial": "Valor inventado, muda com o exemplo escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -887,7 +349,7 @@
         "titulo": "Parcela que vai para provisão",
         "o_que_e": "É a parte da contribuição que forma a reserva do participante.",
         "como_decidir": "No regulamento: é o total menos o carregamento.",
-        "valor_inicial": "Valor inventado, muda com o exemplo escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -902,7 +364,7 @@
         "titulo": "Encargo do fundo",
         "o_que_e": "É a taxa retida pela entidade para estruturar e manter os planos.",
         "como_decidir": "No contrato com o administrador do fundo. Use só a parte da entidade.",
-        "valor_inicial": "Valor inventado, muda com o exemplo escolhido.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
         ],
@@ -932,7 +394,7 @@
         "titulo": "Compras pagas",
         "o_que_e": "É o total pago no mês a fornecedores de tecnologia, publicidade, aluguel de empresa e consultoria, já com o tributo dentro.",
         "como_decidir": "No contas a pagar do mês, sem folha e sem compra de pessoa física.",
-        "valor_inicial": "Valor de exemplo, sem relação com empresa real.",
+        "valor_inicial": "A compra do contrato de exemplo escolhido.",
         "graus": [
           "exemplo"
         ],
@@ -951,136 +413,7 @@
         "titulo": "Fornecedores no regime regular",
         "o_que_e": "É a parte dessas compras que traz IBS e CBS cheios na nota. Fornecedor no Simples, com tudo no DAS, passa um crédito bem menor, que esta conta não soma.",
         "como_decidir": "Some as notas com IBS e CBS destacados e divida pelo total de compras.",
-        "valor_inicial": "80%, hipótese da página.",
-        "graus": [
-          "estimativa"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 47, § 9º",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
-          }
-        ]
-      },
-      {
-        "titulo": "Ano",
-        "o_que_e": "Define a alíquota. A soma de IBS e CBS é de 10,85% em 2027 e 2028 e chega a 12,50% em 2033.",
-        "como_decidir": "Use 2027 para o orçamento e 2033 para produto de prazo longo.",
-        "valor_inicial": "2027, de março em diante.",
-        "graus": [
-          "norma"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 233",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
-          }
-        ]
-      }
-    ]
-  },
-  "capitalizacao": {
-    "titulo": "Como preencher a apuração do mês",
-    "campos": [
-      {
-        "titulo": "Modalidade",
-        "o_que_e": "Muda a divisão entre capitalização, sorteio e carregamento.",
-        "como_decidir": "Nas condições gerais do título.",
-        "valor_inicial": "Tradicional, exemplo.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 225",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225"
-          }
-        ]
-      },
-      {
-        "titulo": "Arrecadação",
-        "o_que_e": "É o que entrou no caixa com títulos no mês.",
-        "como_decidir": "No relatório de arrecadação.",
-        "valor_inicial": "Valor inventado, muda com o exemplo escolhido.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 225, I, a",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225"
-          }
-        ]
-      },
-      {
-        "titulo": "Cotas de capitalização e de sorteio",
-        "o_que_e": "São as parcelas que formam a reserva de resgate e a de prêmios. As duas deduzem.",
-        "como_decidir": "Nas condições gerais do título.",
-        "valor_inicial": "Valor inventado, muda com o exemplo escolhido.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 225, II, a",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225"
-          }
-        ]
-      },
-      {
-        "titulo": "Prescrição, penalidade e reversão",
-        "o_que_e": "São valores que ficaram com a sociedade.",
-        "como_decidir": "Nas contas de receita do mês.",
-        "valor_inicial": "Valor inventado, muda com o exemplo escolhido.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 225, I, b, e § 1º",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225"
-          }
-        ]
-      },
-      {
-        "titulo": "Cliente",
-        "o_que_e": "Empresa no regime regular recupera o tributo do título.",
-        "como_decidir": "No cadastro do cliente.",
-        "valor_inicial": "Sem crédito.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 225, § 5º",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art225"
-          }
-        ]
-      },
-      {
-        "titulo": "Compras pagas",
-        "o_que_e": "É o total pago no mês a fornecedores de tecnologia, publicidade, aluguel de empresa e consultoria, já com o tributo dentro.",
-        "como_decidir": "No contas a pagar do mês, sem folha e sem compra de pessoa física.",
-        "valor_inicial": "Valor de exemplo, sem relação com empresa real.",
-        "graus": [
-          "exemplo"
-        ],
-        "fontes": [
-          {
-            "nome": "LC 214, art. 47",
-            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
-          },
-          {
-            "nome": "Resolução do Senado 61",
-            "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
-          }
-        ]
-      },
-      {
-        "titulo": "Fornecedores no regime regular",
-        "o_que_e": "É a parte dessas compras que traz IBS e CBS cheios na nota. Fornecedor no Simples, com tudo no DAS, passa um crédito bem menor, que esta conta não soma.",
-        "como_decidir": "Some as notas com IBS e CBS destacados e divida pelo total de compras.",
-        "valor_inicial": "80%, hipótese da página.",
+        "valor_inicial": "100%, hipótese da página.",
         "graus": [
           "estimativa"
         ],

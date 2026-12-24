@@ -1,0 +1,390 @@
+{
+  "nota": "O que cada movimento faz na base, em cada regra. 1 soma, -1 reduz e 0 não entra. Os dois motores leem este arquivo.",
+  "seguradora": {
+    "perfis": {
+      "sem_credito": "Segurado que não toma crédito",
+      "com_credito": "Empresa que toma crédito"
+    },
+    "movimentos": {
+      "premio": {
+        "nome": "Prêmio recebido",
+        "nova": 1,
+        "hoje": 1,
+        "iof": 1,
+        "entrada": 1,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "premios",
+        "porque": "Soma na base quando entra no caixa",
+        "regra": "base-e-a-margem",
+        "regra_hoje": "iof-de-hoje"
+      },
+      "comissao": {
+        "nome": "Comissão ao corretor",
+        "nova": -1,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "comissoes",
+        "credito": "bancos",
+        "porque": "Reduz a base, com nota do corretor",
+        "regra": "base-e-a-margem",
+        "regra_hoje": "comissao-nao-reduz-pis-cofins"
+      },
+      "estorno_comissao": {
+        "nome": "Comissão devolvida pelo corretor",
+        "nova": 1,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "comissoes",
+        "porque": "Volta para a base, porque tinha reduzido",
+        "regra": "estorno-de-comissao",
+        "regra_hoje": "comissao-nao-reduz-pis-cofins"
+      },
+      "sinistro": {
+        "nome": "Indenização paga",
+        "nova": {
+          "sem_credito": -1,
+          "com_credito": 0
+        },
+        "hoje": -1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "sinistros",
+        "credito": "bancos",
+        "porque": {
+          "sem_credito": "Reduz a base, porque o segurado não toma crédito",
+          "com_credito": "Não reduz, porque o segurado recupera o tributo do prêmio"
+        },
+        "regra": "sinistro-conforme-segurado",
+        "regra_hoje": "pis-cofins-de-hoje"
+      },
+      "salvados": {
+        "nome": "Venda do salvado",
+        "nova": {
+          "sem_credito": 1,
+          "com_credito": 0
+        },
+        "hoje": 1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "salvados",
+        "porque": {
+          "sem_credito": "Diminui a indenização que reduz a base",
+          "com_credito": "Sem efeito, porque a indenização também não reduz"
+        },
+        "regra": "salvados",
+        "regra_hoje": "pis-cofins-de-hoje"
+      },
+      "rendimento": {
+        "nome": "Rendimento das reservas",
+        "nova": {
+          "sem_credito": 1,
+          "com_credito": 0
+        },
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "financeiro",
+        "porque": {
+          "sem_credito": "Soma na base. Hoje está fora de PIS e Cofins",
+          "com_credito": "Fica fora, porque o segurado toma crédito"
+        },
+        "regra": "rendimento-das-reservas",
+        "regra_hoje": "rendimento-das-reservas"
+      },
+      "restituicao": {
+        "nome": "Prêmio devolvido ao segurado",
+        "nova": -1,
+        "hoje": -1,
+        "iof": -1,
+        "entrada": -1,
+        "compra": false,
+        "debito": "premios",
+        "credito": "bancos",
+        "porque": "Reduz a base, porque o prêmio tinha somado",
+        "regra": "base-e-a-margem",
+        "regra_hoje": "iof-de-hoje"
+      },
+      "resseguro": {
+        "nome": "Prêmio cedido em resseguro",
+        "nova": 0,
+        "hoje": -1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "cedido",
+        "credito": "bancos",
+        "porque": "Não reduz a base e não gera crédito",
+        "regra": "resseguro-cedido",
+        "regra_hoje": "pis-cofins-de-hoje"
+      },
+      "recuperacao": {
+        "nome": "Parte do resseguro na indenização",
+        "nova": 0,
+        "hoje": 1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "recuperacao",
+        "porque": "Não entra na base",
+        "regra": "resseguro-cedido",
+        "regra_hoje": "pis-cofins-de-hoje"
+      },
+      "compra": {
+        "nome": "Compra de fornecedor",
+        "nova": 0,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": true,
+        "debito": "despesas",
+        "credito": "bancos",
+        "porque": "Não reduz a base. Gera crédito de 10,5% contido no preço",
+        "regra": "deduzir-ou-creditar"
+      }
+    }
+  },
+  "resseguradora": {
+    "perfis": {
+      "local": "Local",
+      "admitida": "Admitida",
+      "eventual": "Eventual"
+    },
+    "movimentos": {
+      "premio_aceito": {
+        "nome": "Prêmio aceito",
+        "nova": 0,
+        "hoje": 1,
+        "iof": 0,
+        "entrada": 1,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "premios",
+        "porque": "Alíquota zero",
+        "regra": "resseguro-aliquota-zero",
+        "regra_hoje": "pis-cofins-supervisionadas"
+      },
+      "retrocessao": {
+        "nome": "Retrocessão",
+        "nova": 0,
+        "hoje": -1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "cedido",
+        "credito": "bancos",
+        "porque": "Alíquota zero também na retrocessão",
+        "regra": "resseguro-aliquota-zero",
+        "regra_hoje": "pis-cofins-supervisionadas"
+      },
+      "comissao": {
+        "nome": "Comissão à cedente",
+        "nova": 0,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "comissoes",
+        "credito": "bancos",
+        "porque": "Sem tributo e sem dedução",
+        "regra": "resseguro-aliquota-zero",
+        "regra_hoje": "intermediacao-hoje"
+      },
+      "sinistro": {
+        "nome": "Indenização paga à cedente",
+        "nova": 0,
+        "hoje": -1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "sinistros",
+        "credito": "bancos",
+        "porque": "Não muda nada: a alíquota é zero",
+        "regra": "resseguro-aliquota-zero",
+        "regra_hoje": "pis-cofins-supervisionadas"
+      },
+      "compra": {
+        "nome": "Compra de fornecedor",
+        "nova": 0,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": true,
+        "debito": "despesas",
+        "credito": "bancos",
+        "porque": {
+          "local": "Gera crédito, mesmo com alíquota zero na venda",
+          "admitida": "A conta não dá crédito a este tipo, por falta de orientação",
+          "eventual": "A conta não dá crédito a este tipo, por falta de orientação"
+        },
+        "regra": "resseguro-mantem-credito"
+      }
+    }
+  },
+  "previdencia": {
+    "perfis": {
+      "vgbl": "VGBL",
+      "pgbl": "PGBL",
+      "risco": "Pecúlio, pensão e invalidez"
+    },
+    "movimentos": {
+      "contribuicao": {
+        "nome": "Contribuição",
+        "nova": 1,
+        "hoje": 1,
+        "iof": 0,
+        "entrada": 1,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "contribuicoes",
+        "porque": "Soma na base",
+        "regra": "base-da-previdencia",
+        "regra_hoje": "pis-cofins-supervisionadas"
+      },
+      "provisao": {
+        "nome": "Parte que vira reserva do participante",
+        "nova": -1,
+        "hoje": -1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "provisoes_resultado",
+        "credito": "provisoes",
+        "porque": "Sai da base",
+        "regra": "base-da-previdencia",
+        "regra_hoje": "pis-cofins-supervisionadas"
+      },
+      "encargo": {
+        "nome": "Taxa do fundo que fica com a entidade",
+        "nova": 1,
+        "hoje": 1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "encargos",
+        "porque": "Soma na base",
+        "regra": "base-da-previdencia",
+        "regra_hoje": "pis-cofins-supervisionadas"
+      },
+      "intermediacao": {
+        "nome": "Comissão ao corretor",
+        "nova": -1,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "comissoes",
+        "credito": "bancos",
+        "porque": "Reduz a base, com nota",
+        "regra": "base-da-previdencia",
+        "regra_hoje": "intermediacao-hoje"
+      },
+      "rendimento": {
+        "nome": "Rendimento da reserva, já sem a taxa",
+        "nova": 0,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "bancos",
+        "credito": "provisoes",
+        "porque": "Fica fora da base",
+        "regra": "previdencia-rendimento"
+      },
+      "beneficio": {
+        "nome": "Benefício de risco pago",
+        "nova": {
+          "vgbl": 0,
+          "pgbl": -1,
+          "risco": -1
+        },
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "beneficios",
+        "credito": "bancos",
+        "porque": {
+          "vgbl": "Não reduz a base no VGBL",
+          "pgbl": "Reduz a base",
+          "risco": "Reduz a base"
+        },
+        "regra": "base-da-previdencia",
+        "regra_hoje": "intermediacao-hoje"
+      },
+      "resgate": {
+        "nome": "Resgate pelo participante",
+        "nova": 0,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "provisoes",
+        "credito": "bancos",
+        "porque": "Não é receita nem dedução: o dinheiro já era do participante",
+        "regra": "base-da-previdencia"
+      },
+      "renda": {
+        "nome": "Renda paga da reserva",
+        "nova": 0,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "provisoes",
+        "credito": "bancos",
+        "porque": "Não é receita nem dedução: sai da reserva",
+        "regra": "base-da-previdencia"
+      },
+      "portabilidade": {
+        "nome": "Reserva levada a outra entidade",
+        "nova": 0,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "provisoes",
+        "credito": "bancos",
+        "porque": "Fica fora da conta, nesta leitura",
+        "regra": "portabilidade"
+      },
+      "reversao": {
+        "nome": "Reserva que sobra e fica com a entidade",
+        "nova": 1,
+        "hoje": 1,
+        "iof": 0,
+        "entrada": 0,
+        "compra": false,
+        "debito": "provisoes",
+        "credito": "reversao",
+        "porque": "Vira receita própria e soma na base",
+        "regra": "previdencia-rendimento",
+        "regra_hoje": "pis-cofins-supervisionadas"
+      },
+      "compra": {
+        "nome": "Compra de fornecedor",
+        "nova": 0,
+        "hoje": 0,
+        "iof": 0,
+        "entrada": 0,
+        "compra": true,
+        "debito": "despesas",
+        "credito": "bancos",
+        "porque": "Não reduz a base. Gera crédito de 10,5% contido no preço",
+        "regra": "aliquota-geral"
+      }
+    }
+  }
+}

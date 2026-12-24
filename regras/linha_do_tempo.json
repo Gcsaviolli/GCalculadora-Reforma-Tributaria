@@ -4,8 +4,8 @@
     {
       "ano": 2026,
       "quando": "Todo o ano",
-      "titulo": "Ano de teste da reforma",
-      "texto": "IBS e CBS aparecem em documentos fiscais para testar os sistemas. IOF, PIS, Cofins e ISS seguem sendo cobrados.",
+      "titulo": "IBS e CBS aparecem na nota, sem cobrança",
+      "texto": "Os dois tributos novos constam dos documentos fiscais. IOF, PIS, Cofins e ISS seguem sendo cobrados.",
       "grau": "norma",
       "fontes": [
         {
@@ -31,7 +31,7 @@
       "ano": 2026,
       "quando": "29/04/2026",
       "titulo": "Sai o regulamento da CBS",
-      "texto": "O Decreto 12.955 detalha bases, deduções e créditos do seguro, da previdência e da capitalização.",
+      "texto": "O Decreto 12.955 detalha bases, deduções e créditos do seguro e da previdência.",
       "grau": "norma",
       "fontes": [
         {
@@ -59,14 +59,35 @@
     },
     {
       "ano": 2027,
+      "quando": "Janeiro de 2027",
+      "titulo": "Passa a valer o novo manual contábil da SUSEP",
+      "texto": "O plano de contas ganha a CBS a recuperar, a recolher e estimada. A cobrança só começa em março.",
+      "grau": "orientacao",
+      "fontes": [
+        {
+          "nome": "SUSEP, manual",
+          "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
+        },
+        {
+          "nome": "SUSEP, elenco de contas",
+          "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/elenco_de_contas_e_modelos_de_publicacao_versao_dezembro_2026.zip/@@download/file"
+        }
+      ]
+    },
+    {
+      "ano": 2027,
       "quando": "Até 28/02/2027",
       "titulo": "Últimos dois meses da regra atual",
-      "texto": "Janeiro e fevereiro seguem com IOF, PIS e Cofins.",
+      "texto": "Janeiro e fevereiro seguem com IOF, PIS e Cofins. A nota mostra IBS e CBS, sem cobrança.",
       "grau": "jurisprudencia",
       "fontes": [
         {
           "nome": "AGU, 21/12",
           "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
+        },
+        {
+          "nome": "Receita e Comitê Gestor, 24/12",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
         }
       ]
     },

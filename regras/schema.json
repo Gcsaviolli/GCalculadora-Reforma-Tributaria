@@ -7,7 +7,7 @@
   "properties": {
     "vertical": {
       "type": "string",
-      "enum": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"]
+      "enum": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc"]
     },
     "titulo": { "type": "string", "minLength": 3 },
     "versao": { "type": "string", "minLength": 2 },

@@ -3,10 +3,14 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from datetime import date, timedelta
 from functools import lru_cache
 from typing import Any
 
+from agente.coletores.base import hoje_brt
 from agente.modelos import ItemColetado, VerticalId
+
+DIAS_DE_NOVIDADE = 30
 
 TERMOS_NUCLEO = (
     "reforma tributaria",
@@ -36,7 +40,6 @@ TERMOS_POR_VERTICAL: dict[VerticalId, tuple[str, ...]] = {
     "seguradoras": ("seguro", "seguradora", "segurador", "securitario", "apolice", "sinistro", "cosseguro", "susep", "cnseg", "premio"),
     "resseguradoras": ("resseguro", "resseguradora", "retrocessao", "cedente", "ressegurador", "resseguradora admitida", "resseguradora eventual"),
     "previdencia_eapc": ("previdencia", "eapc", "pgbl", "vgbl", "sobrevivencia", "provisao matematica", "provisoes tecnicas", "previdenciario", "fie"),
-    "capitalizacao": ("capitalizacao", "titulo de capitalizacao", "sorteio", "cota de carregamento", "fenacap"),
 }
 
 
@@ -89,7 +92,10 @@ def filtrar_novidades(
     estado: dict[str, Any],
     noticias_existentes: dict[str, Any],
     limiar: int = 2,
+    hoje: str | None = None,
 ) -> list[ItemColetado]:
+    """Só o que é novo, recente e trata do tema. Item com data antiga não vira notícia de hoje."""
+    corte = (date.fromisoformat(hoje or hoje_brt()) - timedelta(days=DIAS_DE_NOVIDADE)).isoformat()
     urls_vistas = set(estado.get("urls_vistas", []))
     urls_noticias = {n.get("url") for n in noticias_existentes.get("itens", [])}
     titulos_noticias = {normalizar_busca(n.get("titulo", "")) for n in noticias_existentes.get("itens", [])}
@@ -102,7 +108,7 @@ def filtrar_novidades(
             continue
         if normalizar_busca(item.titulo) in titulos_noticias:
             continue
-        if pontuar_relevancia(item) < limiar:
+        if item.data < corte or pontuar_relevancia(item) < limiar:
             continue
         item.verticais_sugeridas = inferir_verticais(item)
         urls_lote.add(item.url)

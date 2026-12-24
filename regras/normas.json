@@ -1,0 +1,251 @@
+[
+  {
+    "id": "ec-132",
+    "nome": "EC 132/2023",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "define": "Cria IBS e CBS e tira o seguro do IOF, de PIS e de Cofins.",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+  },
+  {
+    "id": "lc-214",
+    "nome": "LC 214/2025",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "define": "Diz o que entra na base, o que reduz e quem toma crédito. O art. 223 trata do seguro e do resseguro, o 224 da previdência e o 228 da corretagem.",
+    "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214"
+  },
+  {
+    "id": "lc-227",
+    "nome": "LC 227/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "13/01/2026",
+    "define": "Reescreve o art. 233 da LC 214 e fixa a soma de IBS e CBS de cada ano, de 2027 a 2033.",
+    "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+  },
+  {
+    "id": "decreto-12955",
+    "nome": "Decreto 12.955/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "29/04/2026",
+    "define": "Regulamenta a CBS: dedução, crédito, base negativa e identificação do segurado.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+  },
+  {
+    "id": "decreto-13194",
+    "nome": "Decreto 13.194/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "02/12/2026",
+    "define": "Muda o regulamento. Seguro de uso pessoal passa a deduzir o sinistro, e o serviço de estipulante vai para a regra geral.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm"
+  },
+  {
+    "id": "senado-61",
+    "nome": "Resolução do Senado 61/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "10/12/2026",
+    "define": "Fixa a alíquota geral de 2027: 10,4% de CBS e 0,1% de IBS. É ela que mede o crédito das compras.",
+    "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
+  },
+  {
+    "id": "ato-conjunto-23",
+    "nome": "Ato Conjunto RFB/CGIBS 23",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "quando": "18/12/2026",
+    "define": "Define quando o rendimento das reservas entra na base da companhia.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf"
+  },
+  {
+    "id": "stf-adiamento",
+    "nome": "STF, adiamento da cobrança",
+    "tipo": "julgado",
+    "situacao": "Vale, à espera do plenário",
+    "quando": "21/12/2026",
+    "define": "Leva o início de IBS e CBS para 1º de março de 2027.",
+    "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
+  },
+  {
+    "id": "comunicado-24-12",
+    "nome": "Receita e Comitê Gestor, comunicado de 24/12",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "quando": "24/12/2026",
+    "define": "Confirma a cobrança em 1º de março de 2027. Até 28 de fevereiro, IBS e CBS aparecem na nota, sem cobrança.",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+  },
+  {
+    "id": "dere-manual",
+    "nome": "Manual da DeRE 1.4.0",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "quando": "dezembro de 2026",
+    "define": "Confirma a alíquota do seguro em 2027: 10,75% de CBS e 0,10% de IBS. Mostra como declarar.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+  },
+  {
+    "id": "receita-perguntas",
+    "nome": "Receita, perguntas da DeRE",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "quando": "17/12/2026",
+    "define": "Diz que o corretor emite uma nota por negócio, com a companhia como tomadora e o segurado como destinatário.",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/sped/dere/dere/perguntas-especificas-setor-financeiro/a-corretora-de-seguros-esta"
+  },
+  {
+    "id": "nfse-anexo8",
+    "nome": "Anexo VIII da nota nacional",
+    "tipo": "orientacao",
+    "situacao": "Em vigor",
+    "quando": "26/10/2026",
+    "define": "Liga a corretagem de seguros ao código 010002, dos serviços financeiros.",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file"
+  },
+  {
+    "id": "receita-codigo",
+    "nome": "Código aberto da Receita",
+    "tipo": "orientacao",
+    "situacao": "Em aberto",
+    "quando": "26/11/2026",
+    "define": "Traz o arredondamento oficial. Ainda liga a corretagem ao código 000001.",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular"
+  },
+  {
+    "id": "cfc-ot3",
+    "nome": "CFC, OT 3/2026",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "quando": "19/12/2026",
+    "define": "Diz que IBS e CBS não são receita. Ficam no passivo da companhia.",
+    "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf"
+  },
+  {
+    "id": "susep-manual",
+    "nome": "SUSEP, manual contábil de dezembro",
+    "tipo": "orientacao",
+    "situacao": "Vale a partir de janeiro de 2027",
+    "quando": "dezembro de 2026",
+    "define": "Diz quando registrar a CBS, como estimar, como aferir e o que fazer com a diferença. Capítulo 4 e itens 3.1.1 e 3.1.6.",
+    "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
+  },
+  {
+    "id": "susep-elenco",
+    "nome": "SUSEP, elenco de contas de dezembro",
+    "tipo": "orientacao",
+    "situacao": "Vale a partir de janeiro de 2027",
+    "quando": "dezembro de 2026",
+    "define": "Cria as contas 114461, 211671 e 211672, para a CBS a recuperar, a recolher e estimada.",
+    "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/elenco_de_contas_e_modelos_de_publicacao_versao_dezembro_2026.zip/@@download/file"
+  },
+  {
+    "id": "susep-relatorio",
+    "nome": "SUSEP, relatório do grupo de trabalho",
+    "tipo": "orientacao",
+    "situacao": "Seguido pelo manual de dezembro",
+    "quando": "25/11/2026",
+    "define": "Propôs contas para a CBS e um período de adaptação. As contas em vigor são as do elenco de dezembro.",
+    "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file"
+  },
+  {
+    "id": "fenacor-faq",
+    "nome": "Fenacor, perguntas e respostas",
+    "tipo": "setor",
+    "situacao": "Leitura do setor",
+    "define": "Explica nota, estorno e crédito da comissão. É leitura de entidade do setor, e não norma.",
+    "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
+  },
+  {
+    "id": "decreto-6306",
+    "nome": "Decreto 6.306/2007",
+    "tipo": "hoje",
+    "situacao": "Para no seguro em 1º/03/2027",
+    "define": "Regulamenta o IOF de hoje: 7,38% na regra geral, 0,38% em vida e acidentes, zero em rural, garantia e habitacional do SFH.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm"
+  },
+  {
+    "id": "lei-9718",
+    "nome": "Leis 9.701 e 9.718/1998",
+    "tipo": "hoje",
+    "situacao": "Param em 1º/03/2027",
+    "define": "Definem a base de PIS e Cofins de hoje na companhia, na resseguradora e na previdência.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
+  },
+  {
+    "id": "stf-reservas",
+    "nome": "STF, reservas técnicas",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "quando": "setembro de 2026",
+    "define": "Tira o rendimento das reservas da base de PIS e Cofins.",
+    "url": "https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/"
+  },
+  {
+    "id": "stj-comissao",
+    "nome": "STJ, REsp 2.213.472",
+    "tipo": "hoje",
+    "situacao": "Sem tese fixada",
+    "define": "Trata da comissão na base de PIS e Cofins. O STJ manteve decisão contrária à Receita por razão processual.",
+    "url": "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=17%2F03%2F2026&num_registro=202501743112"
+  },
+  {
+    "id": "lc-126",
+    "nome": "LC 126/2007",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Separa a resseguradora em local, admitida e eventual.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp126.htm"
+  },
+  {
+    "id": "lc-123",
+    "nome": "LC 123/2006 e Resolução CGSN 196",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Trazem a tabela do Simples. A resolução acaba com o regime de caixa em 2027.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+  },
+  {
+    "id": "cgsn-140",
+    "nome": "Resolução CGSN 140",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Lista as ocupações do MEI. Corretagem de seguros não está nela.",
+    "url": "http://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=54995"
+  },
+  {
+    "id": "lc-116",
+    "nome": "LC 116/2003",
+    "tipo": "hoje",
+    "situacao": "Acaba em 2033",
+    "define": "Cria o ISS, de 2% a 5% sobre a corretagem.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm"
+  },
+  {
+    "id": "stf-tema-118",
+    "nome": "STF, Tema 118",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "quando": "outubro de 2026",
+    "define": "Tira o ISS da base de PIS e Cofins.",
+    "url": "https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins"
+  },
+  {
+    "id": "stj-tema-729",
+    "nome": "STJ, Tema 729",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Separa corretora de seguros de sociedade corretora. A Cofins no lucro presumido é de 3%.",
+    "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?cod_tema_final=729&cod_tema_inicial=729&novaConsulta=true&tipo_pesquisa=T"
+  },
+  {
+    "id": "cosit-174",
+    "nome": "Cosit 174/2017",
+    "tipo": "hoje",
+    "situacao": "Vincula o fisco",
+    "define": "Aplica PIS e Cofins de 9,25% à corretora no lucro real.",
+    "url": "https://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=43349"
+  }
+]

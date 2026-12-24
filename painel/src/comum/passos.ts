@@ -1,7 +1,6 @@
 import type { Grau } from './catalogos';
-import type { ExemploCapitalizacao, ExemploPrevidencia, ExemploResseguro } from './exemplos';
 import { reais } from './formato';
-import { calcularCapitalizacao, calcularPrevidencia, calcularResseguradora, calcularSeguradora, TIPOS_RESSEGURADORA, type EntradaSeguradora } from '../motor/apuracao';
+import { calcularPrevidencia, calcularResseguradora, calcularSeguradora, TIPOS_RESSEGURADORA, type EntradaPrevidencia, type EntradaResseguradora, type EntradaSeguradora } from '../motor/apuracao';
 import { r2 } from '../motor/base';
 import { calcularCorretor, simplesNacional, type EntradaCorretor } from '../motor/corretor';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, fracaoIss } from '../motor/regras';
@@ -67,7 +66,7 @@ interface Margem {
   a_recolher: number;
 }
 
-/** Da receita ao recolhimento. É a mesma sequência no seguro, na previdência e na capitalização. */
+/** Da receita ao recolhimento. É a mesma sequência no seguro e na previdência. */
 function passosDaMargem(x: Margem, o: { ano: number; receitas: Termo[]; deducoes: Termo[]; anterior?: number; compras: number; regulares: number; artigo: string; fundamento: string; explicaReceita: string; explicaDeducao: string }): Passo[] {
   const geral = ALIQUOTAS.aliquota_geral.total;
   const passos: Passo[] = [
@@ -162,7 +161,7 @@ export function passosDaSeguradora(e: Required<EntradaSeguradora>): Passo[] {
   ];
 }
 
-/** PIS e Cofins de hoje para previdência e capitalização. */
+/** PIS e Cofins de hoje para a previdência. */
 const passosDeHoje = (receitas: number, deducoes: Termo[], hoje: number): Passo[] => {
   const base = Math.max(0, r2(deducoes.reduce((s, t) => s - t.valor, receitas)));
   return [
@@ -171,9 +170,7 @@ const passosDeHoje = (receitas: number, deducoes: Termo[], hoje: number): Passo[
   ];
 };
 
-type Comuns = { fracao_regular: number; ano: number };
-
-export function passosDaPrevidencia(e: Omit<ExemploPrevidencia, 'id' | 'nome' | 'contexto'> & Comuns): Passo[] {
+export function passosDaPrevidencia(e: Required<EntradaPrevidencia>): Passo[] {
   const x = calcularPrevidencia(e);
   return [
     ...passosDaMargem(x, {
@@ -191,25 +188,7 @@ export function passosDaPrevidencia(e: Omit<ExemploPrevidencia, 'id' | 'nome' | 
   ];
 }
 
-export function passosDaCapitalizacao(e: Omit<ExemploCapitalizacao, 'id' | 'nome' | 'contexto'> & Comuns): Passo[] {
-  const x = calcularCapitalizacao(e);
-  return [
-    ...passosDaMargem(x, {
-      ano: e.ano,
-      receitas: [mais(e.arrecadacao, 'arrecadação'), mais(e.prescricao_penalidades, 'prescrição e penalidade'), mais(e.reversao_retida, 'reversão retida')],
-      deducoes: [mais(x.resgate, 'provisão de resgate'), mais(x.sorteio, 'provisão de sorteio'), mais(e.cancelamentos, 'cancelamentos'), mais(e.intermediacao, 'intermediação')],
-      compras: e.compras_pagas,
-      regulares: e.fracao_regular,
-      artigo: 'art. 225',
-      fundamento: 'base-da-capitalizacao',
-      explicaReceita: 'Entram a arrecadação com os títulos e o que ficou com a sociedade por prescrição ou penalidade.',
-      explicaDeducao: 'As parcelas que formam a reserva de resgate e a de sorteio pertencem ao cliente e saem da base.',
-    }),
-    ...passosDeHoje(x.receitas, [menos(x.provisao, 'provisões'), menos(e.cancelamentos, 'cancelamentos')], x.hoje),
-  ];
-}
-
-export function passosDaResseguradora(e: Omit<ExemploResseguro, 'id' | 'nome' | 'contexto'> & { fracao_regular: number }): Passo[] {
+export function passosDaResseguradora(e: Required<EntradaResseguradora>): Passo[] {
   const x = calcularResseguradora(e);
   const cfg = TIPOS_RESSEGURADORA[e.tipo];
   const geral = ALIQUOTAS.aliquota_geral.total;

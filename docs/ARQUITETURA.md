@@ -15,6 +15,15 @@ flowchart LR
   A["agente/<br>coleta diária"] -->|"pull request"| D
 ```
 
+## A cadeia
+
+```mermaid
+flowchart LR
+  N["Notícia"] --> L["Norma"] --> F["Fundamento"] --> M["Movimento"] --> E["Etapa do contrato"] --> Q["Lado do corretor"]
+```
+
+A newsletter é a primeira aba porque tudo sai dela. Um teste confere cada elo: regra sem norma, norma sem uso, ou etapa sem regra impedem a publicação.
+
 ## Princípios
 
 1. **A regra fica fora do código.** Alíquota, faixa e texto estão em `regras/`. O código só faz a conta.
@@ -27,26 +36,29 @@ flowchart LR
 | Pasta | O que tem |
 |---|---|
 | `regras/aliquotas.json` | Todos os números da lei, com fonte |
-| `regras/fundamentos.json` | Cada regra ou leitura, com grau, explicação e link |
+| `regras/normas.json` | As leis, julgados e orientações que sustentam a plataforma |
+| `regras/fundamentos.json` | Cada regra ou leitura, com grau, explicação, link e as normas de que depende |
+| `regras/movimentos.json` | O que cada movimento de dinheiro faz na base de hoje e na nova |
 | `regras/creditos.json` | O que deduz, o que credita e o que não faz nada |
-| `regras/impactos.json` | O que muda na prática, por frente |
-| `regras/guias.json` e `origens.json` | Ajuda de cada campo e origem de cada tela |
-| `regras/linha_do_tempo.json` e `glossario.json` | Conteúdo da entrada |
-| `dados/ramos.json`, `produtos.json`, `exemplos.json` | Índices, apólices, contratos, planos e títulos inventados |
-| `dados/gcs/` | Demonstrações e lançamentos das empresas fictícias |
-| `motor/` e `painel/src/motor/` | As 17 contas, com os mesmos nomes nos dois lados |
+| `regras/guias.json` | Ajuda de cada campo |
+| `regras/linha_do_tempo.json` | O calendário até 2033 |
+| `regras/termos.json` | O que cada palavra do setor quer dizer. A tela marca a palavra sozinha |
+| `dados/noticias.json` e `historia.json` | As publicações e a reforma em oito passos, com as áreas a que cada um interessa |
+| `dados/publicos.json` | O que muda, o que preparar e as perguntas de cada área |
+| `dados/vidas.json` | Os 25 contratos de exemplo, etapa por etapa |
+| `motor/` e `painel/src/motor/` | As 11 contas, com os mesmos nomes nos dois lados |
 | `painel/src/comum/` | O que as telas compartilham: passos, formatos, endereços, catálogos |
 | `painel/src/componentes/` | Peças de tela: campos, selos, tabelas, gráficos |
 | `painel/src/visoes/` | Uma pasta ou arquivo por visão, baixado na primeira visita |
 
 ## Endereços
 
-Cada tela tem link próprio, no formato `#visao/aba`, como `#corretor/nota`. A lista está em `painel/src/comum/rotas.ts`. Endereço desconhecido abre a primeira aba, nunca uma tela vazia.
+Cada tela tem link próprio, no formato `#visao/aba`, como `#corretor/nota`. Um produto ou uma norma entra no fim, como `#seguradora/vida/automovel` ou `#newsletter/normas/lc-214`. A lista está em `painel/src/comum/rotas.ts`. Endereço desconhecido abre a primeira aba, nunca uma tela vazia.
 
 ## Como mudar uma regra
 
 1. Leia a norma na fonte oficial.
-2. Mude o número em `regras/aliquotas.json` ou o texto em `regras/fundamentos.json`, com o link.
+2. Mude o número em `regras/aliquotas.json` ou o texto em `regras/fundamentos.json`, com o link. Norma nova entra antes em `regras/normas.json`.
 3. Se a fórmula mudou, altere os dois motores.
 4. Refaça a conta à mão em `testes/casos.json` e escreva a aritmética no campo `conta`.
 5. Rode `npm --prefix painel run metodologia` para atualizar a metodologia.
@@ -56,7 +68,7 @@ Cada tela tem link próprio, no formato `#visao/aba`, como `#corretor/nota`. A l
 
 1. Acrescente a aba em `painel/src/comum/rotas.ts`.
 2. Crie o componente na pasta da visão e ligue em `conteudo`.
-3. Abra com o componente `Origem`, que diz o que vem de fora e o que é nosso.
+3. Feche com o componente `DeOndeVem`, que lista as regras usadas e o selo de cada uma.
 4. Rode a conferência com `--tela`. A tela nova entra sozinha na lista.
 
 ## Conferência
@@ -73,10 +85,9 @@ O GitHub roda a mesma sequência a cada pull request e só publica se tudo passa
 
 ## Exemplos
 
-As empresas GCS nascem de `dados/gcs/premissas.json`. Para mudar um número, altere a premissa e rode:
+Os contratos ficam em `dados/vidas.json`. Cada etapa tem data, ano, título, texto e movimentos, e o motor calcula o resto. Para criar um produto:
 
-```bash
-python ferramentas/gerar_exemplos.py
-```
-
-O gerador refaz ramos, DRE, balanço e lançamentos, e para se algo não fechar.
+1. Acrescente o contrato na frente certa, com começo, meio e fim.
+2. Use só movimentos que existem em `regras/movimentos.json`. Movimento novo pede regra, norma e mudança nos dois motores.
+3. Se a etapa paga ou devolve comissão, escreva o campo `corretor`.
+4. Rode a conferência com `--tela`. O produto entra sozinho na lista da frente e na do corretor.

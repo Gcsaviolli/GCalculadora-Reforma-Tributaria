@@ -1,41 +1,50 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { aoTeclar } from './componentes/Abas';
+import { Balao } from './componentes/Balao';
+import { guardado, guardar } from './comum/guardar';
+import { publicoDe } from './comum/publicos';
 import { escreverEndereco, lerEndereco, LINKS, primeiraAba, VISOES, visaoDe, type Endereco, type VisaoId } from './comum/rotas';
-import { Inicio } from './visoes/inicio';
+import { Newsletter } from './visoes/newsletter';
 
-// Cada visão chega em um arquivo próprio, baixado na primeira visita.
-const Corretor = lazy(() => import('./visoes/corretor').then((m) => ({ default: m.Corretor })));
-const Seguradora = lazy(() => import('./visoes/seguradora').then((m) => ({ default: m.Seguradora })));
+// Cada frente chega em um arquivo próprio, baixado na primeira visita.
+const Seguradora = lazy(() => import('./visoes/Seguradora').then((m) => ({ default: m.Seguradora })));
 const Resseguradora = lazy(() => import('./visoes/Resseguradora').then((m) => ({ default: m.Resseguradora })));
 const Previdencia = lazy(() => import('./visoes/Previdencia').then((m) => ({ default: m.Previdencia })));
-const Capitalizacao = lazy(() => import('./visoes/Capitalizacao').then((m) => ({ default: m.Capitalizacao })));
-const Newsletter = lazy(() => import('./visoes/Newsletter').then((m) => ({ default: m.Newsletter })));
+const Corretor = lazy(() => import('./visoes/corretor').then((m) => ({ default: m.Corretor })));
+const TELAS = { newsletter: Newsletter, seguradora: Seguradora, resseguradora: Resseguradora, previdencia: Previdencia, corretor: Corretor };
 
-const CHAVE_TEMA = 'gcalculadora-tema';
 type Tema = 'light' | 'dark';
 
 function temaInicial(): Tema {
-  try {
-    const salvo = localStorage.getItem(CHAVE_TEMA);
-    if (salvo === 'light' || salvo === 'dark') return salvo;
-  } catch {
-    // Navegador sem armazenamento: vale a preferência do sistema.
-  }
+  const salvo = guardado('tema');
+  if (salvo === 'light' || salvo === 'dark') return salvo;
   return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export default function App() {
-  const [endereco, setEndereco] = useState(() => lerEndereco(location.hash));
-  const { visao, aba } = endereco;
+  const [endereco, setEndereco] = useState(() => {
+    const e = lerEndereco(location.hash);
+    // Quem já disse onde trabalha volta para a newsletter da sua área.
+    const area = publicoDe(guardado('area') ?? undefined)?.id;
+    return !location.hash && area ? { ...e, item: area } : e;
+  });
+  const { visao, aba, item } = endereco;
   const [abas, setAbas] = useState<Partial<Record<VisaoId, string>>>({ [visao]: aba });
+  // Produto ou norma aberta em cada aba, para voltar ao mesmo lugar.
+  const [itens, setItens] = useState<Record<string, string>>(item ? { [`${visao}/${aba}`]: item } : {});
   const [vistas, setVistas] = useState<VisaoId[]>([visao]);
   const [tema, setTema] = useState<Tema>(temaInicial);
 
   if (!vistas.includes(visao)) setVistas([...vistas, visao]);
   if (abas[visao] !== aba) setAbas({ ...abas, [visao]: aba });
+  if (item && itens[`${visao}/${aba}`] !== item) setItens({ ...itens, [`${visao}/${aba}`]: item });
 
   useEffect(() => {
-    const aoVoltar = () => setEndereco(lerEndereco(location.hash));
+    const aoVoltar = () => {
+      const e = lerEndereco(location.hash);
+      if (!e.item) setItens(({ [`${e.visao}/${e.aba}`]: _, ...resto }) => resto);
+      setEndereco(e);
+    };
     addEventListener('popstate', aoVoltar);
     return () => removeEventListener('popstate', aoVoltar);
   }, []);
@@ -53,8 +62,9 @@ export default function App() {
     const novo = escreverEndereco(destino);
     if (location.hash !== novo) history.pushState(null, '', novo);
   };
-  const trocarVisao = (v: VisaoId) => ir({ visao: v, aba: abas[v] ?? primeiraAba(v) });
-  /** Vai para outra visão e volta ao começo da página, como um link comum. */
+  const naAba = (v: VisaoId, a: string): Endereco => ({ visao: v, aba: a, ...(itens[`${v}/${a}`] && { item: itens[`${v}/${a}`] }) });
+  const trocarVisao = (v: VisaoId) => ir(naAba(v, abas[v] ?? primeiraAba(v)));
+  /** Vai para outra tela e volta ao começo da página, como um link comum. */
   const abrir = (destino: Endereco) => {
     ir(destino);
     scrollTo(0, 0);
@@ -62,31 +72,18 @@ export default function App() {
   const trocarTema = () => {
     const novo = tema === 'dark' ? 'light' : 'dark';
     setTema(novo);
-    try {
-      localStorage.setItem(CHAVE_TEMA, novo);
-    } catch {
-      // Sem armazenamento, o tema vale só nesta visita.
-    }
+    guardar('tema', novo);
+  };
+
+  /** Troca o produto, a norma ou a área aberta. Vazio volta a mostrar tudo. */
+  const escolher = (v: VisaoId, a: string, novo?: string) => {
+    if (!novo) setItens(({ [`${v}/${a}`]: _, ...resto }) => resto);
+    ir({ visao: v, aba: a, ...(novo && { item: novo }) });
   };
 
   const conteudo = (v: VisaoId) => {
-    const props = { aba: abas[v] ?? primeiraAba(v), ir: (a: string) => ir({ visao: v, aba: a }) };
-    switch (v) {
-      case 'inicio':
-        return <Inicio {...props} abrir={abrir} />;
-      case 'corretor':
-        return <Corretor {...props} />;
-      case 'seguradora':
-        return <Seguradora {...props} />;
-      case 'resseguradora':
-        return <Resseguradora {...props} />;
-      case 'previdencia':
-        return <Previdencia {...props} />;
-      case 'capitalizacao':
-        return <Capitalizacao {...props} />;
-      case 'newsletter':
-        return <Newsletter abrir={abrir} />;
-    }
+    const Tela = TELAS[v];
+    return <Tela aba={abas[v] ?? primeiraAba(v)} ir={(a) => ir(naAba(v, a))} item={(a) => itens[`${v}/${a}`]} escolher={(a, novo) => escolher(v, a, novo)} abrir={abrir} />;
   };
 
   return (
@@ -111,12 +108,13 @@ export default function App() {
           </div>
         ))}
       </main>
-      <aside className="beta" aria-label="Versão beta">
+      <aside className="avaliar" aria-label="Exemplos e apontamentos">
         <div className="miolo">
-          <p><b>Beta aberto à avaliação.</b> Empresas, apólices e valores são inventados. Regras, alíquotas e datas vêm das fontes citadas. Achou um erro ou lê a norma de outro jeito? O apontamento fica público e recebe resposta com a fonte.</p>
+          <p><b>Exemplo inventado, regra real.</b> Pessoas, contratos e valores são fictícios. Regras, alíquotas e datas vêm das fontes citadas. Achou um erro ou lê a norma de outro jeito? O apontamento fica público e recebe resposta com a fonte.</p>
           <a className="botao" href={LINKS.apontar(endereco)}>Apontar algo nesta tela</a>
         </div>
       </aside>
+      <Balao abrir={abrir} />
       <footer className="rodape">
         <div className="miolo">
           <p className="apoio">Entidades com o nome GCS são fictícias, sem relação com empresa existente, e seus números são inventados. Projeto independente de Gabriel Cardoso Saviolli, sem vínculo com órgão público. Não é parecer tributário nem contábil. Confira a fonte antes de decidir.</p>

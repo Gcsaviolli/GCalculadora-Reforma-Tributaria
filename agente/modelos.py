@@ -9,7 +9,6 @@ VerticalId = Literal[
     "seguradoras",
     "resseguradoras",
     "previdencia_eapc",
-    "capitalizacao",
 ]
 SeloOrigem = Literal["contorno", "dourado"]
 
@@ -36,6 +35,7 @@ class ItemColetado(BaseModel):
     resumo_bruto: str = Field(default="", max_length=2500)
     url: str = Field(pattern=r"^https?://")  # O link vai para a página, então nada de javascript: ou data:
     data: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    data_conhecida: bool = True  # Falso quando a fonte não mostra a data e vale o dia da coleta
     verticais_sugeridas: list[VerticalId] = Field(default_factory=list)
     checagem_manual: bool = False
     hash_conteudo: str | None = None

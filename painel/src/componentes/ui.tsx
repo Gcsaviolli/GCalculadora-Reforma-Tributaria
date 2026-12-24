@@ -1,12 +1,13 @@
 import { Fragment, useId, useState, type ReactNode } from 'react';
-import { FUNDAMENTOS, GRAUS, GUIAS, ORIGENS, fundamento, type Fonte, type Fundamento, type Grau, type GuiaId, type OrigemId, type Vertical } from '../comum/catalogos';
+import { explicar } from './Balao';
+import { GRAUS, GUIAS, fundamento, type Fonte, type Fundamento, type Grau, type GuiaId } from '../comum/catalogos';
 
 export function Selo({ grau }: { grau: Grau }) {
   const g = GRAUS[grau];
   return (
-    <span className={`selo ${g.selo === 'dourado' ? 'nosso' : 'dado'}`} title={g.significado}>
+    <button type="button" className={`selo ${g.selo === 'dourado' ? 'nosso' : 'dado'}`} onClick={(e) => explicar(e, { titulo: g.rotulo, paragrafos: [g.significado, g.selo === 'dourado' ? 'Selo dourado: é conta ou leitura desta plataforma.' : 'Selo de contorno: vem de fora, com a fonte ao lado.'] })}>
       {g.rotulo}
-    </span>
+    </button>
   );
 }
 
@@ -32,32 +33,6 @@ export function Fontes({ fontes }: { fontes: Fonte[] }) {
         </Fragment>
       ))}
     </span>
-  );
-}
-
-/** Texto de catálogo com link e negrito no formato Markdown. */
-export function Rico({ texto }: { texto: string }) {
-  return (
-    <>
-      {texto.split(/(\[[^\]]+\]\([^\s)]+\)|\*\*[^*]+\*\*)/).map((t, i) => {
-        const link = /^\[([^\]]+)\]\(([^\s)]+)\)$/.exec(t);
-        if (link) return <a key={i} href={link[2]} target="_blank" rel="noreferrer">{link[1]}</a>;
-        if (t.startsWith('**')) return <b key={i}>{t.slice(2, -2)}</b>;
-        return t;
-      })}
-    </>
-  );
-}
-
-export function Lista({ itens }: { itens: string[] }) {
-  return (
-    <ul>
-      {itens.map((t) => (
-        <li key={t}>
-          <Rico texto={t} />
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -87,51 +62,17 @@ function Colunas({ itens }: { itens: { grau: Grau; texto: string }[] }) {
   );
 }
 
-/** Diz o que nesta seção vem de fora e o que é leitura ou conta da página. */
-export function Origem({ id }: { id: OrigemId }) {
-  return <Colunas itens={ORIGENS[id]} />;
-}
-
 /** O que cada selo quer dizer. */
-export const LegendaAberta = () => <Colunas itens={(Object.keys(GRAUS) as Grau[]).map((grau) => ({ grau, texto: GRAUS[grau].significado }))} />;
-
 export function Legenda() {
   return (
     <details className="como-ler">
-      <summary>Como ler: contorno é lei ou fonte externa, dourado é conta ou leitura nossa</summary>
-      <LegendaAberta />
+      <summary>Como ler: toque em um selo ou em uma palavra pontilhada para ver o que quer dizer</summary>
+      <Colunas itens={(Object.keys(GRAUS) as Grau[]).map((grau) => ({ grau, texto: GRAUS[grau].significado }))} />
     </details>
   );
 }
 
-export function Guia({ id }: { id: GuiaId }) {
-  const g = GUIAS[id];
-  return (
-    <details className="guia">
-      <summary>{g.titulo}</summary>
-      <div className="guia-grade">
-        {g.campos.map((c) => (
-          <div className="guia-item" key={c.titulo}>
-            <h4>{c.titulo}</h4>
-            <p>{c.o_que_e}</p>
-            <p>
-              <b>Como decidir.</b> {c.como_decidir}
-            </p>
-            <p>
-              <b>Valor inicial.</b> {c.valor_inicial}
-            </p>
-            <p className="guia-fonte">
-              <Selos graus={c.graus} />
-              <Fontes fontes={c.fontes} />
-            </p>
-          </div>
-        ))}
-      </div>
-    </details>
-  );
-}
-
-function ItensFundamento({ itens }: { itens: Fundamento[] }) {
+export function ItensFundamento({ itens }: { itens: Fundamento[] }) {
   return (
     <ul>
       {itens.map((f) => (
@@ -158,34 +99,25 @@ export function DeOndeVem({ ids }: { ids: string[] }) {
   );
 }
 
-export function TodasAsRegras({ vertical }: { vertical: Vertical }) {
-  return (
-    <>
-      {(Object.keys(GRAUS) as Grau[]).map((grau) => {
-        const itens = FUNDAMENTOS.filter((f) => f.grau === grau && f.verticais.includes(vertical));
-        if (!itens.length) return null;
-        return (
-          <details className="de-onde-vem" key={grau} open>
-            <summary>
-              {GRAUS[grau].rotulo}, {itens.length}
-            </summary>
-            <ItensFundamento itens={itens} />
-          </details>
-        );
-      })}
-    </>
-  );
-}
-
 // ---------- Campos
 
-export function Campo({ rotulo, dica, largo, children }: { rotulo: string; dica?: string; largo?: boolean; children: (ids: { id: string; 'aria-describedby'?: string }) => ReactNode }) {
+/** Ajuda de um campo: o guia e o título do item em regras/guias.json. */
+export type Ajuda = readonly [guia: GuiaId, titulo: string];
+
+export function BotaoAjuda({ de: [guia, titulo] }: { de: Ajuda }) {
+  const c = GUIAS[guia].campos.find((x) => x.titulo === titulo);
+  if (!c) throw new Error(`Falta "${titulo}" em regras/guias.json, ${guia}`);
+  return <button type="button" className="ajuda" aria-label={`Ajuda: ${titulo}`} onClick={(e) => explicar(e, { titulo, paragrafos: [c.o_que_e, `Onde achar: ${c.como_decidir}`, `Valor inicial: ${c.valor_inicial}`], fontes: c.fontes })}>?</button>;
+}
+
+export function Campo({ rotulo, dica, ajuda, largo, children }: { rotulo: string; dica?: string; ajuda?: Ajuda; largo?: boolean; children: (ids: { id: string; 'aria-describedby'?: string }) => ReactNode }) {
   const id = useId();
   return (
     <div className={largo ? 'campo largo' : 'campo'}>
-      <label className="rotulo" htmlFor={id}>
-        {rotulo}
-      </label>
+      <span className="rotulo-linha">
+        <label className="rotulo" htmlFor={id}>{rotulo}</label>
+        {ajuda && <BotaoAjuda de={ajuda} />}
+      </span>
       {children({ id, 'aria-describedby': dica ? `${id}-d` : undefined })}
       {dica && (
         <small className="dica" id={`${id}-d`}>
@@ -209,19 +141,33 @@ export function useNumero(inicial: number, { min = 0, max = 1e12 }: { min?: numb
   return { texto, mudar, valor: Number.isFinite(lido) ? Math.min(max, Math.max(min, lido)) : 0 };
 }
 
-export function CampoNumero({ rotulo, dica, campo, min = 0, max, passo = '0.01' }: { rotulo: string; dica?: string; campo: Numerico; min?: number; max?: number; passo?: string }) {
+export function CampoNumero({ rotulo, dica, ajuda, campo, min = 0, max, passo = '0.01' }: { rotulo: string; dica?: string; ajuda?: Ajuda; campo: Numerico; min?: number; max?: number; passo?: string }) {
   return (
-    <Campo rotulo={rotulo} dica={dica}>
+    <Campo rotulo={rotulo} dica={dica} ajuda={ajuda}>
       {(ids) => <input {...ids} type="number" inputMode="decimal" min={min} max={max} step={passo} value={campo.texto} onChange={(e) => campo.mudar(e.target.value)} />}
+    </Campo>
+  );
+}
+
+/** Campo numérico com controle deslizante, para ver o resultado mudar enquanto se arrasta. */
+export function CampoDeslizante({ rotulo, dica, campo, max, passo }: { rotulo: string; dica?: string; campo: Numerico; max: number; passo: number }) {
+  return (
+    <Campo rotulo={rotulo} dica={dica} largo>
+      {(ids) => (
+        <>
+          <input {...ids} type="number" inputMode="decimal" min={0} step="0.01" value={campo.texto} onChange={(e) => campo.mudar(e.target.value)} />
+          <input type="range" aria-label={`${rotulo}, deslizar`} min={0} max={max} step={passo} value={Math.min(max, campo.valor)} onChange={(e) => campo.mudar(e.target.value)} />
+        </>
+      )}
     </Campo>
   );
 }
 
 export type Opcao<T extends string> = readonly [valor: T, nome: string];
 
-export function CampoLista<T extends string>({ rotulo, dica, valor, opcoes, mudar, largo }: { rotulo: string; dica?: string; valor: T; opcoes: readonly Opcao<T>[]; mudar: (v: T) => void; largo?: boolean }) {
+export function CampoLista<T extends string>({ rotulo, dica, ajuda, valor, opcoes, mudar, largo }: { rotulo: string; dica?: string; ajuda?: Ajuda; valor: T; opcoes: readonly Opcao<T>[]; mudar: (v: T) => void; largo?: boolean }) {
   return (
-    <Campo rotulo={rotulo} dica={dica} largo={largo}>
+    <Campo rotulo={rotulo} dica={dica} ajuda={ajuda} largo={largo}>
       {(ids) => (
         <select {...ids} value={valor} onChange={(e) => mudar(e.target.value as T)}>
           {opcoes.map(([v, n]) => (
@@ -235,11 +181,11 @@ export function CampoLista<T extends string>({ rotulo, dica, valor, opcoes, muda
   );
 }
 
-export function Segmento<T extends string>({ titulo, dica, valor, opcoes, mudar, quebra }: { titulo: string; dica?: string; valor: T; opcoes: readonly Opcao<T>[]; mudar: (v: T) => void; quebra?: boolean }) {
+export function Segmento<T extends string>({ titulo, dica, ajuda, valor, opcoes, mudar, quebra }: { titulo: string; dica?: string; ajuda?: Ajuda; valor: T; opcoes: readonly Opcao<T>[]; mudar: (v: T) => void; quebra?: boolean }) {
   const id = useId();
   return (
     <fieldset className={quebra ? 'largura-total' : undefined} aria-describedby={dica ? `${id}-d` : undefined}>
-      <legend>{titulo}</legend>
+      <legend>{titulo}{ajuda && <> <BotaoAjuda de={ajuda} /></>}</legend>
       <div className={quebra ? 'segmento segmento-quebra' : 'segmento'}>
         {opcoes.map(([v, n]) => (
           <label key={v}>
@@ -254,15 +200,6 @@ export function Segmento<T extends string>({ titulo, dica, valor, opcoes, mudar,
         </small>
       )}
     </fieldset>
-  );
-}
-
-export function Marcar({ rotulo, valor, mudar }: { rotulo: string; valor: boolean; mudar: (v: boolean) => void }) {
-  return (
-    <label className="marcar">
-      <input type="checkbox" checked={valor} onChange={(e) => mudar(e.target.checked)} />
-      {rotulo}
-    </label>
   );
 }
 

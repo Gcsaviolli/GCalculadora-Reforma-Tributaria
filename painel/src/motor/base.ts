@@ -38,15 +38,6 @@ export function tributo(valor: number, aliquota: number): number {
   return Number(q) / 100;
 }
 
-/** Divide em parcelas iguais. Os centavos que sobram vão um a um às primeiras. */
-export function dividir(valor: number, partes: number): number[] {
-  if (partes < 1) throw new Error('O número de partes deve ser maior que zero');
-  const centavos = Number(escalar(valor, 2));
-  const base = Math.floor(centavos / partes);
-  const sobra = centavos - base * partes;
-  return Array.from({ length: partes }, (_, i) => (base + (i < sobra ? 1 : 0)) / 100);
-}
-
 export function lancamento(evento: string, base: string, debitos: Partida[], creditos: Partida[]): Lancamento {
   const limpar = (lado: Partida[]) => lado.map(([c, v]): Partida => [c, r2(v)]).filter(([, v]) => v !== 0);
   return { evento, base, debitos: limpar(debitos), creditos: limpar(creditos) };

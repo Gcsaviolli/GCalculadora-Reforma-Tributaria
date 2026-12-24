@@ -1,9 +1,9 @@
-"""Coletores para CG-IBS/CFC, hash-diff Planalto/Fazenda/GT SUSEP, GitHub RFB, CNseg e STF/STJ."""
+"""Coletores para CG-IBS/CFC, hash-diff Planalto/Fazenda/GT SUSEP, GitHub RFB e CNseg."""
 from __future__ import annotations
 
 import os
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 from bs4 import BeautifulSoup
@@ -11,9 +11,12 @@ from bs4 import BeautifulSoup
 from agente.coletores.base import (
     ColetorBase,
     criar_cliente_http,
+    encontrar_data,
     hoje_brt,
+    limpar_titulo,
     normalizar_data_iso,
     sanitizar_texto,
+    separar_cartao,
     sha256_texto,
 )
 from agente.modelos import FonteConfig, ItemColetado, ResultadoColetaFonte
@@ -113,14 +116,16 @@ class ColetorCGIBSCFC(ColetorBase):
                     resp.raise_for_status()
                     soup = BeautifulSoup(resp.text, "html.parser")
                     for a in soup.find_all("a", href=True):
-                        titulo = sanitizar_texto(a.get_text(" "), 350)
+                        titulo = limpar_titulo(sanitizar_texto(a.get_text(" "), 350))
                         if len(titulo) < 18:
                             continue
                         href = urljoin(u, a["href"])
-                        if href in vistos or not href.startswith("http"):
+                        # A capa do portal aparece como link em toda página e não é notícia.
+                        if href in vistos or not href.startswith("http") or urlsplit(href).path in ("", "/"):
                             continue
                         vistos.add(href)
                         parent_txt = sanitizar_texto(a.parent.get_text(" ") if a.parent else "", 600)
+                        data = encontrar_data(parent_txt, href)
                         itens.append(
                             ItemColetado(
                                 fonte_id=fonte.id,
@@ -129,7 +134,8 @@ class ColetorCGIBSCFC(ColetorBase):
                                 titulo=titulo,
                                 resumo_bruto=parent_txt,
                                 url=href,
-                                data=normalizar_data_iso(parent_txt),
+                                data=data or hoje_brt(),
+                                data_conhecida=data is not None,
                                 verticais_sugeridas=list(fonte.verticais),
                             )
                         )
@@ -261,18 +267,21 @@ class ColetorCNsegPlaywright(ColetorBase):
                     if full_url in vistos:
                         continue
                     vistos.add(full_url)
-                    txt = sanitizar_texto(a.inner_text(), 600)
-                    if len(txt) < 15:
+                    cartao = a.inner_text()
+                    titulo, chamada = separar_cartao(cartao)
+                    if len(titulo) < 15:
                         continue
+                    data = encontrar_data(cartao)
                     itens.append(
                         ItemColetado(
                             fonte_id=fonte.id,
                             fonte_nome=fonte.nome,
                             tier=fonte.tier,
-                            titulo=txt[:220],
-                            resumo_bruto=txt,
+                            titulo=titulo[:220],
+                            resumo_bruto=chamada[:600],
                             url=full_url,
-                            data=normalizar_data_iso(txt),
+                            data=data or hoje_brt(),
+                            data_conhecida=data is not None,
                             verticais_sugeridas=list(fonte.verticais),
                         )
                     )
@@ -293,55 +302,3 @@ class ColetorCNsegPlaywright(ColetorBase):
                 status="aviso",
                 mensagem=f"Falha ao renderizar CNseg ({type(exc).__name__}): {exc}",
             )
-
-
-class ColetorTribunaisAlerta(ColetorBase):
-    """Monitoramento passivo para alertas STF/STJ sem contornar bloqueios anti-bot."""
-
-    def coletar(
-        self,
-        fonte: FonteConfig,
-        estado: dict[str, Any],
-        client: httpx.Client | None = None,
-    ) -> ResultadoColetaFonte:
-        own_client = client is None
-        http = client or criar_cliente_http(timeout=15.0)
-        try:
-            resp = http.get(fonte.url)
-            resp.raise_for_status()
-            soup = BeautifulSoup(resp.text, "html.parser")
-            texto = sanitizar_texto(soup.get_text(" "), 3000)
-            itens: list[ItemColetado] = []
-            if any(k in texto.lower() for k in ("stf", "adiamento", "julgamento", "stj", "acordo")):
-                itens.append(
-                    ItemColetado(
-                        fonte_id=fonte.id,
-                        fonte_nome=fonte.nome,
-                        tier=2,
-                        titulo=sanitizar_texto(soup.title.get_text(" ") if soup.title else "Alerta STF e STJ sobre a vigência da reforma", 300),
-                        resumo_bruto=texto[:800],
-                        url=fonte.url,
-                        data=hoje_brt(),
-                        verticais_sugeridas=list(fonte.verticais),
-                        checagem_manual=True,
-                    )
-                )
-            return ResultadoColetaFonte(
-                fonte_id=fonte.id,
-                fonte_nome=fonte.nome,
-                tier=2,
-                status="ok",
-                itens=itens,
-                mensagem=f"Verificação passiva de STF e STJ concluída ({len(itens)} alerta(s) com checagem manual).",
-            )
-        except Exception as exc:
-            return ResultadoColetaFonte(
-                fonte_id=fonte.id,
-                fonte_nome=fonte.nome,
-                tier=2,
-                status="aviso",
-                mensagem=f"Fonte passiva STF/STJ indisponível ({type(exc).__name__}). Confira em portal.stf.jus.br.",
-            )
-        finally:
-            if own_client:
-                http.close()

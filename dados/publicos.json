@@ -1,0 +1,268 @@
+[
+  {
+    "id": "seguradora",
+    "vertical": "seguradoras",
+    "nome": "Seguradora",
+    "para": "Produto, fiscal, sinistros e contabilidade",
+    "muda": [
+      {
+        "texto": "O IOF sai. O tributo passa a incidir sobre a margem, que é o prêmio menos a comissão e outras deduções da lei.",
+        "regra": "base-e-a-margem"
+      },
+      {
+        "texto": "A indenização só reduz a base quando o segurado não toma crédito.",
+        "regra": "sinistro-conforme-segurado"
+      },
+      {
+        "texto": "O prêmio cedido em resseguro deixa de reduzir a base.",
+        "regra": "resseguro-cedido"
+      },
+      {
+        "texto": "A CBS ganha contas próprias e fica fora do resultado.",
+        "regra": "contas-da-cbs"
+      }
+    ],
+    "preparar": [
+      {
+        "area": "Cadastro",
+        "acao": "Guardar o regime tributário de cada segurado, para saber quem toma crédito.",
+        "regra": "sinistro-conforme-segurado",
+        "tela": "seguradora/creditos"
+      },
+      {
+        "area": "Comissões",
+        "acao": "Conferir se toda comissão paga tem nota com o segurado identificado.",
+        "regra": "comissao-de-quem-credita",
+        "tela": "corretor/nota"
+      },
+      {
+        "area": "Sinistros",
+        "acao": "Separar o que é pago ao segurado do que a companhia compra, como oficina e peças.",
+        "regra": "deduzir-ou-creditar",
+        "tela": "seguradora/creditos"
+      },
+      {
+        "area": "Produtos",
+        "acao": "Refazer a conta dos ramos que hoje têm IOF zero ou de 0,38%, porque há pouco imposto para sair.",
+        "regra": "iof-de-hoje",
+        "tela": "seguradora/vida/vida-em-grupo"
+      },
+      {
+        "area": "Contabilidade",
+        "acao": "Abrir as contas 114461, 211671 e 211672 e definir como a estimativa será aferida.",
+        "regra": "estimar-e-aferir",
+        "tela": "seguradora/vida/automovel"
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Meu produto vai pagar mais ou menos?",
+        "tela": "seguradora/vida"
+      },
+      {
+        "pergunta": "Este gasto reduz a base ou gera crédito?",
+        "tela": "seguradora/creditos"
+      },
+      {
+        "pergunta": "Quanto dá a apuração do meu mês?",
+        "tela": "seguradora/calcular"
+      }
+    ]
+  },
+  {
+    "id": "resseguradora",
+    "vertical": "resseguradoras",
+    "nome": "Resseguradora",
+    "para": "Contratos, subscrição, fiscal e contabilidade",
+    "muda": [
+      {
+        "texto": "Resseguro e retrocessão ficam com alíquota zero de IBS e CBS.",
+        "regra": "resseguro-aliquota-zero"
+      },
+      {
+        "texto": "O crédito das compras continua, e na resseguradora local vira saldo a favor.",
+        "regra": "resseguro-mantem-credito"
+      },
+      {
+        "texto": "A companhia que cede não toma crédito nem reduz a base com o prêmio cedido.",
+        "regra": "resseguro-sem-credito-ao-comprador"
+      }
+    ],
+    "preparar": [
+      {
+        "area": "Compras",
+        "acao": "Reunir as notas de fornecedores com IBS e CBS destacados.",
+        "regra": "resseguro-mantem-credito",
+        "tela": "resseguradora/vida/quota-parte"
+      },
+      {
+        "area": "Contratos",
+        "acao": "Conversar com a cedente sobre o preço, porque o prêmio cedido deixa de reduzir a base dela.",
+        "regra": "resseguro-sem-credito-ao-comprador",
+        "tela": "seguradora/vida/garantia"
+      },
+      {
+        "area": "Cadastro",
+        "acao": "Confirmar na SUSEP se cada empresa do contrato é local, admitida ou eventual.",
+        "regra": "tipos-de-resseguradora",
+        "tela": "resseguradora/calcular"
+      },
+      {
+        "area": "Caixa",
+        "acao": "Planejar o caixa sem contar com prazo de devolução do saldo credor. A plataforma não supõe nenhum.",
+        "regra": "resseguro-mantem-credito",
+        "tela": "resseguradora/calcular"
+      },
+      {
+        "area": "Contabilidade",
+        "acao": "Confirmar com a SUSEP o uso da conta 114461, que o elenco marca só para seguradora.",
+        "regra": "leitura-das-contas"
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "O que muda em cada tipo de contrato?",
+        "tela": "resseguradora/vida"
+      },
+      {
+        "pergunta": "Quanto crédito sobra no meu mês?",
+        "tela": "resseguradora/calcular"
+      },
+      {
+        "pergunta": "O que a cedente perde ao ceder?",
+        "tela": "seguradora/vida/garantia"
+      }
+    ]
+  },
+  {
+    "id": "corretor",
+    "vertical": "corretores",
+    "nome": "Corretora",
+    "para": "Corretoras, corretores e quem cuida da nota",
+    "muda": [
+      {
+        "texto": "Cada negócio pede uma nota, com a companhia como tomadora e o segurado como destinatário.",
+        "regra": "uma-nota-por-negocio"
+      },
+      {
+        "texto": "Fora do Simples, saem PIS e Cofins e entram IBS e CBS de 8,85% em 2027.",
+        "regra": "aliquota-da-corretagem"
+      },
+      {
+        "texto": "No Simples, o valor da guia não muda. Muda o crédito que a nota informa.",
+        "regra": "credito-de-quem-paga-comissao"
+      }
+    ],
+    "preparar": [
+      {
+        "area": "Contrato",
+        "acao": "Combinar com cada companhia se o tributo será somado à comissão ou ficará dentro dela.",
+        "regra": "somado-ou-contido",
+        "tela": "corretor/calcular"
+      },
+      {
+        "area": "Nota",
+        "acao": "Ajustar o sistema para emitir uma nota por negócio, com o segurado identificado.",
+        "regra": "uma-nota-por-negocio",
+        "tela": "corretor/nota"
+      },
+      {
+        "area": "Código",
+        "acao": "Conferir o código da corretagem no sistema, porque duas fontes oficiais discordam.",
+        "regra": "codigo-da-corretagem",
+        "tela": "corretor/nota"
+      },
+      {
+        "area": "Regime",
+        "acao": "Comparar os regimes antes de decidir sobre o Simples híbrido.",
+        "regra": "simples-aliquota",
+        "tela": "corretor/calcular"
+      },
+      {
+        "area": "Estorno",
+        "acao": "Combinar como tratar a comissão devolvida, porque ainda falta documento próprio.",
+        "regra": "estorno-de-comissao",
+        "tela": "corretor/vida/prestamista"
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Quanto fica comigo por mês?",
+        "tela": "corretor/calcular"
+      },
+      {
+        "pergunta": "Como preencho a nota?",
+        "tela": "corretor/nota"
+      },
+      {
+        "pergunta": "Quanto fica em cada contrato?",
+        "tela": "corretor/vida"
+      }
+    ]
+  },
+  {
+    "id": "previdencia",
+    "vertical": "previdencia_eapc",
+    "nome": "Previdência",
+    "para": "Planos, atuarial, fiscal e contabilidade",
+    "muda": [
+      {
+        "texto": "O tributo recai sobre o carregamento e a taxa que ficam com a entidade. A reserva fica fora.",
+        "regra": "base-da-previdencia"
+      },
+      {
+        "texto": "O rendimento da reserva não paga. A reserva que sobra e fica com a entidade paga.",
+        "regra": "previdencia-rendimento"
+      },
+      {
+        "texto": "O cliente não toma crédito, nem quando é empresa.",
+        "regra": "previdencia-sem-credito"
+      }
+    ],
+    "preparar": [
+      {
+        "area": "Planos",
+        "acao": "Rever o carregamento e a taxa de cada plano, porque é sobre eles que o tributo recai.",
+        "regra": "base-da-previdencia",
+        "tela": "previdencia/calcular"
+      },
+      {
+        "area": "Fundos",
+        "acao": "Separar no contrato com o administrador a parte da taxa que fica com a entidade.",
+        "regra": "base-da-previdencia"
+      },
+      {
+        "area": "Comissões",
+        "acao": "Pedir nota da intermediação, que é o que permite reduzir a base.",
+        "regra": "base-da-previdencia",
+        "tela": "corretor/nota"
+      },
+      {
+        "area": "Atuarial",
+        "acao": "Mapear as reservas que podem sobrar para a entidade, porque a reversão entra na base.",
+        "regra": "previdencia-rendimento",
+        "tela": "previdencia/vida/pgbl"
+      },
+      {
+        "area": "Contabilidade",
+        "acao": "Definir como a CBS será estimada na entrada e aferida depois.",
+        "regra": "estimar-e-aferir",
+        "tela": "previdencia/vida/vgbl"
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Quanto muda em cada plano?",
+        "tela": "previdencia/vida"
+      },
+      {
+        "pergunta": "Resgate e portabilidade pagam?",
+        "tela": "previdencia/vida/vgbl"
+      },
+      {
+        "pergunta": "Quanto dá a apuração do meu mês?",
+        "tela": "previdencia/calcular"
+      }
+    ]
+  }
+]

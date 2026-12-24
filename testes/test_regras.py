@@ -5,7 +5,6 @@ import copy
 import json
 import re
 import subprocess
-import sys
 from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
@@ -14,13 +13,11 @@ from typing import Any
 import jsonschema
 import pytest
 
-from motor.base import desequilibrados
 from motor.corretor import simples_nacional
 from motor.regras import aliquota_corretagem, carregar_aliquotas, validar_aliquotas
-from motor.registro import FUNCOES
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERTICAIS = ("corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao")
+VERTICAIS = ("corretores", "seguradoras", "resseguradoras", "previdencia_eapc")
 CATALOGOS = sorted([*RAIZ.glob("regras/**/*.json"), *RAIZ.glob("dados/**/*.json")])
 
 
@@ -30,7 +27,11 @@ def ler(caminho: str) -> Any:
 
 GRAUS = ler("regras/graus.json")
 FUNDAMENTOS = ler("regras/fundamentos.json")
-IMPACTOS = ler("regras/impactos.json")
+NORMAS = ler("regras/normas.json")
+MOVIMENTOS = ler("regras/movimentos.json")
+VIDAS = ler("dados/vidas.json")
+HISTORIA = ler("dados/historia.json")
+FRENTES = ("seguradora", "resseguradora", "previdencia")
 NOTICIAS = ler("dados/noticias.json")["itens"]
 
 
@@ -71,52 +72,140 @@ def test_selo_acompanha_o_grau() -> None:
     assert {g["selo"] for g in GRAUS.values()} == {"contorno", "dourado"}
     for f in FUNDAMENTOS:
         assert f["selo"] == GRAUS[f["grau"]]["selo"], f["id"]
-    for i in IMPACTOS:
-        assert set(i["graus"] + i["grau_efeito"]) <= GRAUS.keys(), i["id"]
-        assert i["vertical"] in VERTICAIS, i["id"]
 
 
 def test_o_que_vem_de_fora_tem_link() -> None:
     for f in FUNDAMENTOS:
         assert GRAUS[f["grau"]]["selo"] == "dourado" or f["fontes"], f["id"]
-    for item in [*FUNDAMENTOS, *IMPACTOS, *NOTICIAS]:
+    for item in [*FUNDAMENTOS, *NOTICIAS]:
         for fonte in item["fontes"]:
             assert re.match(r"https?://", fonte["url"]) and fonte["nome"], item["id"]
 
 
 def test_ids_unicos_e_citados_na_pagina_existem() -> None:
-    for lista in (FUNDAMENTOS, IMPACTOS, NOTICIAS):
+    for lista in (FUNDAMENTOS, NORMAS, NOTICIAS):
         ids = [x["id"] for x in lista]
         assert len(ids) == len(set(ids))
     fontes = "\n".join(p.read_text(encoding="utf-8") for p in (RAIZ / "painel/src").rglob("*.tsx"))
     blocos = re.findall(r"ids=\{\[(.*?)\]\}", fontes, re.S)
     citados = {i for b in blocos for i in re.findall(r"'([a-z0-9-]+)'", b)} - {"real", "pf", "simples", "hibrido", "presumido", "novo"}
-    assert len(citados) > 30
-    assert citados <= {f["id"] for f in FUNDAMENTOS}, citados - {f["id"] for f in FUNDAMENTOS}
+    regras = {f["id"] for f in FUNDAMENTOS}
+    assert citados and citados <= regras, citados - regras
+    # Regra que nenhuma tela mostra é informação perdida.
+    movimentos = [m for f in FRENTES for m in MOVIMENTOS[f]["movimentos"].values()]
+    mostradas = set(re.findall(r"'([a-z0-9-]+)'", fontes)) | {r for m in movimentos for r in (m["regra"], m.get("regra_hoje"))}
+    assert regras <= mostradas, regras - mostradas
 
 
 def telas_da_pagina() -> set[str]:
-    """Os endereços visao/aba que existem, lidos de rotas.ts. As três frentes menores usam a mesma lista de abas."""
+    """Os endereços visao/aba que existem, lidos de rotas.ts."""
     codigo = (RAIZ / "painel/src/comum/rotas.ts").read_text(encoding="utf-8")
-    comuns = re.findall(r"\['([a-z-]+)', '", codigo[: codigo.index("export const VISOES")])
-    visoes = codigo[codigo.index("export const VISOES") : codigo.index("export type VisaoId")]
     telas: set[str] = set()
-    for bloco in re.split(r"\bid: ", visoes)[1:]:
+    for bloco in re.split(r"\bid: ", codigo[: codigo.index("export type VisaoId")])[1:]:
         visao = re.match(r"'([a-z]+)'", bloco)
         assert visao
-        abas = comuns if "abas: DEMAIS" in bloco else re.findall(r"\['([a-z-]+)', '", bloco)
-        telas |= {f"{visao[1]}/{aba}" for aba in abas} or {visao[1]}
+        telas |= {f"{visao[1]}/{aba}" for aba in re.findall(r"\['([a-z-]+)', '", bloco)}
     return telas
 
 
+def destino_existe(endereco: str) -> bool:
+    """Endereço visao/aba ou visao/aba/item, com o item no catálogo certo."""
+    visao, aba, *item = endereco.split("/")
+    if f"{visao}/{aba}" not in telas_da_pagina():
+        return False
+    if not item:
+        return True
+    if aba == "normas":
+        return item[0] in {n["id"] for n in NORMAS}
+    frentes = ("seguradora", "previdencia") if visao == "corretor" else (visao,)
+    return aba in ("vida", "calcular") and item[0] in {p["id"] for f in frentes for p in VIDAS[f]}
+
+
+def test_a_newsletter_e_a_primeira_aba() -> None:
+    codigo = (RAIZ / "painel/src/comum/rotas.ts").read_text(encoding="utf-8")
+    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "seguradora", "resseguradora", "previdencia", "corretor"]
+
+
 def test_noticias_tem_data_aba_e_vertical_validas() -> None:
-    telas = telas_da_pagina()
-    assert len(telas) > 30
+    normas = {n["id"] for n in NORMAS}
     for n in NOTICIAS:
         date.fromisoformat(n["data"] if len(n["data"]) == 10 else f"{n['data']}-01")
         assert n["grau"] in GRAUS and set(n["verticais"]) <= set(VERTICAIS), n["id"]
         assert n["selo"] == GRAUS[n["grau"]]["selo"], n["id"]
-        assert n["aba"] is None or n["aba"] in telas, n["id"]
+        assert n["aba"] is None or destino_existe(n["aba"]), n["id"]
+        assert set(n.get("normas", [])) <= normas, n["id"]
+
+
+def test_tudo_deriva_de_uma_norma_da_newsletter() -> None:
+    """Norma, regra, movimento e etapa: nenhum elo pode faltar, e nenhuma norma fica sem uso."""
+    regras = {f["id"]: f for f in FUNDAMENTOS}
+    normas = {n["id"] for n in NORMAS}
+    for f in FUNDAMENTOS:
+        assert set(f["normas"]) <= normas, f["id"]
+        assert f["normas"] or f["grau"] == "exemplo", f["id"]
+    assert {n for f in FUNDAMENTOS for n in f["normas"]} == normas
+    for n in NORMAS:
+        assert re.match(r"https?://", n["url"]) and n["define"].endswith("."), n["id"]
+    for frente in FRENTES:
+        movimentos = MOVIMENTOS[frente]["movimentos"]
+        for classe, m in movimentos.items():
+            assert m["regra"] in regras and m.get("regra_hoje", m["regra"]) in regras, (frente, classe)
+        for p in VIDAS[frente]:
+            assert {c for e in p["etapas"] for c, _ in e["movimentos"]} <= movimentos.keys(), p["id"]
+
+
+def test_historia_so_cita_o_que_existe() -> None:
+    normas, noticias = {n["id"] for n in NORMAS}, {n["id"] for n in NOTICIAS}
+    for c in HISTORIA:
+        assert c["normas"] and set(c["normas"]) <= normas and set(c["noticias"]) <= noticias, c["titulo"]
+        assert destino_existe("/".join([c["exemplo"][0], "vida", c["exemplo"][1]]) if c["exemplo"] else c["tela"]), c["titulo"]
+
+
+def test_cada_area_leva_a_uma_tela_e_a_uma_regra() -> None:
+    regras = {f["id"] for f in FUNDAMENTOS}
+    for p in ler("dados/publicos.json"):
+        assert p["vertical"] in VERTICAIS and p["muda"] and p["preparar"] and p["perguntas"], p["id"]
+        assert {x["regra"] for x in (*p["muda"], *p["preparar"])} <= regras, p["id"]
+        telas = [q["tela"] for q in p["perguntas"]] + [x["tela"] for x in p["preparar"] if "tela" in x]
+        assert all(destino_existe(t) for t in telas), p["id"]
+
+
+def test_a_pagina_nao_se_apresenta_como_versao_de_teste() -> None:
+    codigo = [*(RAIZ / "painel/src").rglob("*.tsx"), RAIZ / "painel/index.html", RAIZ / "README.md"]
+    for arquivo in (*CATALOGOS, *codigo):
+        assert not re.search(r"\bbeta\b|ano de teste|como teste|em teste", arquivo.read_text(encoding="utf-8"), re.I), arquivo.name
+
+
+@pytest.mark.parametrize("frente", FRENTES)
+def test_cada_produto_tem_comeco_meio_e_fim(frente: str) -> None:
+    produtos = VIDAS[frente]
+    assert len({p["id"] for p in produtos}) == len(produtos) >= 6
+    for p in produtos:
+        etapas, anos = p["etapas"], [e["ano"] for e in p["etapas"]]
+        assert len(etapas) >= 3 and anos == sorted(anos) and anos[0] == 2027, p["id"]
+        assert p["perfil"] in MOVIMENTOS[frente]["perfis"], p["id"]
+        assert all(str(e["ano"]) in e["quando"] and e["titulo"] and e["texto"] for e in etapas), p["id"]
+        assert all(v > 0 for e in etapas for _, v in e["movimentos"]), p["id"]
+        assert not p.get("liga") or destino_existe(p["liga"]["tela"]), p["id"]
+        # Toda comissão da companhia aparece no lado do corretor.
+        for e in etapas:
+            if frente != "resseguradora" and {"comissao", "estorno_comissao", "intermediacao"} & {c for c, _ in e["movimentos"]}:
+                assert e.get("corretor"), (p["id"], e["quando"])
+
+
+def test_aliquota_escrita_na_etapa_e_a_do_ano() -> None:
+    cronograma = carregar_aliquotas()["regime_financeiro"]["cronograma"]
+    do_seguro = {round(100 * x["total"], 2) for x in cronograma.values()}
+    for frente in FRENTES:
+        for p in VIDAS[frente]:
+            for e in p["etapas"]:
+                escritas = {float(v.replace(",", ".")) for v in re.findall(r"(\d+(?:,\d+)?)%", f"{e['titulo']} {e['texto']}")}
+                # O texto pode comparar com outro ano, mas a alíquota do próprio ano tem de estar nele.
+                assert not escritas & do_seguro or round(100 * cronograma[str(e["ano"])]["total"], 2) in escritas, (p["id"], e["quando"])
+
+
+def test_exemplos_avisam_que_sao_ficticios() -> None:
+    assert VIDAS["selo"] == "dourado" and "fictícias" in VIDAS["aviso"] and "inventados" in VIDAS["aviso"]
 
 
 def test_linha_do_tempo_cobre_todos_os_anos_com_fonte() -> None:
@@ -158,14 +247,6 @@ def test_valores_escritos_nos_creditos_saem_das_aliquotas() -> None:
     assert escritos == permitidos
 
 
-def test_glossario_sem_termo_repetido_e_com_destino() -> None:
-    termos = ler("regras/glossario.json")
-    assert len({g["termo"] for g in termos}) == len(termos) >= 40
-    telas = telas_da_pagina()
-    for g in termos:
-        assert g["ver"] in telas and g["explicacao"].endswith("."), g["termo"]
-
-
 @pytest.mark.parametrize("arquivo", CATALOGOS, ids=lambda p: str(p.relative_to(RAIZ)))
 def test_texto_segue_o_estilo_combinado(arquivo: Path) -> None:
     """Sem travessão, sem ponto e vírgula e com "companhia" no texto corrido. Coleta automática fica fora."""
@@ -181,74 +262,35 @@ def test_texto_segue_o_estilo_combinado(arquivo: Path) -> None:
 
 
 def test_contas_usadas_pelo_motor_estao_no_plano() -> None:
-    from motor.registro import calcular_corretor, calcular_seguradora
+    from motor.registro import calcular_corretor, calcular_previdencia, calcular_resseguradora, calcular_seguradora, calcular_vida
 
     plano = ler("regras/contas.json")
     for regime, ano in (("simples", 2026), ("hibrido", 2027), ("presumido", 2027), ("real", 2026)):
         for x in calcular_corretor(1000, regime, ano, credito_compras=10, credito_pis_cofins=5)["lancamentos"]:
             assert {c for c, _ in x["debitos"] + x["creditos"]} <= plano["corretor"].keys(), (regime, ano)
-    for x in calcular_seguradora(1000, 100, compras_pagas=50)["lancamentos"]:
-        assert {c for c, _ in x["debitos"] + x["creditos"]} <= plano["demais_verticais"].keys()
 
-
-def test_demonstracoes_da_gcs_seguradora_fecham() -> None:
-    d = ler("dados/gcs/seguradora.json")
-    linha = lambda tabela, codigo: next(r["v"] for r in d[tabela] if r["i"] == codigo)  # noqa: E731
-    for ativo, passivo in zip(linha("ativo", 1039), linha("passivo", 1600)):
-        assert ativo == pytest.approx(passivo, abs=1)
-    partes = [linha("dre", c) for c in (4027, 11232, 11237, 6202, 11238, 4069, 4070, 6322, 4081, 4080, 4083)]
-    for j, lucro in enumerate(linha("dre", 518)):
-        assert sum(p[j] for p in partes) == pytest.approx(lucro, abs=1)
-
-
-def test_lancamentos_da_gcs_seguradora_fecham_e_usam_o_plano() -> None:
-    d = ler("dados/gcs/lancamentos_seguradora.json")
-    for exercicio in d["ex"]:
-        for x in exercicio["l"]:
-            assert sum(v for _, v in x["d"]) == pytest.approx(sum(v for _, v in x["c"]), abs=1), (exercicio["id"], x["e"])
-            assert {c for c, _ in x["d"] + x["c"]} <= d["contas"].keys(), (exercicio["id"], x["e"])
-
-
-def test_balancos_da_gcs_corretora_fecham() -> None:
-    d = ler("dados/gcs/corretora.json")["lucro_real"]
-    assert d["ativo"][-1]["v"] == d["passivo"][-1]["v"]
-
-
-def test_exemplos_avisam_que_sao_ficticios() -> None:
-    for arquivo in RAIZ.glob("dados/gcs/*.json"):
-        d = json.loads(arquivo.read_text(encoding="utf-8"))
-        assert d["selo"] == "dourado" and "fictícias" in d["aviso"], arquivo.name
-
-
-def test_exemplos_gerados_batem_com_as_premissas() -> None:
-    x = subprocess.run([sys.executable, "ferramentas/gerar_exemplos.py", "--conferir"], cwd=RAIZ, capture_output=True, text=True)
-    assert x.returncode == 0, x.stdout + x.stderr
-
-
-def test_cada_ramo_tem_uma_apolice_de_exemplo() -> None:
-    ramos = [r["codigo"] for r in ler("dados/ramos.json")["ramos"]]
-    assert sorted(ramos) == sorted(p["ramo"] for p in ler("dados/produtos.json")["produtos"])
-    assert len(set(ramos)) == len(ramos)
-
-
-def test_exemplos_das_outras_frentes() -> None:
-    d = ler("dados/exemplos.json")
-    assert {x["tipo"] for x in d["resseguradoras"]} == {"local", "admitida", "eventual"}
-    assert sum(x["parte"] for x in d["mistura_da_corretora"]) == pytest.approx(1)
-    motores = {"resseguradoras": "calcular_resseguradora", "previdencia_eapc": "calcular_previdencia", "capitalizacao": "calcular_capitalizacao"}
-    for frente, motor in motores.items():
-        assert len({x["id"] for x in d[frente]}) == len(d[frente]) >= 8, frente
-        for x in d[frente]:
-            entrada = {k: v for k, v in x.items() if k not in ("id", "nome", "contexto")}
-            assert desequilibrados(FUNCOES[motor](**entrada)["lancamentos"]) == [], (frente, x["id"])
+    # Nas demais frentes, toda conta usada tem o código do elenco da SUSEP na coluna daquela frente.
+    diarios = [
+        ("seguradora", calcular_seguradora(1000, 100, 10, 5, 100, 5, 5, 5, 2, 3, compras_pagas=50)["lancamentos"]),
+        ("resseguradora", calcular_resseguradora(1000, 100, 100, 50, 50)["lancamentos"]),
+        *((coluna, calcular_previdencia(1000, 0.9, 10, 5, 5, 5, 5, 50, modalidade=m)["lancamentos"]) for coluna, m in (("vgbl", "vgbl"), ("previdencia", "pgbl"))),
+    ]
+    vidas = ler("dados/vidas.json")
+    for frente in ("seguradora", "resseguradora", "previdencia"):
+        for p in vidas[frente]:
+            x = calcular_vida(frente, p["perfil"], p["etapas"], p.get("iof", 0), p.get("margem_estimada"))
+            diarios += [("vgbl" if p["perfil"] == "vgbl" else frente, e["lancamentos"]) for e in x["etapas"]]
+    for coluna, lancamentos in diarios:
+        for chave in {c for x in lancamentos for c, _ in x["debitos"] + x["creditos"]}:
+            assert plano["demais_verticais"][chave]["codigos"].get(coluna), (coluna, chave)
 
 
 def test_allowlist_de_fontes_esta_completa() -> None:
     ids = {f["id"] for f in ler("dados/fontes.json")["fontes"]}
     assert {
         "susep_noticias", "susep_gt_rt", "dou_inlabs", "cvm_noticias", "rfb_noticias", "fazenda_hub_rt",
-        "planalto_lc214", "cgibs_portal", "cfc_portal", "rfb_github_rtc", "cnseg_noticias", "tribunais_stf_stj",
-    } <= ids
+        "planalto_lc214", "cgibs_portal", "cfc_portal", "rfb_github_rtc", "cnseg_noticias",
+    } == ids
 
 
 def test_privado_nunca_e_versionado() -> None:

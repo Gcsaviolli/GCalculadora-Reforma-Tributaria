@@ -2,6 +2,29 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## A página conversa com quem lê (24/12/2026)
+
+Quem entra é de seguradora, resseguradora, corretora ou previdência, e cada área tem perguntas próprias.
+
+- **Área primeiro.** A newsletter pergunta onde a pessoa trabalha e filtra datas, passos, publicações e normas. A lista do que preparar é leitura nossa, com selo dourado, e cada item aponta para a norma.
+- **Um contrato que se mexe.** Prêmio, comissão, indenização e tipo de cliente mudam na própria história. O que não tem controle acompanha na mesma proporção. A margem estimada muda com a comissão e com a perda esperada. As contas são as mesmas dos dois motores.
+- **Uma etapa por vez.** A história longa virou um percurso, com o total acumulado em cada parada. Quem prefere vê tudo de uma vez.
+- **Explicação no lugar.** Selo, palavra do setor e campo se explicam com um toque. O guia no fim da tela saiu.
+- **Sem aparência de versão provisória.** O aviso de que os exemplos são inventados continua, e o canal de apontamento também.
+
+## Contas da SUSEP nos lançamentos (24/12/2026)
+
+O elenco de dezembro criou as contas da CBS, e os lançamentos passaram a trazer código. O tributo entra sempre na conta estimada e só vai para a conta a recolher na aferição, na ordem do manual. Nenhum valor de tributo mudou. As demonstrações completas continuam fora: o ganho está em ver o caminho do tributo dentro de cada contrato, e não em mais uma tela.
+
+## Menos telas, com a newsletter na frente (24/12/2026)
+
+A plataforma tinha sete visões e 37 telas, e quem entrava não sabia por onde começar. Agora são cinco visões e 13 telas. A newsletter é a primeira, e cada regra, exemplo e conta depende de uma norma listada nela.
+
+- **Escopo.** Seguradora, resseguradora, previdência aberta e corretor. Capitalização saiu.
+- **Exemplo.** Saíram a tabela de ramos, as demonstrações e a conferência de proposta. Entraram contratos com começo, meio e fim, em que a pessoa vê cada pagamento mudar o tributo.
+- **Tributo negativo.** Contrato com sinistro maior que o prêmio aparece com total negativo, porque reduz a base dos outros contratos da companhia. Isso vale para a base do mês e, depois, para os cinco anos seguintes.
+- **Mesmo preço.** O prêmio sem tributo é igual nas duas regras. A companhia pode reprecificar, e o exemplo não tenta prever isso.
+
 ## Repositório novo e público desde o começo (23/12/2026)
 
 O projeto recomeçou do zero, em um repositório aberto, para que qualquer pessoa acompanhe a construção e aponte erros. O motor e as regras foram trazidos da versão anterior depois de conferidos. A organização, os nomes, a entrada, o passo a passo e a documentação foram feitos de novo.
@@ -29,10 +52,6 @@ Só dois selos, porque a pergunta que importa é uma: isto é regra ou é leitur
 ## Página estática, sem coleta
 
 Nada do que é digitado sai do navegador. Não há cadastro, cookie de medição nem servidor. A página não faz nenhum pedido a outro site, e um teste confere isso.
-
-## Tabelas de 2026 para a pessoa física em 2027
-
-As tabelas de imposto de renda e de INSS de 2027 não foram localizadas. Repetir as de 2026 com aviso é melhor do que projetar um reajuste.
 
 ## O agente propõe e a pessoa aprova
 

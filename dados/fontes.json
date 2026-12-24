@@ -25,7 +25,6 @@
     "eapc",
     "pgbl",
     "vgbl",
-    "capitalizacao",
     "corretor",
     "corretagem",
     "susep",
@@ -39,7 +38,7 @@
       "tipo_coletor": "plone_api",
       "url": "https://www.gov.br/susep/++api++/@search?portal_type=News%20Item&sort_on=effective&sort_order=descending&b_size=20",
       "url_publica": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias",
-      "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao", "corretores"],
+      "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "corretores"],
       "habilitado": true
     },
     {
@@ -49,18 +48,18 @@
       "tipo_coletor": "planalto_diff",
       "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo",
       "url_publica": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo",
-      "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao", "corretores"],
+      "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "corretores"],
       "habilitado": true
     },
     {
       "id": "dou_inlabs",
-      "nome": "Diario Oficial da Uniao (INLabs XML + Fallback)",
+      "nome": "Diário Oficial da União (INLabs)",
       "tier": 1,
       "tipo_coletor": "inlabs_dou",
       "url": "https://inlabs.in.gov.br/",
       "url_fallback": "https://pesquisa.in.gov.br/imprensa/core/start.action",
       "url_publica": "https://inlabs.in.gov.br/",
-      "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao", "corretores"],
+      "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "corretores"],
       "habilitado": true
     },
     {
@@ -70,7 +69,7 @@
       "tipo_coletor": "plone_api",
       "url": "https://www.gov.br/cvm/++api++/@search?portal_type=News%20Item&sort_on=effective&sort_order=descending&b_size=20",
       "url_publica": "https://www.gov.br/cvm/pt-br/assuntos/noticias",
-      "verticais": ["previdencia_eapc", "seguradoras", "resseguradoras", "capitalizacao"],
+      "verticais": ["previdencia_eapc", "seguradoras", "resseguradoras"],
       "habilitado": true
     },
     {
@@ -80,7 +79,7 @@
       "tipo_coletor": "cgibs_cfc",
       "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias",
       "url_publica": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias",
-      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"],
+      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc"],
       "habilitado": true
     },
     {
@@ -90,7 +89,7 @@
       "tipo_coletor": "planalto_diff",
       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria",
       "url_publica": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria",
-      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"],
+      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc"],
       "habilitado": true
     },
     {
@@ -100,12 +99,12 @@
       "tipo_coletor": "planalto_diff",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
       "url_publica": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
-      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"],
+      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc"],
       "habilitado": true
     },
     {
       "id": "cgibs_portal",
-      "nome": "Comite Gestor do IBS (CG-IBS)",
+      "nome": "Comitê Gestor do IBS (CGIBS)",
       "tier": 1,
       "tipo_coletor": "cgibs_cfc",
       "url": "https://cgibs.gov.br/atos-conjuntos",
@@ -114,7 +113,7 @@
         "https://cgibs.gov.br/noticias-menu"
       ],
       "url_publica": "https://cgibs.gov.br/",
-      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"],
+      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc"],
       "habilitado": true
     },
     {
@@ -124,7 +123,7 @@
       "tipo_coletor": "cgibs_cfc",
       "url": "https://cfc.org.br/noticias/",
       "url_publica": "https://cfc.org.br/",
-      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"],
+      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc"],
       "habilitado": true
     },
     {
@@ -138,7 +137,7 @@
         "ReceitaFederal/calculadora-rtc-simples-nacional"
       ],
       "url_publica": "https://github.com/ReceitaFederal",
-      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"],
+      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc"],
       "habilitado": true
     },
     {
@@ -148,17 +147,7 @@
       "tipo_coletor": "cnseg_playwright",
       "url": "https://cnseg.org.br/noticias?palavraChave=Reforma+Tribut%C3%A1ria",
       "url_publica": "https://cnseg.org.br/noticias",
-      "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao", "corretores"],
-      "habilitado": true
-    },
-    {
-      "id": "tribunais_stf_stj",
-      "nome": "STF e STJ, julgamentos",
-      "tier": 2,
-      "tipo_coletor": "tribunais_alerta",
-      "url": "https://cgibs.gov.br/mni",
-      "url_publica": "https://portal.stf.jus.br/",
-      "verticais": ["corretores", "seguradoras", "resseguradoras", "previdencia_eapc", "capitalizacao"],
+      "verticais": ["seguradoras", "resseguradoras", "previdencia_eapc", "corretores"],
       "habilitado": true
     }
   ]

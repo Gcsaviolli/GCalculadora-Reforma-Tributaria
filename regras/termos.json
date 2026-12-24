@@ -1,0 +1,316 @@
+[
+  {
+    "id": "ibs",
+    "nome": "IBS",
+    "formas": [
+      "IBS"
+    ],
+    "texto": "Imposto sobre Bens e Serviços, de estados e municípios. Entra no lugar do ICMS e do ISS.",
+    "normas": [
+      "ec-132"
+    ]
+  },
+  {
+    "id": "cbs",
+    "nome": "CBS",
+    "formas": [
+      "CBS"
+    ],
+    "texto": "Contribuição sobre Bens e Serviços, federal. Entra no lugar de PIS e Cofins.",
+    "normas": [
+      "ec-132"
+    ]
+  },
+  {
+    "id": "iof",
+    "nome": "IOF",
+    "formas": [
+      "IOF"
+    ],
+    "texto": "Imposto federal que hoje incide sobre o prêmio do seguro. Para no seguro em 1º de março de 2027.",
+    "normas": [
+      "decreto-6306"
+    ]
+  },
+  {
+    "id": "pis-cofins",
+    "nome": "PIS e Cofins",
+    "formas": [
+      "PIS e Cofins",
+      "PIS e de Cofins"
+    ],
+    "texto": "Contribuições federais sobre a receita. Param em 1º de março de 2027.",
+    "normas": [
+      "lei-9718"
+    ]
+  },
+  {
+    "id": "das",
+    "nome": "DAS",
+    "formas": [
+      "DAS"
+    ],
+    "texto": "A guia única em que a empresa do Simples paga seus tributos.",
+    "normas": [
+      "lc-123"
+    ]
+  },
+  {
+    "id": "base",
+    "nome": "Base",
+    "formas": [
+      "base",
+      "bases"
+    ],
+    "texto": "O valor sobre o qual a alíquota é aplicada. Se um gasto reduz a base, o tributo cai.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "margem",
+    "nome": "Margem",
+    "formas": [
+      "margem"
+    ],
+    "texto": "O que sobra do prêmio depois das deduções que a lei permite, como a comissão. É a base de IBS e CBS no seguro.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "base-negativa",
+    "nome": "Base negativa",
+    "formas": [
+      "base negativa"
+    ],
+    "texto": "Ocorre quando as deduções passam do que entrou. A sobra abate meses seguintes, por até cinco anos.",
+    "normas": [
+      "decreto-12955"
+    ]
+  },
+  {
+    "id": "credito",
+    "nome": "Crédito",
+    "formas": [
+      "crédito",
+      "créditos"
+    ],
+    "texto": "Tributo que veio na nota de uma compra e que a empresa desconta do que tem a pagar.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "regime-regular",
+    "nome": "Regime regular",
+    "formas": [
+      "regime regular"
+    ],
+    "texto": "Forma comum de apurar IBS e CBS, com débito nas vendas e crédito nas compras.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "simples-hibrido",
+    "nome": "Simples híbrido",
+    "formas": [
+      "simples híbrido"
+    ],
+    "texto": "A empresa segue no Simples, mas paga IBS e CBS fora do DAS e passa crédito cheio ao cliente.",
+    "normas": [
+      "lc-123"
+    ]
+  },
+  {
+    "id": "aliquota-zero",
+    "nome": "Alíquota zero",
+    "formas": [
+      "alíquota zero"
+    ],
+    "texto": "A operação está na regra, mas a conta dá zero. Diferente da isenção, quem vende mantém o crédito das compras.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "premio",
+    "nome": "Prêmio",
+    "formas": [
+      "prêmio",
+      "prêmios"
+    ],
+    "texto": "O preço do seguro, pago pelo cliente à companhia.",
+    "normas": []
+  },
+  {
+    "id": "sinistro",
+    "nome": "Sinistro",
+    "formas": [
+      "sinistro",
+      "sinistros"
+    ],
+    "texto": "O evento coberto pelo seguro, como a batida, o roubo ou a morte. O valor pago é a indenização.",
+    "normas": []
+  },
+  {
+    "id": "salvado",
+    "nome": "Salvado",
+    "formas": [
+      "salvado",
+      "salvados"
+    ],
+    "texto": "O que resta do bem depois da indenização e que a companhia vende, como peças do carro.",
+    "normas": [
+      "decreto-12955"
+    ]
+  },
+  {
+    "id": "estipulante",
+    "nome": "Estipulante",
+    "formas": [
+      "estipulante"
+    ],
+    "texto": "Quem contrata a apólice coletiva em nome do grupo, como a empresa ou a associação.",
+    "normas": [
+      "decreto-13194"
+    ]
+  },
+  {
+    "id": "resseguro",
+    "nome": "Resseguro",
+    "formas": [
+      "resseguro"
+    ],
+    "texto": "O seguro da seguradora. Ela repassa parte do risco e do prêmio a uma resseguradora.",
+    "normas": [
+      "lc-126"
+    ]
+  },
+  {
+    "id": "cedente",
+    "nome": "Cedente",
+    "formas": [
+      "cedente",
+      "cedentes"
+    ],
+    "texto": "A companhia que repassa o risco à resseguradora.",
+    "normas": [
+      "lc-126"
+    ]
+  },
+  {
+    "id": "retrocessao",
+    "nome": "Retrocessão",
+    "formas": [
+      "retrocessão"
+    ],
+    "texto": "O resseguro da resseguradora. Ela repassa parte do que aceitou a outra.",
+    "normas": [
+      "lc-126"
+    ]
+  },
+  {
+    "id": "carregamento",
+    "nome": "Carregamento",
+    "formas": [
+      "carregamento"
+    ],
+    "texto": "Parte da contribuição que fica com a entidade. O restante vira reserva do participante.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "reserva",
+    "nome": "Reserva",
+    "formas": [
+      "reserva",
+      "reservas"
+    ],
+    "texto": "O dinheiro guardado para pagar o participante ou o segurado. Na contabilidade se chama provisão técnica.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "vgbl",
+    "nome": "VGBL",
+    "formas": [
+      "VGBL"
+    ],
+    "texto": "Vida Gerador de Benefício Livre. É um seguro de pessoas com cobertura por sobrevivência.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "pgbl",
+    "nome": "PGBL",
+    "formas": [
+      "PGBL"
+    ],
+    "texto": "Plano Gerador de Benefício Livre. É um plano de previdência complementar aberta.",
+    "normas": [
+      "lc-214"
+    ]
+  },
+  {
+    "id": "portabilidade",
+    "nome": "Portabilidade",
+    "formas": [
+      "portabilidade"
+    ],
+    "texto": "Mudança da reserva para outra entidade, sem passar pela mão do participante.",
+    "normas": []
+  },
+  {
+    "id": "tomador",
+    "nome": "Tomador da nota",
+    "formas": [
+      "tomadora",
+      "tomador"
+    ],
+    "texto": "Quem contrata e paga o serviço. Na nota da corretagem, é a companhia.",
+    "normas": [
+      "receita-perguntas"
+    ]
+  },
+  {
+    "id": "destinatario",
+    "nome": "Destinatário da nota",
+    "formas": [
+      "destinatário"
+    ],
+    "texto": "Quem se beneficia do serviço. Na nota da corretagem, é o segurado.",
+    "normas": [
+      "receita-perguntas"
+    ]
+  },
+  {
+    "id": "aferir",
+    "nome": "Aferir",
+    "formas": [
+      "aferir",
+      "aferição",
+      "aferido",
+      "aferida"
+    ],
+    "texto": "Comparar o tributo estimado com o que foi apurado e levar a diferença para as próximas estimativas.",
+    "normas": [
+      "susep-manual"
+    ]
+  },
+  {
+    "id": "dere",
+    "nome": "DeRE",
+    "formas": [
+      "DeRE"
+    ],
+    "texto": "Declaração de Regimes Específicos, em que a companhia informa as operações à Receita.",
+    "normas": [
+      "dere-manual"
+    ]
+  }
+]

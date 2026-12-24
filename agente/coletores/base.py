@@ -4,8 +4,9 @@ from __future__ import annotations
 import hashlib
 import re
 from abc import ABC, abstractmethod
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
+from urllib.parse import unquote
 
 import httpx
 
@@ -23,18 +24,46 @@ def hoje_brt() -> str:
     return datetime.now(BRT).strftime("%Y-%m-%d")
 
 
+FORMATOS_DE_DATA = (
+    r"(?P<a>\d{4})-(?P<m>\d{2})-(?P<d>\d{2})",
+    r"(?P<d>\d{2})/(?P<m>\d{2})/(?P<a>\d{4})",
+    # Pasta de envio do portal do Comitê Gestor: /arquivos/202612/22064510-nome.pdf
+    r"/(?P<a>\d{4})(?P<m>\d{2})/(?P<d>\d{2})\d{6}-",
+)
+
+
+def encontrar_data(*textos: str | None) -> str | None:
+    """Primeira data válida nos textos, em AAAA-MM-DD. Sem data, devolve None em vez de supor hoje."""
+    for texto in textos:
+        for formato in FORMATOS_DE_DATA:
+            for m in re.finditer(formato, texto or ""):
+                try:
+                    return date(int(m["a"]), int(m["m"]), int(m["d"])).isoformat()
+                except ValueError:
+                    continue
+    return None
+
+
 def normalizar_data_iso(raw: str | None) -> str:
-    """Normaliza datas ISO ou DD/MM/YYYY para YYYY-MM-DD."""
-    if not raw:
-        return hoje_brt()
-    texto = raw.strip()
-    m_iso = re.search(r"(\d{4})-(\d{2})-(\d{2})", texto)
-    if m_iso:
-        return f"{m_iso.group(1)}-{m_iso.group(2)}-{m_iso.group(3)}"
-    m_br = re.search(r"(\d{2})/(\d{2})/(\d{4})", texto)
-    if m_br:
-        return f"{m_br.group(3)}-{m_br.group(2)}-{m_br.group(1)}"
-    return hoje_brt()
+    """Data encontrada no texto ou, na falta dela, a de hoje."""
+    return encontrar_data(raw) or hoje_brt()
+
+
+def limpar_titulo(texto: str) -> str:
+    """Nome de arquivo vira título: sem tamanho, sem código de endereço e sem a marca do Diário Oficial no fim."""
+    limpo = re.sub(r"\s*\(\.\w+ [\d.,]+ [KMG]?Bytes\)\s*$", "", unquote(texto))
+    limpo = re.sub(r"\s+DOU\b[\d\s()]*$", "", limpo)
+    limpo = re.sub(r"\)\s*docx$", ")", limpo)
+    return re.sub(r"\((\d{1,2}) (\d{1,2})( \d{4})?\)", lambda m: "(" + m[0][1:-1].replace(" ", "/") + ")", limpo).strip()
+
+
+def separar_cartao(texto: str) -> tuple[str, str]:
+    """Cartão de notícia com data, categoria, título e chamada em linhas separadas. Devolve título e chamada."""
+    linhas = [x for x in (sanitizar_texto(linha) for linha in (texto or "").splitlines()) if x]
+    if linhas and re.match(r"\d{2}/\d{2}/\d{4}", linhas[0]):
+        resto = re.sub(r"^\d{2}/\d{2}/\d{4}\s*(-\s*\w+)?\s*", "", linhas[0])
+        linhas = [resto, *linhas[1:]] if resto else linhas[1:]
+    return (linhas[0], " ".join(linhas[1:])) if linhas else ("", "")
 
 
 def sanitizar_texto(texto: str, limite: int = 2000) -> str:
@@ -50,7 +79,9 @@ def sha256_texto(texto: str) -> str:
 
 
 def criar_cliente_http(timeout: float = 20.0) -> httpx.Client:
+    """IPv4 e novas tentativas de conexão, porque os portais gov.br recusam parte das conexões do GitHub."""
     return httpx.Client(
+        transport=httpx.HTTPTransport(retries=2, local_address="0.0.0.0"),
         headers=DEFAULT_HEADERS,
         timeout=httpx.Timeout(timeout, connect=10.0),
         follow_redirects=True,
