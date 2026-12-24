@@ -1,12 +1,11 @@
 name: Agente diário da newsletter
 
+# EM PAUSA desde 24/12/2026. O workflow está desligado em Actions, e nada abaixo roda até alguém religar.
+# Como religar: docs/AGENTE.md.
 on:
   schedule:
-    # Todos os dias às 15h de Brasília (18h UTC). O GitHub pode atrasar alguns minutos.
+    # Todos os dias às 15h de Brasília (18h UTC). O GitHub pode atrasar.
     - cron: "0 18 * * *"
-    # Só em 24/12/2026, para ver o disparo automático no mesmo dia da mudança. Sai em seguida.
-    - cron: "20 18 24 12 *"
-    - cron: "45 18 24 12 *"
   workflow_dispatch:
     inputs:
       sem_llm:

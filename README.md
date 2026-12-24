@@ -81,7 +81,7 @@ motor/         as contas em Python
 painel/        a página, em React, e as mesmas contas em TypeScript
 testes/        casos feitos à mão e conferências de regra, motor e agente
 ferramentas/   conferências
-agente/        coleta diária da newsletter, sempre com revisão humana
+agente/        coleta da newsletter, em pausa desde 24/12/2026
 docs/          metodologia, fontes, arquitetura, decisões e agente
 ```
 
@@ -91,7 +91,7 @@ docs/          metodologia, fontes, arquitetura, decisões e agente
 | [Fontes e pontos em aberto](docs/FONTES.md) | O que foi lido, quando, e o que ainda não tem resposta. |
 | [Arquitetura](docs/ARQUITETURA.md) | Como as peças se encaixam e como mudar uma regra. |
 | [Decisões](docs/DECISOES.md) | O que foi escolhido e por quê. |
-| [Agente da newsletter](docs/AGENTE.md) | Como as notícias chegam e quem aprova. |
+| [Agente da newsletter](docs/AGENTE.md) | Em pausa. Como a coleta funciona e como religar. |
 
 ## Autoria e uso
 

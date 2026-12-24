@@ -100,8 +100,8 @@ export function Edicao({ area, mudar, abrir }: { area?: string; mudar: (id?: str
       <details className="guia">
         <summary>Como a newsletter é atualizada</summary>
         <ul>
-          <li><b>Coleta.</b> Um agente lê uma lista fechada de fontes oficiais todos os dias às 15h e propõe itens novos, com data e link.</li>
-          <li><b>Revisão.</b> Uma pessoa confere a fonte e aprova. O agente não publica e não muda alíquota sozinho.</li>
+          <li><b>Seleção.</b> Cada publicação entra com data e link para a fonte. As edições não têm dia fixo.</li>
+          <li><b>Revisão.</b> Uma pessoa confere a fonte e aprova. Nada é publicado sozinho.</li>
           <li><b>Efeito.</b> Se a publicação muda uma conta, a norma, a regra e o exemplo mudam juntos.</li>
         </ul>
       </details>

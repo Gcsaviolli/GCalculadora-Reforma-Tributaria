@@ -12,7 +12,7 @@ flowchart LR
   C["testes/casos.json<br>contas à mão"] --> P
   C --> T
   V --> G["GitHub Pages"]
-  A["agente/<br>coleta diária"] -->|"pull request"| D
+  A["agente/<br>coleta, em pausa"] -.->|"pull request"| D
 ```
 
 ## A cadeia
