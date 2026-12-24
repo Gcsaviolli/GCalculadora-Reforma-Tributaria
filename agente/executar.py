@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 from datetime import datetime
 from pathlib import Path
@@ -12,7 +13,7 @@ from urllib.parse import urlsplit
 
 import jsonschema
 
-from agente.coletores.base import BRT, criar_cliente_http
+from agente.coletores.base import BRT, TransporteIPv4, criar_cliente_http
 from agente.coletores.inlabs_dou import ColetorInlabsDOU
 from agente.coletores.outros import (
     ColetorCGIBSCFC,
@@ -108,6 +109,7 @@ def gerar_relatorio_pr(
     alertas_algoritmicos: list[str],
     dry_run: bool,
     falhas_llm: list[str] | None = None,
+    fontes_fora: list[str] | None = None,
 ) -> str:
     agora = datetime.now(BRT).strftime("%Y-%m-%d %H:%M BRT")
     linhas = [
@@ -119,6 +121,13 @@ def gerar_relatorio_pr(
         f"- **Patches normativos em `regras/*.json`:** `{len(patches_aplicados)}`",
         "",
     ]
+
+    if fontes_fora:
+        linhas.extend([
+            "> [!WARNING]",
+            f"> **Coleta incompleta.** Não aceitaram a conexão: {', '.join(f'*{_celula(f)}*' for f in fontes_fora)}. Pode haver novidade nelas que esta coleta não viu.",
+            "",
+        ])
 
     if patches_aplicados:
         linhas.extend([
@@ -181,7 +190,8 @@ def executar_pipeline(raiz: Path = RAIZ, dry_run: bool = False, sem_llm: bool = 
     resultados: list[ResultadoColetaFonte] = []
     todos_itens: list[ItemColetado] = []
 
-    with criar_cliente_http() as http:
+    transporte = TransporteIPv4()
+    with criar_cliente_http(transporte=transporte) as http:
         for fonte in fontes:
             coletor = COLETORES.get(fonte.tipo_coletor)
             if not coletor:
@@ -202,6 +212,8 @@ def executar_pipeline(raiz: Path = RAIZ, dry_run: bool = False, sem_llm: bool = 
                 estado.setdefault("hashes_paginas", {})[fonte.id] = res.novo_hash
             if res.novas_releases_rfb:
                 estado.setdefault("releases_rfb_vistas", {}).update(res.novas_releases_rfb)
+
+    fontes_fora = [f.nome for f in fontes if urlsplit(f.url).hostname in transporte.sem_resposta]
 
     # Na primeira leitura de uma fonte, o que não tem data é acervo e não novidade: fica só registrado.
     lidas = set(estado.get("fontes_lidas", []))
@@ -273,7 +285,7 @@ def executar_pipeline(raiz: Path = RAIZ, dry_run: bool = False, sem_llm: bool = 
         estado["ultima_execucao"] = datetime.now(BRT).isoformat(timespec="seconds")
         estado_path.write_text(json.dumps(estado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    relatorio = gerar_relatorio_pr(resultados, novidades_aprovadas, patches_aplicados, alertas_algoritmicos, dry_run, falhas_llm)
+    relatorio = gerar_relatorio_pr(resultados, novidades_aprovadas, patches_aplicados, alertas_algoritmicos, dry_run, falhas_llm, fontes_fora)
     if not dry_run:
         (raiz / "agente_relatorio_pr.md").write_text(relatorio, encoding="utf-8")
 
@@ -283,6 +295,7 @@ def executar_pipeline(raiz: Path = RAIZ, dry_run: bool = False, sem_llm: bool = 
         "novidades": len(novidades_aprovadas),
         "patches": len(patches_aplicados),
         "falhas_llm": len(falhas_llm),
+        "fontes_fora": fontes_fora,
         "relatorio": relatorio,
     }
 
@@ -295,6 +308,10 @@ def main() -> None:
 
     resumo = executar_pipeline(dry_run=args.dry_run, sem_llm=args.sem_llm)
     print(resumo["relatorio"])
+    # O workflow lê esta saída para repetir a coleta em outra máquina.
+    if saida := os.environ.get("GITHUB_OUTPUT"):
+        with open(saida, "a", encoding="utf-8") as arquivo:
+            arquivo.write(f"fontes_fora={', '.join(resumo['fontes_fora'])}\n")
 
 
 if __name__ == "__main__":

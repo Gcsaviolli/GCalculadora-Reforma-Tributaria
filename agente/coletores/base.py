@@ -78,10 +78,34 @@ def sha256_texto(texto: str) -> str:
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
 
-def criar_cliente_http(timeout: float = 20.0) -> httpx.Client:
-    """IPv4 e novas tentativas de conexão, porque os portais gov.br recusam parte das conexões do GitHub."""
+class TransporteIPv4(httpx.HTTPTransport):
+    """Conexão em IPv4 que guarda os portais que não a aceitaram.
+
+    Os portais gov.br barram algumas máquinas do GitHub, e aí todas as páginas do portal caem juntas.
+    Depois da primeira recusa, insistir da mesma máquina só gasta tempo.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(retries=2, local_address="0.0.0.0")
+        self.sem_resposta: set[str] = set()
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        portal = request.url.host
+        aviso = f"{portal} não aceitou a conexão desta máquina"
+        if portal in self.sem_resposta:
+            raise httpx.ConnectError(aviso, request=request)
+        try:
+            return super().handle_request(request)
+        except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+            # A mensagem original fala do IPv6, tentado por último, e esconde a recusa em IPv4.
+            self.sem_resposta.add(portal)
+            raise httpx.ConnectError(aviso, request=request) from exc
+
+
+def criar_cliente_http(timeout: float = 20.0, transporte: httpx.BaseTransport | None = None) -> httpx.Client:
+    """Cliente das coletas, com novas tentativas de conexão."""
     return httpx.Client(
-        transport=httpx.HTTPTransport(retries=2, local_address="0.0.0.0"),
+        transport=transporte or TransporteIPv4(),
         headers=DEFAULT_HEADERS,
         timeout=httpx.Timeout(timeout, connect=10.0),
         follow_redirects=True,

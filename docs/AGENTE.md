@@ -55,7 +55,11 @@ Em *Settings*, *Actions*, *General*, marque *Allow GitHub Actions to create and 
 
 ## Quando uma fonte não responde
 
-Portais do governo recusam parte das conexões vindas do GitHub. O agente tenta de novo, segue com as outras fontes e registra a falha na tabela *Status das fontes coletadas*. Na revisão, confira à mão a fonte que aparecer com aviso ou erro.
+Os portais gov.br barram algumas máquinas do GitHub, e aí todas as páginas deles caem juntas. Aconteceu em 2 das 6 primeiras coletas. Quando um portal não aceita a conexão, o agente segue com as outras fontes, avisa no relatório que a coleta saiu incompleta e repete tudo em outra máquina, até três no total. Se ainda faltar fonte na terceira, a execução termina com erro e diz o que conferir à mão.
+
+Item não lido não se perde: a próxima coleta que alcançar a fonte traz o que saiu nos últimos 30 dias.
+
+Outras falhas aparecem na tabela *Status das fontes coletadas*. O Planalto encerra a conexão do GitHub sem responder, e trocar de máquina não resolveu. Na revisão, confira à mão a fonte com aviso ou erro.
 
 ## Travas
 
