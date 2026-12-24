@@ -1,7 +1,12 @@
+import { useState } from 'react';
+import { Texto } from '../componentes/Balao';
+import { Percurso } from '../componentes/Percurso';
+import { PorQueMuda } from '../componentes/PorQueMuda';
 import { AntesDepois, Diario } from '../componentes/graficos';
 import { Escolha } from '../componentes/Escolha';
 import { Normas } from '../componentes/Normas';
-import { DeOndeVem, Destaques, Linha, Selo } from '../componentes/ui';
+import { CampoDeslizante, DeOndeVem, Linha, Segmento, Selo, useNumero, type Numerico } from '../componentes/ui';
+import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente, type Controle } from '../comum/ajustes';
 import { fundamento, normasDe } from '../comum/catalogos';
 import { comSinal, num, pct, reais } from '../comum/formato';
 import { planoDe } from '../comum/contabil';
@@ -22,55 +27,43 @@ const EXTRAS: Record<Frente, string[]> = {
   resseguradora: ['tipos-de-resseguradora', 'contas-da-cbs', 'leitura-das-contas', 'exemplos-ficticios'],
   previdencia: ['aliquota-do-seguro', 'previdencia-sem-credito', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas', 'exemplos-ficticios'],
 };
-/** Em plano longo os anos se repetem. A tabela igual à anterior começa fechada. */
-const classes = (e: EtapaDeVida) => e.movimentos.map(([c]) => c).join();
 const COLUNAS = ['O que aconteceu', 'Valor', 'Efeito hoje', 'Efeito na regra nova', 'Por quê'];
 
-function Etapa({ plano, frente, perfil, dados, calculo, repete, abrir }: { plano: ReturnType<typeof planoDe>; frente: Frente; perfil: string; dados: EtapaDeVida; calculo: EtapaCalculada; repete: boolean; abrir: Abrir }) {
-  const tabela = (
-    <table className="quadro movimentos">
-      <thead><tr>{COLUNAS.map((c) => <th scope="col" key={c}>{c}</th>)}</tr></thead>
-      <tbody>
-        {calculo.movimentos.map((m) => {
-          const regra = MOVIMENTOS[frente].movimentos[m.classe];
-          const { grau, normas } = fundamento(regra.regra);
-          return (
-            <tr key={m.classe}>
-              <th scope="row">{regra.nome}</th>
-              <td data-c={COLUNAS[1]}>{reais(m.valor)}</td>
-              <td data-c={COLUNAS[2]}>{efeito(r2(m.pis_cofins + m.iof))}</td>
-              <td data-c={COLUNAS[3]}><b>{efeito(r2(m.novo - m.credito))}</b></td>
-              <td className="regra">
-                {typeof regra.porque === 'string' ? regra.porque : regra.porque[perfil]}.
-                <small><Selo grau={grau} /><Normas ids={normas.slice(0, 1)} abrir={abrir} /></small>
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  );
+function Etapa({ plano, frente, perfil, dados, calculo, abrir }: { plano: ReturnType<typeof planoDe>; frente: Frente; perfil: string; dados: EtapaDeVida; calculo: EtapaCalculada; abrir: Abrir }) {
   return (
-    <li>
-      <div className="etapa-data">
-        <time>{dados.quando}</time>
-        {frente !== 'resseguradora' && <small>alíquota de {pct(calculo.aliquota, 2)}</small>}
-      </div>
-      <div>
-        <h3>{dados.titulo}</h3>
-        <p>{dados.texto}</p>
-        {calculo.movimentos.length > 0 && (
-          <>
-            {repete ? <details className="lancar"><summary>Ver a conta, com os mesmos movimentos do período anterior<span className="so-leitor">, {dados.quando}</span></summary>{tabela}</details> : tabela}
-            <p className="ate-aqui">Tributo acumulado até aqui: <b>{reais(calculo.acumulado_hoje)}</b> pela regra de hoje e <b>{reais(calculo.acumulado_novo)}</b> pela nova.</p>
-            <details className="lancar">
-              <summary>Ver os lançamentos na regra nova<span className="so-leitor">, {dados.titulo}</span></summary>
-              <Diario itens={calculo.lancamentos} conta={(k) => plano[k]} />
-            </details>
-          </>
-        )}
-      </div>
-    </li>
+    <>
+      <p><Texto>{dados.texto}</Texto></p>
+      {calculo.movimentos.length > 0 && (
+        <>
+          <table className="quadro movimentos">
+            <thead><tr>{COLUNAS.map((c) => <th scope="col" key={c}>{c}</th>)}</tr></thead>
+            <tbody>
+              {calculo.movimentos.map((m) => {
+                const regra = MOVIMENTOS[frente].movimentos[m.classe];
+                const { grau, normas } = fundamento(regra.regra);
+                return (
+                  <tr key={m.classe}>
+                    <th scope="row">{regra.nome}</th>
+                    <td data-c={COLUNAS[1]}>{reais(m.valor)}</td>
+                    <td data-c={COLUNAS[2]}>{efeito(r2(m.pis_cofins + m.iof))}</td>
+                    <td data-c={COLUNAS[3]}><b>{efeito(r2(m.novo - m.credito))}</b></td>
+                    <td className="regra">
+                      {typeof regra.porque === 'string' ? regra.porque : regra.porque[perfil]}.
+                      <small><Selo grau={grau} /><Normas ids={normas.slice(0, 1)} abrir={abrir} /></small>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {frente !== 'resseguradora' && <p className="apoio">Alíquota de IBS e CBS nesta etapa: {pct(calculo.aliquota, 2)}.</p>}
+          <details className="lancar">
+            <summary>Ver os lançamentos na regra nova<span className="so-leitor">, {dados.titulo}</span></summary>
+            <Diario itens={calculo.lancamentos} conta={(k) => plano[k]} />
+          </details>
+        </>
+      )}
+    </>
   );
 }
 
@@ -102,51 +95,86 @@ function Fechamento({ frente, p, x }: { frente: Frente; p: Produto; x: VidaCalcu
 
 const negativo = (frente: Frente) => (frente === 'resseguradora' ? 'Total negativo é crédito a favor da resseguradora.' : 'Total negativo reduz a base de outros contratos da companhia, no mês ou nos cinco anos seguintes.');
 
-/** A história completa de um produto: quem contrata, cada etapa com as duas regras lado a lado e o total no fim. */
-export function Vida({ frente, item, mudar, abrir }: { frente: Frente; item?: string; mudar: (id: string) => void; abrir: Abrir }) {
-  const produtos = produtosDe(frente);
-  const p = escolher(produtos, item);
-  const x = VIDAS[frente].get(p.id)!;
-  const alvo = `historia-${frente}`;
+const CLIENTES = [['sem_credito', 'Não toma crédito'], ['com_credito', 'Toma crédito']] as const;
+
+/** Controles do contrato. Cada um já abre com o valor do exemplo. */
+function Ajustes({ controles, campos, perfil, trocarPerfil, mudou, voltar, resumo }: { resumo: string; controles: Controle[]; campos: Numerico[]; perfil: string; trocarPerfil?: (p: string) => void; mudou: boolean; voltar: () => void }) {
+  return (
+    <div className="ajuste">
+      <h3>Mude os valores e veja o resultado</h3>
+      <div className="controles">
+        {trocarPerfil && <Segmento titulo="O segurado" dica="Toma crédito a empresa que está no regime regular." valor={perfil as (typeof CLIENTES)[number][0]} mudar={trocarPerfil} opcoes={CLIENTES} />}
+        {controles.map((c, i) => <CampoDeslizante key={c.id} rotulo={c.rotulo} dica={c.dica} campo={campos[i]} max={c.max} passo={c.passo} />)}
+      </div>
+      <p className="ao-vivo" aria-hidden="true">{resumo}</p>
+      {mudou && <p className="aviso-ajuste">Os valores agora são os seus. Os textos das etapas continuam contando o exemplo. <button type="button" className="elo" onClick={voltar}>Voltar ao exemplo</button></p>}
+    </div>
+  );
+}
+
+function Historia({ frente, original, abrir }: { frente: Frente; original: Produto; abrir: Abrir }) {
+  const controles = controlesDe(frente, original);
+  // São no máximo quatro controles por contrato. Os que sobram ficam sem uso.
+  const campos = [useNumero(controles[0]?.inicial ?? 0), useNumero(controles[1]?.inicial ?? 0), useNumero(controles[2]?.inicial ?? 0), useNumero(controles[3]?.inicial ?? 0)];
+  const [perfil, setPerfil] = useState(original.perfil);
+  const p = ajustar(frente, original, Object.fromEntries(controles.map((c, i) => [c.id, c.id === 'comissao' || c.id === 'carregamento' ? Math.min(100, campos[i].valor) : campos[i].valor])), perfil);
+  const x = vidaDe(frente, p);
   const plano = planoDe(frente, p.perfil);
   const regras = regrasDe(frente, p);
   const sobe = x.diferenca > 0;
+  const voltar = () => {
+    setPerfil(original.perfil);
+    controles.forEach((c, i) => campos[i].mudar(String(c.inicial)));
+  };
+  const { motivos, semEfeito } = motivosDaMudanca(frente, p.perfil, x);
+  return (
+    <>
+      <div className="historia-topo">
+        <div>
+          <p className="apoio">{p.familia}. {MOVIMENTOS[frente].perfis[p.perfil]}.</p>
+          <h2>{p.nome}</h2>
+          <p className="quem">{p.quem}.</p>
+          {p === original && <p><Texto>{p.licao}</Texto></p>}
+          <Ajustes controles={controles} campos={campos} perfil={perfil} trocarPerfil={podeTrocarCliente(frente, original) ? setPerfil : undefined} mudou={p !== original} voltar={voltar} resumo={`Tributo: ${reais(x.hoje)} hoje, ${reais(x.liquido)} na regra nova`} />
+        </div>
+        <div className="resposta fixa">
+          <AntesDepois itens={[{ nome: 'Tributo na vida inteira', antes: x.hoje, depois: x.liquido, piora: sobe }]} nota={x.hoje < 0 || x.liquido < 0 ? negativo(frente) : undefined} />
+          <dl aria-live="polite">
+            <div className="total"><dt>Diferença</dt><dd>{x.diferenca ? comSinal(x.diferenca) : 'Sem mudança'}</dd></div>
+            {frente === 'seguradora' && <div><dt>O cliente paga, com o tributo</dt><dd>{reais(x.cliente_hoje)} para {reais(x.cliente_novo)}</dd></div>}
+            {x.credito_do_cliente > 0 && <div><dt>O cliente recupera como crédito</dt><dd>{reais(x.credito_do_cliente)}</dd></div>}
+          </dl>
+          <p className="apoio"><Selo grau="exemplo" />Contrato fictício, com regra real.</p>
+        </div>
+      </div>
+      <PorQueMuda hoje={x.hoje} nova={x.liquido} motivos={motivos} semEfeito={semEfeito} />
+      <Percurso
+        texto="Tributo acumulado"
+        paradas={p.etapas.map((e, i) => ({ quando: e.quando, titulo: e.titulo, hoje: x.etapas[i].acumulado_hoje, nova: x.etapas[i].acumulado_novo, conteudo: <Etapa plano={plano} frente={frente} perfil={p.perfil} dados={e} calculo={x.etapas[i]} abrir={abrir} /> }))}
+        resultado={<Fechamento frente={frente} p={p} x={x} />}
+      />
+      <p className="portas">
+        {p.liga && <button type="button" className="elo" onClick={() => abrir(lerEndereco(p.liga!.tela))}>{p.liga.texto}</button>}
+        {frente !== 'resseguradora' && <button type="button" className="elo" onClick={() => abrir({ visao: 'corretor', aba: 'vida', item: p.id })}>Ver o lado do corretor neste contrato</button>}
+        <button type="button" className="elo" onClick={() => abrir({ visao: frente, aba: 'calcular', item: p.id })}>Calcular um mês inteiro</button>
+      </p>
+      <p className="apoio">Sustentam esta história: <Normas ids={normasDe(regras).map((n) => n.id)} abrir={abrir} /></p>
+      <DeOndeVem ids={[...regras, ...EXTRAS[frente]]} />
+    </>
+  );
+}
+
+/** A história completa de um produto: o contrato que a pessoa ajusta, o motivo da mudança, cada etapa e o total. */
+export function Vida({ frente, item, mudar, abrir }: { frente: Frente; item?: string; mudar: (id: string) => void; abrir: Abrir }) {
+  const produtos = produtosDe(frente);
+  const p = escolher(produtos, item);
+  const alvo = `historia-${frente}`;
   return (
     <>
       <h2>Escolha um produto e acompanhe do início ao fim</h2>
       <p>O valor é o tributo da vida inteira do contrato, de hoje para a regra nova. {AVISO}</p>
       <Escolha titulo="Produtos" produtos={produtos} atual={p.id} alvo={alvo} mudar={mudar} resumo={(q) => { const v = VIDAS[frente].get(q.id)!; return { hoje: v.hoje, nova: v.liquido, piora: v.diferenca > 0 }; }} />
-      <article className="historia" id={alvo}>
-        <div className="historia-topo">
-          <div>
-            <p className="apoio">{p.familia}. {MOVIMENTOS[frente].perfis[p.perfil]}.</p>
-            <h2>{p.nome}</h2>
-            <p className="quem">{p.quem}.</p>
-            <p>{p.licao}</p>
-            <p className="apoio">Sustentam esta história: <Normas ids={normasDe(regras).map((n) => n.id)} abrir={abrir} /></p>
-          </div>
-          <div className="resposta">
-            <AntesDepois itens={[{ nome: 'Tributo na vida inteira', antes: x.hoje, depois: x.liquido, piora: sobe }]} nota={x.hoje < 0 || x.liquido < 0 ? negativo(frente) : undefined} />
-          </div>
-        </div>
-        <Destaques
-          itens={[
-            { valor: x.diferenca ? comSinal(x.diferenca) : 'Sem mudança', texto: 'de diferença na vida inteira', grau: 'exemplo' },
-            frente === 'seguradora' && { valor: `${reais(x.cliente_hoje)} para ${reais(x.cliente_novo)}`, texto: 'é o que o cliente paga, com o tributo' },
-            x.credito_do_cliente > 0 && { valor: reais(x.credito_do_cliente), texto: 'o cliente recupera como crédito' },
-          ]}
-        />
-        <ol className="etapas">
-          {p.etapas.map((e, i) => <Etapa key={`${p.id}-${i}`} plano={plano} frente={frente} perfil={p.perfil} dados={e} calculo={x.etapas[i]} repete={i > 0 && classes(e) === classes(p.etapas[i - 1])} abrir={abrir} />)}
-        </ol>
-        <Fechamento frente={frente} p={p} x={x} />
-        <p className="portas">
-          {p.liga && <button type="button" className="elo" onClick={() => abrir(lerEndereco(p.liga!.tela))}>{p.liga.texto}</button>}
-          {frente !== 'resseguradora' && <button type="button" className="elo" onClick={() => abrir({ visao: 'corretor', aba: 'vida', item: p.id })}>Ver o lado do corretor neste contrato</button>}
-          <button type="button" className="elo" onClick={() => abrir({ visao: frente, aba: 'calcular', item: p.id })}>Trocar os valores e calcular</button>
-        </p>
-        <DeOndeVem ids={[...regras, ...EXTRAS[frente]]} />
-      </article>
+      <article className="historia" id={alvo}><Historia key={p.id} frente={frente} original={p} abrir={abrir} /></article>
     </>
   );
 }

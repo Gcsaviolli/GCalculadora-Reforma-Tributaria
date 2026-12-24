@@ -1,5 +1,6 @@
 import creditos from '@regras/creditos.json';
-import { DeOndeVem, Fontes, Secao, Selos } from '../componentes/ui';
+import { useState } from 'react';
+import { DeOndeVem, Fontes, Secao, Segmento, Selos } from '../componentes/ui';
 import type { Fonte, Grau } from '../comum/catalogos';
 
 interface Destino {
@@ -48,12 +49,23 @@ function Tabela({ colunas, linhas, classe }: { colunas: string[]; linhas: LinhaT
   );
 }
 
+const [, ...CLIENTES] = creditos.matriz.colunas;
+const FILTRO = [['', 'Comparar os três'], ...CLIENTES.map((c, i) => [String(i), c] as const)] as const;
+
 export function Creditos() {
+  const [cliente, setCliente] = useState('');
+  const { colunas, linhas } = creditos.matriz as { colunas: string[]; linhas: LinhaTabela[] };
+  const uma = cliente === '' ? null : Number(cliente);
   return (
     <>
       <h2>O que reduz a base, o que gera crédito e o que não faz nada</h2>
       <p>Cada gasto da companhia tem um de três destinos: reduz a base, vira crédito ou não tem efeito. O mesmo valor nunca deduz e credita. O tipo de segurado decide quase tudo.</p>
-      <Tabela classe="quadro matriz" {...creditos.matriz} />
+      <div className="controles"><Segmento titulo="Quem é o segurado" dica="Identificada quer dizer que o corretor pôs a empresa na nota." quebra valor={cliente} mudar={setCliente} opcoes={FILTRO} /></div>
+      <Tabela
+        classe="quadro matriz"
+        colunas={uma === null ? colunas : [colunas[0], colunas[uma + 1]]}
+        linhas={uma === null ? linhas : linhas.map((l) => ({ ...l, destinos: [l.destinos[uma]] }))}
+      />
       <p className="apoio">
         <Selos graus={['norma', 'estimativa']} />
         Valores de 2027 e 2028. Deduzir R$ 100 reduz o tributo em R$ 10,85 quando o preço acompanha a redução. Se o total cobrado do cliente já está fechado, a fórmula do regulamento devolve R$ 9,79. O crédito supõe ISS de 5% no corretor, fornecedor no regime regular e, no Simples, corretora de R$ 600 mil por ano.

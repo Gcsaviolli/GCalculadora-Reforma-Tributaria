@@ -16,11 +16,11 @@ O que muda no seguro com **IBS e CBS**, com a conta aberta e a fonte de cada nú
 Em 1º de março de 2027, IOF, PIS e Cofins saem do seguro. Entram IBS e CBS, cobrados sobre a margem da companhia e não sobre o prêmio. Esta plataforma acompanha contratos de seguro, resseguro, previdência e corretagem do início ao fim e mostra a norma por trás de cada número.
 
 > [!IMPORTANT]
-> Versão beta, aberta à avaliação. Pessoas, contratos e valores são **inventados**. Regras, alíquotas e datas vêm das fontes citadas. Não é parecer jurídico nem contábil.
+> Exemplo inventado, regra real. Pessoas, contratos e valores são **inventados**. Regras, alíquotas e datas vêm das fontes citadas. Não é parecer jurídico nem contábil.
 
 ## O que tem
 
-Tudo começa na newsletter. A publicação cita a norma, a norma sustenta a regra, e a regra aparece em um contrato de exemplo.
+Tudo começa na newsletter, que pergunta onde você trabalha e mostra o que muda, o que preparar e por onde começar. A publicação cita a norma, a norma sustenta a regra, e a regra aparece em um contrato de exemplo.
 
 | Visão | O que responde |
 |---|---|
@@ -28,9 +28,9 @@ Tudo começa na newsletter. A publicação cita a norma, a norma sustenta a regr
 | **Seguradora** | 12 seguros, da contratação ao encerramento, com o tributo de hoje e o novo em cada etapa. O que reduz a base e o que gera crédito. |
 | **Resseguradora** | 7 contratos, com alíquota zero para local, admitida e eventual, e o crédito que continua. |
 | **Previdência** | 6 planos, do primeiro aporte ao resgate ou ao fim da renda. |
-| **Corretor** | A comissão dos mesmos contratos, em cada regime, e a nota preenchida. |
+| **Corretora** | A comissão dos mesmos contratos, em cada regime, e a nota preenchida. |
 
-Em cada frente também dá para trocar os valores e calcular um mês.
+Em cada contrato dá para mudar o prêmio, a comissão ou a indenização, ver parcela por parcela por que o tributo muda e percorrer uma etapa por vez. Também dá para calcular um mês inteiro. Toque em um selo, em uma palavra pontilhada ou no sinal ? de um campo para ver o que quer dizer.
 
 ## Como ler os selos
 
@@ -45,8 +45,8 @@ Se a lei não responde, a página diz que não responde.
 
 - **29 casos refeitos à mão.** A aritmética está escrita em [`testes/casos.json`](testes/casos.json), para conferir na calculadora.
 - **Dois motores.** A mesma regra está em Python e em TypeScript, e mais de 7 mil casos são comparados campo a campo.
-- **Passo a passo testado.** Os passos mostrados na tela são refeitos só com os números escritos neles.
-- **Nada solto.** Um teste percorre a cadeia de norma, regra, movimento e etapa. Se faltar um elo, a mudança não entra.
+- **Passo a passo conferido.** Os passos mostrados na tela são refeitos só com os números escritos neles.
+- **Nada solto.** A conferência percorre a cadeia de norma, regra, movimento e etapa. Se faltar um elo, a mudança não entra.
 - **Partidas dobradas.** Todo lançamento de toda etapa fecha.
 - **26 telas abertas a cada mudança, com todos os produtos**, no computador e no celular, com regras de acessibilidade WCAG 2.1 AA.
 
@@ -79,7 +79,7 @@ regras/        alíquotas, normas, fundamentos e créditos, em JSON
 dados/         contratos de exemplo, história e notícias
 motor/         as contas em Python
 painel/        a página, em React, e as mesmas contas em TypeScript
-testes/        casos feitos à mão e testes de regra, motor e agente
+testes/        casos feitos à mão e conferências de regra, motor e agente
 ferramentas/   conferências
 agente/        coleta diária da newsletter, sempre com revisão humana
 docs/          metodologia, fontes, arquitetura, decisões e agente

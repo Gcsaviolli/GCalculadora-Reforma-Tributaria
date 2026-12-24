@@ -14,7 +14,13 @@
     ],
     "exemplo": null,
     "tela": "newsletter/calendario",
-    "chamada": "Ver o calendário até 2033"
+    "chamada": "Ver o calendário até 2033",
+    "publicos": [
+      "seguradora",
+      "resseguradora",
+      "corretor",
+      "previdencia"
+    ]
   },
   {
     "titulo": "O seguro deixa de pagar sobre o prêmio e passa a pagar sobre a margem",
@@ -30,6 +36,9 @@
     "exemplo": [
       "seguradora",
       "automovel"
+    ],
+    "publicos": [
+      "seguradora"
     ]
   },
   {
@@ -45,6 +54,10 @@
     "exemplo": [
       "seguradora",
       "habitacional"
+    ],
+    "publicos": [
+      "seguradora",
+      "previdencia"
     ]
   },
   {
@@ -61,6 +74,10 @@
     "exemplo": [
       "seguradora",
       "empresarial"
+    ],
+    "publicos": [
+      "seguradora",
+      "corretor"
     ]
   },
   {
@@ -77,7 +94,11 @@
     ],
     "exemplo": null,
     "tela": "seguradora/vida/automovel",
-    "chamada": "Ver os lançamentos do automóvel"
+    "chamada": "Ver os lançamentos do automóvel",
+    "publicos": [
+      "seguradora",
+      "previdencia"
+    ]
   },
   {
     "titulo": "O resseguro fica com alíquota zero",
@@ -90,6 +111,10 @@
     "exemplo": [
       "resseguradora",
       "quota-parte"
+    ],
+    "publicos": [
+      "seguradora",
+      "resseguradora"
     ]
   },
   {
@@ -103,6 +128,9 @@
     "exemplo": [
       "previdencia",
       "vgbl"
+    ],
+    "publicos": [
+      "previdencia"
     ]
   },
   {
@@ -120,6 +148,11 @@
     "exemplo": [
       "corretor",
       "automovel"
+    ],
+    "publicos": [
+      "corretor",
+      "seguradora",
+      "previdencia"
     ]
   }
 ]

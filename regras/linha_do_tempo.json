@@ -4,8 +4,8 @@
     {
       "ano": 2026,
       "quando": "Todo o ano",
-      "titulo": "Ano de teste da reforma",
-      "texto": "IBS e CBS aparecem em documentos fiscais para testar os sistemas. IOF, PIS, Cofins e ISS seguem sendo cobrados.",
+      "titulo": "IBS e CBS aparecem na nota, sem cobrança",
+      "texto": "Os dois tributos novos constam dos documentos fiscais. IOF, PIS, Cofins e ISS seguem sendo cobrados.",
       "grau": "norma",
       "fontes": [
         {
@@ -78,7 +78,7 @@
       "ano": 2027,
       "quando": "Até 28/02/2027",
       "titulo": "Últimos dois meses da regra atual",
-      "texto": "Janeiro e fevereiro seguem com IOF, PIS e Cofins. A nota mostra IBS e CBS só como teste.",
+      "texto": "Janeiro e fevereiro seguem com IOF, PIS e Cofins. A nota mostra IBS e CBS, sem cobrança.",
       "grau": "jurisprudencia",
       "fontes": [
         {

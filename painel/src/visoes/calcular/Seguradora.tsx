@@ -53,18 +53,17 @@ function Formulario({ id, mudar }: { id: string; mudar: (id: string) => void }) 
       frente="seguradora"
       exemplo={id}
       abrirExemplo={mudar}
-      guia="apuracao"
       passos={passosDaSeguradora(entrada)}
       lancamentos={x.lancamentos}
       fundamentos={['base-e-a-margem', 'aliquota-do-seguro', 'sinistro-conforme-segurado', 'rendimento-das-reservas', 'base-negativa', 'resseguro-cedido', 'aliquota-geral', 'cbs-so-abate-cbs', 'divisao-ate-2028', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas', 'iof-de-hoje', 'pis-cofins-de-hoje', 'comissao-nao-reduz-pis-cofins']}
       campos={
         <>
-          <CampoNumero rotulo="Prêmios recebidos (R$)" dica="Sem IOF nem CBS." campo={premios} />
-          <CampoNumero rotulo="Comissões com nota (R$)" dica="Total pago aos corretores." campo={comissoes} />
-          <CampoNumero rotulo="Sinistros, sem crédito (R$)" dica="De quem não toma crédito." campo={semCredito} />
-          <CampoNumero rotulo="Sinistros, com crédito (R$)" dica="De empresa que toma crédito." campo={comCredito} />
+          <CampoNumero rotulo="Prêmios recebidos (R$)" ajuda={['apuracao', 'Prêmios recebidos']} dica="Sem IOF nem CBS." campo={premios} />
+          <CampoNumero rotulo="Comissões com nota (R$)" ajuda={['apuracao', 'Comissões com nota']} dica="Total pago aos corretores." campo={comissoes} />
+          <CampoNumero rotulo="Sinistros, sem crédito (R$)" ajuda={['apuracao', 'Sinistros de quem não toma crédito']} dica="De quem não toma crédito." campo={semCredito} />
+          <CampoNumero rotulo="Sinistros, com crédito (R$)" ajuda={['apuracao', 'Sinistros de quem toma crédito']} dica="De empresa que toma crédito." campo={comCredito} />
           <CampoLista rotulo="IOF de hoje" dica="Depende do ramo." largo valor={iof} mudar={setIof} opcoes={IOF} />
-          <CampoLista rotulo="Ano" dica="Define a alíquota." largo valor={ano} mudar={setAno} opcoes={LISTA_ANOS} />
+          <CampoLista rotulo="Ano" ajuda={['apuracao', 'Ano']} dica="Define a alíquota." largo valor={ano} mudar={setAno} opcoes={LISTA_ANOS} />
         </>
       }
       mais={
@@ -74,11 +73,11 @@ function Formulario({ id, mudar }: { id: string; mudar: (id: string) => void }) 
           <CampoNumero rotulo="Cosseguro cedido (R$)" dica="Parte de outra companhia." campo={cosseguro} />
           <CampoNumero rotulo="Resseguro cedido (R$)" dica="Só reduz a base de hoje." campo={resseguro} />
           <CampoNumero rotulo="Recuperação do resseguro (R$)" dica="Só afeta a base de hoje." campo={recuperacao} />
-          <CampoNumero rotulo="Rendimento das reservas (R$)" dica="Realizado no mês." campo={rendimento} />
+          <CampoNumero rotulo="Rendimento das reservas (R$)" ajuda={['apuracao', 'Rendimento das reservas']} dica="Realizado no mês." campo={rendimento} />
           <CampoNumero rotulo="Prêmio de quem não credita (%)" dica="Define a parte do rendimento que entra." campo={fracao} max={100} />
-          <CampoNumero rotulo="Base negativa anterior (R$)" dica="Sobra de meses passados." campo={negativa} />
-          <CampoNumero rotulo="Compras pagas (R$)" dica="Fornecedores, já com o tributo." campo={compras} />
-          <CampoNumero rotulo="Fornecedores regulares (%)" dica="Parte com nota de crédito cheio." campo={regulares} max={100} />
+          <CampoNumero rotulo="Base negativa anterior (R$)" ajuda={['apuracao', 'Base negativa de meses anteriores']} dica="Sobra de meses passados." campo={negativa} />
+          <CampoNumero rotulo="Compras pagas (R$)" ajuda={['apuracao', 'Compras pagas']} dica="Fornecedores, já com o tributo." campo={compras} />
+          <CampoNumero rotulo="Fornecedores regulares (%)" ajuda={['apuracao', 'Fornecedores no regime regular']} dica="Parte com nota de crédito cheio." campo={regulares} max={100} />
         </>
       }
     >

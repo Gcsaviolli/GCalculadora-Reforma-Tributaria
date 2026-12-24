@@ -161,6 +161,21 @@ def test_historia_so_cita_o_que_existe() -> None:
         assert destino_existe("/".join([c["exemplo"][0], "vida", c["exemplo"][1]]) if c["exemplo"] else c["tela"]), c["titulo"]
 
 
+def test_cada_area_leva_a_uma_tela_e_a_uma_regra() -> None:
+    regras = {f["id"] for f in FUNDAMENTOS}
+    for p in ler("dados/publicos.json"):
+        assert p["vertical"] in VERTICAIS and p["muda"] and p["preparar"] and p["perguntas"], p["id"]
+        assert {x["regra"] for x in (*p["muda"], *p["preparar"])} <= regras, p["id"]
+        telas = [q["tela"] for q in p["perguntas"]] + [x["tela"] for x in p["preparar"] if "tela" in x]
+        assert all(destino_existe(t) for t in telas), p["id"]
+
+
+def test_a_pagina_nao_se_apresenta_como_versao_de_teste() -> None:
+    codigo = [*(RAIZ / "painel/src").rglob("*.tsx"), RAIZ / "painel/index.html", RAIZ / "README.md"]
+    for arquivo in (*CATALOGOS, *codigo):
+        assert not re.search(r"\bbeta\b|ano de teste|como teste|em teste", arquivo.read_text(encoding="utf-8"), re.I), arquivo.name
+
+
 @pytest.mark.parametrize("frente", FRENTES)
 def test_cada_produto_tem_comeco_meio_e_fim(frente: str) -> None:
     produtos = VIDAS[frente]

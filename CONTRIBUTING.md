@@ -16,7 +16,7 @@ Não precisa saber programar. Basta uma conta gratuita no GitHub.
 
 | Resultado | O que muda |
 |---|---|
-| Erro confirmado na fonte | A regra é corrigida, com caso de teste novo |
+| Erro confirmado na fonte | A regra é corrigida, com caso novo refeito à mão |
 | Leitura diferente, sem norma que decida | A dúvida entra em [Fontes e pontos em aberto](docs/FONTES.md) |
 | Não se confirma | O apontamento recebe a fonte e fica registrado |
 

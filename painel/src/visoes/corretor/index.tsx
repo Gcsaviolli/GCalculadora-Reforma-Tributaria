@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Abas } from '../../componentes/Abas';
 import { Abertura } from '../../componentes/Abertura';
-import { CampoLista, CampoNumero, Guia, Segmento, useNumero } from '../../componentes/ui';
+import { CampoLista, CampoNumero, Segmento, useNumero } from '../../componentes/ui';
 import { montarCenario, noSimples, tomaCredito, type Cenario } from '../../comum/comissao';
 import type { PropsVisao } from '../../comum/rotas';
 import { simplesNacional, type Modo, type Regime } from '../../motor/corretor';
@@ -33,22 +33,21 @@ export function Corretor({ aba, ir, item, escolher, abrir }: PropsVisao) {
       <h2 className="so-leitor">Dados do corretor</h2>
       <div className="controles">
         <Segmento
-          titulo="Regime tributário"
+          titulo="Regime tributário" ajuda={['corretor', 'Regime tributário']}
           dica="Quem define é o cadastro na Receita, não o tamanho."
           quebra
           valor={regime}
           mudar={trocarRegime}
           opcoes={[['pf', 'Pessoa física'], ['simples', 'Simples'], ['hibrido', 'Simples híbrido'], ['presumido', 'Lucro presumido'], ['real', 'Lucro real']]}
         />
-        <CampoNumero rotulo="Comissão por mês (R$)" dica="Valor bruto, antes de ISS e estornos." campo={comissao} min={1} />
-        {issFora && <CampoNumero rotulo="Alíquota de ISS (%)" dica="De 2% a 5%. Veja na sua nota de serviço." campo={iss} max={5} />}
+        <CampoNumero rotulo="Comissão por mês (R$)" ajuda={['corretor', 'Comissão por mês']} dica="Valor bruto, antes de ISS e estornos." campo={comissao} min={1} />
+        {issFora && <CampoNumero rotulo="Alíquota de ISS (%)" ajuda={['corretor', 'Alíquota de ISS (%)']} dica="De 2% a 5%. Veja na sua nota de serviço." campo={iss} max={5} />}
         {('erro' in cenario || cenario.novo.destaque > 0) && (
-          <CampoLista rotulo="O tributo novo" dica="Leia o contrato de corretagem ou pergunte à companhia." largo valor={modo} mudar={setModo} opcoes={[['fora', 'Somado à comissão'], ['dentro', 'Dentro da comissão atual']]} />
+          <CampoLista rotulo="O tributo novo" ajuda={['corretor', 'O tributo novo']} dica="Leia o contrato de corretagem ou pergunte à companhia." largo valor={modo} mudar={setModo} opcoes={[['fora', 'Somado à comissão'], ['dentro', 'Dentro da comissão atual']]} />
         )}
-        {tomaCredito(regime) && <CampoNumero rotulo="Crédito das compras em 2027 (R$)" dica="Some o IBS e a CBS destacados nas notas do mês." campo={creditoCompras} />}
-        {regime === 'real' && <CampoNumero rotulo="Crédito de PIS e Cofins hoje (R$)" dica="Só no lucro real. Está na apuração do mês." campo={creditoPisCofins} />}
+        {tomaCredito(regime) && <CampoNumero rotulo="Crédito das compras em 2027 (R$)" ajuda={['corretor', 'Crédito das compras em 2027']} dica="Some o IBS e a CBS destacados nas notas do mês." campo={creditoCompras} />}
+        {regime === 'real' && <CampoNumero rotulo="Crédito de PIS e Cofins hoje (R$)" ajuda={['corretor', 'Crédito de PIS e Cofins hoje']} dica="Só no lucro real. Está na apuração do mês." campo={creditoPisCofins} />}
       </div>
-      <Guia id="corretor" />
       <div className="secao">{'erro' in cenario ? <p className="erro">{cenario.erro}</p> : f(cenario)}</div>
     </>
   );
@@ -56,7 +55,7 @@ export function Corretor({ aba, ir, item, escolher, abrir }: PropsVisao) {
   return (
     <>
       <Abertura titulo="A nota do corretor passa a valer dinheiro para os outros" normas={['lc-214', 'lc-227', 'receita-perguntas', 'nfse-anexo8', 'lc-123']} abrir={abrir}>
-        PIS e Cofins saem da comissão e entram IBS e CBS. O que o corretor paga depende do regime dele. Sem a nota, a companhia não reduz a base. Sem o segurado na nota, a empresa cliente perde crédito.
+        {'PIS e Cofins saem da comissão e entram IBS e CBS. O que o corretor paga depende do regime dele. Sem a nota, a companhia não reduz a base. Sem o segurado na nota, a empresa cliente perde crédito.'}
       </Abertura>
       <Abas
         visao="corretor"

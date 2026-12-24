@@ -36,7 +36,7 @@ export const VISOES = [
   },
   {
     id: 'corretor',
-    nome: 'Corretor',
+    nome: 'Corretora',
     abas: [
       ['vida', 'Do início ao fim'],
       ['nota', 'A nota da comissão'],
@@ -84,6 +84,6 @@ export interface PropsVisao {
   ir: (aba: string) => void;
   /** Produto ou norma aberta em uma aba. */
   item: (aba: string) => string | undefined;
-  escolher: (aba: string, item: string) => void;
+  escolher: (aba: string, item?: string) => void;
   abrir: Abrir;
 }

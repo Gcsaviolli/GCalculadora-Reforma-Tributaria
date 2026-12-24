@@ -3,9 +3,10 @@ import previdencia from '@regras/verticais/previdencia_eapc.json';
 import resseguradoras from '@regras/verticais/resseguradoras.json';
 import seguradoras from '@regras/verticais/seguradoras.json';
 import { useEffect, useState } from 'react';
-import { ItensFundamento, Selo } from '../../componentes/ui';
-import { FUNDAMENTOS, NORMAS, type Norma, type TipoNorma } from '../../comum/catalogos';
+import { Campo, ItensFundamento, Segmento, Selo } from '../../componentes/ui';
+import { FUNDAMENTOS, NORMAS, type Norma, type TipoNorma, type Vertical } from '../../comum/catalogos';
 import { NOTICIAS } from '../../comum/noticias';
+import { PUBLICOS, semAcento, TERMOS } from '../../comum/publicos';
 import { visaoDe, type Abrir } from '../../comum/rotas';
 import { FRENTES, produtosDe } from '../../comum/vidas';
 import { MOVIMENTOS } from '../../motor/vida';
@@ -21,7 +22,7 @@ const ABERTO = [
   ['Seguradora', seguradoras],
   ['Resseguradora', resseguradoras],
   ['Previdência', previdencia],
-  ['Corretor', corretores],
+  ['Corretora', corretores],
 ] as const;
 
 const regrasDa = (id: string) => FUNDAMENTOS.filter((f) => f.normas.includes(id));
@@ -69,25 +70,57 @@ function Detalhe({ n, abrir }: { n: Norma; abrir: Abrir }) {
   );
 }
 
-export function LeisENormas({ item, abrir }: { item?: string; abrir: Abrir }) {
+const AREAS = [['', 'Todas'], ...PUBLICOS.map((p) => [p.vertical, p.nome] as const)] as const;
+/** Tudo o que se pode achar pela busca: nome, o que define e as regras que saem da norma. */
+const TEXTO = new Map(NORMAS.map((n) => [n.id, semAcento([n.nome, n.define, ...regrasDa(n.id).flatMap((f) => [f.titulo, f.explicacao])].join(' '))]));
+
+function Palavras({ busca }: { busca: string }) {
+  const lista = TERMOS.filter((t) => semAcento(`${t.nome} ${t.texto}`).includes(busca));
+  if (!lista.length) return null;
+  return (
+    <div className="grupo">
+      <h3>O que as palavras querem dizer</h3>
+      <dl className="palavras">{lista.map((t) => <div key={t.id}><dt>{t.nome}</dt><dd>{t.texto}</dd></div>)}</dl>
+    </div>
+  );
+}
+
+export function LeisENormas({ area = '', item, abrir }: { area?: Vertical | ''; item?: string; abrir: Abrir }) {
+  const [escrito, setEscrito] = useState('');
+  const [filtro, setFiltro] = useState<Vertical | ''>(area);
+  const [areaVista, setAreaVista] = useState(area);
+  if (area !== areaVista) {
+    setAreaVista(area);
+    setFiltro(area);
+  }
+  const busca = semAcento(escrito.trim());
   const [abertas, setAbertas] = useState<string[]>([]);
   const [visto, setVisto] = useState<string>();
   if (item && item !== visto) {
+    // Quem chega por um link vê a norma, mesmo que o filtro a escondesse.
     setVisto(item);
+    setFiltro('');
+    setEscrito('');
     setAbertas([...new Set([...abertas, item])]);
   }
   useEffect(() => {
     if (item) document.getElementById(`norma-${item}`)?.scrollIntoView();
   }, [item]);
+  const visiveis = NORMAS.filter((n) => TEXTO.get(n.id)!.includes(busca) && (!filtro || regrasDa(n.id).some((f) => f.verticais.includes(filtro))));
   return (
     <>
       <h2>As {NORMAS.length} normas e publicações que sustentam a plataforma</h2>
       <p>Toda etapa de todo exemplo aponta para uma regra, e toda regra aponta para um item desta lista. Abra um deles para ver o que ele define e onde aparece.</p>
-      {GRUPOS.map(([tipo, titulo, texto]) => (
+      <div className="controles">
+        <Campo rotulo="Procurar" dica="Exemplos: salvado, Simples, reserva." largo>{(ids) => <input {...ids} type="text" value={escrito} onChange={(e) => setEscrito(e.target.value)} />}</Campo>
+        <Segmento titulo="Área" quebra valor={filtro} mudar={setFiltro} opcoes={AREAS} />
+      </div>
+      <p className="apoio" role="status">{visiveis.length ? `${visiveis.length} de ${NORMAS.length} na lista.` : 'Nenhuma norma com essa palavra. Tente outra ou escolha Todas.'}</p>
+      {GRUPOS.filter(([tipo]) => visiveis.some((n) => n.tipo === tipo)).map(([tipo, titulo, texto]) => (
         <div className="grupo" key={tipo}>
           <h3>{titulo}</h3>
           <p className="apoio">{texto}</p>
-          {NORMAS.filter((n) => n.tipo === tipo).map((n) => (
+          {visiveis.filter((n) => n.tipo === tipo).map((n) => (
             <details
               className="norma"
               key={n.id}
@@ -107,6 +140,7 @@ export function LeisENormas({ item, abrir }: { item?: string; abrir: Abrir }) {
           ))}
         </div>
       ))}
+      <Palavras busca={busca} />
       <div className="grupo">
         <h3>O que a norma ainda não responde</h3>
         <p>Aqui a plataforma precisou escolher uma leitura. Se sair orientação, a conta muda.</p>

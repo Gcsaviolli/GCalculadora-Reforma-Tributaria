@@ -2,7 +2,7 @@
 """Abre todas as abas da página pronta (painel/dist) no computador e no celular e aponta o que quebrou.
 
 Confere: erro de console, pedido a servidor de fora, estouro de largura, aba vazia, "NaN" ou "undefined" no texto,
-id repetido e campo ou botão sem nome. Passa por todas as opções de cada lista e por todos os produtos da aba, com os blocos fechados e abertos, e, em cada aba, roda o axe-core
+id repetido e campo ou botão sem nome. Passa por todas as opções de cada lista, por todos os produtos e etapas e pelos extremos de cada controle, com os blocos fechados e abertos, e, em cada aba, roda o axe-core
 com as regras de acessibilidade WCAG 2.1 A e AA (contraste, nomes, papéis, ordem dos títulos).
 
 Preparo: pip install -e ".[browser]"  e  python -m playwright install chromium
@@ -104,9 +104,32 @@ def conferir(navegador: Any, endereco: str, tela: str, visao: str, capturas: Pat
         for i in range(pagina.locator(f"{painel} button.produto:visible").count()):
             botao = pagina.locator(f"{painel} button.produto:visible").nth(i)
             botao.click()
+            # Passa por cada etapa, uma a uma, como quem usa o botão Próxima.
+            for j in range(pagina.locator(f"{painel} .paradas button:visible").count()):
+                pagina.locator(f"{painel} .paradas button:visible").nth(j).click()
+                for achado in pagina.evaluate(EXAME):
+                    anotar(f"produto {i + 1}, etapa {j + 1}: {achado}")
             pagina.eval_on_selector_all(f"{painel} details", "blocos => blocos.forEach(d => { d.open = true })")
             for achado in pagina.evaluate(EXAME):
                 anotar(f"produto {i + 1}: {achado}")
+        # Leva cada controle deslizante aos dois extremos.
+        for i in range(pagina.locator(f"{painel} input[type=range]:visible").count()):
+            for tecla in ("Home", "End"):
+                pagina.locator(f"{painel} input[type=range]:visible").nth(i).press(tecla)
+                for achado in pagina.evaluate(EXAME):
+                    anotar(f"controle {i + 1} em {tecla}: {achado}")
+        if pagina.locator(f"{painel} .ver-tudo:visible").count():
+            pagina.click(f"{painel} .ver-tudo:visible")
+        # O balão de explicação precisa abrir com texto e fechar com Esc.
+        if pagina.locator(f"{painel} .palavra:visible").count():
+            pagina.locator(f"{painel} .palavra:visible").first.click()
+            if len(pagina.locator(".balao").inner_text().strip()) < 30 or not pagina.locator(".balao").is_visible():
+                anotar("balão de explicação não abriu")
+            for achado in pagina.evaluate(ACESSIBILIDADE, "body"):
+                anotar(f"balão aberto: {achado}")
+            pagina.keyboard.press("Escape")
+            if pagina.locator(".balao").is_visible():
+                anotar("balão de explicação não fechou")
         pagina.eval_on_selector_all(f"{painel} details", "blocos => blocos.forEach(d => { d.open = true })")
         pagina.wait_for_timeout(60)
         for achado in [*pagina.evaluate(EXAME), *pagina.evaluate(ACESSIBILIDADE, "body")]:

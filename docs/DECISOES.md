@@ -2,6 +2,16 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## A página conversa com quem lê (24/12/2026)
+
+Quem entra é de seguradora, resseguradora, corretora ou previdência, e cada área tem perguntas próprias.
+
+- **Área primeiro.** A newsletter pergunta onde a pessoa trabalha e filtra datas, passos, publicações e normas. A lista do que preparar é leitura nossa, com selo dourado, e cada item aponta para a norma.
+- **Um contrato que se mexe.** Prêmio, comissão, indenização e tipo de cliente mudam na própria história. O que não tem controle acompanha na mesma proporção. A margem estimada muda com a comissão e com a perda esperada. As contas são as mesmas dos dois motores.
+- **Uma etapa por vez.** A história longa virou um percurso, com o total acumulado em cada parada. Quem prefere vê tudo de uma vez.
+- **Explicação no lugar.** Selo, palavra do setor e campo se explicam com um toque. O guia no fim da tela saiu.
+- **Sem aparência de versão provisória.** O aviso de que os exemplos são inventados continua, e o canal de apontamento também.
+
 ## Contas da SUSEP nos lançamentos (24/12/2026)
 
 O elenco de dezembro criou as contas da CBS, e os lançamentos passaram a trazer código. O tributo entra sempre na conta estimada e só vai para a conta a recolher na aferição, na ordem do manual. Nenhum valor de tributo mudou. As demonstrações completas continuam fora: o ganho está em ver o caminho do tributo dentro de cada contrato, e não em mais uma tela.

@@ -1,6 +1,7 @@
 import historiaJson from '@dados/historia.json';
 import noticiasJson from '@dados/noticias.json';
 import type { Fonte, Grau, Vertical } from './catalogos';
+import type { PublicoId } from './publicos';
 
 export interface Noticia {
   id: string;
@@ -34,6 +35,8 @@ export const HISTORIA = historiaJson as unknown as {
   texto: string;
   normas: string[];
   noticias: string[];
+  /** Áreas a que o passo interessa. */
+  publicos: PublicoId[];
   exemplo: [frente: 'seguradora' | 'resseguradora' | 'previdencia' | 'corretor', id: string] | null;
   tela?: string;
   chamada?: string;

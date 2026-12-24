@@ -44,26 +44,25 @@ function Formulario({ id, mudar }: { id: string; mudar: (id: string) => void }) 
       perfil={modalidade}
       exemplo={id}
       abrirExemplo={mudar}
-      guia="previdencia"
       passos={passosDaPrevidencia(entrada)}
       lancamentos={x.lancamentos}
       fundamentos={['base-da-previdencia', 'previdencia-rendimento', 'previdencia-sem-credito', 'aliquota-do-seguro', 'pis-cofins-supervisionadas', 'intermediacao-hoje', 'cbs-so-abate-cbs', 'aliquota-geral', 'quando-nasce-o-credito', 'divisao-ate-2028', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas']}
       campos={
         <>
-          <CampoNumero rotulo="Contribuições (R$)" dica="O que entrou no caixa." campo={contribuicoes} />
-          <CampoNumero rotulo="Vai para provisão (%)" dica="Total menos o carregamento." campo={provisao} max={100} />
-          <CampoNumero rotulo="Encargo do fundo (R$)" dica="Só a parte da entidade." campo={encargo} />
+          <CampoNumero rotulo="Contribuições (R$)" ajuda={['previdencia', 'Contribuições e prêmios']} dica="O que entrou no caixa." campo={contribuicoes} />
+          <CampoNumero rotulo="Vai para provisão (%)" ajuda={['previdencia', 'Parcela que vai para provisão']} dica="Total menos o carregamento." campo={provisao} max={100} />
+          <CampoNumero rotulo="Encargo do fundo (R$)" ajuda={['previdencia', 'Encargo do fundo']} dica="Só a parte da entidade." campo={encargo} />
           <CampoNumero rotulo="Benefícios de risco pagos (R$)" dica="Pecúlio, pensão e invalidez." campo={beneficios} />
-          <CampoLista rotulo="Ano" dica="Define a alíquota." largo valor={ano} mudar={setAno} opcoes={LISTA_ANOS} />
+          <CampoLista rotulo="Ano" ajuda={['previdencia', 'Ano']} dica="Define a alíquota." largo valor={ano} mudar={setAno} opcoes={LISTA_ANOS} />
         </>
       }
       mais={
         <>
-          <CampoNumero rotulo="Reversão retida (R$)" dica="Provisão que virou receita." campo={reversao} />
+          <CampoNumero rotulo="Reversão retida (R$)" ajuda={['previdencia', 'Reversão retida']} dica="Provisão que virou receita." campo={reversao} />
           <CampoNumero rotulo="Restituições (R$)" dica="Devolvido ao participante." campo={restituicoes} />
           <CampoNumero rotulo="Intermediação paga (R$)" dica="Com nota." campo={intermediacao} />
-          <CampoNumero rotulo="Compras pagas (R$)" dica="Fornecedores, já com o tributo." campo={compras} />
-          <CampoNumero rotulo="Fornecedores regulares (%)" dica="Parte com nota de crédito cheio." campo={regulares} max={100} />
+          <CampoNumero rotulo="Compras pagas (R$)" ajuda={['previdencia', 'Compras pagas']} dica="Fornecedores, já com o tributo." campo={compras} />
+          <CampoNumero rotulo="Fornecedores regulares (%)" ajuda={['previdencia', 'Fornecedores no regime regular']} dica="Parte com nota de crédito cheio." campo={regulares} max={100} />
         </>
       }
     >

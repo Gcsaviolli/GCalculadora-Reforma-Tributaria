@@ -26,23 +26,22 @@ function Formulario({ id, mudar }: { id: string; mudar: (id: string) => void }) 
       frente="resseguradora"
       exemplo={id}
       abrirExemplo={mudar}
-      guia="resseguradora"
       passos={passosDaResseguradora(entrada)}
       lancamentos={x.lancamentos}
       fundamentos={['resseguro-aliquota-zero', 'resseguro-mantem-credito', 'resseguro-sem-credito-ao-comprador', 'tipos-de-resseguradora', 'pis-cofins-supervisionadas', 'intermediacao-hoje', 'aliquota-geral', 'quando-nasce-o-credito', 'contas-da-cbs', 'leitura-das-contas']}
       campos={
         <>
-          <CampoLista rotulo="Tipo de resseguradora" dica="Está no cadastro da SUSEP." largo valor={tipo} mudar={setTipo} opcoes={TIPOS} />
-          <CampoNumero rotulo="Prêmio aceito (R$)" dica="Vem das cedentes." campo={premios} />
+          <CampoLista rotulo="Tipo de resseguradora" ajuda={['resseguradora', 'Tipo de resseguradora']} dica="Está no cadastro da SUSEP." largo valor={tipo} mudar={setTipo} opcoes={TIPOS} />
+          <CampoNumero rotulo="Prêmio aceito (R$)" ajuda={['resseguradora', 'Prêmio aceito e retrocessão']} dica="Vem das cedentes." campo={premios} />
           <CampoNumero rotulo="Sinistros pagos (R$)" dica="Parte da resseguradora." campo={sinistros} />
-          <CampoNumero rotulo="Compras pagas (R$)" dica="Fornecedores, já com o tributo." campo={compras} />
+          <CampoNumero rotulo="Compras pagas (R$)" ajuda={['resseguradora', 'Compras pagas']} dica="Fornecedores, já com o tributo." campo={compras} />
         </>
       }
       mais={
         <>
-          <CampoNumero rotulo="Retrocessão (R$)" dica="Repassado a outra resseguradora." campo={retrocessao} />
+          <CampoNumero rotulo="Retrocessão (R$)" ajuda={['resseguradora', 'Prêmio aceito e retrocessão']} dica="Repassado a outra resseguradora." campo={retrocessao} />
           <CampoNumero rotulo="Comissão às cedentes (R$)" dica="Prevista no contrato." campo={comissoes} />
-          <CampoNumero rotulo="Fornecedores regulares (%)" dica="Parte com nota de crédito cheio." campo={regulares} max={100} />
+          <CampoNumero rotulo="Fornecedores regulares (%)" ajuda={['resseguradora', 'Fornecedores no regime regular']} dica="Parte com nota de crédito cheio." campo={regulares} max={100} />
         </>
       }
     >

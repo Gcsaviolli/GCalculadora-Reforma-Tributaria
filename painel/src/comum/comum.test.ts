@@ -2,11 +2,13 @@ import contas from '@regras/contas.json';
 import { describe, expect, it } from 'vitest';
 import { calcularPrevidencia, calcularResseguradora, calcularSeguradora } from '../motor/apuracao';
 import { calcularCorretor, type Regime } from '../motor/corretor';
+import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente } from './ajustes';
 import { FUNDAMENTOS, NORMAS, normasDe } from './catalogos';
 import { montarCenario } from './comissao';
 import { demonstrar, planoDe } from './contabil';
 import { diasAte } from './formato';
 import { HISTORIA, NOTICIAS } from './noticias';
+import { marcarTermos, PUBLICOS, publicoDe, TERMOS } from './publicos';
 import { avaliar, passosDaPrevidencia, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
 import { abasDe, escreverEndereco, lerEndereco, LINKS, VISOES } from './rotas';
 import { escolher, etapasDoCorretor, FRENTES, mesDaPrevidencia, mesDaResseguradora, mesDaSeguradora, produtosDe, produtosDoCorretor, vidaDe, vidaDoCorretor } from './vidas';
@@ -88,6 +90,80 @@ describe('vida dos contratos', () => {
         expect(x.comissao, p.id).toBeCloseTo(paga, 2);
         expect(x.etapas).toHaveLength(etapasDoCorretor(p).length);
       }
+  });
+});
+
+describe('contrato que a pessoa ajusta', () => {
+  const todos = FRENTES.flatMap((f) => produtosDe(f).map((p) => [f, p] as const));
+
+  it('sem mudança, é o próprio exemplo, e todo controle abre dentro da régua', () => {
+    for (const [frente, p] of todos) {
+      const controles = controlesDe(frente, p);
+      expect(controles.length, p.id).toBeGreaterThan(0);
+      expect(controles.length, p.id).toBeLessThanOrEqual(4);
+      expect(ajustar(frente, p, Object.fromEntries(controles.map((c) => [c.id, c.inicial])))).toBe(p);
+      for (const c of controles) {
+        expect(c.inicial, `${p.id}, ${c.id}`).toBeGreaterThan(0);
+        expect(c.inicial, `${p.id}, ${c.id}`).toBeLessThanOrEqual(c.max);
+      }
+    }
+  });
+  it('dobrar tudo dobra o tributo', () => {
+    for (const [frente, p] of todos) {
+      const emDobro = Object.fromEntries(controlesDe(frente, p).map((c) => [c.id, c.id === 'comissao' || c.id === 'carregamento' ? c.inicial : c.inicial * 2]));
+      // A compra do seguro não tem controle, então o crédito dela fica igual.
+      const [a, b] = [vidaDe(frente, p), vidaDe(frente, ajustar(frente, p, emDobro))];
+      expect(Math.abs(b.novo - 2 * a.novo), p.id).toBeLessThan(0.2);
+      expect(Math.abs(b.hoje - 2 * a.hoje), p.id).toBeLessThan(0.2);
+    }
+  });
+  it('comissão de 30% no automóvel de R$ 3.200 dá R$ 960 e reduz a margem estimada em dez pontos', () => {
+    const p = ajustar('seguradora', escolher(produtosDe('seguradora'), 'automovel'), { comissao: 30 });
+    expect(p.etapas.flatMap((e) => e.movimentos).find(([c]) => c === 'comissao')).toEqual(['comissao', 960]);
+    expect(p.margem_estimada).toBe(0.16);
+  });
+  it('segurado que passa a tomar crédito recupera o tributo, e a indenização deixa de reduzir a base', () => {
+    for (const p of produtosDe('seguradora').filter((x) => podeTrocarCliente('seguradora', x) && x.perfil === 'sem_credito')) {
+      const x = vidaDe('seguradora', ajustar('seguradora', p, {}, 'com_credito'));
+      expect(x.novo, p.id).toBeGreaterThan(vidaDe('seguradora', p).novo);
+      expect(x.credito_do_cliente, p.id).toBeCloseTo(x.novo, 2);
+    }
+  });
+  it('zerar qualquer controle não quebra a conta', () => {
+    for (const [frente, p] of todos)
+      for (const c of controlesDe(frente, p)) {
+        const x = vidaDe(frente, ajustar(frente, p, { [c.id]: 0 }));
+        expect([x.hoje, x.liquido, x.cobrado].every(Number.isFinite), `${p.id}, ${c.id}`).toBe(true);
+      }
+  });
+  it('os motivos somados levam do tributo de hoje ao novo', () => {
+    for (const [frente, p] of todos) {
+      const x = vidaDe(frente, p);
+      const { motivos } = motivosDaMudanca(frente, p.perfil, x);
+      expect(motivos.reduce((s, m) => s + m.valor, 0), p.id).toBeCloseTo(x.diferenca, 2);
+    }
+  });
+});
+
+describe('áreas e palavras', () => {
+  it('cada área tem perguntas, mudanças e providências que levam a telas e regras que existem', () => {
+    expect(PUBLICOS.map((p) => p.id).sort()).toEqual(VISOES.map((v) => v.id).filter((v) => v !== 'newsletter').sort());
+    for (const p of PUBLICOS) {
+      for (const tela of [...p.perguntas.map((q) => q.tela), ...p.preparar.flatMap((x) => x.tela ?? [])]) expect(escreverEndereco(lerEndereco(tela))).toBe(`#${tela}`);
+      for (const { regra } of [...p.muda, ...p.preparar]) expect(FUNDAMENTOS.find((f) => f.id === regra)?.normas.length, regra).toBeGreaterThan(0);
+      expect(new Set(p.preparar.map((x) => x.area)).size).toBe(p.preparar.length);
+      expect(HISTORIA.some((c) => c.publicos.includes(p.id)), p.id).toBe(true);
+    }
+    for (const c of HISTORIA) expect(c.publicos.every(publicoDe), c.titulo).toBe(true);
+  });
+  it('marca cada palavra uma vez, sem mudar o texto e sem confundir sigla com palavra comum', () => {
+    const texto = 'A base das notas é a base do DAS. O salvado reduz a base negativa.';
+    const partes = marcarTermos(texto);
+    expect(partes.map((p) => (typeof p === 'string' ? p : p.escrito)).join('')).toBe(texto);
+    expect(partes.flatMap((p) => (typeof p === 'string' ? [] : p.termo.id))).toEqual(['base', 'das', 'salvado', 'base-negativa']);
+  });
+  it('toda norma citada em uma palavra existe', () => {
+    for (const t of TERMOS) expect(NORMAS.map((n) => n.id), t.id).toEqual(expect.arrayContaining(t.normas));
   });
 });
 

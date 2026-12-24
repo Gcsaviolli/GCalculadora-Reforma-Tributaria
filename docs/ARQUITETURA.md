@@ -42,7 +42,9 @@ A newsletter é a primeira aba porque tudo sai dela. Um teste confere cada elo: 
 | `regras/creditos.json` | O que deduz, o que credita e o que não faz nada |
 | `regras/guias.json` | Ajuda de cada campo |
 | `regras/linha_do_tempo.json` | O calendário até 2033 |
-| `dados/noticias.json` e `historia.json` | As publicações e a reforma em sete passos |
+| `regras/termos.json` | O que cada palavra do setor quer dizer. A tela marca a palavra sozinha |
+| `dados/noticias.json` e `historia.json` | As publicações e a reforma em oito passos, com as áreas a que cada um interessa |
+| `dados/publicos.json` | O que muda, o que preparar e as perguntas de cada área |
 | `dados/vidas.json` | Os 25 contratos de exemplo, etapa por etapa |
 | `motor/` e `painel/src/motor/` | As 11 contas, com os mesmos nomes nos dois lados |
 | `painel/src/comum/` | O que as telas compartilham: passos, formatos, endereços, catálogos |

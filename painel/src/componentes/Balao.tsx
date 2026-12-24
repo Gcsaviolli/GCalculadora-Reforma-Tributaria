@@ -1,0 +1,64 @@
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import type { Fonte } from '../comum/catalogos';
+import { marcarTermos, type Termo } from '../comum/publicos';
+import type { Abrir } from '../comum/rotas';
+import { Normas } from './Normas';
+
+export interface Explicacao {
+  titulo: string;
+  paragrafos: string[];
+  normas?: string[];
+  fontes?: Fonte[];
+}
+const EVENTO = 'gcalculadora-explicar';
+
+/** Abre o balão ao lado do botão tocado. */
+export const explicar = (e: MouseEvent<HTMLElement>, x: Explicacao) => {
+  dispatchEvent(new CustomEvent(EVENTO, { detail: { ...x, onde: e.currentTarget.getBoundingClientRect() } }));
+};
+
+/** Um balão só para a página inteira. Esc ou um toque fora fecham. */
+export function Balao({ abrir }: { abrir: Abrir }) {
+  const [x, setX] = useState<Explicacao & { onde: DOMRect }>();
+  const caixa = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const mostrar = (e: Event) => setX((e as CustomEvent).detail);
+    addEventListener(EVENTO, mostrar);
+    return () => removeEventListener(EVENTO, mostrar);
+  }, []);
+  useEffect(() => {
+    const el = caixa.current;
+    if (!x || !el) return;
+    el.showPopover();
+    const { width, height } = el.getBoundingClientRect();
+    el.style.left = `${Math.max(12, Math.min(x.onde.left, document.documentElement.clientWidth - width - 12))}px`;
+    const embaixo = x.onde.bottom + 8;
+    el.style.top = `${embaixo + height < innerHeight ? embaixo : Math.max(12, x.onde.top - height - 8)}px`;
+    el.focus({ preventScroll: true });
+  }, [x]);
+  const fechar = () => caixa.current?.hidePopover();
+  return (
+    <div className="balao" popover="auto" ref={caixa} role="dialog" aria-label={x?.titulo ?? 'Explicação'} tabIndex={-1}>
+      {x && (
+        <>
+          <b>{x.titulo}</b>
+          {x.paragrafos.map((p) => <p key={p}>{p}</p>)}
+          {!!x.normas?.length && <p className="apoio">Norma: <Normas ids={x.normas} abrir={(d) => { fechar(); abrir(d); }} /></p>}
+          {!!x.fontes?.length && <p className="apoio">Fonte: {x.fontes.map((f) => <a key={f.url + f.nome} href={f.url} target="_blank" rel="noreferrer">{f.nome}</a>)}</p>}
+          <button type="button" onClick={fechar}>Fechar</button>
+        </>
+      )}
+    </div>
+  );
+}
+
+const explicarTermo = (t: Termo): Explicacao => ({ titulo: t.nome, paragrafos: [t.texto], normas: t.normas });
+
+/** Texto em que as palavras do setor podem ser tocadas para ver o que querem dizer. */
+export function Texto({ children }: { children: string }) {
+  return (
+    <>
+      {marcarTermos(children).map((p, i) => typeof p === 'string' ? p : <button key={i} type="button" className="palavra" onClick={(e) => explicar(e, explicarTermo(p.termo))}>{p.escrito}</button>)}
+    </>
+  );
+}

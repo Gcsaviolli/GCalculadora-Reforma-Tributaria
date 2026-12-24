@@ -46,7 +46,7 @@ export function metodologia(): string {
   return limpar(
     [
       '# Metodologia',
-      '> Este arquivo é escrito pelo próprio código, com as mesmas funções que a página usa. Um teste falha se o texto e a conta se separarem. Para atualizar: `npm --prefix painel run metodologia`.',
+      '> Este arquivo é escrito pelo próprio código, com as mesmas funções que a página usa. A conferência falha se o texto e a conta se separarem. Para atualizar: `npm --prefix painel run metodologia`.',
       'Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, todos inventados, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Calcular um mês*.',
       '## A ideia central',
       '- **Base.** No seguro e na previdência, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.',
