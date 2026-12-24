@@ -66,6 +66,11 @@ jobs:
             git checkout -B newsletter/proxima-edicao origin/newsletter/proxima-edicao
             if ! git rebase origin/main; then
               git rebase --abort
+              # Edição que alguém já revisou nunca é descartada. A coleta para e pede ajuda.
+              if git log --format=%ae origin/main..origin/newsletter/proxima-edicao | grep -qv 'github-actions\[bot\]@'; then
+                echo "::error::A edição em aberto já foi revisada e conflita com main. Resolva o conflito na branch newsletter/proxima-edicao e rode de novo."
+                exit 1
+              fi
               echo "::warning::A edição em aberto conflita com main. Os commits antigos seguem no histórico do PR, e esta coleta recomeça de main."
               git checkout -B newsletter/proxima-edicao origin/main
             fi
@@ -123,25 +128,22 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           DATA_HOJE=$(date -u +%Y-%m-%d)
-          HOUVE_MUDANCA="false"
           HOUVE_PATCH_REGRA="false"
+
+          if git diff --quiet -- dados/noticias.json regras/; then
+            echo "Nenhuma novidade hoje. A edição em aberto, se houver, fica como está."
+            exit 0
+          fi
 
           if ! git diff --quiet -- dados/noticias.json dados/estado_agente.json; then
             git add dados/noticias.json dados/estado_agente.json
             git commit -m "chore(newsletter): coleta diaria ${DATA_HOJE}"
-            HOUVE_MUDANCA="true"
           fi
 
           if ! git diff --quiet -- regras/; then
             git add regras/
             git commit -m "chore(regras): proposta normativa automatica ${DATA_HOJE}"
-            HOUVE_MUDANCA="true"
             HOUVE_PATCH_REGRA="true"
-          fi
-
-          if [ "$HOUVE_MUDANCA" = "false" ]; then
-            echo "Nenhuma novidade relevante hoje. Encerrando sem abrir PR."
-            exit 0
           fi
 
           git push --force-with-lease -u origin newsletter/proxima-edicao
@@ -162,7 +164,9 @@ jobs:
               exit 1
             fi
           else
-            gh pr edit "$PR_NUM" \
-              --title "$TITULO" \
-              --body-file agente_relatorio_pr.md
+            # O texto do PR pode já ter sido revisado. O relatório do dia entra como comentário.
+            gh pr comment "$PR_NUM" --body-file agente_relatorio_pr.md
+            if [ "$HOUVE_PATCH_REGRA" = "true" ]; then
+              gh pr edit "$PR_NUM" --title "$TITULO"
+            fi
           fi

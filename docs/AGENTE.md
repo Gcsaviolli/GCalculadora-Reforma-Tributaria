@@ -16,6 +16,8 @@ flowchart LR
 
 Todos os dias, às 15h de Brasília. O GitHub pode atrasar alguns minutos. Também dá para disparar à mão em *Actions*, *Agente diário da newsletter*.
 
+Se já existe uma edição em aberto, o agente acrescenta itens a ela e deixa o relatório do dia em um comentário. O texto que alguém já revisou não é trocado. Sem novidade, nada muda e nenhum pull request é aberto.
+
 ## De onde lê
 
 A lista fechada está em [`dados/fontes.json`](../dados/fontes.json): SUSEP, Diário Oficial, CVM, Receita, Fazenda, Planalto, Comitê Gestor do IBS, CFC, código aberto da Receita e CNseg. Fonte fora da lista não entra.
