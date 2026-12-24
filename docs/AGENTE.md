@@ -1,6 +1,6 @@
 # Agente da newsletter
 
-Uma vez por dia útil, um programa lê as fontes oficiais, separa o que trata da reforma e propõe os itens da próxima edição. Uma pessoa revisa e aprova.
+Uma vez por dia, um programa lê as fontes oficiais, separa o que trata da reforma e propõe os itens da próxima edição. Uma pessoa revisa e aprova.
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,9 @@ flowchart LR
 
 ## Quando roda
 
-De segunda a sexta, às 11h15 de Brasília, depois que o Diário Oficial libera o arquivo do dia. Também dá para disparar à mão em *Actions*, *Agente diário da newsletter*.
+Todos os dias, às 15h de Brasília. O GitHub pode atrasar alguns minutos. Também dá para disparar à mão em *Actions*, *Agente diário da newsletter*.
+
+Se já existe uma edição em aberto, o agente acrescenta itens a ela e deixa o relatório do dia em um comentário. O texto que alguém já revisou não é trocado. Sem novidade, nada muda e nenhum pull request é aberto.
 
 ## De onde lê
 
