@@ -90,7 +90,7 @@ export function Creditos() {
           </div>
         </details>
       </Secao>
-      <DeOndeVem ids={['deduzir-ou-creditar', 'sinistro-conforme-segurado', 'comissao-de-quem-credita', 'credito-sobre-corretagem', 'estipulante', 'reparo-contratado', 'uso-pessoal', 'garantia-e-coletivo', 'salvados', 'resseguro-cedido', 'base-negativa', 'quando-nasce-o-credito', 'quanto-vale-deduzir', 'aliquota-geral', 'exportacao-e-carga', 'aliquota-do-seguro']} />
+      <DeOndeVem ids={['deduzir-ou-creditar', 'sinistro-conforme-segurado', 'comissao-de-quem-credita', 'credito-sobre-corretagem', 'estipulante', 'reparo-contratado', 'uso-pessoal', 'garantia-e-coletivo', 'salvados', 'resseguro-cedido', 'base-negativa', 'quando-nasce-o-credito', 'quanto-vale-deduzir', 'aliquota-geral', 'exportacao-e-carga', 'seguro-do-exterior', 'entregas-da-dere', 'aliquota-do-seguro']} />
     </>
   );
 }

@@ -81,7 +81,7 @@ small,
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 32px 56px;
-  align-items: end;
+  align-items: start;
 }
 .antes-depois {
   display: grid;

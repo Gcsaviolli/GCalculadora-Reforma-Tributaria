@@ -122,6 +122,23 @@
       ]
     },
     {
+      "ano": 2027,
+      "quando": "Até 30/04/2027",
+      "titulo": "Primeiro pagamento de IBS e CBS",
+      "texto": "Vencem o IBS de março e a CBS estimada de março. O ato que fixa os prazos é anterior ao adiamento e pode ser ajustado.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 15",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf"
+        },
+        {
+          "nome": "Receita e Comitê Gestor, 24/12",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+        }
+      ]
+    },
+    {
       "ano": 2028,
       "quando": "Todo o ano",
       "titulo": "Nada muda nas alíquotas",
