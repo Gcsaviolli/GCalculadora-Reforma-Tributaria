@@ -1,5 +1,10 @@
 # Agente da newsletter
 
+> [!IMPORTANT]
+> **Em pausa desde 24/12/2026.** Nenhuma coleta roda, nem pela agenda nem à mão. O texto abaixo descreve o funcionamento com o agente ligado.
+>
+> Para religar: em *Actions*, *Agente diário da newsletter*, clique em *Enable workflow*. A coleta das 15h volta sozinha. Depois, retire os avisos de pausa deste arquivo, do `README.md`, da arquitetura, das decisões e do workflow, e ajuste *Como a newsletter é atualizada* na página.
+
 Uma vez por dia, um programa lê as fontes oficiais, separa o que trata da reforma e propõe os itens da próxima edição. Uma pessoa revisa e aprova.
 
 ```mermaid
@@ -14,7 +19,7 @@ flowchart LR
 
 ## Quando roda
 
-Todos os dias, às 15h de Brasília. O GitHub pode atrasar alguns minutos. Também dá para disparar à mão em *Actions*, *Agente diário da newsletter*.
+Todos os dias, às 15h de Brasília. O GitHub pode atrasar. Também dá para disparar à mão em *Actions*, *Agente diário da newsletter*.
 
 Se já existe uma edição em aberto, o agente acrescenta itens a ela e deixa o relatório do dia em um comentário. O texto que alguém já revisou não é trocado. Sem novidade, nada muda e nenhum pull request é aberto.
 

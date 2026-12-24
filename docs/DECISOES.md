@@ -55,4 +55,6 @@ Nada do que é digitado sai do navegador. Não há cadastro, cookie de medição
 
 ## O agente propõe e a pessoa aprova
 
-A coleta diária abre um pull request. Nenhuma notícia e nenhuma mudança de regra entram sozinhas.
+A coleta abre um pull request. Nenhuma notícia e nenhuma mudança de regra entram sozinhas.
+
+Em 24/12/2026, Gabriel Saviolli pôs o agente em pausa. O código ficou no repositório para poder voltar. Enquanto isso, as edições são feitas à mão, com a mesma revisão.
