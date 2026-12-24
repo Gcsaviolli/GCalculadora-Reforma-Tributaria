@@ -72,7 +72,7 @@ export function metodologia(): string {
       '## O que é estimativa',
       '- Rendimento das reservas: valor inventado em cada exemplo.',
       '- Preço: o prêmio sem tributo é igual nas duas regras. A companhia pode reprecificar, e o exemplo não prevê isso.',
-      '- Tributo cobrado do cliente na contratação: uma parte inventada do prêmio, porque o sinistro ainda não é conhecido. O fim da história mostra os dois valores.',
+      '- Tributo cobrado do cliente na contratação: uma parte inventada do prêmio, porque o sinistro ainda não é conhecido. O fim da história mostra os dois valores. A diferença fica na conta estimada e ajusta as estimativas seguintes, como manda o manual da SUSEP.',
       '- Fornecedores: os exemplos supõem todos no regime regular.',
       `- Corretora no Simples: receita de ${escrever(ALIQUOTAS.estimativas.receita_anual_corretora_simples)} por ano, usada para estimar o crédito que vem do DAS.`,
       '- Alíquota geral depois de 2027: repete a de 2027, porque a dos anos seguintes não foi localizada.',

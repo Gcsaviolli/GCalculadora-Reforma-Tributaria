@@ -3,6 +3,7 @@ import { PassoAPasso } from '../../componentes/PassoAPasso';
 import { ResultadoDoMes } from '../../componentes/ResultadoDoMes';
 import { CampoLista, DeOndeVem, Guia } from '../../componentes/ui';
 import type { GuiaId } from '../../comum/catalogos';
+import { planoDe } from '../../comum/contabil';
 import { produtosDe } from '../../comum/vidas';
 import type { Passo } from '../../comum/passos';
 import type { Lancamento } from '../../motor/base';
@@ -14,7 +15,7 @@ export interface PropsCalcular {
 }
 
 /** Estrutura das três telas de cálculo: exemplo, campos principais, resultado e, para quem quiser, o detalhe. */
-export function Calcular({ frente, exemplo, abrirExemplo, guia, campos, mais, children, passos, lancamentos, fundamentos }: { frente: Frente; exemplo: string; abrirExemplo: (id: string) => void; guia: GuiaId; campos: ReactNode; mais: ReactNode; children: ReactNode; passos: Passo[]; lancamentos: Lancamento[]; fundamentos: string[] }) {
+export function Calcular({ frente, perfil, exemplo, abrirExemplo, guia, campos, mais, children, passos, lancamentos, fundamentos }: { frente: Frente; perfil?: string; exemplo: string; abrirExemplo: (id: string) => void; guia: GuiaId; campos: ReactNode; mais: ReactNode; children: ReactNode; passos: Passo[]; lancamentos: Lancamento[]; fundamentos: string[] }) {
   return (
     <>
       <h2>Troque os valores pelos do seu mês</h2>
@@ -31,7 +32,7 @@ export function Calcular({ frente, exemplo, abrirExemplo, guia, campos, mais, ch
       <PassoAPasso passos={passos} />
       <details className="guia">
         <summary>Ver os lançamentos e o resultado do mês</summary>
-        <ResultadoDoMes itens={lancamentos} />
+        <ResultadoDoMes itens={lancamentos} plano={planoDe(frente, perfil)} />
       </details>
       <Guia id={guia} />
       <DeOndeVem ids={[...fundamentos, 'exemplos-ficticios']} />

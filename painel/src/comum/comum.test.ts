@@ -4,7 +4,7 @@ import { calcularPrevidencia, calcularResseguradora, calcularSeguradora } from '
 import { calcularCorretor, type Regime } from '../motor/corretor';
 import { FUNDAMENTOS, NORMAS, normasDe } from './catalogos';
 import { montarCenario } from './comissao';
-import { demonstrar } from './contabil';
+import { demonstrar, planoDe } from './contabil';
 import { diasAte } from './formato';
 import { HISTORIA, NOTICIAS } from './noticias';
 import { avaliar, passosDaPrevidencia, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
@@ -21,7 +21,7 @@ describe('demonstrações tiradas dos lançamentos', () => {
   });
   it('vale também para a companhia', () => {
     const x = calcularSeguradora({ premios: 1e6, sinistros_sem_credito: 4.8e5, comissoes: 1.8e5, resseguro_cedido: 4e4, rendimento_reservas: 6e4, compras_pagas: 8e4 });
-    const d = demonstrar(x.lancamentos, contas.demais_verticais);
+    const d = demonstrar(x.lancamentos, planoDe('seguradora'));
     expect(d.totalAtivo).toBeCloseTo(d.totalPassivo, 2);
   });
 });

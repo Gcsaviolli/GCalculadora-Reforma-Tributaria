@@ -2,7 +2,7 @@
   "vertical": "seguradoras",
   "titulo": "Seguradora",
   "versao": "1.1.0",
-  "atualizado_em": "2026-12-23",
+  "atualizado_em": "2026-12-24",
   "selo": "contorno",
   "base_legal": [
     {
@@ -32,6 +32,13 @@
       "selo": "contorno",
       "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf",
       "nota": "IBS e CBS não são receita. A orientação não é vinculante."
+    },
+    {
+      "norma": "SUSEP, manual contábil de dezembro de 2026",
+      "artigos": "itens 3.1.1, 3.1.6 e capítulo 4",
+      "selo": "contorno",
+      "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file",
+      "nota": "Registro da CBS estimada, aferição, compensação e recolhimento."
     }
   ],
   "parametros": {
@@ -90,6 +97,14 @@
       "leitura_adotada": "Não deduz, como lê a Receita.",
       "risco": "Há decisão no STJ em sentido contrário por razão processual.",
       "referencia": "Lei 9.718, art. 3º"
+    },
+    {
+      "id": "seg-emissao-ou-recebimento",
+      "titulo": "Registro na emissão ou no recebimento",
+      "selo": "dourado",
+      "leitura_adotada": "A CBS é registrada no recebimento do prêmio, como nas tabelas do manual e no capítulo 4.",
+      "risco": "O texto do item 3.1.1 fala em reconhecer no início do contrato, e a tabela da emissão põe a CBS no valor a receber sem mostrar a contrapartida.",
+      "referencia": "Manual da SUSEP de dezembro de 2026, itens 3.1.1 e 4.2"
     }
   ]
 }

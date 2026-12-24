@@ -94,6 +94,16 @@ def test_vida_soma_as_etapas_e_fecha_o_diario(frente: str) -> None:
             assert desequilibrados(e["lancamentos"]) == [], p["id"]
 
 
+def test_diferenca_da_estimativa_fica_na_conta_estimada() -> None:
+    """Automóvel, feito à mão: 90,27 cobrados menos 103,08 aferidos deixam 12,81 a recuperar nas estimativas seguintes."""
+    p = next(x for x in VIDAS["seguradora"] if x["id"] == "automovel")
+    x = calcular_vida("seguradora", p["perfil"], p["etapas"], p["iof"], p["margem_estimada"])
+    itens = [y for e in x["etapas"] for y in e["lancamentos"]]
+    saldo = {k: r2(sum(v for y in itens for c, v in y["creditos"] if c == k) - sum(v for y in itens for c, v in y["debitos"] if c == k)) for k in ("estimado", "recolher")}
+    assert saldo == {"estimado": -12.81, "recolher": 103.08}
+    assert x["ajuste_da_estimativa"] == -12.81
+
+
 @pytest.mark.parametrize("etapas", [[{"ano": 2027, "movimentos": [["inexistente", 10]]}], [{"ano": 2034, "movimentos": [["premio", 10]]}]])
 def test_vida_recusa_movimento_e_ano_que_nao_existem(etapas: list) -> None:
     with pytest.raises((ValueError, KeyError)):

@@ -38,10 +38,11 @@ def _apurar(receitas: float, deducoes: float, ano: int, credito: dict[str, float
 
 
 def _fechamento(a: dict[str, Any], compras: float) -> list[dict[str, Any]]:
-    """Compras, compensação e recolhimento, iguais nas quatro entidades."""
+    """Compras, aferição, compensação e recolhimento, na ordem do item 4.2.1.5 do manual da SUSEP."""
     credito = a["credito_compras"]
     return [
         lancamento("Compras do mês", "O tributo da nota vira direito e não entra na despesa.", [["despesas", r2(compras - credito)], ["recuperar", credito]], [["bancos", compras]]),
+        lancamento("Aferição", "O valor efetivo passa para a conta a recolher.", [["estimado", a["tributo"]]], [["recolher", a["tributo"]]]),
         lancamento("Compensação", "Crédito abate o débito do mesmo tributo.", [["recolher", a["credito_usado"]]], [["recuperar", a["credito_usado"]]]),
         lancamento("Recolhimento", "No mês seguinte.", [["recolher", a["a_recolher"]]], [["bancos", a["a_recolher"]]]),
     ]
@@ -81,14 +82,14 @@ def calcular_seguradora(
     pc_hoje, iof_hoje = r2(base_hoje * pis_cofins), r2(max(0.0, premios - restituicoes) * iof)
     t = a["tributo"]
     lancs = diario([
-        lancamento("Prêmios recebidos", "O tributo entra junto e fica no passivo.", [["bancos", r2(premios + t)]], [["premios", premios], ["recolher", t]]),
+        lancamento("Prêmios recebidos", "O tributo entra junto e fica no passivo.", [["bancos", r2(premios + t)]], [["premios", premios], ["estimado", t]]),
         lancamento("Rendimento das reservas", "Receita financeira. Só parte dela entra na base.", [["bancos", rendimento_reservas]], [["financeiro", rendimento_reservas]]),
         lancamento("Sinistros pagos", "Todos passam pelo resultado. Só deduz o de quem não toma crédito.", [["sinistros", sinistros]], [["bancos", sinistros]]),
-        lancamento("Salvados vendidos", "Reduz o sinistro.", [["bancos", salvados]], [["sinistros", salvados]]),
+        lancamento("Salvados vendidos", "Reduz o sinistro.", [["bancos", salvados]], [["salvados", salvados]]),
         lancamento("Comissões pagas", "Com nota do corretor.", [["comissoes", comissoes]], [["bancos", comissoes]]),
         lancamento("Prêmios restituídos", "Cancelamento devolve prêmio.", [["premios", restituicoes]], [["bancos", restituicoes]]),
-        lancamento("Cosseguro cedido", "Parte da outra companhia.", [["cedido", cosseguro_cedido]], [["bancos", cosseguro_cedido]]),
-        lancamento("Resseguro, líquido", "Não deduz da base nova.", [["cedido", resseguro_cedido], ["bancos", recuperacao_resseguro]], [["bancos", resseguro_cedido], ["sinistros", recuperacao_resseguro]]),
+        lancamento("Cosseguro cedido", "Parte da outra companhia.", [["cosseguro", cosseguro_cedido]], [["bancos", cosseguro_cedido]]),
+        lancamento("Resseguro, líquido", "Não deduz da base nova.", [["cedido", resseguro_cedido], ["bancos", recuperacao_resseguro]], [["bancos", resseguro_cedido], ["recuperacao", recuperacao_resseguro]]),
         *_fechamento(a, compras_pagas),
     ])
     return {**a, "rendimento_tributavel": rendimento, "sinistro_dedutivel": sinistro_dedutivel, "iof_hoje": iof_hoje, "pis_cofins_hoje": pc_hoje, **_comparar(a, r2(iof_hoje + pc_hoje), premios), "lancamentos": lancs}
@@ -149,7 +150,7 @@ def calcular_previdencia(
     hoje = r2(max(0.0, receitas - provisao - restituicoes) * carregar_aliquotas()["regra_atual"]["pis_cofins_companhia"])
     t = a["tributo"]
     lancs = diario([
-        lancamento("Contribuições recebidas", "O tributo entra junto e fica no passivo.", [["bancos", r2(contribuicoes + t)]], [["contribuicoes", contribuicoes], ["recolher", t]]),
+        lancamento("Contribuições recebidas", "O tributo entra junto e fica no passivo.", [["bancos", r2(contribuicoes + t)]], [["contribuicoes", contribuicoes], ["estimado", t]]),
         lancamento("Constituição de provisão", "Reserva do participante, fora da base.", [["provisoes_resultado", provisao]], [["provisoes", provisao]]),
         lancamento("Encargo do fundo", "Taxa retida pela entidade.", [["bancos", encargo_fundo]], [["encargos", encargo_fundo]]),
         lancamento("Reversão retida", "Receita própria, dentro da base.", [["provisoes", reversao_retida]], [["reversao", reversao_retida]]),

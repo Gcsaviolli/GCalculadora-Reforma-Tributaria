@@ -1,6 +1,6 @@
 # Fontes e pontos em aberto
 
-Este documento diz o que foi lido, quando, e o que ainda não tem resposta. Situação em 23/12/2026. Em 24/12/2026 a plataforma foi reorganizada sem nova leitura do texto da lei. Só a data de início foi conferida de novo, por pesquisa.
+Este documento diz o que foi lido, quando, e o que ainda não tem resposta. Situação em 23/12/2026. Em 24/12/2026 a plataforma foi reorganizada sem nova leitura do texto da lei. Só a data de início foi conferida de novo, por pesquisa. No mesmo dia foram lidos os documentos contábeis da SUSEP de dezembro.
 
 ## O que foi lido no texto da lei
 
@@ -12,6 +12,17 @@ Lido palavra por palavra em 23/12/2026, no Planalto, na Câmara e em normas.leg.
 | [LC 214, art. 223](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223) | A base do seguro e a alíquota zero do resseguro (§ 4º) |
 | [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224) | A base da previdência complementar |
 | [LC 214, art. 228](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art228) | O crédito de quem contrata |
+
+## O que foi lido nos documentos da SUSEP
+
+Lidos em 24/12/2026, nos arquivos da versão de dezembro de 2026, com vigência em janeiro de 2027. Do manual, a lista de alterações, os itens 3.1.1 e 3.1.6, os demais trechos que citam a CBS e o capítulo 4 inteiro. Do elenco, a lista de alterações e as contas usadas aqui.
+
+| Documento | O que define aqui |
+|---|---|
+| [Manual de Práticas e Procedimentos Contábeis do Mercado Supervisionado](https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file) | Quando registrar a CBS, estimativa, aferição, compensação e recolhimento |
+| [Elenco de Contas e Modelos de Publicação](https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/elenco_de_contas_e_modelos_de_publicacao_versao_dezembro_2026.zip/@@download/file) | Os códigos das contas em [`regras/contas.json`](../regras/contas.json) |
+
+Não foi localizada notícia da SUSEP com a data em que os arquivos foram publicados. A newsletter mostra só o mês.
 
 ## O que foi conferido por pesquisa
 
@@ -52,6 +63,10 @@ São os pontos em que a lei não responde de forma expressa. Na página, todos l
 8. **Parcela emitida antes da virada** e recebida depois.
 9. **Resseguro.** O alcance do crédito em despesa ligada só a operação com alíquota zero.
 10. **Previdência.** A fronteira entre encargo do fundo e taxa de gestão.
+11. **Contas da CBS fora da seguradora.** O elenco marca as contas 114461, 211671 e 211672 só para seguradora. O manual usa a 211672 também em previdência. A página usa as três em todas as frentes.
+12. **IBS nas contas da CBS.** Não há conta só para o IBS. A página registra os dois tributos juntos.
+13. **Emissão ou recebimento.** O item 3.1.1 do manual fala em reconhecer a CBS no início do contrato. As tabelas e o capítulo 4 registram no recebimento, e a página segue estes.
+14. **Conta 212671.** Aparece em tabelas do manual, mas não existe no elenco. A página usa a 211671, que está no elenco e no texto do próprio manual.
 
 ## Números de exemplo
 

@@ -59,13 +59,13 @@ function comSinal(valor: number, aliquota: number): number {
 
 const somar = <K extends string>(itens: Record<K, number>[], campo: K) => r2(itens.reduce((s, x) => s + x[campo], 0));
 
-/** O cliente paga uma estimativa. A apuração transfere o valor efetivo para a conta a recolher. */
+/** Manual da SUSEP, 4.2.1.5: o tributo entra na conta estimada, e a aferição leva o valor efetivo para a conta a recolher. */
 function registrarTributo(novo: number, cobrado: number, estimado: boolean): Lancamento[] {
-  if (!estimado) return [lancamento('IBS e CBS da etapa', 'Somado ao preço. Fica no passivo, fora da receita.', [['bancos', novo]], [['recolher', novo]])];
-  const par = (debito: string, credito: string, v: number): [Partida[], Partida[]] => [[[debito, v]], [[credito, v]]];
+  const par = (debito: string, credito: string, v: number): [Partida[], Partida[]] => (v > 0 ? [[[debito, v]], [[credito, v]]] : [[[credito, -v]], [[debito, -v]]]);
+  const [evento, base] = estimado ? ['IBS e CBS cobrados do cliente', 'Estimativa somada ao prêmio. Fica no passivo.'] : ['IBS e CBS da etapa', 'Somados ao preço. Ficam no passivo, fora da receita.'];
   return [
-    lancamento('IBS e CBS cobrados do cliente', 'Estimativa somada ao prêmio. Fica no passivo.', ...(cobrado > 0 ? par('bancos', 'estimado', cobrado) : par('estimado', 'bancos', -cobrado))),
-    lancamento('Apuração da etapa', 'O efetivo aumenta ou diminui o valor a recolher.', ...(novo > 0 ? par('estimado', 'recolher', novo) : par('recolher', 'estimado', -novo))),
+    lancamento(evento, base, ...par('bancos', 'estimado', cobrado)),
+    lancamento('Aferição da etapa', 'O valor efetivo passa para a conta a recolher.', ...par('estimado', 'recolher', novo)),
   ];
 }
 

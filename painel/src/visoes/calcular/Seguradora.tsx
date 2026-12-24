@@ -56,7 +56,7 @@ function Formulario({ id, mudar }: { id: string; mudar: (id: string) => void }) 
       guia="apuracao"
       passos={passosDaSeguradora(entrada)}
       lancamentos={x.lancamentos}
-      fundamentos={['base-e-a-margem', 'aliquota-do-seguro', 'sinistro-conforme-segurado', 'rendimento-das-reservas', 'base-negativa', 'resseguro-cedido', 'aliquota-geral', 'cbs-so-abate-cbs', 'divisao-ate-2028', 'iof-de-hoje', 'pis-cofins-de-hoje', 'comissao-nao-reduz-pis-cofins', 'contas-da-cbs']}
+      fundamentos={['base-e-a-margem', 'aliquota-do-seguro', 'sinistro-conforme-segurado', 'rendimento-das-reservas', 'base-negativa', 'resseguro-cedido', 'aliquota-geral', 'cbs-so-abate-cbs', 'divisao-ate-2028', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas', 'iof-de-hoje', 'pis-cofins-de-hoje', 'comissao-nao-reduz-pis-cofins']}
       campos={
         <>
           <CampoNumero rotulo="Prêmios recebidos (R$)" dica="Sem IOF nem CBS." campo={premios} />

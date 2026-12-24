@@ -41,12 +41,13 @@ function Formulario({ id, mudar }: { id: string; mudar: (id: string) => void }) 
   return (
     <Calcular
       frente="previdencia"
+      perfil={modalidade}
       exemplo={id}
       abrirExemplo={mudar}
       guia="previdencia"
       passos={passosDaPrevidencia(entrada)}
       lancamentos={x.lancamentos}
-      fundamentos={['base-da-previdencia', 'previdencia-rendimento', 'previdencia-sem-credito', 'aliquota-do-seguro', 'pis-cofins-supervisionadas', 'intermediacao-hoje', 'cbs-so-abate-cbs', 'aliquota-geral', 'quando-nasce-o-credito', 'divisao-ate-2028', 'lancamentos-sem-codigo']}
+      fundamentos={['base-da-previdencia', 'previdencia-rendimento', 'previdencia-sem-credito', 'aliquota-do-seguro', 'pis-cofins-supervisionadas', 'intermediacao-hoje', 'cbs-so-abate-cbs', 'aliquota-geral', 'quando-nasce-o-credito', 'divisao-ate-2028', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas']}
       campos={
         <>
           <CampoNumero rotulo="Contribuições (R$)" dica="O que entrou no caixa." campo={contribuicoes} />

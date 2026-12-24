@@ -247,14 +247,27 @@ def test_texto_segue_o_estilo_combinado(arquivo: Path) -> None:
 
 
 def test_contas_usadas_pelo_motor_estao_no_plano() -> None:
-    from motor.registro import calcular_corretor, calcular_seguradora
+    from motor.registro import calcular_corretor, calcular_previdencia, calcular_resseguradora, calcular_seguradora, calcular_vida
 
     plano = ler("regras/contas.json")
     for regime, ano in (("simples", 2026), ("hibrido", 2027), ("presumido", 2027), ("real", 2026)):
         for x in calcular_corretor(1000, regime, ano, credito_compras=10, credito_pis_cofins=5)["lancamentos"]:
             assert {c for c, _ in x["debitos"] + x["creditos"]} <= plano["corretor"].keys(), (regime, ano)
-    for x in calcular_seguradora(1000, 100, compras_pagas=50)["lancamentos"]:
-        assert {c for c, _ in x["debitos"] + x["creditos"]} <= plano["demais_verticais"].keys()
+
+    # Nas demais frentes, toda conta usada tem o código do elenco da SUSEP na coluna daquela frente.
+    diarios = [
+        ("seguradora", calcular_seguradora(1000, 100, 10, 5, 100, 5, 5, 5, 2, 3, compras_pagas=50)["lancamentos"]),
+        ("resseguradora", calcular_resseguradora(1000, 100, 100, 50, 50)["lancamentos"]),
+        *((coluna, calcular_previdencia(1000, 0.9, 10, 5, 5, 5, 5, 50, modalidade=m)["lancamentos"]) for coluna, m in (("vgbl", "vgbl"), ("previdencia", "pgbl"))),
+    ]
+    vidas = ler("dados/vidas.json")
+    for frente in ("seguradora", "resseguradora", "previdencia"):
+        for p in vidas[frente]:
+            x = calcular_vida(frente, p["perfil"], p["etapas"], p.get("iof", 0), p.get("margem_estimada"))
+            diarios += [("vgbl" if p["perfil"] == "vgbl" else frente, e["lancamentos"]) for e in x["etapas"]]
+    for coluna, lancamentos in diarios:
+        for chave in {c for x in lancamentos for c, _ in x["debitos"] + x["creditos"]}:
+            assert plano["demais_verticais"][chave]["codigos"].get(coluna), (coluna, chave)
 
 
 def test_allowlist_de_fontes_esta_completa() -> None:

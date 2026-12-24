@@ -2,6 +2,10 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## Contas da SUSEP nos lançamentos (24/12/2026)
+
+O elenco de dezembro criou as contas da CBS, e os lançamentos passaram a trazer código. O tributo entra sempre na conta estimada e só vai para a conta a recolher na aferição, na ordem do manual. Nenhum valor de tributo mudou. As demonstrações completas continuam fora: o ganho está em ver o caminho do tributo dentro de cada contrato, e não em mais uma tela.
+
 ## Menos telas, com a newsletter na frente (24/12/2026)
 
 A plataforma tinha sete visões e 37 telas, e quem entrava não sabia por onde começar. Agora são cinco visões e 13 telas. A newsletter é a primeira, e cada regra, exemplo e conta depende de uma norma listada nela.

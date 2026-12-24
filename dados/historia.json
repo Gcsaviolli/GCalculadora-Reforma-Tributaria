@@ -62,6 +62,22 @@
     ]
   },
   {
+    "titulo": "O tributo do cliente ganha conta própria e nunca passa pelo resultado",
+    "texto": "No seguro de pessoa física, o sinistro ainda não aconteceu quando o prêmio entra. A SUSEP manda estimar a CBS, aferir depois e levar a diferença para as estimativas seguintes. No automóvel do exemplo, dá para seguir isso lançamento por lançamento.",
+    "normas": [
+      "susep-manual",
+      "susep-elenco",
+      "cfc-ot3"
+    ],
+    "noticias": [
+      "ed0-susep-manual",
+      "ed0-cfc-ot3"
+    ],
+    "exemplo": null,
+    "tela": "seguradora/vida/automovel",
+    "chamada": "Ver os lançamentos do automóvel"
+  },
+  {
     "titulo": "O resseguro fica com alíquota zero",
     "texto": "A resseguradora não paga IBS nem CBS e a local ainda guarda o crédito das compras. Do outro lado, a companhia perde a redução que tinha em PIS e Cofins ao ceder o risco.",
     "normas": [

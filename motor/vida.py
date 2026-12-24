@@ -33,14 +33,14 @@ def _somar(itens: list[dict[str, Any]], campo: str) -> float:
 
 
 def _registrar_tributo(novo: float, cobrado: float, estimado: bool) -> list[dict[str, Any]]:
-    """O cliente paga uma estimativa. A apuração transfere o valor efetivo para a conta a recolher."""
-    if not estimado:
-        return [lancamento("IBS e CBS da etapa", "Somado ao preço. Fica no passivo, fora da receita.", [["bancos", novo]], [["recolher", novo]])]
-    cobranca = [["bancos", cobrado]], [["estimado", cobrado]]
-    apuracao = [["estimado", abs(novo)]], [["recolher", abs(novo)]]
+    """Manual da SUSEP, 4.2.1.5: o tributo entra na conta estimada, e a aferição leva o valor efetivo para a conta a recolher."""
+    def par(debito: str, credito: str, valor: float) -> tuple[list[Any], list[Any]]:
+        return ([[debito, valor]], [[credito, valor]]) if valor > 0 else ([[credito, -valor]], [[debito, -valor]])
+
+    evento, base = ("IBS e CBS cobrados do cliente", "Estimativa somada ao prêmio. Fica no passivo.") if estimado else ("IBS e CBS da etapa", "Somados ao preço. Ficam no passivo, fora da receita.")
     return [
-        lancamento("IBS e CBS cobrados do cliente", "Estimativa somada ao prêmio. Fica no passivo.", *(cobranca if cobrado > 0 else ([["estimado", -cobrado]], [["bancos", -cobrado]]))),
-        lancamento("Apuração da etapa", "O efetivo aumenta ou diminui o valor a recolher.", *(apuracao if novo > 0 else ([["recolher", abs(novo)]], [["estimado", abs(novo)]]))),
+        lancamento(evento, base, *par("bancos", "estimado", cobrado)),
+        lancamento("Aferição da etapa", "O valor efetivo passa para a conta a recolher.", *par("estimado", "recolher", novo)),
     ]
 
 

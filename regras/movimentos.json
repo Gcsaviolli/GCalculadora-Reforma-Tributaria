@@ -75,7 +75,7 @@
         "entrada": 0,
         "compra": false,
         "debito": "bancos",
-        "credito": "sinistros",
+        "credito": "salvados",
         "porque": {
           "sem_credito": "Diminui a indenização que reduz a base",
           "com_credito": "Sem efeito, porque a indenização também não reduz"
@@ -136,7 +136,7 @@
         "entrada": 0,
         "compra": false,
         "debito": "bancos",
-        "credito": "sinistros",
+        "credito": "recuperacao",
         "porque": "Não entra na base",
         "regra": "resseguro-cedido",
         "regra_hoje": "pis-cofins-de-hoje"

@@ -115,12 +115,30 @@
     "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf"
   },
   {
+    "id": "susep-manual",
+    "nome": "SUSEP, manual contábil de dezembro",
+    "tipo": "orientacao",
+    "situacao": "Vale a partir de janeiro de 2027",
+    "quando": "dezembro de 2026",
+    "define": "Diz quando registrar a CBS, como estimar, como aferir e o que fazer com a diferença. Capítulo 4 e itens 3.1.1 e 3.1.6.",
+    "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
+  },
+  {
+    "id": "susep-elenco",
+    "nome": "SUSEP, elenco de contas de dezembro",
+    "tipo": "orientacao",
+    "situacao": "Vale a partir de janeiro de 2027",
+    "quando": "dezembro de 2026",
+    "define": "Cria as contas 114461, 211671 e 211672, para a CBS a recuperar, a recolher e estimada.",
+    "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/elenco_de_contas_e_modelos_de_publicacao_versao_dezembro_2026.zip/@@download/file"
+  },
+  {
     "id": "susep-relatorio",
     "nome": "SUSEP, relatório do grupo de trabalho",
     "tipo": "orientacao",
-    "situacao": "Proposta",
+    "situacao": "Seguido pelo manual de dezembro",
     "quando": "25/11/2026",
-    "define": "Propõe contas para a CBS e um período de adaptação. O plano de contas ainda não mudou.",
+    "define": "Propôs contas para a CBS e um período de adaptação. As contas em vigor são as do elenco de dezembro.",
     "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file"
   },
   {

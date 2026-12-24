@@ -173,25 +173,54 @@
   {
     "id": "contas-da-cbs",
     "titulo": "Contas da CBS",
-    "grau": "proposta",
+    "grau": "orientacao",
     "selo": "contorno",
     "verticais": [
-      "seguradoras"
+      "seguradoras",
+      "resseguradoras",
+      "previdencia_eapc"
     ],
     "normas": [
+      "susep-elenco",
+      "susep-manual",
       "cfc-ot3",
       "susep-relatorio"
     ],
-    "explicacao": "As contas 21167 e 21127 são proposta do grupo de trabalho da SUSEP. O plano de contas ainda não mudou. O CFC orienta a tratar o tributo fora da receita.",
+    "explicacao": "O elenco de dezembro criou três contas: 211672 para a CBS estimada, 211671 para a CBS a recolher e 114461 para o crédito. O prêmio vai ao resultado já sem o tributo, que fica no passivo.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "Relatório da SUSEP",
-        "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file"
+        "nome": "SUSEP, elenco de contas",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/elenco_de_contas_e_modelos_de_publicacao_versao_dezembro_2026.zip/@@download/file"
+      },
+      {
+        "nome": "SUSEP, manual, item 4.2",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
       },
       {
         "nome": "CFC, OT 3",
         "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf"
+      }
+    ]
+  },
+  {
+    "id": "estimar-e-aferir",
+    "titulo": "Estimar, aferir e compensar",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras",
+      "previdencia_eapc"
+    ],
+    "normas": [
+      "susep-manual"
+    ],
+    "explicacao": "A CBS entra na conta estimada quando o prêmio é recebido. O valor aferido passa para a conta a recolher. A diferença não vai ao resultado: fica registrada e ajusta as estimativas seguintes. Cancelamento e devolução são outro caso e mudam o próprio registro.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "SUSEP, manual, itens 4.2.1.5 e 4.3",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
       }
     ]
   },
@@ -1064,14 +1093,19 @@
       "previdencia_eapc"
     ],
     "normas": [
-      "lc-214"
+      "lc-214",
+      "susep-manual"
     ],
-    "explicacao": "O rendimento das aplicações fica fora da base. A provisão que a entidade reverte e retém como receita própria entra.",
+    "explicacao": "O rendimento das aplicações fica fora da base. A provisão que a entidade reverte e retém como receita própria entra. O manual da SUSEP aponta uma exceção: o rendimento dos ativos garantidores que passam do valor das provisões. Os exemplos não têm esse excesso.",
     "codigo_oficial": null,
     "fontes": [
       {
         "nome": "LC 214, art. 224, §§ 1º a 4º",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224"
+      },
+      {
+        "nome": "SUSEP, manual, item 4.2.1.3",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
       }
     ]
   },
@@ -1150,8 +1184,8 @@
     ]
   },
   {
-    "id": "lancamentos-sem-codigo",
-    "titulo": "Lançamentos sem código de conta",
+    "id": "leitura-das-contas",
+    "titulo": "Como esta página usa as contas novas",
     "grau": "interpretacao",
     "selo": "dourado",
     "verticais": [
@@ -1160,14 +1194,19 @@
       "previdencia_eapc"
     ],
     "normas": [
-      "cfc-ot3"
+      "susep-elenco",
+      "susep-manual"
     ],
-    "explicacao": "A lógica segue o CFC: IBS e CBS ficam no passivo, fora do resultado. Não foi localizada conta própria já aprovada, por isso as linhas trazem só o nome.",
+    "explicacao": "O elenco marca as três contas só para seguradora, mas o manual usa a 211672 também em previdência. A página usa as três em todas as frentes. Elas citam só a CBS, e aqui o IBS, de 0,10% em 2027 e 2028, vai junto. O manual imprime 212671 em algumas tabelas, e a página segue o elenco, 211671.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "CFC, OT 3/2026",
-        "url": "https://cfc.org.br/wp-content/uploads/2026/12/OT_03-2026_susep_IBS-CBS.pdf"
+        "nome": "SUSEP, elenco de contas",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/elenco_de_contas_e_modelos_de_publicacao_versao_dezembro_2026.zip/@@download/file"
+      },
+      {
+        "nome": "SUSEP, manual, item 4.2.1",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
       }
     ]
   },

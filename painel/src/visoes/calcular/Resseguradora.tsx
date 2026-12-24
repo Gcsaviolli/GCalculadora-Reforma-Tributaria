@@ -29,7 +29,7 @@ function Formulario({ id, mudar }: { id: string; mudar: (id: string) => void }) 
       guia="resseguradora"
       passos={passosDaResseguradora(entrada)}
       lancamentos={x.lancamentos}
-      fundamentos={['resseguro-aliquota-zero', 'resseguro-mantem-credito', 'resseguro-sem-credito-ao-comprador', 'tipos-de-resseguradora', 'pis-cofins-supervisionadas', 'intermediacao-hoje', 'aliquota-geral', 'quando-nasce-o-credito', 'lancamentos-sem-codigo']}
+      fundamentos={['resseguro-aliquota-zero', 'resseguro-mantem-credito', 'resseguro-sem-credito-ao-comprador', 'tipos-de-resseguradora', 'pis-cofins-supervisionadas', 'intermediacao-hoje', 'aliquota-geral', 'quando-nasce-o-credito', 'contas-da-cbs', 'leitura-das-contas']}
       campos={
         <>
           <CampoLista rotulo="Tipo de resseguradora" dica="Está no cadastro da SUSEP." largo valor={tipo} mudar={setTipo} opcoes={TIPOS} />

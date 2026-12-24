@@ -1,9 +1,17 @@
+import contas from '@regras/contas.json';
 import { r2, type Lancamento } from '../motor/base';
+import type { Frente } from '../motor/vida';
 
 export interface ContaDoPlano {
   codigo: string;
   nome: string;
   tipo: string;
+}
+
+/** Contas da frente, com o código do elenco da SUSEP. VGBL é seguro e usa as contas de seguro. */
+export function planoDe(frente: Frente, perfil?: string): Record<string, ContaDoPlano> {
+  const coluna = perfil === 'vgbl' ? 'vgbl' : frente;
+  return Object.fromEntries(Object.entries(contas.demais_verticais).map(([k, { codigos, ...c }]) => [k, { ...c, codigo: (codigos as Record<string, string>)[coluna] ?? '' }]));
 }
 
 /** Débitos menos créditos da conta. Receita e passivo saem negativos. */

@@ -1,17 +1,15 @@
-import contas from '@regras/contas.json';
 import { AntesDepois, Diario } from '../componentes/graficos';
 import { Escolha } from '../componentes/Escolha';
 import { Normas } from '../componentes/Normas';
 import { DeOndeVem, Destaques, Linha, Selo } from '../componentes/ui';
 import { fundamento, normasDe } from '../comum/catalogos';
 import { comSinal, num, pct, reais } from '../comum/formato';
+import { planoDe } from '../comum/contabil';
 import { lerEndereco, type Abrir } from '../comum/rotas';
 import { AVISO, escolher, produtosDe, vidaDe, type EtapaDeVida, type Produto } from '../comum/vidas';
 import { r2 } from '../motor/base';
 import { MOVIMENTOS, type EtapaCalculada, type Frente, type Vida as VidaCalculada } from '../motor/vida';
 
-const PLANO = contas.demais_verticais;
-const conta = (k: string) => PLANO[k as keyof typeof PLANO];
 const efeito = (v: number) => (v ? comSinal(v) : 'sem efeito');
 const VIDAS = Object.fromEntries((['seguradora', 'resseguradora', 'previdencia'] as const).map((f) => [f, new Map(produtosDe(f).map((p) => [p.id, vidaDe(f, p)]))])) as Record<Frente, Map<string, VidaCalculada>>;
 
@@ -20,15 +18,15 @@ const regrasDe = (frente: Frente, p: Produto) => {
   return [...new Set(usadas.flatMap((m) => [m.regra, m.regra_hoje ?? m.regra]))];
 };
 const EXTRAS: Record<Frente, string[]> = {
-  seguradora: ['credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'exemplos-ficticios'],
-  resseguradora: ['tipos-de-resseguradora', 'lancamentos-sem-codigo', 'exemplos-ficticios'],
-  previdencia: ['aliquota-do-seguro', 'previdencia-sem-credito', 'lancamentos-sem-codigo', 'exemplos-ficticios'],
+  seguradora: ['credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas', 'exemplos-ficticios'],
+  resseguradora: ['tipos-de-resseguradora', 'contas-da-cbs', 'leitura-das-contas', 'exemplos-ficticios'],
+  previdencia: ['aliquota-do-seguro', 'previdencia-sem-credito', 'contas-da-cbs', 'estimar-e-aferir', 'leitura-das-contas', 'exemplos-ficticios'],
 };
 /** Em plano longo os anos se repetem. A tabela igual à anterior começa fechada. */
 const classes = (e: EtapaDeVida) => e.movimentos.map(([c]) => c).join();
 const COLUNAS = ['O que aconteceu', 'Valor', 'Efeito hoje', 'Efeito na regra nova', 'Por quê'];
 
-function Etapa({ frente, perfil, dados, calculo, repete, abrir }: { frente: Frente; perfil: string; dados: EtapaDeVida; calculo: EtapaCalculada; repete: boolean; abrir: Abrir }) {
+function Etapa({ plano, frente, perfil, dados, calculo, repete, abrir }: { plano: ReturnType<typeof planoDe>; frente: Frente; perfil: string; dados: EtapaDeVida; calculo: EtapaCalculada; repete: boolean; abrir: Abrir }) {
   const tabela = (
     <table className="quadro movimentos">
       <thead><tr>{COLUNAS.map((c) => <th scope="col" key={c}>{c}</th>)}</tr></thead>
@@ -67,7 +65,7 @@ function Etapa({ frente, perfil, dados, calculo, repete, abrir }: { frente: Fren
             <p className="ate-aqui">Tributo acumulado até aqui: <b>{reais(calculo.acumulado_hoje)}</b> pela regra de hoje e <b>{reais(calculo.acumulado_novo)}</b> pela nova.</p>
             <details className="lancar">
               <summary>Ver os lançamentos na regra nova<span className="so-leitor">, {dados.titulo}</span></summary>
-              <Diario itens={calculo.lancamentos} conta={conta} />
+              <Diario itens={calculo.lancamentos} conta={(k) => plano[k]} />
             </details>
           </>
         )}
@@ -95,6 +93,7 @@ function Fechamento({ frente, p, x }: { frente: Frente; p: Produto; x: VidaCalcu
           {x.credito > 0 && <Linha nome="Crédito das compras" valor={reais(-x.credito)} graus={['norma']} nota="tributo que já veio na nota do fornecedor" />}
           <Linha nome="Total" valor={reais(x.liquido)} total />
           {x.ajuste_da_estimativa !== 0 && <Linha nome="Cobrado do cliente na contratação" valor={reais(x.cobrado)} graus={['estimativa']} nota={`estimativa de ${num((p.margem_estimada ?? 0) * 100)}% do prêmio como margem, porque o sinistro ainda não é conhecido`} />}
+          {x.ajuste_da_estimativa !== 0 && <Linha nome={x.ajuste_da_estimativa > 0 ? 'Sobra da estimativa' : 'Falta da estimativa'} valor={reais(Math.abs(x.ajuste_da_estimativa))} graus={['orientacao']} nota={`fica na conta 211672 e ${x.ajuste_da_estimativa > 0 ? 'reduz' : 'aumenta'} as estimativas seguintes, sem ir ao resultado`} />}
         </dl>
       </div>
     </div>
@@ -109,6 +108,7 @@ export function Vida({ frente, item, mudar, abrir }: { frente: Frente; item?: st
   const p = escolher(produtos, item);
   const x = VIDAS[frente].get(p.id)!;
   const alvo = `historia-${frente}`;
+  const plano = planoDe(frente, p.perfil);
   const regras = regrasDe(frente, p);
   const sobe = x.diferenca > 0;
   return (
@@ -137,7 +137,7 @@ export function Vida({ frente, item, mudar, abrir }: { frente: Frente; item?: st
           ]}
         />
         <ol className="etapas">
-          {p.etapas.map((e, i) => <Etapa key={`${p.id}-${i}`} frente={frente} perfil={p.perfil} dados={e} calculo={x.etapas[i]} repete={i > 0 && classes(e) === classes(p.etapas[i - 1])} abrir={abrir} />)}
+          {p.etapas.map((e, i) => <Etapa key={`${p.id}-${i}`} plano={plano} frente={frente} perfil={p.perfil} dados={e} calculo={x.etapas[i]} repete={i > 0 && classes(e) === classes(p.etapas[i - 1])} abrir={abrir} />)}
         </ol>
         <Fechamento frente={frente} p={p} x={x} />
         <p className="portas">

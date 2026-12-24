@@ -1,6 +1,6 @@
 {
   "edicao": 0,
-  "atualizado_em": "2026-12-23",
+  "atualizado_em": "2026-12-24",
   "proximas_datas": [
     {
       "data": "2026-12-31",
@@ -50,6 +50,43 @@
     }
   ],
   "itens": [
+    {
+      "id": "ed0-susep-manual",
+      "data": "2026-12-24",
+      "data_texto": "Dez.",
+      "fonte_id": "curadoria",
+      "fonte_nome": "SUSEP, manual contábil",
+      "tier": 1,
+      "titulo": "SUSEP põe a CBS no manual contábil e cria as contas",
+      "resumo": "A versão de dezembro do manual ganha um capítulo sobre IBS e CBS, e o elenco cria as contas 114461, 211671 e 211672. O tributo é estimado quando o prêmio entra, aferido depois, e a diferença ajusta as estimativas seguintes sem passar pelo resultado. Vale a partir de janeiro de 2027.",
+      "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file",
+      "fontes": [
+        {
+          "nome": "SUSEP, manual",
+          "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
+        },
+        {
+          "nome": "SUSEP, elenco de contas e modelos de publicação",
+          "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/elenco_de_contas_e_modelos_de_publicacao_versao_dezembro_2026.zip/@@download/file"
+        }
+      ],
+      "grau": "orientacao",
+      "grupo": "orientacao",
+      "verticais": [
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc"
+      ],
+      "situacao": "Vale a partir de janeiro de 2027",
+      "efeito_pagina": "Os lançamentos de todos os contratos trazem o código da SUSEP, e a diferença da estimativa aparece no fim da história do contrato que parte de uma.",
+      "aba": "seguradora/vida/automovel",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "susep-manual",
+        "susep-elenco"
+      ]
+    },
     {
       "id": "ed0-sincor-obrigacoes",
       "data": "2026-12-22",
@@ -455,7 +492,7 @@
       "fonte_nome": "SUSEP, relatório",
       "tier": 1,
       "titulo": "Grupo de trabalho da SUSEP propõe contas para a CBS",
-      "resumo": "O relatório propõe as contas 21167 e 21127, um período de adaptação e a revisão de estimativas em junho e dezembro. O plano de contas ainda não mudou.",
+      "resumo": "O relatório propôs as contas 21167 e 21127, um período de adaptação e a revisão de estimativas em junho e dezembro. O elenco de dezembro manteve a 21167, não trouxe a 21127 e criou a 114461 para o crédito.",
       "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file",
       "fontes": [
         {
@@ -470,8 +507,8 @@
         "resseguradoras",
         "previdencia_eapc"
       ],
-      "situacao": "Proposta",
-      "efeito_pagina": "Os lançamentos trazem o nome da conta, sem código, até o plano mudar.",
+      "situacao": "Superada pelo elenco",
+      "efeito_pagina": "A proposta foi substituída pelas contas do elenco de dezembro.",
       "aba": "seguradora/vida/automovel",
       "selo": "contorno",
       "checagem_manual": false,
