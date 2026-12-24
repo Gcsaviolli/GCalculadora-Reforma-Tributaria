@@ -2,8 +2,11 @@ name: Agente diário da newsletter
 
 on:
   schedule:
-    # 11h15 BRT (14h15 UTC), segunda a sexta, logo apos a publicacao do XML no INLabs (10h BRT)
-    - cron: "15 14 * * 1-5"
+    # Todos os dias às 15h de Brasília (18h UTC). O GitHub pode atrasar alguns minutos.
+    - cron: "0 18 * * *"
+    # Só em 24/12/2026, para ver o disparo automático no mesmo dia da mudança. Sai em seguida.
+    - cron: "20 18 24 12 *"
+    - cron: "45 18 24 12 *"
   workflow_dispatch:
     inputs:
       sem_llm:
