@@ -4,9 +4,11 @@
     "texto": "O acordo homologado pelo STF adiou a cobrança por dois meses. Até 28 de fevereiro valem IOF, PIS e Cofins. O plenário ainda vai confirmar a data.",
     "normas": [
       "stf-adiamento",
+      "comunicado-24-12",
       "ec-132"
     ],
     "noticias": [
+      "ed0-comunicado-24-12",
       "ed0-stf-adiamento",
       "ed0-stf-destaque"
     ],

@@ -88,6 +88,39 @@
       ]
     },
     {
+      "id": "ed0-comunicado-24-12",
+      "data": "2026-12-24",
+      "data_texto": "24/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Receita Federal",
+      "tier": 1,
+      "titulo": "Receita e Comitê Gestor confirmam a cobrança em 1º de março",
+      "resumo": "Até 28 de fevereiro de 2027, IOF do seguro, PIS e Cofins seguem as regras atuais. A nota continua a mostrar IBS e CBS, só como teste e sem cobrança. O programa de conformidade de 2026 também vai até essa data.",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs",
+      "fontes": [
+        {
+          "nome": "Receita Federal",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+        }
+      ],
+      "grau": "orientacao",
+      "grupo": "orientacao",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras",
+        "previdencia_eapc"
+      ],
+      "situacao": "Orientação",
+      "efeito_pagina": "Nenhuma conta muda. Os exemplos já começam de março de 2027 em diante.",
+      "aba": "newsletter/calendario",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "comunicado-24-12"
+      ]
+    },
+    {
       "id": "ed0-sincor-obrigacoes",
       "data": "2026-12-22",
       "data_texto": "22/12",

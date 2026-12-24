@@ -595,9 +595,10 @@
       "seguradoras"
     ],
     "normas": [
-      "stf-adiamento"
+      "stf-adiamento",
+      "comunicado-24-12"
     ],
-    "explicacao": "O STF homologou o adiamento em 21/12, e a decisão já vale para todos. O pedido de destaque do ministro Flávio Dino levou a confirmação ao plenário presencial, sem data marcada.",
+    "explicacao": "O STF homologou o adiamento em 21/12, e a decisão já vale para todos. O pedido de destaque do ministro Flávio Dino levou a confirmação ao plenário presencial, sem data marcada. A Receita e o Comitê Gestor confirmaram a data em 24/12.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -607,6 +608,10 @@
       {
         "nome": "Pedido de destaque",
         "url": "https://www.reformatributaria.com/dino-destaque-adiamento-reforma-tributaria-stf"
+      },
+      {
+        "nome": "Receita e Comitê Gestor, 24/12",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
       }
     ]
   },

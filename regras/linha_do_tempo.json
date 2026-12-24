@@ -78,12 +78,16 @@
       "ano": 2027,
       "quando": "Até 28/02/2027",
       "titulo": "Últimos dois meses da regra atual",
-      "texto": "Janeiro e fevereiro seguem com IOF, PIS e Cofins.",
+      "texto": "Janeiro e fevereiro seguem com IOF, PIS e Cofins. A nota mostra IBS e CBS só como teste.",
       "grau": "jurisprudencia",
       "fontes": [
         {
           "nome": "AGU, 21/12",
           "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
+        },
+        {
+          "nome": "Receita e Comitê Gestor, 24/12",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
         }
       ]
     },

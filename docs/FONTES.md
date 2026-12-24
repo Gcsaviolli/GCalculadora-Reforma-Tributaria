@@ -34,7 +34,7 @@ Não foi localizada notícia da SUSEP com a data em que os arquivos foram public
 | Simples Nacional a partir de 2027 | LC 123, Anexo III |
 | PIS e Cofins de 4,65% da companhia | Leis 9.701, 9.718 e 10.684 |
 | ISS fora da base de PIS e Cofins | STF, Tema 118 |
-| Início em 1º/03/2027 | AGU, 21/12/2026 |
+| Início em 1º/03/2027 | AGU, 21/12/2026, e [comunicado da Receita e do Comitê Gestor](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs), 24/12/2026 |
 | Registro contábil de IBS e CBS | CFC, orientações técnicas 3 e 4 de 2026 |
 | Arredondamento e códigos | Calculadora de código aberto da Receita, base V0074, licença MIT, Copyright (c) 2026 Receita Federal do Brasil |
 

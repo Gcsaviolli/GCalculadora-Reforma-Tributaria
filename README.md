@@ -24,7 +24,7 @@ Tudo começa na newsletter. A publicação cita a norma, a norma sustenta a regr
 
 | Visão | O que responde |
 |---|---|
-| **Newsletter** | O que saiu, a reforma em oito passos, as 28 normas que sustentam a plataforma e o calendário até 2033. |
+| **Newsletter** | O que saiu, a reforma em oito passos, as 29 normas que sustentam a plataforma e o calendário até 2033. |
 | **Seguradora** | 12 seguros, da contratação ao encerramento, com o tributo de hoje e o novo em cada etapa. O que reduz a base e o que gera crédito. |
 | **Resseguradora** | 7 contratos, com alíquota zero para local, admitida e eventual, e o crédito que continua. |
 | **Previdência** | 6 planos, do primeiro aporte ao resgate ou ao fim da renda. |

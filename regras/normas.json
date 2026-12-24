@@ -70,6 +70,15 @@
     "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
   },
   {
+    "id": "comunicado-24-12",
+    "nome": "Receita e Comitê Gestor, comunicado de 24/12",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "quando": "24/12/2026",
+    "define": "Confirma a cobrança em 1º de março de 2027. Até 28 de fevereiro, IBS e CBS aparecem na nota só como teste.",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+  },
+  {
     "id": "dere-manual",
     "nome": "Manual da DeRE 1.4.0",
     "tipo": "orientacao",
