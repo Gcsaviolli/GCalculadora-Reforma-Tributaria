@@ -2785,3 +2785,57 @@ input[type="range"] {
     color: var(--apoio);
   }
 }
+/* Demonstrações da companhia: nome à esquerda e números alinhados à direita, também no celular. */
+.demonstracao {
+  width: 100%;
+  max-width: 900px;
+  border-collapse: collapse;
+  margin-top: 22px;
+  font-size: 15px;
+}
+.demonstracao caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+.demonstracao th,
+.demonstracao td {
+  padding: 8px 0 8px 14px;
+  border-bottom: 1px solid var(--linha);
+  text-align: right;
+  vertical-align: bottom;
+  line-height: 1.3;
+}
+.demonstracao th:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-weight: 400;
+}
+.demonstracao thead th {
+  color: var(--apoio);
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--texto);
+}
+.demonstracao td {
+  white-space: nowrap;
+}
+.demonstracao .total > * {
+  font-weight: 700;
+  border-bottom-color: var(--texto);
+}
+.clientes td {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .demonstracao {
+    font-size: 13px;
+  }
+  .demonstracao thead th {
+    font-size: 12px;
+  }
+  .demonstracao th,
+  .demonstracao td {
+    padding-left: 8px;
+  }
+}

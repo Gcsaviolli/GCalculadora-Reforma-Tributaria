@@ -235,6 +235,13 @@ def test_exemplos_avisam_que_sao_ficticios() -> None:
     assert VIDAS["selo"] == "dourado" and "fictícias" in VIDAS["aviso"] and "inventados" in VIDAS["aviso"]
 
 
+def test_companhia_avisa_a_origem_e_nao_traz_valor_exato() -> None:
+    c = ler("dados/companhia.json")
+    assert c["selo"] == "dourado" and "fictícia" in c["aviso"] and "fator" in c["aviso"]
+    # Só valores arredondados em R$ 10 mil: um valor com centavos poderia ser o de uma demonstração publicada.
+    assert all(v > 0 and v % 10_000 == 0 for v in c["contas"].values())
+
+
 def test_linha_do_tempo_cobre_todos_os_anos_com_fonte() -> None:
     eventos = ler("regras/linha_do_tempo.json")["eventos"]
     assert {e["ano"] for e in eventos} == set(range(2026, 2034))

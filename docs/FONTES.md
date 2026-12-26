@@ -108,6 +108,8 @@ São os pontos em que a lei não responde de forma expressa. Na página, todos l
 
 ## Números de exemplo
 
-As entidades com o nome GCS não existem. Todo valor de contrato, comissão ou empresa foi inventado e está em [`dados/vidas.json`](../dados/vidas.json).
+As entidades com o nome GCS não existem. Todo valor de contrato ou comissão foi inventado e está em [`dados/vidas.json`](../dados/vidas.json).
+
+A GCS Seguradora inteira está em [`dados/companhia.json`](../dados/companhia.json). Ela parte de demonstrações publicadas de uma companhia, que não é citada. Cada conta foi multiplicada por um fator próprio e arredondada em R$ 10 mil, e os totais foram refeitos. A divisão entre pessoa física e PJ é hipótese nossa, sem estatística oficial por trás. Por isso a tela deixa mudar cada fator.
 
 O resultado de cada produto, como automóvel cair e habitacional subir, depende desses valores. Para avaliar, olhe o mecanismo e não o valor.

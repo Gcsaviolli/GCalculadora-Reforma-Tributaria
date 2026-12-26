@@ -23,6 +23,7 @@ export const VISOES = [
     nome: 'Seguradora',
     abas: [
       ['vida', 'Do início ao fim'],
+      ['companhia', 'A companhia inteira'],
       ['creditos', 'O que reduz e o que credita'],
       ['calcular', 'Calcular um mês'],
     ],

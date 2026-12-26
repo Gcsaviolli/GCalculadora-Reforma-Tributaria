@@ -16,7 +16,7 @@ O que muda no seguro com **IBS e CBS**, com a conta aberta e a fonte de cada nú
 Em 1º de março de 2027, IOF, PIS e Cofins saem do seguro. Entram IBS e CBS, cobrados sobre a margem da companhia e não sobre o prêmio. Esta plataforma acompanha contratos de seguro, resseguro e corretagem do início ao fim e mostra a norma por trás de cada número.
 
 > [!IMPORTANT]
-> Exemplo inventado, regra real. Pessoas, contratos e valores são **inventados**. Regras, alíquotas e datas vêm das fontes citadas. Não é parecer jurídico nem contábil.
+> Exemplo inventado, regra real. Pessoas, contratos e valores são **inventados**. A GCS Seguradora inteira parte de demonstrações publicadas, com cada conta alterada por um fator. Regras, alíquotas e datas vêm das fontes citadas. Não é parecer jurídico nem contábil.
 
 ## O que tem
 
@@ -26,7 +26,7 @@ Tudo começa na newsletter, que pergunta onde você trabalha e mostra o que muda
 |---|---|
 | **Newsletter** | O que saiu, a reforma em sete passos, as 36 normas que sustentam a plataforma e o calendário até 2033. |
 | **Visão geral** | O caminho do dinheiro em um contrato, quem toma crédito entre 13 perfis de pessoa física e empresa, e o ISS da corretagem em cada município. |
-| **Seguradora** | 12 seguros, da contratação ao encerramento, com o tributo de hoje e o novo em cada etapa. O que reduz a base e o que gera crédito. |
+| **Seguradora** | 12 seguros, da contratação ao encerramento, com o tributo de hoje e o novo em cada etapa. O que reduz a base e o que gera crédito. E uma seguradora inteira, com clientes PF e PJ, o crédito que ela toma e o que concede, resultado e balanço. |
 | **Resseguradora** | 7 contratos, com alíquota zero para local, admitida e eventual, e o crédito que continua. |
 | **Corretora** | A comissão dos mesmos contratos, em cada regime, e a nota preenchida. |
 
@@ -43,12 +43,12 @@ Se a lei não responde, a página diz que não responde.
 
 ## Por que dá para confiar na conta
 
-- **26 casos refeitos à mão.** A aritmética está escrita em [`testes/casos.json`](testes/casos.json), para conferir na calculadora.
+- **28 casos refeitos à mão.** A aritmética está escrita em [`testes/casos.json`](testes/casos.json), para conferir na calculadora.
 - **Dois motores.** A mesma regra está em Python e em TypeScript, e mais de 6 mil casos são comparados campo a campo.
 - **Passo a passo conferido.** Os passos mostrados na tela são refeitos só com os números escritos neles.
 - **Nada solto.** A conferência percorre a cadeia de norma, regra, movimento e etapa. Se faltar um elo, a mudança não entra.
 - **Partidas dobradas.** Todo lançamento de toda etapa fecha.
-- **28 telas abertas a cada mudança, com todos os produtos**, no computador e no celular, com regras de acessibilidade WCAG 2.1 AA.
+- **30 telas abertas a cada mudança, com todos os produtos**, no computador e no celular, com regras de acessibilidade WCAG 2.1 AA.
 
 Nada disso prova que a leitura da lei está certa. Para isso existem as [fontes](docs/FONTES.md), os pontos em aberto e o seu apontamento.
 

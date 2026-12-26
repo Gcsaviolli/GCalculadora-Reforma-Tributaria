@@ -1506,7 +1506,20 @@
       "resseguradoras"
     ],
     "normas": [],
-    "explicacao": "Foram inventados em números redondos. Não são média de mercado nem dado de empresa. O prêmio sem tributo é igual nas duas regras, por hipótese.",
+    "explicacao": "Os contratos foram inventados em números redondos. Não são média de mercado nem dado de empresa. O prêmio sem tributo é igual nas duas regras, por hipótese. A companhia inteira tem outra origem, explicada na tela dela.",
+    "codigo_oficial": null,
+    "fontes": []
+  },
+  {
+    "id": "companhia-gcs",
+    "titulo": "A GCS Seguradora inteira",
+    "grau": "exemplo",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [],
+    "explicacao": "As contas partem de demonstrações publicadas de uma companhia, e cada uma foi alterada por um fator próprio. Depois os totais foram refeitos, para o balanço fechar. Nenhum valor é o publicado. A parte de cada tipo de cliente, a indenização e a comissão da PJ, os fornecedores regulares, o IR e a parte do rendimento que vem das reservas são hipóteses desta plataforma.",
     "codigo_oficial": null,
     "fontes": []
   }

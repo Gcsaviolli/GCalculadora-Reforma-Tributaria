@@ -60,6 +60,10 @@
         "tela": "seguradora/vida"
       },
       {
+        "pergunta": "Quanto crédito a companhia toma e quanto concede?",
+        "tela": "seguradora/companhia"
+      },
+      {
         "pergunta": "Este gasto reduz a base ou gera crédito?",
         "tela": "seguradora/creditos"
       },

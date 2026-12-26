@@ -48,7 +48,8 @@ A newsletter é a primeira aba porque tudo sai dela. Um teste confere cada elo: 
 | `dados/publicos.json` | O que muda, o que preparar e as perguntas de cada área |
 | `dados/iss.json` | O ISS da corretagem por município, do cadastro nacional e, fora dele, da lei municipal lida |
 | `dados/vidas.json` | Os 19 contratos de exemplo, etapa por etapa |
-| `motor/` e `painel/src/motor/` | As 10 contas, com os mesmos nomes nos dois lados |
+| `dados/companhia.json` | As contas de um ano da GCS Seguradora, as premissas e os fatores de cliente |
+| `motor/` e `painel/src/motor/` | As 12 contas, com os mesmos nomes nos dois lados |
 | `painel/src/comum/` | O que as telas compartilham: passos, formatos, endereços, catálogos |
 | `painel/src/componentes/` | Peças de tela: campos, selos, tabelas, gráficos |
 | `painel/src/visoes/` | Uma pasta ou arquivo por visão, baixado na primeira visita |

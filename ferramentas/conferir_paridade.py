@@ -15,6 +15,7 @@ from typing import Any
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
+from motor.base import r2  # noqa: E402
 from motor.regras import ANOS  # noqa: E402
 from motor.registro import FUNCOES  # noqa: E402
 from motor.corretor import REGIMES  # noqa: E402
@@ -58,6 +59,19 @@ def montar_casos() -> list[dict[str, Any]]:
         caso("credito_de_compras", **compras)
         caso("calcular_seguradora", premios=p, sinistros_sem_credito=reais(p * 0.9), sinistros_com_credito=reais(p * 0.1), salvados=reais(p * 0.05), comissoes=reais(p * 0.3), restituicoes=reais(p * 0.05), cosseguro_cedido=reais(p * 0.05), resseguro_cedido=reais(p * 0.2), recuperacao_resseguro=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), fracao_sem_credito=round(sorteio.random(), 2), base_negativa_anterior=reais(p * 0.05), ano=ano, **compras)
         caso("calcular_resseguradora", premios_aceitos=p, retrocessao=reais(p * 1.1), sinistros=reais(p), comissoes=reais(p * 0.3), tipo=sorteio.choice(["local", "admitida", "eventual"]), **compras)
+
+    # A companhia inteira e a carteira por cliente, com fatores sorteados e nos extremos.
+    companhia = json.loads((RAIZ / "dados/companhia.json").read_text(encoding="utf-8"))
+    for i in range(300):
+        extremo = i < 40
+        fatores = {
+            "participacao_pj": sorteio.choice([0, 1]) if extremo else round(sorteio.random(), 2), "pj_com_credito": sorteio.choice([0, 1]) if extremo else round(sorteio.random(), 2),
+            "indenizacao_pj": round(sorteio.uniform(0.01, 3), 2), "comissao_pj": round(sorteio.uniform(0.01, 3), 2), "iof": sorteio.choice([0, 0.0038, 0.0738]), "ano": sorteio.choice(ANOS),
+        }
+        p = reais(5e6)
+        caso("calcular_carteira", premios=p, sinistros=reais(p * 1.2), comissoes=reais(p * 0.4), salvados=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), **fatores)
+        contas = companhia["contas"] if i % 2 else {k: r2(v * sorteio.uniform(0.3, 1.7)) for k, v in companhia["contas"].items()}
+        caso("calcular_companhia", contas=contas, fracao_regular=round(sorteio.random(), 2), fracao_do_rendimento=round(sorteio.random(), 2), ir_efetivo=0.35, **fatores)
 
     # A vida: todos os contratos da página e contratos sorteados com qualquer movimento de cada frente.
     vidas = json.loads((RAIZ / "dados/vidas.json").read_text(encoding="utf-8"))

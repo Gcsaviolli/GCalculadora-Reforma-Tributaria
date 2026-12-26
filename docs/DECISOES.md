@@ -2,6 +2,16 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## Uma seguradora inteira, com clientes PF e PJ (26/12/2026)
+
+Pedido de Gabriel Saviolli: dados completos de uma seguradora, tirados de um exemplo real e alterados por fator, com clientes PF e PJ para mostrar o crédito tomado e o concedido.
+
+- **Fator por conta.** Um fator único manteria todas as proporções, e bastaria dividir uma conta pela outra para procurar a empresa na base pública. Com um fator para cada conta, as proporções também mudam. Os totais são refeitos depois, e o balanço fecha.
+- **Um ano só.** A evolução de vários anos também identificaria a empresa.
+- **Três clientes.** Pessoa física, PJ sem crédito e PJ com crédito. São os que mudam a conta. Os 13 perfis continuam na visão geral.
+- **Fatores na tela.** A divisão dos clientes é hipótese, e por isso quem consulta pode mudar.
+- **Mesmas operações.** As duas regras usam o mesmo prêmio, sinistro e despesa. Só o tributo muda.
+
 ## Visão geral, crédito por perfil e ISS por município (26/12/2026)
 
 Pedido de Gabriel Saviolli: uma visão geral entre a newsletter e as áreas, a lista de ISS e o crédito de cada pessoa física ou jurídica em destaque.
@@ -49,6 +59,8 @@ O projeto recomeçou do zero, em um repositório aberto, para que qualquer pesso
 Nenhum tributarista assina esta página. Em vez disso, ela mostra a conta, a fonte e a dúvida, e pede a avaliação de quem conhece o assunto. Cada apontamento é público.
 
 ## Todos os números de exemplo são inventados (23/12/2026)
+
+Mudou em 26/12/2026 para a GCS Seguradora inteira, como está no alto desta página. Continua valendo para os contratos.
 
 Nenhum valor de empresa, produto ou carteira é real. Eles são coerentes entre si, porque nascem de lançamentos. São reais só a norma, as alíquotas, as tabelas legais e as datas.
 

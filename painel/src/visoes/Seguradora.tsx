@@ -2,6 +2,7 @@ import { Abas } from '../componentes/Abas';
 import { Abertura } from '../componentes/Abertura';
 import type { PropsVisao } from '../comum/rotas';
 import { CalcularSeguradora } from './calcular/Seguradora';
+import { Companhia } from './Companhia';
 import { Creditos } from './Creditos';
 import { Vida } from './Vida';
 
@@ -17,6 +18,7 @@ export function Seguradora({ aba, ir, item, escolher, abrir }: PropsVisao) {
         ir={ir}
         conteudo={{
           vida: <Vida frente="seguradora" item={item('vida')} mudar={(id) => escolher('vida', id)} abrir={abrir} />,
+          companhia: <Companhia abrir={abrir} />,
           creditos: <Creditos />,
           calcular: <CalcularSeguradora item={item('calcular')} mudar={(id) => escolher('calcular', id)} />,
         }}

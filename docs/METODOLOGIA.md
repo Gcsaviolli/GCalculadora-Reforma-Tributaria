@@ -2,7 +2,7 @@
 
 > Este arquivo é escrito pelo próprio código, com as mesmas funções que a página usa. A conferência falha se o texto e a conta se separarem. Para atualizar: `npm --prefix painel run metodologia`.
 
-Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, todos inventados, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Calcular um mês*.
+Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, nenhum de empresa real, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Calcular um mês*.
 
 ## A ideia central
 
@@ -242,6 +242,22 @@ A GCS Seguradora repassa 60% de toda a carteira agrícola. Soma do contrato.
 
    <sub>Interpretação nossa: [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
 
+### A companhia inteira, com clientes PF e PJ
+
+Um ano da GCS Seguradora. As contas partem de demonstrações publicadas, e cada uma foi alterada por um fator. A carteira é dividida por fatores: 35% do prêmio vem de PJ, e 60% desse prêmio é de quem toma crédito. Por real de prêmio, a PJ tem 1,15 vez a indenização e 0,85 vez a comissão da PF.
+
+| Cliente | Prêmio | Indenização que reduz | Comissão | Rendimento na base | Base | IBS e CBS | Crédito do cliente |
+|---|---|---|---|---|---|---|---|
+| Pessoa física | R$ 291.817.500,00 | R$ 96.391.448,93 | R$ 61.350.395,78 | R$ 13.531.700,00 | R$ 147.607.355,29 | R$ 16.015.398,05 | R$ 0,00 |
+| PJ sem crédito | R$ 62.853.000,00 | R$ 23.875.420,43 | R$ 11.231.841,69 | R$ 2.914.520,00 | R$ 30.660.257,88 | R$ 3.326.637,98 | R$ 0,00 |
+| PJ com crédito | R$ 94.279.500,00 | R$ 0,00 | R$ 16.847.762,53 | R$ 4.371.780,00 | R$ 77.431.737,47 | R$ 8.401.343,52 | R$ 8.401.343,52 |
+
+Base é prêmio menos indenização que reduz, menos comissão, mais o rendimento. No cliente que toma crédito, nem a indenização nem o rendimento entram, e o tributo volta para ele. A soma das bases é R$ 255.699.350,64, e o tributo do ano é R$ 27.743.379,54.
+
+**Crédito tomado.** Compras de R$ 34.400.000,00 × 80% de fornecedores regulares × 10,5% ÷ 1,105 = **R$ 2.615.022,62**. A guia do ano fica em R$ 25.128.356,92, contra R$ 46.685.865,00 hoje.
+
+**Lucro.** Saem R$ 13.553.355,00 de PIS e Cofins da despesa e entra o crédito das compras. Com IR e contribuição social em 35%, o lucro vai de R$ 39.693.319,25 para R$ 50.202.764,70.
+
 ## Arredondamento
 
 Cada valor em reais fecha em centavos. Metade exata vai para o centavo par, como no código aberto da Receita: 2,005 vira 2,00 e 2,015 vira 2,02. 
@@ -250,13 +266,15 @@ A nota fiscal arredonda CBS e IBS em separado. A apuração arredonda a soma. Po
 
 ## O que é estimativa
 
-- Rendimento das reservas: valor inventado em cada exemplo.
+- Rendimento das reservas: valor inventado em cada contrato de exemplo. Na companhia inteira, é uma parte da receita financeira.
+
+- Companhia inteira: a divisão dos clientes, a parte de fornecedores regulares, o IR efetivo e a parte do rendimento que vem das reservas são hipóteses.
 
 - Preço: o prêmio sem tributo é igual nas duas regras. A companhia pode reprecificar, e o exemplo não prevê isso.
 
 - Tributo cobrado do cliente na contratação: uma parte inventada do prêmio, porque o sinistro ainda não é conhecido. O fim da história mostra os dois valores. A diferença fica na conta estimada e ajusta as estimativas seguintes, como manda o manual da SUSEP.
 
-- Fornecedores: os exemplos supõem todos no regime regular.
+- Fornecedores: os contratos de exemplo supõem todos no regime regular.
 
 - Corretora no Simples: receita de R$ 600.000,00 por ano, usada para estimar o crédito que vem do DAS.
 

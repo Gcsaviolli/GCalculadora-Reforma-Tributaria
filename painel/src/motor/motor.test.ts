@@ -13,6 +13,9 @@ interface Caso {
   tolerancia?: number;
 }
 
+/** Lê "grupos.2.tributo" dentro do resultado. */
+const achar = (x: unknown, campo: string) => campo.split('.').reduce<unknown>((o, parte) => (o as Record<string, unknown>)[parte], x) as number;
+
 describe('casos feitos à mão, no mesmo arquivo que o Python lê', () => {
   it.each((ouro.casos as Caso[]).map((c) => [c.id, c] as const))('%s', (_id, { funcao, entrada, esperado, tolerancia = ouro.tolerancia }) => {
     const obtido = FUNCOES[funcao](entrada as never);
@@ -20,7 +23,7 @@ describe('casos feitos à mão, no mesmo arquivo que o Python lê', () => {
       expect(obtido).toEqual(esperado);
       return;
     }
-    for (const [campo, valor] of Object.entries(esperado)) expect(Math.abs((obtido as Record<string, number>)[campo] - valor), campo).toBeLessThanOrEqual(tolerancia);
+    for (const [campo, valor] of Object.entries(esperado)) expect(Math.abs(achar(obtido, campo) - valor), campo).toBeLessThanOrEqual(tolerancia);
   });
 });
 
