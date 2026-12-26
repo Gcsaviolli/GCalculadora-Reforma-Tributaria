@@ -8,7 +8,6 @@ VerticalId = Literal[
     "corretores",
     "seguradoras",
     "resseguradoras",
-    "previdencia_eapc",
 ]
 SeloOrigem = Literal["contorno", "dourado"]
 

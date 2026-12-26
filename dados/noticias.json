@@ -20,8 +20,7 @@
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "selo": "contorno"
     },
@@ -31,21 +30,19 @@
       "titulo": "Primeira entrega da relação de deduções na DeRE, sobre janeiro.",
       "url": "https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf",
       "verticais": [
-        "seguradoras",
-        "previdencia_eapc"
+        "seguradoras"
       ],
       "selo": "contorno"
     },
     {
       "data": "2027-03-01",
       "rotulo": "1º/03/2027",
-      "titulo": "Começa a cobrança de IBS e CBS no seguro, na corretagem e na previdência. IOF, PIS e Cofins param.",
+      "titulo": "Começa a cobrança de IBS e CBS no seguro e na corretagem. IOF, PIS e Cofins param.",
       "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1",
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "selo": "contorno"
     },
@@ -76,8 +73,7 @@
       "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf",
       "verticais": [
         "corretores",
-        "seguradoras",
-        "previdencia_eapc"
+        "seguradoras"
       ],
       "selo": "contorno"
     }
@@ -107,8 +103,7 @@
       "grupo": "orientacao",
       "verticais": [
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Vale a partir de janeiro de 2027",
       "efeito_pagina": "Os lançamentos de todos os contratos trazem o código da SUSEP, e a diferença da estimativa aparece no fim da história do contrato que parte de uma.",
@@ -141,8 +136,7 @@
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Orientação",
       "efeito_pagina": "Nenhuma conta muda. Os exemplos já começam de março de 2027 em diante.",
@@ -271,8 +265,7 @@
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Em aberto",
       "efeito_pagina": "Se o plenário derrubar o acordo, a data de início muda e os exemplos precisam ser refeitos.",
@@ -304,8 +297,7 @@
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Todos os exemplos começam de março de 2027 em diante.",
@@ -341,8 +333,7 @@
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Orientação",
       "efeito_pagina": "Os lançamentos de cada etapa põem o tributo no passivo, fora do resultado.",
@@ -408,8 +399,7 @@
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Orientação",
       "efeito_pagina": "Os exemplos tratam de contratos novos. O prêmio de contrato antigo não pode subir sem aceite.",
@@ -474,8 +464,7 @@
       "grupo": "lei",
       "verticais": [
         "corretores",
-        "seguradoras",
-        "previdencia_eapc"
+        "seguradoras"
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Nenhum valor muda. Os lançamentos seguem o caminho de pagar tudo no mês seguinte. O ato é anterior ao adiamento, e a Receita avisou que vai ajustar os atos já publicados.",
@@ -494,7 +483,7 @@
       "fonte_nome": "Ato Conjunto RFB/CGIBS 14",
       "tier": 1,
       "titulo": "Seguro contratado no exterior terá margem presumida de 42%",
-      "resumo": "Na importação, IBS e CBS incidem sobre uma parte fixa da receita da companhia de fora. São 42% no seguro e 21% na previdência e na vida com sobrevivência.",
+      "resumo": "Na importação, IBS e CBS incidem sobre uma parte fixa da receita da companhia de fora. No seguro, são 42%.",
       "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf",
       "fontes": [
         {
@@ -505,8 +494,7 @@
       "grau": "norma",
       "grupo": "lei",
       "verticais": [
-        "seguradoras",
-        "previdencia_eapc"
+        "seguradoras"
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Nenhuma conta muda. Não há contrato de exemplo com seguro importado, e o resseguro segue com alíquota zero.",
@@ -541,8 +529,7 @@
       "grupo": "lei",
       "verticais": [
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Nenhuma conta muda. É a DeRE que comprova as deduções usadas nos exemplos.",
@@ -610,8 +597,7 @@
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Define o valor do crédito das compras: até R$ 9,50 a cada R$ 100 pagos.",
@@ -674,8 +660,7 @@
       "verticais": [
         "corretores",
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Vale até 31/12/2027",
       "efeito_pagina": "Nenhuma conta muda. O programa interessa aos pontos com selo dourado, em que a norma ainda não responde.",
@@ -706,8 +691,7 @@
       "grupo": "orientacao",
       "verticais": [
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Orientação",
       "efeito_pagina": "Confirma a alíquota usada em todas as etapas de 2027.",
@@ -774,8 +758,7 @@
       "grupo": "orientacao",
       "verticais": [
         "seguradoras",
-        "resseguradoras",
-        "previdencia_eapc"
+        "resseguradoras"
       ],
       "situacao": "Superada pelo elenco",
       "efeito_pagina": "A proposta foi substituída pelas contas do elenco de dezembro.",

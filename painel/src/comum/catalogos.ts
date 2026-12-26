@@ -10,7 +10,7 @@ export interface Fonte {
 export type Grau = keyof typeof grausJson;
 export const GRAUS = grausJson as Record<Grau, { rotulo: string; selo: string; significado: string }>;
 
-export type Vertical = 'corretores' | 'seguradoras' | 'resseguradoras' | 'previdencia_eapc';
+export type Vertical = 'corretores' | 'seguradoras' | 'resseguradoras';
 
 export interface Fundamento {
   id: string;

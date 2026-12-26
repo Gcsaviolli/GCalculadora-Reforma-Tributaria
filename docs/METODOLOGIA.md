@@ -6,7 +6,7 @@ Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números
 
 ## A ideia central
 
-- **Base.** No seguro e na previdência, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.
+- **Base.** No seguro, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.
 
 - **Por fora.** O tributo se soma ao preço. Não é receita nem despesa e passa só pelo balanço.
 
@@ -209,50 +209,6 @@ Comissão de R$ 10.000,00 no mês, com ISS de 5%.
    R$ 10.000,00 (comissão) − R$ 600,00 (DAS) = **R$ 9.400,00**
 
    <sub>Lei: [LC 123](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm), [Resolução CGSN 196](https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719)</sub>
-
-### Previdência, VGBL
-
-Uma professora guarda R$ 500 por mês e resgata tudo em 2033. Soma do contrato, como se fosse um mês de 2027.
-
-**Pela regra nova**
-
-1. **Some o que entra na base.** Entram as contribuições, os prêmios com cobertura por sobrevivência e o encargo do fundo. O rendimento das aplicações fica fora.
-
-   R$ 41.000,00 (contribuições e prêmios) + R$ 1.605,00 (encargo do fundo) = **R$ 42.605,00**
-
-   <sub>Lei: [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224)</sub>
-
-2. **Some o que a lei deixa deduzir.** A parte da contribuição que vira provisão é do participante, e por isso sai da base. O benefício de risco só deduz em previdência complementar.
-
-   R$ 40.180,00 (vai para provisão) + R$ 410,00 (intermediação) = **R$ 40.590,00**
-
-   <sub>Lei: [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224)</sub>
-
-3. **Tire as deduções e chegue à margem.** É sobre a margem que IBS e CBS incidem, conforme o art. 224 da LC 214. Despesa administrativa não entra na conta.
-
-   R$ 42.605,00 (entra na base) − R$ 40.590,00 (deduções) = **R$ 2.015,00**
-
-   <sub>Lei: [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224)</sub>
-
-4. **Aplique a alíquota do ano.** A soma de IBS e CBS de 2027 está no art. 233 da LC 214. O tributo é cobrado por fora: ele se soma ao preço e não entra na receita.
-
-   R$ 2.015,00 (margem) × 10,85% (alíquota de 2027) = **R$ 218,63**
-
-   <sub>Lei: [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233), [Manual da DeRE 1.4.0](https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf)</sub>
-
-**Pela regra atual**
-
-1. **Ache a base de PIS e Cofins.** A parcela que vai para provisões sai da base. Intermediação não deduz nesta leitura, porque não foi localizada previsão expressa.
-
-   R$ 42.605,00 (receitas) − R$ 40.180,00 (vai para provisão) = **R$ 2.425,00**
-
-   <sub>Interpretação nossa: [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
-
-2. **Aplique PIS e Cofins.** São 0,65% de PIS e 4% de Cofins.
-
-   R$ 2.425,00 (base de hoje) × 4,65% (PIS e Cofins) = **R$ 112,76**
-
-   <sub>Lei: [Lei 9.701, art. 1º](https://www.planalto.gov.br/ccivil_03/leis/l9701.htm), [Lei 9.718, art. 3º, §§ 5º e 6º](https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm), [IN RFB 1.911, arts. 672 a 674](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934)</sub>
 
 ### Resseguro, quota-parte
 

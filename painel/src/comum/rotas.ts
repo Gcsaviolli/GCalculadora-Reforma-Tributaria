@@ -27,14 +27,6 @@ export const VISOES = [
     ],
   },
   {
-    id: 'previdencia',
-    nome: 'Previdência',
-    abas: [
-      ['vida', 'Do início ao fim'],
-      ['calcular', 'Calcular um mês'],
-    ],
-  },
-  {
     id: 'corretor',
     nome: 'Corretora',
     abas: [

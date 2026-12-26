@@ -10,7 +10,6 @@ Lido palavra por palavra em 23/12/2026, no Planalto, na Câmara e em normas.leg.
 |---|---|
 | [LC 214, art. 233](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233) e § 10 | A soma de IBS e CBS de 2027 a 2033 e a redução para a corretagem |
 | [LC 214, art. 223](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223) | A base do seguro e a alíquota zero do resseguro (§ 4º) |
-| [LC 214, art. 224](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224) | A base da previdência complementar |
 | [LC 214, art. 228](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art228) | O crédito de quem contrata |
 
 ## O que foi lido nos documentos da SUSEP
@@ -33,7 +32,7 @@ Lidos em 24/12/2026, na página de [atos conjuntos](https://www.cgibs.gov.br/ato
 | 4, 7 e 27 | Quando cada documento fiscal passa a ser obrigatório | Inteiros |
 | 9 | Programa de conformidade de 2027 | Inteiro |
 | 12 | Quem emite a nota de serviço, quem entrega a DeRE e em que prazo | Arts. 23 a 40 e 161 a 208 |
-| 14 | Margem presumida do seguro e da previdência contratados no exterior | Inteiro |
+| 14 | Margem presumida do seguro contratado no exterior | Inteiro |
 | 15 | Prazos de pagamento de janeiro a outubro de 2027 | Inteiro |
 
 Os atos 13 e 24 também foram lidos inteiros. Os atos 10, 11, 16 a 22, 25 e 26 foram vistos pela ementa e por trechos. Tratam de imóveis, comércio exterior, incentivos, automóvel de pessoa com deficiência e petroquímica, e ficaram fora da newsletter.
@@ -80,14 +79,13 @@ São os pontos em que a lei não responde de forma expressa. Na página, todos l
 7. **Tributo somado ou contido na comissão.** A lei não diz o que vale para contrato antigo.
 8. **Parcela emitida antes da virada** e recebida depois.
 9. **Resseguro.** O alcance do crédito em despesa ligada só a operação com alíquota zero.
-10. **Previdência.** A fronteira entre encargo do fundo e taxa de gestão.
-11. **Contas da CBS fora da seguradora.** O elenco marca as contas 114461, 211671 e 211672 só para seguradora. O manual usa a 211672 também em previdência. A página usa as três em todas as frentes.
-12. **IBS nas contas da CBS.** Não há conta só para o IBS. A página registra os dois tributos juntos.
-13. **Emissão ou recebimento.** O item 3.1.1 do manual fala em reconhecer a CBS no início do contrato. As tabelas e o capítulo 4 registram no recebimento, e a página segue estes.
-14. **Conta 212671.** Aparece em tabelas do manual, mas não existe no elenco. A página usa a 211671, que está no elenco e no texto do próprio manual.
+10. **Contas da CBS fora da seguradora.** O elenco marca as contas 114461, 211671 e 211672 só para seguradora. A página usa as três também na resseguradora.
+11. **IBS nas contas da CBS.** Não há conta só para o IBS. A página registra os dois tributos juntos.
+12. **Emissão ou recebimento.** O item 3.1.1 do manual fala em reconhecer a CBS no início do contrato. As tabelas e o capítulo 4 registram no recebimento, e a página segue estes.
+13. **Conta 212671.** Aparece em tabelas do manual, mas não existe no elenco. A página usa a 211671, que está no elenco e no texto do próprio manual.
 
 ## Números de exemplo
 
-As entidades com o nome GCS não existem. Todo valor de contrato, plano, comissão ou empresa foi inventado e está em [`dados/vidas.json`](../dados/vidas.json).
+As entidades com o nome GCS não existem. Todo valor de contrato, comissão ou empresa foi inventado e está em [`dados/vidas.json`](../dados/vidas.json).
 
 O resultado de cada produto, como automóvel cair e habitacional subir, depende desses valores. Para avaliar, olhe o mecanismo e não o valor.

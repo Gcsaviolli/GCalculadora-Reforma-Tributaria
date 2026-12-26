@@ -212,58 +212,16 @@
     ]
   },
   {
-    "id": "carregamento",
-    "nome": "Carregamento",
-    "formas": [
-      "carregamento"
-    ],
-    "texto": "Parte da contribuição que fica com a entidade. O restante vira reserva do participante.",
-    "normas": [
-      "lc-214"
-    ]
-  },
-  {
     "id": "reserva",
     "nome": "Reserva",
     "formas": [
       "reserva",
       "reservas"
     ],
-    "texto": "O dinheiro guardado para pagar o participante ou o segurado. Na contabilidade se chama provisão técnica.",
+    "texto": "O dinheiro guardado para pagar o segurado. Na contabilidade se chama provisão técnica.",
     "normas": [
       "lc-214"
     ]
-  },
-  {
-    "id": "vgbl",
-    "nome": "VGBL",
-    "formas": [
-      "VGBL"
-    ],
-    "texto": "Vida Gerador de Benefício Livre. É um seguro de pessoas com cobertura por sobrevivência.",
-    "normas": [
-      "lc-214"
-    ]
-  },
-  {
-    "id": "pgbl",
-    "nome": "PGBL",
-    "formas": [
-      "PGBL"
-    ],
-    "texto": "Plano Gerador de Benefício Livre. É um plano de previdência complementar aberta.",
-    "normas": [
-      "lc-214"
-    ]
-  },
-  {
-    "id": "portabilidade",
-    "nome": "Portabilidade",
-    "formas": [
-      "portabilidade"
-    ],
-    "texto": "Mudança da reserva para outra entidade, sem passar pela mão do participante.",
-    "normas": []
   },
   {
     "id": "tomador",

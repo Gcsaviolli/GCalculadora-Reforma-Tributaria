@@ -13,8 +13,8 @@ export interface PropsCalcular {
   mudar: (id: string) => void;
 }
 
-/** Estrutura das três telas de cálculo: exemplo, campos principais, resultado e, para quem quiser, o detalhe. */
-export function Calcular({ frente, perfil, exemplo, abrirExemplo, campos, mais, children, passos, lancamentos, fundamentos }: { frente: Frente; perfil?: string; exemplo: string; abrirExemplo: (id: string) => void; campos: ReactNode; mais: ReactNode; children: ReactNode; passos: Passo[]; lancamentos: Lancamento[]; fundamentos: string[] }) {
+/** Estrutura das telas de cálculo: exemplo, campos principais, resultado e, para quem quiser, o detalhe. */
+export function Calcular({ frente, exemplo, abrirExemplo, campos, mais, children, passos, lancamentos, fundamentos }: { frente: Frente; exemplo: string; abrirExemplo: (id: string) => void; campos: ReactNode; mais: ReactNode; children: ReactNode; passos: Passo[]; lancamentos: Lancamento[]; fundamentos: string[] }) {
   return (
     <>
       <h2>Troque os valores pelos do seu mês</h2>
@@ -31,7 +31,7 @@ export function Calcular({ frente, perfil, exemplo, abrirExemplo, campos, mais, 
       <PassoAPasso passos={passos} />
       <details className="guia">
         <summary>Ver os lançamentos e o resultado do mês</summary>
-        <ResultadoDoMes itens={lancamentos} plano={planoDe(frente, perfil)} />
+        <ResultadoDoMes itens={lancamentos} plano={planoDe(frente)} />
       </details>
       <DeOndeVem ids={[...fundamentos, 'exemplos-ficticios']} />
     </>

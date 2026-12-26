@@ -13,7 +13,7 @@ O que muda no seguro com **IBS e CBS**, com a conta aberta e a fonte de cada nú
   </picture>
 </a>
 
-Em 1º de março de 2027, IOF, PIS e Cofins saem do seguro. Entram IBS e CBS, cobrados sobre a margem da companhia e não sobre o prêmio. Esta plataforma acompanha contratos de seguro, resseguro, previdência e corretagem do início ao fim e mostra a norma por trás de cada número.
+Em 1º de março de 2027, IOF, PIS e Cofins saem do seguro. Entram IBS e CBS, cobrados sobre a margem da companhia e não sobre o prêmio. Esta plataforma acompanha contratos de seguro, resseguro e corretagem do início ao fim e mostra a norma por trás de cada número.
 
 > [!IMPORTANT]
 > Exemplo inventado, regra real. Pessoas, contratos e valores são **inventados**. Regras, alíquotas e datas vêm das fontes citadas. Não é parecer jurídico nem contábil.
@@ -24,10 +24,9 @@ Tudo começa na newsletter, que pergunta onde você trabalha e mostra o que muda
 
 | Visão | O que responde |
 |---|---|
-| **Newsletter** | O que saiu, a reforma em oito passos, as 34 normas que sustentam a plataforma e o calendário até 2033. |
+| **Newsletter** | O que saiu, a reforma em sete passos, as 34 normas que sustentam a plataforma e o calendário até 2033. |
 | **Seguradora** | 12 seguros, da contratação ao encerramento, com o tributo de hoje e o novo em cada etapa. O que reduz a base e o que gera crédito. |
 | **Resseguradora** | 7 contratos, com alíquota zero para local, admitida e eventual, e o crédito que continua. |
-| **Previdência** | 6 planos, do primeiro aporte ao resgate ou ao fim da renda. |
 | **Corretora** | A comissão dos mesmos contratos, em cada regime, e a nota preenchida. |
 
 Em cada contrato dá para mudar o prêmio, a comissão ou a indenização, ver parcela por parcela por que o tributo muda e percorrer uma etapa por vez. Também dá para calcular um mês inteiro. Toque em um selo, em uma palavra pontilhada ou no sinal ? de um campo para ver o que quer dizer.
@@ -43,12 +42,12 @@ Se a lei não responde, a página diz que não responde.
 
 ## Por que dá para confiar na conta
 
-- **29 casos refeitos à mão.** A aritmética está escrita em [`testes/casos.json`](testes/casos.json), para conferir na calculadora.
-- **Dois motores.** A mesma regra está em Python e em TypeScript, e mais de 7 mil casos são comparados campo a campo.
+- **26 casos refeitos à mão.** A aritmética está escrita em [`testes/casos.json`](testes/casos.json), para conferir na calculadora.
+- **Dois motores.** A mesma regra está em Python e em TypeScript, e mais de 6 mil casos são comparados campo a campo.
 - **Passo a passo conferido.** Os passos mostrados na tela são refeitos só com os números escritos neles.
 - **Nada solto.** A conferência percorre a cadeia de norma, regra, movimento e etapa. Se faltar um elo, a mudança não entra.
 - **Partidas dobradas.** Todo lançamento de toda etapa fecha.
-- **26 telas abertas a cada mudança, com todos os produtos**, no computador e no celular, com regras de acessibilidade WCAG 2.1 AA.
+- **22 telas abertas a cada mudança, com todos os produtos**, no computador e no celular, com regras de acessibilidade WCAG 2.1 AA.
 
 Nada disso prova que a leitura da lei está certa. Para isso existem as [fontes](docs/FONTES.md), os pontos em aberto e o seu apontamento.
 

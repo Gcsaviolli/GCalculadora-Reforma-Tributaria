@@ -1,6 +1,6 @@
 import type { Grau } from './catalogos';
 import { reais } from './formato';
-import { calcularPrevidencia, calcularResseguradora, calcularSeguradora, TIPOS_RESSEGURADORA, type EntradaPrevidencia, type EntradaResseguradora, type EntradaSeguradora } from '../motor/apuracao';
+import { calcularResseguradora, calcularSeguradora, TIPOS_RESSEGURADORA, type EntradaResseguradora, type EntradaSeguradora } from '../motor/apuracao';
 import { r2 } from '../motor/base';
 import { calcularCorretor, simplesNacional, type EntradaCorretor } from '../motor/corretor';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, fracaoIss } from '../motor/regras';
@@ -66,7 +66,7 @@ interface Margem {
   a_recolher: number;
 }
 
-/** Da receita ao recolhimento. É a mesma sequência no seguro e na previdência. */
+/** Da receita ao recolhimento. */
 function passosDaMargem(x: Margem, o: { ano: number; receitas: Termo[]; deducoes: Termo[]; anterior?: number; compras: number; regulares: number; artigo: string; fundamento: string; explicaReceita: string; explicaDeducao: string }): Passo[] {
   const geral = ALIQUOTAS.aliquota_geral.total;
   const passos: Passo[] = [
@@ -158,33 +158,6 @@ export function passosDaSeguradora(e: Required<EntradaSeguradora>): Passo[] {
     },
     { regra: 'hoje', titulo: 'Aplique PIS e Cofins', explica: 'São 0,65% de PIS e 4% de Cofins.', termos: [mais(baseHoje, 'base de hoje'), vezes(PIS_COFINS, 'PIS e Cofins')], resultado: x.pis_cofins_hoje, grau: 'norma', fundamento: 'pis-cofins-de-hoje' },
     { regra: 'hoje', titulo: 'Some os dois', explica: 'É o tributo do mês pela regra que vale até fevereiro de 2027.', termos: [mais(x.iof_hoje, 'IOF'), mais(x.pis_cofins_hoje, 'PIS e Cofins')], resultado: x.hoje, grau: 'norma', fundamento: 'iof-de-hoje' },
-  ];
-}
-
-/** PIS e Cofins de hoje para a previdência. */
-const passosDeHoje = (receitas: number, deducoes: Termo[], hoje: number): Passo[] => {
-  const base = Math.max(0, r2(deducoes.reduce((s, t) => s - t.valor, receitas)));
-  return [
-    { regra: 'hoje', titulo: 'Ache a base de PIS e Cofins', explica: 'A parcela que vai para provisões sai da base. Intermediação não deduz nesta leitura, porque não foi localizada previsão expressa.', termos: semZeros([mais(receitas, 'receitas'), ...deducoes]), resultado: base, piso: true, grau: 'interpretacao', fundamento: 'intermediacao-hoje' },
-    { regra: 'hoje', titulo: 'Aplique PIS e Cofins', explica: 'São 0,65% de PIS e 4% de Cofins.', termos: [mais(base, 'base de hoje'), vezes(PIS_COFINS, 'PIS e Cofins')], resultado: hoje, grau: 'norma', fundamento: 'pis-cofins-supervisionadas' },
-  ];
-};
-
-export function passosDaPrevidencia(e: Required<EntradaPrevidencia>): Passo[] {
-  const x = calcularPrevidencia(e);
-  return [
-    ...passosDaMargem(x, {
-      ano: e.ano,
-      receitas: [mais(e.contribuicoes, 'contribuições e prêmios'), mais(e.encargo_fundo, 'encargo do fundo'), mais(e.reversao_retida, 'reversão retida')],
-      deducoes: [mais(x.provisao, 'vai para provisão'), mais(x.beneficio_dedutivel, 'benefícios de risco'), mais(e.restituicoes, 'restituições'), mais(e.intermediacao, 'intermediação')],
-      compras: e.compras_pagas,
-      regulares: e.fracao_regular,
-      artigo: 'art. 224',
-      fundamento: 'base-da-previdencia',
-      explicaReceita: 'Entram as contribuições, os prêmios com cobertura por sobrevivência e o encargo do fundo. O rendimento das aplicações fica fora.',
-      explicaDeducao: 'A parte da contribuição que vira provisão é do participante, e por isso sai da base. O benefício de risco só deduz em previdência complementar.',
-    }),
-    ...passosDeHoje(x.receitas, [menos(x.provisao, 'vai para provisão'), menos(e.restituicoes, 'restituições')], x.hoje),
   ];
 }
 

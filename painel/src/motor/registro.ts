@@ -1,5 +1,5 @@
 // Mesmo registro de motor/registro.py, com os nomes do Python.
-import { calcularPrevidencia, calcularResseguradora, calcularSeguradora, creditoDeCompras } from './apuracao';
+import { calcularResseguradora, calcularSeguradora, creditoDeCompras } from './apuracao';
 import { r2, tributo } from './base';
 import { calcularCorretor, calcularNota, simplesNacional } from './corretor';
 import { calcularVida, calcularVidaCorretor } from './vida';
@@ -13,7 +13,6 @@ export const FUNCOES: Record<string, (entrada: never) => unknown> = {
   credito_de_compras: creditoDeCompras,
   calcular_seguradora: calcularSeguradora,
   calcular_resseguradora: calcularResseguradora,
-  calcular_previdencia: calcularPrevidencia,
   calcular_vida: calcularVida,
   calcular_vida_corretor: calcularVidaCorretor,
 };

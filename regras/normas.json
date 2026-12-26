@@ -12,7 +12,7 @@
     "nome": "LC 214/2025",
     "tipo": "lei",
     "situacao": "Em vigor",
-    "define": "Diz o que entra na base, o que reduz e quem toma crédito. O art. 223 trata do seguro e do resseguro, o 224 da previdência e o 228 da corretagem.",
+    "define": "Diz o que entra na base, o que reduz e quem toma crédito. O art. 223 trata do seguro e do resseguro, e o 228 da corretagem.",
     "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214"
   },
   {
@@ -84,7 +84,7 @@
     "tipo": "lei",
     "situacao": "Em vigor",
     "quando": "14/12/2026",
-    "define": "Fixa a margem presumida do seguro e da previdência contratados no exterior.",
+    "define": "Fixa a margem presumida do seguro contratado no exterior.",
     "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf"
   },
   {
@@ -216,7 +216,7 @@
     "nome": "Leis 9.701 e 9.718/1998",
     "tipo": "hoje",
     "situacao": "Param em 1º/03/2027",
-    "define": "Definem a base de PIS e Cofins de hoje na companhia, na resseguradora e na previdência.",
+    "define": "Definem a base de PIS e Cofins de hoje na companhia e na resseguradora.",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
   },
   {

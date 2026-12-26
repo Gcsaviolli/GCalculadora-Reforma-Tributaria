@@ -1,5 +1,4 @@
 import corretores from '@regras/verticais/corretores.json';
-import previdencia from '@regras/verticais/previdencia_eapc.json';
 import resseguradoras from '@regras/verticais/resseguradoras.json';
 import seguradoras from '@regras/verticais/seguradoras.json';
 import { useEffect, useState } from 'react';
@@ -21,7 +20,6 @@ const GRUPOS: [TipoNorma, string, string][] = [
 const ABERTO = [
   ['Seguradora', seguradoras],
   ['Resseguradora', resseguradoras],
-  ['Previdência', previdencia],
   ['Corretora', corretores],
 ] as const;
 

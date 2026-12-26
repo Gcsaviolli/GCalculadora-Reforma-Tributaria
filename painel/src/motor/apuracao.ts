@@ -1,12 +1,9 @@
-import previdenciaRegras from '@regras/verticais/previdencia_eapc.json';
 import resseguroRegras from '@regras/verticais/resseguradoras.json';
 import { diario, lancamento, r2, type Lancamento } from './base';
 import { ALIQUOTAS, aliquotaFinanceira } from './regras';
 
 export const TIPOS_RESSEGURADORA = resseguroRegras.parametros.tipos;
-export const MODALIDADES_PREVIDENCIA = previdenciaRegras.parametros.modalidades;
 export type TipoResseguradora = keyof typeof TIPOS_RESSEGURADORA;
-export type ModalidadePrevidencia = keyof typeof MODALIDADES_PREVIDENCIA;
 
 interface CreditoCompras {
   cbs: number;
@@ -160,38 +157,4 @@ export function calcularResseguradora({ premios_aceitos, retrocessao = 0, sinist
     diferenca: r2(-credito - hoje),
     lancamentos,
   };
-}
-
-export interface EntradaPrevidencia {
-  contribuicoes: number;
-  fracao_provisao?: number;
-  encargo_fundo?: number;
-  reversao_retida?: number;
-  beneficios_risco?: number;
-  restituicoes?: number;
-  intermediacao?: number;
-  compras_pagas?: number;
-  fracao_regular?: number;
-  modalidade?: ModalidadePrevidencia;
-  ano?: number;
-}
-
-/** Art. 224 da LC 214. O benefício de risco só deduz em previdência complementar. */
-export function calcularPrevidencia({ contribuicoes, fracao_provisao = 0.98, encargo_fundo = 0, reversao_retida = 0, beneficios_risco = 0, restituicoes = 0, intermediacao = 0, compras_pagas = 0, fracao_regular = 0.8, modalidade = 'vgbl', ano = 2027 }: EntradaPrevidencia) {
-  const provisao = r2(contribuicoes * fracao_provisao);
-  const beneficio_dedutivel = modalidade === 'vgbl' ? 0 : r2(beneficios_risco);
-  const receitas = r2(contribuicoes + encargo_fundo + reversao_retida);
-  const a = apurar(receitas, r2(provisao + beneficio_dedutivel + restituicoes + intermediacao), ano, creditoDeCompras({ compras_pagas, fracao_regular }));
-  const hoje = r2(Math.max(0, receitas - provisao - restituicoes) * ALIQUOTAS.regra_atual.pis_cofins_companhia);
-  const lancamentos = diario([
-    lancamento('Contribuições recebidas', 'O tributo entra junto e fica no passivo.', [['bancos', r2(contribuicoes + a.tributo)]], [['contribuicoes', contribuicoes], ['estimado', a.tributo]]),
-    lancamento('Constituição de provisão', 'Reserva do participante, fora da base.', [['provisoes_resultado', provisao]], [['provisoes', provisao]]),
-    lancamento('Encargo do fundo', 'Taxa retida pela entidade.', [['bancos', encargo_fundo]], [['encargos', encargo_fundo]]),
-    lancamento('Reversão retida', 'Receita própria, dentro da base.', [['provisoes', reversao_retida]], [['reversao', reversao_retida]]),
-    lancamento('Benefícios de risco pagos', 'Pecúlio, pensão e invalidez.', [['beneficios', beneficios_risco]], [['bancos', beneficios_risco]]),
-    lancamento('Restituições', 'Valor devolvido que já tinha entrado como receita.', [['contribuicoes', restituicoes]], [['bancos', restituicoes]]),
-    lancamento('Intermediação paga', 'Com nota do intermediário.', [['comissoes', intermediacao]], [['bancos', intermediacao]]),
-    ...fechamento(a, compras_pagas),
-  ]);
-  return { ...a, provisao, beneficio_dedutivel, credito_cliente: 0, ...comparar(a, hoje, contribuicoes), lancamentos };
 }

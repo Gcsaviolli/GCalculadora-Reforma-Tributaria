@@ -26,12 +26,6 @@ const MOLDES: Record<Frente, Molde[]> = {
     { id: 'sinistro', rotulo: 'Indenizações (R$)', dica: 'Pagas à cedente.', segue: [] },
     { id: 'compra', rotulo: 'Compras com nota (R$)', dica: 'Fornecedores, já com o tributo.', segue: [] },
   ],
-  previdencia: [
-    { id: 'contribuicao', rotulo: 'Contribuições (R$)', dica: 'Reserva, comissão e rendimento acompanham.', segue: ['provisao', 'intermediacao', 'rendimento', 'resgate', 'renda', 'portabilidade', 'reversao'] },
-    { id: 'carregamento', rotulo: 'Carregamento (%)', dica: 'Parte da contribuição que não vira reserva.', segue: [] },
-    { id: 'encargo', rotulo: 'Taxa do fundo (R$)', dica: 'Só a parte que fica com a entidade.', segue: [] },
-    { id: 'beneficio', rotulo: 'Benefícios pagos (R$)', dica: 'Pecúlio, pensão ou renda por invalidez.', segue: [] },
-  ],
 };
 /** Seguros em que tanto uma pessoa quanto uma empresa que credita podem ser o segurado. */
 const TROCA_CLIENTE = ['automovel', 'empresarial', 'engenharia', 'responsabilidade', 'transporte'];
@@ -43,8 +37,6 @@ const passoDe = (v: number) => 10 ** Math.max(0, Math.floor(Math.log10(v)) - 1);
 export function controlesDe(frente: Frente, p: Produto): Controle[] {
   const v = somar(p);
   return MOLDES[frente].flatMap(({ sobre, ...m }) => {
-    // Em pecúlio, pensão e invalidez a reserva é calculada pelo risco, e não por carregamento.
-    if (m.id === 'carregamento') return p.perfil === 'risco' ? [] : [{ ...m, inicial: r2((1 - v('provisao') / v('contribuicao')) * 100), max: 10, passo: 0.1 }];
     if (sobre) return [{ ...m, inicial: r2((v(m.id) / v(sobre)) * 100), max: 60, passo: 1 }];
     return v(m.id) ? [{ ...m, inicial: v(m.id), max: v(m.id) * 3, passo: passoDe(v(m.id)) }] : [];
   });
@@ -61,8 +53,6 @@ export function ajustar(frente: Frente, p: Produto, valores: Record<string, numb
   const principal = controles[0];
   const comissao = controles.find((c) => c.id === 'comissao');
   if (comissao) for (const classe of ['comissao', 'estorno_comissao']) fator[classe] *= razao(principal);
-  const carregamento = controles.find((c) => c.id === 'carregamento');
-  if (carregamento) fator.provisao *= (100 - valor(carregamento)) / (100 - carregamento.inicial);
 
   // A margem estimada na contratação acompanha a comissão e, para quem não toma crédito, a perda esperada.
   let margem = p.margem_estimada;

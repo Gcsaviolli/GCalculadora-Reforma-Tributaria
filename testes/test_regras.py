@@ -17,7 +17,7 @@ from motor.corretor import simples_nacional
 from motor.regras import aliquota_corretagem, carregar_aliquotas, validar_aliquotas
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERTICAIS = ("corretores", "seguradoras", "resseguradoras", "previdencia_eapc")
+VERTICAIS = ("corretores", "seguradoras", "resseguradoras")
 CATALOGOS = sorted([*RAIZ.glob("regras/**/*.json"), *RAIZ.glob("dados/**/*.json")])
 
 
@@ -31,7 +31,7 @@ NORMAS = ler("regras/normas.json")
 MOVIMENTOS = ler("regras/movimentos.json")
 VIDAS = ler("dados/vidas.json")
 HISTORIA = ler("dados/historia.json")
-FRENTES = ("seguradora", "resseguradora", "previdencia")
+FRENTES = ("seguradora", "resseguradora")
 NOTICIAS = ler("dados/noticias.json")["itens"]
 
 
@@ -117,13 +117,13 @@ def destino_existe(endereco: str) -> bool:
         return True
     if aba == "normas":
         return item[0] in {n["id"] for n in NORMAS}
-    frentes = ("seguradora", "previdencia") if visao == "corretor" else (visao,)
-    return aba in ("vida", "calcular") and item[0] in {p["id"] for f in frentes for p in VIDAS[f]}
+    frente = "seguradora" if visao == "corretor" else visao
+    return aba in ("vida", "calcular") and item[0] in {p["id"] for p in VIDAS[frente]}
 
 
 def test_a_newsletter_e_a_primeira_aba() -> None:
     codigo = (RAIZ / "painel/src/comum/rotas.ts").read_text(encoding="utf-8")
-    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "seguradora", "resseguradora", "previdencia", "corretor"]
+    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "seguradora", "resseguradora", "corretor"]
 
 
 def test_noticias_tem_data_aba_e_vertical_validas() -> None:
@@ -189,7 +189,7 @@ def test_cada_produto_tem_comeco_meio_e_fim(frente: str) -> None:
         assert not p.get("liga") or destino_existe(p["liga"]["tela"]), p["id"]
         # Toda comissão da companhia aparece no lado do corretor.
         for e in etapas:
-            if frente != "resseguradora" and {"comissao", "estorno_comissao", "intermediacao"} & {c for c, _ in e["movimentos"]}:
+            if frente != "resseguradora" and {"comissao", "estorno_comissao"} & {c for c, _ in e["movimentos"]}:
                 assert e.get("corretor"), (p["id"], e["quando"])
 
 
@@ -262,7 +262,7 @@ def test_texto_segue_o_estilo_combinado(arquivo: Path) -> None:
 
 
 def test_contas_usadas_pelo_motor_estao_no_plano() -> None:
-    from motor.registro import calcular_corretor, calcular_previdencia, calcular_resseguradora, calcular_seguradora, calcular_vida
+    from motor.registro import calcular_corretor, calcular_resseguradora, calcular_seguradora, calcular_vida
 
     plano = ler("regras/contas.json")
     for regime, ano in (("simples", 2026), ("hibrido", 2027), ("presumido", 2027), ("real", 2026)):
@@ -273,13 +273,12 @@ def test_contas_usadas_pelo_motor_estao_no_plano() -> None:
     diarios = [
         ("seguradora", calcular_seguradora(1000, 100, 10, 5, 100, 5, 5, 5, 2, 3, compras_pagas=50)["lancamentos"]),
         ("resseguradora", calcular_resseguradora(1000, 100, 100, 50, 50)["lancamentos"]),
-        *((coluna, calcular_previdencia(1000, 0.9, 10, 5, 5, 5, 5, 50, modalidade=m)["lancamentos"]) for coluna, m in (("vgbl", "vgbl"), ("previdencia", "pgbl"))),
     ]
     vidas = ler("dados/vidas.json")
-    for frente in ("seguradora", "resseguradora", "previdencia"):
+    for frente in FRENTES:
         for p in vidas[frente]:
             x = calcular_vida(frente, p["perfil"], p["etapas"], p.get("iof", 0), p.get("margem_estimada"))
-            diarios += [("vgbl" if p["perfil"] == "vgbl" else frente, e["lancamentos"]) for e in x["etapas"]]
+            diarios += [(frente, e["lancamentos"]) for e in x["etapas"]]
     for coluna, lancamentos in diarios:
         for chave in {c for x in lancamentos for c, _ in x["debitos"] + x["creditos"]}:
             assert plano["demais_verticais"][chave]["codigos"].get(coluna), (coluna, chave)

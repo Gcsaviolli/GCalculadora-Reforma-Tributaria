@@ -27,7 +27,7 @@ export function Newsletter({ aba, ir, item, escolher, abrir }: PropsVisao) {
         <div className="miolo">
           <div>
             <h1>Em 1º de março, o seguro troca de imposto</h1>
-            <p><Texto>IOF, PIS e Cofins saem. IBS e CBS entram. Esta edição conta o que foi publicado e mostra o efeito em contratos de seguro, resseguro, previdência e corretagem, do início ao fim.</Texto></p>
+            <p><Texto>IOF, PIS e Cofins saem. IBS e CBS entram. Esta edição conta o que foi publicado e mostra o efeito em contratos de seguro, resseguro e corretagem, do início ao fim.</Texto></p>
             <p className="apoio">Edição {NOTICIAS.edicao}, de {dataPorExtenso(NOTICIAS.atualizado_em)}.{dias > 0 && ` Faltam ${plural(dias, 'dia', 'dias')} para a virada.`}</p>
           </div>
           <div>

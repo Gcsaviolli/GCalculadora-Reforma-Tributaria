@@ -2,8 +2,8 @@
 // Para atualizar o arquivo depois de mudar uma regra: npm --prefix painel run metodologia
 import { fundamento, GRAUS } from '../comum/catalogos';
 import { NOMES_REGIME } from '../comum/comissao';
-import { escrever, passosDaPrevidencia, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, REGRAS, type Passo } from '../comum/passos';
-import { escolher, mesDaPrevidencia, mesDaResseguradora, mesDaSeguradora, produtosDe, vidaDe, type Produto } from '../comum/vidas';
+import { escrever, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, REGRAS, type Passo } from '../comum/passos';
+import { escolher, mesDaResseguradora, mesDaSeguradora, produtosDe, vidaDe, type Produto } from '../comum/vidas';
 import type { Regime } from '../motor/corretor';
 import { MOVIMENTOS } from '../motor/vida';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, ANOS, fracaoIss, seis } from '../motor/regras';
@@ -38,7 +38,6 @@ function vida(p: Produto): string {
 
 export function metodologia(): string {
   const auto = escolher(produtosDe('seguradora'), 'automovel');
-  const plano = escolher(produtosDe('previdencia'), 'vgbl');
   const contrato = escolher(produtosDe('resseguradora'), 'quota-parte');
   const corretor = (regime: Regime) =>
     exemplo(`Corretagem, ${NOMES_REGIME[regime]}`, 'Comissão de R$ 10.000,00 no mês, com ISS de 5%.', passosDoCorretor({ comissao: 10_000, regime, ano: 2027, aliquota_iss: 0.05, modo: 'fora', credito_compras: 0, credito_pis_cofins: 0 }));
@@ -49,7 +48,7 @@ export function metodologia(): string {
       '> Este arquivo é escrito pelo próprio código, com as mesmas funções que a página usa. A conferência falha se o texto e a conta se separarem. Para atualizar: `npm --prefix painel run metodologia`.',
       'Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, todos inventados, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Calcular um mês*.',
       '## A ideia central',
-      '- **Base.** No seguro e na previdência, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.',
+      '- **Base.** No seguro, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.',
       '- **Por fora.** O tributo se soma ao preço. Não é receita nem despesa e passa só pelo balanço.',
       '- **Caixa.** Conta o que foi recebido e pago no mês, e não o que foi emitido.',
       '- **Dedução ou crédito.** O mesmo gasto nunca faz as duas coisas.',
@@ -64,7 +63,6 @@ export function metodologia(): string {
       exemplo('Seguro, o mesmo contrato em um mês só', 'As telas de cálculo apuram um mês. Aqui, a soma do contrato entra inteira em 2027.', passosDaSeguradora(mesDaSeguradora(auto))),
       corretor('presumido'),
       corretor('simples'),
-      exemplo(`Previdência, ${plano.nome}`, `${plano.quem}. Soma do contrato, como se fosse um mês de 2027.`, passosDaPrevidencia(mesDaPrevidencia(plano))),
       exemplo(`Resseguro, ${contrato.nome.toLowerCase()}`, `${contrato.quem}. Soma do contrato.`, passosDaResseguradora(mesDaResseguradora(contrato))),
       '## Arredondamento',
       'Cada valor em reais fecha em centavos. Metade exata vai para o centavo par, como no código aberto da Receita: 2,005 vira 2,00 e 2,015 vira 2,02. ',

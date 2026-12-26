@@ -83,7 +83,7 @@ def test_cem_reais_de_sinistro_ou_comissao_deduzem_10_85() -> None:
     assert calcular_seguradora(1000, 0, 500, comissoes=200)["tributo"] == r2(base + 54.25)
 
 
-@pytest.mark.parametrize("frente", ["seguradora", "resseguradora", "previdencia"])
+@pytest.mark.parametrize("frente", ["seguradora", "resseguradora"])
 def test_vida_soma_as_etapas_e_fecha_o_diario(frente: str) -> None:
     for p in VIDAS[frente]:
         etapas = [{"ano": e["ano"], "movimentos": e["movimentos"]} for e in p["etapas"]]
@@ -124,7 +124,6 @@ def test_verticais_fecham_o_diario() -> None:
     entradas = {
         "calcular_seguradora": {"premios": 1e6, "sinistros_sem_credito": 4e5, "sinistros_com_credito": 8e4, "salvados": 1e4, "comissoes": 1.8e5, "restituicoes": 5e3, "cosseguro_cedido": 2e4, "resseguro_cedido": 4e4, "recuperacao_resseguro": 1.5e4, "rendimento_reservas": 6e4},
         "calcular_resseguradora": {"premios_aceitos": 5e5, "retrocessao": 1.2e5, "sinistros": 2.1e5, "comissoes": 6e4},
-        "calcular_previdencia": {"contribuicoes": 8e5, "encargo_fundo": 2e4, "beneficios_risco": 1e4, "intermediacao": 1e4},
     }
     for nome, entrada in entradas.items():
         x = FUNCOES[nome](**entrada, compras_pagas=33333.33)
