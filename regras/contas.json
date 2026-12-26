@@ -1,6 +1,6 @@
 {
   "selo": "dourado",
-  "nota": "As contas do corretor seguem o plano sugerido pelo CFC para empresas pequenas. As das demais frentes seguem o elenco da SUSEP, versão de dezembro de 2026. O código pode ser o do grupo, quando o exemplo não desce até a conta. VGBL é seguro, e por isso tem coluna própria.",
+  "nota": "As contas do corretor seguem o plano sugerido pelo CFC para empresas pequenas. As das demais frentes seguem o elenco da SUSEP, versão de dezembro de 2026. O código pode ser o do grupo, quando o exemplo não desce até a conta.",
   "corretor": {
     "cx": {
       "codigo": "1.1.1.02.01",
@@ -84,9 +84,7 @@
       "tipo": "ativo",
       "codigos": {
         "seguradora": "11131",
-        "resseguradora": "11131",
-        "previdencia": "11131",
-        "vgbl": "11131"
+        "resseguradora": "11131"
       }
     },
     "recuperar": {
@@ -94,35 +92,21 @@
       "tipo": "ativo",
       "codigos": {
         "seguradora": "114461",
-        "resseguradora": "114461",
-        "previdencia": "114461",
-        "vgbl": "114461"
+        "resseguradora": "114461"
       }
     },
     "estimado": {
       "nome": "IBS e CBS calculados ou estimados",
       "tipo": "passivo",
       "codigos": {
-        "seguradora": "211672",
-        "previdencia": "211672",
-        "vgbl": "211672"
+        "seguradora": "211672"
       }
     },
     "recolher": {
       "nome": "IBS e CBS a recolher",
       "tipo": "passivo",
       "codigos": {
-        "seguradora": "211671",
-        "previdencia": "211671",
-        "vgbl": "211671"
-      }
-    },
-    "provisoes": {
-      "nome": "Provisões técnicas",
-      "tipo": "passivo",
-      "codigos": {
-        "previdencia": "2172",
-        "vgbl": "2162"
+        "seguradora": "211671"
       }
     },
     "premios": {
@@ -133,35 +117,11 @@
         "resseguradora": "32111"
       }
     },
-    "contribuicoes": {
-      "nome": "Contribuições",
-      "tipo": "resultado",
-      "codigos": {
-        "previdencia": "3312",
-        "vgbl": "3111111"
-      }
-    },
     "financeiro": {
       "nome": "Rendimento das reservas",
       "tipo": "resultado",
       "codigos": {
         "seguradora": "361"
-      }
-    },
-    "encargos": {
-      "nome": "Taxas do plano",
-      "tipo": "resultado",
-      "codigos": {
-        "previdencia": "333",
-        "vgbl": "312"
-      }
-    },
-    "reversao": {
-      "nome": "Reversão de provisão",
-      "tipo": "resultado",
-      "codigos": {
-        "previdencia": "3322",
-        "vgbl": "3118"
       }
     },
     "cosseguro": {
@@ -201,30 +161,12 @@
         "seguradora": "3191"
       }
     },
-    "beneficios": {
-      "nome": "Benefícios de risco",
-      "tipo": "resultado",
-      "codigos": {
-        "previdencia": "3341",
-        "vgbl": "3131"
-      }
-    },
-    "provisoes_resultado": {
-      "nome": "Variação das provisões",
-      "tipo": "resultado",
-      "codigos": {
-        "previdencia": "3322",
-        "vgbl": "3118"
-      }
-    },
     "comissoes": {
       "nome": "Comissões e intermediação",
       "tipo": "resultado",
       "codigos": {
         "seguradora": "3141",
-        "resseguradora": "3211112",
-        "previdencia": "3351",
-        "vgbl": "3141"
+        "resseguradora": "3211112"
       }
     },
     "despesas": {
@@ -232,9 +174,7 @@
       "tipo": "resultado",
       "codigos": {
         "seguradora": "35",
-        "resseguradora": "35",
-        "previdencia": "35",
-        "vgbl": "35"
+        "resseguradora": "35"
       }
     }
   }

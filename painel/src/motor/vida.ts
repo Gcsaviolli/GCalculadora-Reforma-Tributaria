@@ -5,7 +5,7 @@ import { diario, lancamento, r2, tributo, type Lancamento, type Partida } from '
 import { calcularCorretor, type Regime } from './corretor';
 import { ALIQUOTAS, aliquotaFinanceira } from './regras';
 
-export type Frente = 'seguradora' | 'resseguradora' | 'previdencia';
+export type Frente = 'seguradora' | 'resseguradora';
 export interface RegraMovimento {
   nome: string;
   nova: number | Record<string, number>;

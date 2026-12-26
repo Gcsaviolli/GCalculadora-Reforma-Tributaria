@@ -9,6 +9,7 @@ export interface Explicacao {
   paragrafos: string[];
   normas?: string[];
   fontes?: Fonte[];
+  links?: Fonte[];
 }
 const EVENTO = 'gcalculadora-explicar';
 
@@ -45,6 +46,7 @@ export function Balao({ abrir }: { abrir: Abrir }) {
           {x.paragrafos.map((p) => <p key={p}>{p}</p>)}
           {!!x.normas?.length && <p className="apoio">Norma: <Normas ids={x.normas} abrir={(d) => { fechar(); abrir(d); }} /></p>}
           {!!x.fontes?.length && <p className="apoio">Fonte: {x.fontes.map((f) => <a key={f.url + f.nome} href={f.url} target="_blank" rel="noreferrer">{f.nome}</a>)}</p>}
+          {x.links?.map((l) => <p key={l.url}><a href={l.url} target="_blank" rel="noreferrer">{l.nome}</a></p>)}
           <button type="button" onClick={fechar}>Fechar</button>
         </>
       )}

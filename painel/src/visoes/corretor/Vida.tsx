@@ -9,13 +9,12 @@ import { noSimples } from '../../comum/comissao';
 import { normasDe } from '../../comum/catalogos';
 import { comSinal, pct, reais } from '../../comum/formato';
 import type { Abrir } from '../../comum/rotas';
-import { AVISO, escolher, etapasDoCorretor, produtosDe, produtosDoCorretor, vidaDoCorretor, type Produto } from '../../comum/vidas';
+import { AVISO, escolher, etapasDoCorretor, produtosDoCorretor, vidaDoCorretor, type Produto } from '../../comum/vidas';
 import type { Regime } from '../../motor/corretor';
 import { aliquotaCorretagem } from '../../motor/regras';
 
 const RECEITA = 50_000;
 const PRODUTOS = produtosDoCorretor();
-const DE_SEGURO = new Set(produtosDe('seguradora').map((p) => p.id));
 const REGIMES: [Exclude<Regime, 'pf'>, string][] = [['simples', 'Simples'], ['hibrido', 'Simples híbrido'], ['presumido', 'Lucro presumido'], ['real', 'Lucro real']];
 const LEITURA: Record<(typeof REGIMES)[number][0], string> = {
   simples: 'No Simples, IBS e CBS ocupam o lugar de PIS e Cofins dentro da guia. O valor pago fica igual. O que muda é o crédito informado na nota.',
@@ -30,7 +29,7 @@ const REGRAS: Record<(typeof REGIMES)[number][0], string[]> = {
   real: ['pis-cofins-real', 'aliquota-da-corretagem', 'somado-ou-contido'],
 };
 
-/** O mesmo contrato das visões Seguradora e Previdência, pelo lado de quem vendeu. */
+/** O mesmo contrato da visão Seguradora, pelo lado de quem vendeu. */
 export function VidaDoCorretor({ item, mudar, abrir }: { item?: string; mudar: (id: string) => void; abrir: Abrir }) {
   const [regime, setRegime] = useState<(typeof REGIMES)[number][0]>('presumido');
   const mensal = useNumero(RECEITA);
@@ -43,7 +42,7 @@ export function VidaDoCorretor({ item, mudar, abrir }: { item?: string; mudar: (
   return (
     <>
       <h2>A comissão de cada contrato, da venda ao encerramento</h2>
-      <p>São os mesmos contratos das outras visões, pelo lado de quem vendeu. O valor é o que fica com o corretor, de hoje para a regra nova. {AVISO}</p>
+      <p>São os mesmos contratos da visão Seguradora, pelo lado de quem vendeu. O valor é o que fica com o corretor, de hoje para a regra nova. {AVISO}</p>
       <div className="controles">
         <Segmento titulo="Regime do corretor" dica="Pessoa física está em Calcular um mês." ajuda={['corretor', 'Regime tributário']} quebra valor={regime} mudar={setRegime} opcoes={REGIMES} />
         <CampoNumero rotulo="Comissão por mês (R$)" dica="Todos os contratos juntos. Define a faixa do Simples." ajuda={['corretor', 'Comissão por mês']} campo={mensal} min={1} />
@@ -109,7 +108,7 @@ export function VidaDoCorretor({ item, mudar, abrir }: { item?: string; mudar: (
           }
         />
         <p className="portas">
-          <button type="button" className="elo" onClick={() => abrir({ visao: DE_SEGURO.has(p.id) ? 'seguradora' : 'previdencia', aba: 'vida', item: p.id })}>Ver o lado da {DE_SEGURO.has(p.id) ? 'companhia' : 'entidade'} neste contrato</button>
+          <button type="button" className="elo" onClick={() => abrir({ visao: 'seguradora', aba: 'vida', item: p.id })}>Ver o lado da companhia neste contrato</button>
           <button type="button" className="elo" onClick={() => abrir({ visao: 'corretor', aba: 'nota' })}>Ver a nota preenchida</button>
         </p>
         <p className="apoio">Sustentam esta história: <Normas ids={normasDe(regras).map((n) => n.id)} abrir={abrir} /></p>

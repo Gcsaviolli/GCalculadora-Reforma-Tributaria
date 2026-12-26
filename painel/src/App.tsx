@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { aoTeclar } from './componentes/Abas';
-import { Balao } from './componentes/Balao';
+import { Balao, explicar, type Explicacao } from './componentes/Balao';
 import { guardado, guardar } from './comum/guardar';
 import { publicoDe } from './comum/publicos';
 import { escreverEndereco, lerEndereco, LINKS, primeiraAba, VISOES, visaoDe, type Endereco, type VisaoId } from './comum/rotas';
@@ -9,11 +9,19 @@ import { Newsletter } from './visoes/newsletter';
 // Cada frente chega em um arquivo próprio, baixado na primeira visita.
 const Seguradora = lazy(() => import('./visoes/Seguradora').then((m) => ({ default: m.Seguradora })));
 const Resseguradora = lazy(() => import('./visoes/Resseguradora').then((m) => ({ default: m.Resseguradora })));
-const Previdencia = lazy(() => import('./visoes/Previdencia').then((m) => ({ default: m.Previdencia })));
 const Corretor = lazy(() => import('./visoes/corretor').then((m) => ({ default: m.Corretor })));
-const TELAS = { newsletter: Newsletter, seguradora: Seguradora, resseguradora: Resseguradora, previdencia: Previdencia, corretor: Corretor };
+const TELAS = { newsletter: Newsletter, seguradora: Seguradora, resseguradora: Resseguradora, corretor: Corretor };
 
 type Tema = 'light' | 'dark';
+
+const CODIGO: Explicacao = {
+  titulo: 'O código é aberto',
+  paragrafos: ['As contas, as regras, os exemplos e as fontes desta página estão em um repositório público. Dá para ler e conferir sem ter conta.', `Endereço: ${LINKS.repositorio.replace('https://', '')}`],
+  links: [
+    { nome: 'Abrir o código no GitHub', url: LINKS.repositorio },
+    { nome: 'Ler a metodologia', url: LINKS.metodologia },
+  ],
+};
 
 function temaInicial(): Tema {
   const salvo = guardado('tema');
@@ -50,6 +58,9 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = tema;
+    // A barra do navegador no celular acompanha a cor do topo.
+    const topo = document.querySelector('.cabecalho');
+    if (topo) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(topo).backgroundColor);
   }, [tema]);
   useEffect(() => {
     const nome = visaoDe(visao)!;
@@ -92,7 +103,7 @@ export default function App() {
       <header className="cabecalho">
         <div className="marca">
           <div><strong>GCalculadora Reforma Tributária</strong><span>IBS e CBS no mercado de seguros. Atualizada em {__ATUALIZADO_EM__}.</span></div>
-          <a className="botao-topo" href={LINKS.repositorio}>Código aberto</a>
+          <button type="button" aria-haspopup="dialog" onClick={(e) => explicar(e, CODIGO)}>Código aberto</button>
           <button type="button" onClick={trocarTema}>{tema === 'dark' ? 'Tema claro' : 'Tema escuro'}</button>
         </div>
         <div className="visoes" role="tablist" aria-label="Visão" onKeyDown={(e) => aoTeclar(e, VISOES.map((v) => v.id), visao, '', (v) => trocarVisao(v as VisaoId))}>
@@ -118,7 +129,7 @@ export default function App() {
       <footer className="rodape">
         <div className="miolo">
           <p className="apoio">Entidades com o nome GCS são fictícias, sem relação com empresa existente, e seus números são inventados. Projeto independente de Gabriel Cardoso Saviolli, sem vínculo com órgão público. Não é parecer tributário nem contábil. Confira a fonte antes de decidir.</p>
-          <p className="apoio"><a href={LINKS.metodologia}>Metodologia</a> <a href={LINKS.repositorio}>Código no GitHub</a></p>
+          <p className="apoio"><a href={LINKS.metodologia} target="_blank" rel="noreferrer">Metodologia</a> <a href={LINKS.repositorio} target="_blank" rel="noreferrer">Código no GitHub</a></p>
         </div>
       </footer>
     </>

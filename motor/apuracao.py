@@ -124,39 +124,3 @@ def calcular_resseguradora(
         "credito_compras": credito, "saldo_credor": credito, "hoje": hoje, "efeito_liquido": r2(-credito), "diferenca": r2(-credito - hoje),
         "lancamentos": lancs,
     }
-
-
-def calcular_previdencia(
-    contribuicoes: float,
-    fracao_provisao: float = 0.98,
-    encargo_fundo: float = 0.0,
-    reversao_retida: float = 0.0,
-    beneficios_risco: float = 0.0,
-    restituicoes: float = 0.0,
-    intermediacao: float = 0.0,
-    compras_pagas: float = 0.0,
-    fracao_regular: float = 0.8,
-    modalidade: str = "vgbl",
-    ano: int = 2027,
-) -> dict[str, Any]:
-    """Art. 224 da LC 214. O benefício de risco só deduz em previdência complementar."""
-    modalidades = carregar_regra_vertical("previdencia_eapc")["parametros"]["modalidades"]
-    if modalidade not in modalidades:
-        raise ValueError(f"Modalidade desconhecida: {modalidade}")
-    provisao = r2(contribuicoes * fracao_provisao)
-    beneficio_dedutivel = 0.0 if modalidade == "vgbl" else r2(beneficios_risco)
-    receitas = r2(contribuicoes + encargo_fundo + reversao_retida)
-    a = _apurar(receitas, r2(provisao + beneficio_dedutivel + restituicoes + intermediacao), ano, credito_de_compras(compras_pagas, fracao_regular))
-    hoje = r2(max(0.0, receitas - provisao - restituicoes) * carregar_aliquotas()["regra_atual"]["pis_cofins_companhia"])
-    t = a["tributo"]
-    lancs = diario([
-        lancamento("Contribuições recebidas", "O tributo entra junto e fica no passivo.", [["bancos", r2(contribuicoes + t)]], [["contribuicoes", contribuicoes], ["estimado", t]]),
-        lancamento("Constituição de provisão", "Reserva do participante, fora da base.", [["provisoes_resultado", provisao]], [["provisoes", provisao]]),
-        lancamento("Encargo do fundo", "Taxa retida pela entidade.", [["bancos", encargo_fundo]], [["encargos", encargo_fundo]]),
-        lancamento("Reversão retida", "Receita própria, dentro da base.", [["provisoes", reversao_retida]], [["reversao", reversao_retida]]),
-        lancamento("Benefícios de risco pagos", "Pecúlio, pensão e invalidez.", [["beneficios", beneficios_risco]], [["bancos", beneficios_risco]]),
-        lancamento("Restituições", "Valor devolvido que já tinha entrado como receita.", [["contribuicoes", restituicoes]], [["bancos", restituicoes]]),
-        lancamento("Intermediação paga", "Com nota do intermediário.", [["comissoes", intermediacao]], [["bancos", intermediacao]]),
-        *_fechamento(a, compras_pagas),
-    ])
-    return {**a, "provisao": provisao, "beneficio_dedutivel": beneficio_dedutivel, "credito_cliente": 0.0, **_comparar(a, hoje, contribuicoes), "lancamentos": lancs}

@@ -18,8 +18,7 @@
     "publicos": [
       "seguradora",
       "resseguradora",
-      "corretor",
-      "previdencia"
+      "corretor"
     ]
   },
   {
@@ -56,8 +55,7 @@
       "habitacional"
     ],
     "publicos": [
-      "seguradora",
-      "previdencia"
+      "seguradora"
     ]
   },
   {
@@ -96,8 +94,7 @@
     "tela": "seguradora/vida/automovel",
     "chamada": "Ver os lançamentos do automóvel",
     "publicos": [
-      "seguradora",
-      "previdencia"
+      "seguradora"
     ]
   },
   {
@@ -118,22 +115,6 @@
     ]
   },
   {
-    "titulo": "Na previdência, a reserva fica fora. A taxa entra",
-    "texto": "O dinheiro do participante não é tributado por IBS e CBS na entrada, no rendimento nem no resgate. O tributo recai sobre o carregamento e a taxa que ficam com a entidade.",
-    "normas": [
-      "lc-214",
-      "decreto-12955"
-    ],
-    "noticias": [],
-    "exemplo": [
-      "previdencia",
-      "vgbl"
-    ],
-    "publicos": [
-      "previdencia"
-    ]
-  },
-  {
     "titulo": "O corretor vira peça da conta dos outros",
     "texto": "Sem a nota do corretor, a companhia não reduz a base. Sem o segurado na nota, a empresa cliente perde crédito. Quanto o corretor paga depende do regime dele.",
     "normas": [
@@ -151,8 +132,7 @@
     ],
     "publicos": [
       "corretor",
-      "seguradora",
-      "previdencia"
+      "seguradora"
     ]
   }
 ]

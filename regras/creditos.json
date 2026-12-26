@@ -310,34 +310,6 @@
           ]
         },
         {
-          "situacao": "VGBL e previdência",
-          "detalhe": "Seguro com sobrevivência",
-          "destinos": [
-            {
-              "tipo": "deduz",
-              "texto": "Deduz"
-            },
-            {
-              "tipo": "sem_efeito",
-              "texto": "Não credita"
-            }
-          ],
-          "regra": "A companhia deduz a comissão com nota. O cliente não tem crédito do prêmio nem da corretagem.",
-          "graus": [
-            "norma"
-          ],
-          "fontes": [
-            {
-              "nome": "Decreto 12.955, art. 320, II, c",
-              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
-            },
-            {
-              "nome": "Decreto 12.955, art. 325, § 4º",
-              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
-            }
-          ]
-        },
-        {
           "situacao": "Pró-labore de estipulante",
           "detalhe": "Apólice coletiva",
           "destinos": [

@@ -36,6 +36,6 @@ it('recusa entrada fora da regra', () => {
 });
 
 it('a vida recusa frente e perfil que não existem', () => {
-  expect(() => calcularVida({ frente: 'seguradora', perfil: 'vgbl', etapas: [] })).toThrow();
+  expect(() => calcularVida({ frente: 'seguradora', perfil: 'local', etapas: [] })).toThrow();
   expect(() => calcularVida({ frente: 'capitalizacao' as never, perfil: 'local', etapas: [] })).toThrow();
 });

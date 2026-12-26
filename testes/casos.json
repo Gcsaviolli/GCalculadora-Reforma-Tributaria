@@ -346,45 +346,6 @@
       "conta": "Sem estabelecimento no Brasil não há crédito aqui, e a página não calcula PIS e Cofins de quem opera do exterior."
     },
     {
-      "id": "previdencia-vgbl",
-      "funcao": "calcular_previdencia",
-      "entrada": {
-        "contribuicoes": 1000000,
-        "fracao_provisao": 0.98,
-        "encargo_fundo": 10000,
-        "beneficios_risco": 3000,
-        "intermediacao": 5000,
-        "modalidade": "vgbl"
-      },
-      "esperado": {
-        "receitas": 1010000,
-        "provisao": 980000,
-        "beneficio_dedutivel": 0,
-        "base": 25000,
-        "tributo": 2712.5,
-        "hoje": 1395
-      },
-      "conta": "1.010.000 − 980.000 − 5.000 = 25.000. Vezes 10,85% = 2.712,50. No VGBL o benefício não deduz. Hoje: 30.000 × 4,65% = 1.395."
-    },
-    {
-      "id": "previdencia-pgbl",
-      "funcao": "calcular_previdencia",
-      "entrada": {
-        "contribuicoes": 1000000,
-        "fracao_provisao": 0.98,
-        "encargo_fundo": 10000,
-        "beneficios_risco": 3000,
-        "intermediacao": 5000,
-        "modalidade": "pgbl"
-      },
-      "esperado": {
-        "beneficio_dedutivel": 3000,
-        "base": 22000,
-        "tributo": 2387
-      },
-      "conta": "No PGBL o benefício deduz: 25.000 − 3.000 = 22.000. Vezes 10,85% = 2.387."
-    },
-    {
       "id": "vida-automovel",
       "funcao": "calcular_vida",
       "entrada": {
@@ -511,53 +472,6 @@
         "diferenca": -44.25
       },
       "conta": "Hoje: (1.000 − 300 − 200) × 4,65% = 23,25. A comissão não deduz. Na regra nova a alíquota é zero e as compras deixam crédito de 221 × 10,5 ÷ 110,5 = 21,00."
-    },
-    {
-      "id": "vida-previdencia-resgate",
-      "funcao": "calcular_vida",
-      "entrada": {
-        "frente": "previdencia",
-        "perfil": "vgbl",
-        "etapas": [
-          {
-            "ano": 2027,
-            "movimentos": [
-              [
-                "contribuicao",
-                1000
-              ],
-              [
-                "provisao",
-                980
-              ],
-              [
-                "encargo",
-                10
-              ],
-              [
-                "rendimento",
-                50
-              ]
-            ]
-          },
-          {
-            "ano": 2033,
-            "movimentos": [
-              [
-                "resgate",
-                1030
-              ]
-            ]
-          }
-        ]
-      },
-      "esperado": {
-        "hoje": 1.39,
-        "base": 30,
-        "novo": 3.25,
-        "liquido": 3.25
-      },
-      "conta": "Base de 1.000 − 980 + 10 = 30. Rendimento e resgate não entram. Regra nova, parcela a parcela: 108,50 − 106,33 + 1,08 = 3,25. O encargo dá 1,085, que vira 1,08, o centavo par. Hoje: 46,50 − 45,57 + 0,46 = 1,39."
     },
     {
       "id": "vida-corretor-presumido",

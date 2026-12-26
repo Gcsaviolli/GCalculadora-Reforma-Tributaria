@@ -39,7 +39,6 @@ TERMOS_POR_VERTICAL: dict[VerticalId, tuple[str, ...]] = {
     "corretores": ("corretor", "corretora", "corretagem", "corretagens", "intermediacao", "nfs-e", "simples hibrido", "cclasstrib"),
     "seguradoras": ("seguro", "seguradora", "segurador", "securitario", "apolice", "sinistro", "cosseguro", "susep", "cnseg", "premio"),
     "resseguradoras": ("resseguro", "resseguradora", "retrocessao", "cedente", "ressegurador", "resseguradora admitida", "resseguradora eventual"),
-    "previdencia_eapc": ("previdencia", "eapc", "pgbl", "vgbl", "sobrevivencia", "provisao matematica", "provisoes tecnicas", "previdenciario", "fie"),
 }
 
 

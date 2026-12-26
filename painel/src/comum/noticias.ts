@@ -37,7 +37,7 @@ export const HISTORIA = historiaJson as unknown as {
   noticias: string[];
   /** Áreas a que o passo interessa. */
   publicos: PublicoId[];
-  exemplo: [frente: 'seguradora' | 'resseguradora' | 'previdencia' | 'corretor', id: string] | null;
+  exemplo: [frente: 'seguradora' | 'resseguradora' | 'corretor', id: string] | null;
   tela?: string;
   chamada?: string;
 }[];

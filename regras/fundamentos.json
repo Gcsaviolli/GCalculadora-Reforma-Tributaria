@@ -103,8 +103,7 @@
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
-      "seguradoras",
-      "previdencia_eapc"
+      "seguradoras"
     ],
     "normas": [
       "lc-227",
@@ -177,8 +176,7 @@
     "selo": "contorno",
     "verticais": [
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "susep-elenco",
@@ -209,8 +207,7 @@
     "grau": "orientacao",
     "selo": "contorno",
     "verticais": [
-      "seguradoras",
-      "previdencia_eapc"
+      "seguradoras"
     ],
     "normas": [
       "susep-manual"
@@ -231,8 +228,7 @@
     "selo": "contorno",
     "verticais": [
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "ato-conjunto-12",
@@ -603,7 +599,7 @@
       "ato-conjunto-12",
       "ato-conjunto-27"
     ],
-    "explicacao": "Quem só intermedeia seguro, resseguro ou previdência emite a nota de serviço, e não a DeRE. A corretora do Simples usa o emissor nacional. Se ela paga tudo no DAS, a obrigação pelas regras novas começa em 1º de março de 2027. Esse prazo não alcança o híbrido. Fora do Simples, a obrigação começou em 1º de outubro de 2026.",
+    "explicacao": "Quem só intermedeia seguro ou resseguro emite a nota de serviço, e não a DeRE. A corretora do Simples usa o emissor nacional. Se ela paga tudo no DAS, a obrigação pelas regras novas começa em 1º de março de 2027. Esse prazo não alcança o híbrido. Fora do Simples, a obrigação começou em 1º de outubro de 2026.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -678,8 +674,7 @@
     "selo": "contorno",
     "verticais": [
       "corretores",
-      "seguradoras",
-      "previdencia_eapc"
+      "seguradoras"
     ],
     "normas": [
       "ato-conjunto-15"
@@ -705,8 +700,7 @@
     "verticais": [
       "corretores",
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "senado-61"
@@ -807,7 +801,7 @@
       "decreto-12955",
       "lc-214"
     ],
-    "explicacao": "O destinatário da corretagem é o segurado. Se estiver no regime regular e for identificado pelo corretor, ele credita o tributo que o corretor pagou. Não há crédito em sobrevivência, previdência e uso pessoal.",
+    "explicacao": "O destinatário da corretagem é o segurado. Se estiver no regime regular e for identificado pelo corretor, ele credita o tributo que o corretor pagou. Não há crédito em seguro com sobrevivência nem em uso pessoal.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -993,8 +987,7 @@
     "verticais": [
       "corretores",
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "decreto-12955",
@@ -1059,13 +1052,12 @@
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
-      "seguradoras",
-      "previdencia_eapc"
+      "seguradoras"
     ],
     "normas": [
       "ato-conjunto-14"
     ],
-    "explicacao": "Na importação, a base é uma margem presumida sobre a receita da companhia de fora: 42% no seguro e 21% na previdência e na vida com sobrevivência. Os contratos de exemplo não têm seguro importado.",
+    "explicacao": "Na importação, a base é uma margem presumida de 42% da receita da companhia de fora. No seguro de vida com sobrevivência, a margem é outra. Os contratos de exemplo não têm seguro importado.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1173,83 +1165,17 @@
     ]
   },
   {
-    "id": "base-da-previdencia",
-    "titulo": "Base da previdência aberta",
-    "grau": "norma",
-    "selo": "contorno",
-    "verticais": [
-      "previdencia_eapc"
-    ],
-    "normas": [
-      "lc-214"
-    ],
-    "explicacao": "Contribuições, prêmios com sobrevivência e encargo do fundo, menos provisões, restituições, intermediação e benefício de risco pago. Resgate e renda saem da reserva do participante e não estão na lista.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "LC 214, art. 224",
-        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224"
-      }
-    ]
-  },
-  {
-    "id": "previdencia-rendimento",
-    "titulo": "Rendimento não entra, reversão entra",
-    "grau": "norma",
-    "selo": "contorno",
-    "verticais": [
-      "previdencia_eapc"
-    ],
-    "normas": [
-      "lc-214",
-      "susep-manual"
-    ],
-    "explicacao": "O rendimento das aplicações fica fora da base. A provisão que a entidade reverte e retém como receita própria entra. O manual da SUSEP aponta uma exceção: o rendimento dos ativos garantidores que passam do valor das provisões. Os exemplos não têm esse excesso.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "LC 214, art. 224, §§ 1º a 4º",
-        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224"
-      },
-      {
-        "nome": "SUSEP, manual, item 4.2.1.3",
-        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
-      }
-    ]
-  },
-  {
-    "id": "previdencia-sem-credito",
-    "titulo": "O cliente de previdência não toma crédito",
-    "grau": "norma",
-    "selo": "contorno",
-    "verticais": [
-      "previdencia_eapc"
-    ],
-    "normas": [
-      "decreto-12955"
-    ],
-    "explicacao": "O regulamento nega o crédito em previdência e em seguro com sobrevivência.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "Decreto 12.955, art. 325, § 4º",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
-      }
-    ]
-  },
-  {
     "id": "pis-cofins-supervisionadas",
     "titulo": "PIS e Cofins de hoje",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "lei-9718"
     ],
-    "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado. Na previdência, a parcela que vai para provisões sai da base.",
+    "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1272,13 +1198,12 @@
     "grau": "interpretacao",
     "selo": "dourado",
     "verticais": [
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "lei-9718"
     ],
-    "explicacao": "A conta não deduz intermediação nem benefício pago de PIS e Cofins, porque não foi localizada previsão expressa para essas entidades.",
+    "explicacao": "A conta não deduz intermediação de PIS e Cofins, porque não foi localizada previsão expressa para essas entidades.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1298,14 +1223,13 @@
     "selo": "dourado",
     "verticais": [
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "susep-elenco",
       "susep-manual"
     ],
-    "explicacao": "O elenco marca as três contas só para seguradora, mas o manual usa a 211672 também em previdência. A página usa as três em todas as frentes. Elas citam só a CBS, e aqui o IBS, de 0,10% em 2027 e 2028, vai junto. O manual imprime 212671 em algumas tabelas, e a página segue o elenco, 211671.",
+    "explicacao": "O elenco marca as três contas só para seguradora. A página usa a 114461 também na resseguradora. Elas citam só a CBS, e aqui o IBS, de 0,10% em 2027 e 2028, vai junto. O manual imprime 212671 em algumas tabelas, e a página segue o elenco, 211671.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1325,8 +1249,7 @@
     "selo": "contorno",
     "verticais": [
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "decreto-12955"
@@ -1348,8 +1271,7 @@
     "verticais": [
       "corretores",
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "lc-227",
@@ -1365,26 +1287,6 @@
     ]
   },
   {
-    "id": "portabilidade",
-    "titulo": "Portabilidade fora da conta",
-    "grau": "interpretacao",
-    "selo": "dourado",
-    "verticais": [
-      "previdencia_eapc"
-    ],
-    "normas": [
-      "lc-214"
-    ],
-    "explicacao": "A reserva que muda de entidade não é receita nem restituição, e por isso fica fora da base. Não foi localizada regra expressa.",
-    "codigo_oficial": null,
-    "fontes": [
-      {
-        "nome": "LC 214, art. 224",
-        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art224"
-      }
-    ]
-  },
-  {
     "id": "programa-de-conformidade",
     "titulo": "Dúvida real não gera multa por obrigação acessória",
     "grau": "norma",
@@ -1392,8 +1294,7 @@
     "verticais": [
       "corretores",
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [
       "ato-conjunto-9"
@@ -1415,8 +1316,7 @@
     "verticais": [
       "corretores",
       "seguradoras",
-      "resseguradoras",
-      "previdencia_eapc"
+      "resseguradoras"
     ],
     "normas": [],
     "explicacao": "Foram inventados em números redondos. Não são média de mercado nem dado de empresa. O prêmio sem tributo é igual nas duas regras, por hipótese.",

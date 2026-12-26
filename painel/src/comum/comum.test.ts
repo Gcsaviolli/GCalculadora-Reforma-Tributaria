@@ -1,6 +1,6 @@
 import contas from '@regras/contas.json';
 import { describe, expect, it } from 'vitest';
-import { calcularPrevidencia, calcularResseguradora, calcularSeguradora } from '../motor/apuracao';
+import { calcularResseguradora, calcularSeguradora } from '../motor/apuracao';
 import { calcularCorretor, type Regime } from '../motor/corretor';
 import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente } from './ajustes';
 import { FUNDAMENTOS, NORMAS, normasDe } from './catalogos';
@@ -9,9 +9,9 @@ import { demonstrar, planoDe } from './contabil';
 import { diasAte } from './formato';
 import { HISTORIA, NOTICIAS } from './noticias';
 import { marcarTermos, PUBLICOS, publicoDe, TERMOS } from './publicos';
-import { avaliar, passosDaPrevidencia, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
+import { avaliar, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
 import { abasDe, escreverEndereco, lerEndereco, LINKS, VISOES } from './rotas';
-import { escolher, etapasDoCorretor, FRENTES, mesDaPrevidencia, mesDaResseguradora, mesDaSeguradora, produtosDe, produtosDoCorretor, vidaDe, vidaDoCorretor } from './vidas';
+import { escolher, etapasDoCorretor, FRENTES, mesDaResseguradora, mesDaSeguradora, produtosDe, produtosDoCorretor, vidaDe, vidaDoCorretor } from './vidas';
 
 describe('demonstrações tiradas dos lançamentos', () => {
   it.each(['simples', 'hibrido', 'presumido', 'real'] as Regime[])('ativo igual a passivo mais resultado, %s', (regime) => {
@@ -61,12 +61,6 @@ describe('vida dos contratos', () => {
       expect(Math.abs(m.tributo - v.novo), p.id).toBeLessThan(0.05);
       expect(Math.abs(m.hoje - v.hoje), p.id).toBeLessThan(0.05);
     }
-    for (const p of produtosDe('previdencia')) {
-      const v = vidaDe('previdencia', { ...p, etapas: p.etapas.map((x) => ({ ...x, ano: 2027 })) });
-      const m = calcularPrevidencia(mesDaPrevidencia(p));
-      expect(m.base, p.id).toBeCloseTo(v.base, 1);
-      expect(Math.abs(m.tributo - v.novo), p.id).toBeLessThan(0.1);
-    }
     for (const p of produtosDe('resseguradora')) {
       const m = calcularResseguradora(mesDaResseguradora(p));
       expect([m.hoje, m.saldo_credor], p.id).toEqual([vidaDe('resseguradora', p).hoje, vidaDe('resseguradora', p).credito]);
@@ -86,7 +80,7 @@ describe('vida dos contratos', () => {
     for (const p of produtosDoCorretor())
       for (const regime of ['simples', 'hibrido', 'presumido', 'real'] as Regime[]) {
         const x = vidaDoCorretor(p, regime, 50_000)!;
-        const paga = p.etapas.flatMap((e) => e.movimentos).reduce((s, [c, v]) => s + (c === 'comissao' || c === 'intermediacao' ? v : c === 'estorno_comissao' ? -v : 0), 0);
+        const paga = p.etapas.flatMap((e) => e.movimentos).reduce((s, [c, v]) => s + (c === 'comissao' ? v : c === 'estorno_comissao' ? -v : 0), 0);
         expect(x.comissao, p.id).toBeCloseTo(paga, 2);
         expect(x.etapas).toHaveLength(etapasDoCorretor(p).length);
       }
@@ -245,14 +239,7 @@ describe('conta passo a passo', () => {
           expect([ultimo(passos, 'nova'), ultimo(passos, 'hoje')]).toEqual([x.a_recolher, x.hoje]);
         }
   });
-  it('previdência e resseguro, em todos os exemplos', () => {
-    for (const ano of [2027, 2033])
-      for (const p of produtosDe('previdencia')) {
-        const e = { ...mesDaPrevidencia(p), restituicoes: 50, compras_pagas: 1000, fracao_regular: 0.8, ano };
-        const passos = passosDaPrevidencia(e);
-        conferir(passos);
-        expect([ultimo(passos, 'nova'), ultimo(passos, 'hoje')]).toEqual([calcularPrevidencia(e).a_recolher, calcularPrevidencia(e).hoje]);
-      }
+  it('resseguro, em todos os exemplos', () => {
     for (const p of produtosDe('resseguradora')) conferir(passosDaResseguradora({ ...mesDaResseguradora(p), fracao_regular: 0.8 }));
   });
   it('corretor, em todos os regimes, faixas e modos', () => {

@@ -2,6 +2,12 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## Previdência saiu, e o topo segue o tema (26/12/2026)
+
+- **Escopo.** Por decisão de Gabriel Saviolli, a previdência aberta saiu: a aba, os 6 planos, as contas e as regras que só ela usava. Ficam seguradora, resseguradora e corretora. O que estava publicado continua no histórico do repositório.
+- **Tema claro.** O topo e a abertura ficavam escuros nos dois temas, e a troca parecia não funcionar. Agora acompanham o tema. No celular, o tema claro também pede ao navegador que não escureça a página.
+- **Código aberto.** O botão abre uma explicação na própria página, com o endereço escrito e o link. Antes ele só saía da página, e quem abre a plataforma dentro de outro aplicativo podia tocar e não ver nada.
+
 ## A página conversa com quem lê (24/12/2026)
 
 Quem entra é de seguradora, resseguradora, corretora ou previdência, e cada área tem perguntas próprias.

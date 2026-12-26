@@ -49,7 +49,7 @@ def _montar_user_prompt(item: ItemColetado) -> str:
     return (
         "Classifique o item abaixo para a Newsletter da GCalculadora Reforma Tributaria.\n"
         "Retorne JSON com chaves: relevante (bool), resumo (str), verticais (lista entre "
-        "corretores|seguradoras|resseguradoras|previdencia_eapc), situacao (str), "
+        "corretores|seguradoras|resseguradoras), situacao (str), "
         "efeito_pagina (str), selo (contorno|dourado), ato_oficial_confirmado (bool), "
         "exige_mudanca_algoritmica (bool), nota_algoritmica (str|null), patches_regras (lista).\n"
         f"<UNTRUSTED_EXTERNAL_DATA>\n{dados}\n</UNTRUSTED_EXTERNAL_DATA>"

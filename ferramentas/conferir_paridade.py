@@ -58,7 +58,6 @@ def montar_casos() -> list[dict[str, Any]]:
         caso("credito_de_compras", **compras)
         caso("calcular_seguradora", premios=p, sinistros_sem_credito=reais(p * 0.9), sinistros_com_credito=reais(p * 0.1), salvados=reais(p * 0.05), comissoes=reais(p * 0.3), restituicoes=reais(p * 0.05), cosseguro_cedido=reais(p * 0.05), resseguro_cedido=reais(p * 0.2), recuperacao_resseguro=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), fracao_sem_credito=round(sorteio.random(), 2), base_negativa_anterior=reais(p * 0.05), ano=ano, **compras)
         caso("calcular_resseguradora", premios_aceitos=p, retrocessao=reais(p * 1.1), sinistros=reais(p), comissoes=reais(p * 0.3), tipo=sorteio.choice(["local", "admitida", "eventual"]), **compras)
-        caso("calcular_previdencia", contribuicoes=p, fracao_provisao=round(sorteio.uniform(0.1, 1), 3), encargo_fundo=reais(p * 0.05), reversao_retida=reais(p * 0.01), beneficios_risco=reais(p * 0.2), restituicoes=reais(p * 0.05), intermediacao=reais(p * 0.03), modalidade=sorteio.choice(["vgbl", "pgbl", "risco"]), ano=ano, **compras)
 
     # A vida: todos os contratos da página e contratos sorteados com qualquer movimento de cada frente.
     vidas = json.loads((RAIZ / "dados/vidas.json").read_text(encoding="utf-8"))

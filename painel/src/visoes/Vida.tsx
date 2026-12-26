@@ -11,12 +11,12 @@ import { fundamento, normasDe } from '../comum/catalogos';
 import { comSinal, num, pct, reais } from '../comum/formato';
 import { planoDe } from '../comum/contabil';
 import { lerEndereco, type Abrir } from '../comum/rotas';
-import { AVISO, escolher, produtosDe, vidaDe, type EtapaDeVida, type Produto } from '../comum/vidas';
+import { AVISO, escolher, FRENTES, produtosDe, vidaDe, type EtapaDeVida, type Produto } from '../comum/vidas';
 import { r2 } from '../motor/base';
 import { MOVIMENTOS, type EtapaCalculada, type Frente, type Vida as VidaCalculada } from '../motor/vida';
 
 const efeito = (v: number) => (v ? comSinal(v) : 'sem efeito');
-const VIDAS = Object.fromEntries((['seguradora', 'resseguradora', 'previdencia'] as const).map((f) => [f, new Map(produtosDe(f).map((p) => [p.id, vidaDe(f, p)]))])) as Record<Frente, Map<string, VidaCalculada>>;
+const VIDAS = Object.fromEntries(FRENTES.map((f) => [f, new Map(produtosDe(f).map((p) => [p.id, vidaDe(f, p)]))])) as Record<Frente, Map<string, VidaCalculada>>;
 
 const regrasDe = (frente: Frente, p: Produto) => {
   const usadas = p.etapas.flatMap((e) => e.movimentos.map(([c]) => MOVIMENTOS[frente].movimentos[c]));
@@ -25,7 +25,6 @@ const regrasDe = (frente: Frente, p: Produto) => {
 const EXTRAS: Record<Frente, string[]> = {
   seguradora: ['credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'estimar-e-aferir', 'prazo-de-pagamento', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
   resseguradora: ['tipos-de-resseguradora', 'contas-da-cbs', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
-  previdencia: ['aliquota-do-seguro', 'previdencia-sem-credito', 'contas-da-cbs', 'estimar-e-aferir', 'prazo-de-pagamento', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
 };
 const COLUNAS = ['O que aconteceu', 'Valor', 'Efeito hoje', 'Efeito na regra nova', 'Por quê'];
 
@@ -117,9 +116,9 @@ function Historia({ frente, original, abrir }: { frente: Frente; original: Produ
   // São no máximo quatro controles por contrato. Os que sobram ficam sem uso.
   const campos = [useNumero(controles[0]?.inicial ?? 0), useNumero(controles[1]?.inicial ?? 0), useNumero(controles[2]?.inicial ?? 0), useNumero(controles[3]?.inicial ?? 0)];
   const [perfil, setPerfil] = useState(original.perfil);
-  const p = ajustar(frente, original, Object.fromEntries(controles.map((c, i) => [c.id, c.id === 'comissao' || c.id === 'carregamento' ? Math.min(100, campos[i].valor) : campos[i].valor])), perfil);
+  const p = ajustar(frente, original, Object.fromEntries(controles.map((c, i) => [c.id, c.id === 'comissao' ? Math.min(100, campos[i].valor) : campos[i].valor])), perfil);
   const x = vidaDe(frente, p);
-  const plano = planoDe(frente, p.perfil);
+  const plano = planoDe(frente);
   const regras = regrasDe(frente, p);
   const sobe = x.diferenca > 0;
   const voltar = () => {
