@@ -83,6 +83,7 @@ const PORTAS: [titulo: string, texto: string, tela: string][] = [
   ['Quem toma crédito', 'Ache o seu caso entre 13 e veja quanto volta.', 'geral/credito'],
   ['ISS por município', 'Procure a sua cidade e use a alíquota na conta.', 'geral/iss'],
   ['Seguradora', '12 seguros, da contratação ao encerramento.', 'seguradora/vida'],
+  ['Uma seguradora inteira', 'Clientes PF e PJ, crédito nos dois sentidos, resultado e balanço.', 'seguradora/companhia'],
   ['Resseguradora', '7 contratos, com alíquota zero e crédito mantido.', 'resseguradora/vida'],
   ['Corretora', 'A comissão em cada regime e a nota preenchida.', 'corretor/vida'],
 ];

@@ -1,5 +1,6 @@
 // Escreve docs/METODOLOGIA.md a partir das mesmas funções que a página usa.
 // Para atualizar o arquivo depois de mudar uma regra: npm --prefix painel run metodologia
+import { companhiaCom, CLIENTES_INICIAIS, NOMES_GRUPO, PREMISSAS } from '../comum/companhia';
 import { fundamento, GRAUS } from '../comum/catalogos';
 import { NOMES_REGIME } from '../comum/comissao';
 import { escrever, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, REGRAS, type Passo } from '../comum/passos';
@@ -36,6 +37,21 @@ function vida(p: Produto): string {
   return [`### Do início ao fim, ${p.nome.toLowerCase()}`, `${p.quem}. ${p.licao}`, ['| Quando | Movimento | Valor | Efeito hoje | Efeito na regra nova |', '|---|---|---|---|---|', ...linhas, `| **Fim** | **Vida inteira** | | **${escrever(x.hoje)}** | **${escrever(x.liquido)}** |`].join('\n')].join('\n\n');
 }
 
+/** A companhia inteira, por tipo de cliente. */
+function companhia(): string {
+  const c = CLIENTES_INICIAIS;
+  const { carteira, apuracao: a, hoje, nova } = companhiaCom(c);
+  const linhas = carteira.grupos.map((g) => `| ${NOMES_GRUPO[g.grupo][0]} | ${escrever(g.premio)} | ${escrever(g.sinistro_dedutivel)} | ${escrever(g.comissao)} | ${escrever(g.rendimento)} | ${escrever(g.base)} | ${escrever(g.tributo)} | ${escrever(g.credito_concedido)} |`);
+  return [
+    '### A companhia inteira, com clientes PF e PJ',
+    `Um ano da GCS Seguradora. As contas partem de demonstrações publicadas, e cada uma foi alterada por um fator. A carteira é dividida por fatores: ${pct(c.participacao_pj)} do prêmio vem de PJ, e ${pct(c.pj_com_credito)} desse prêmio é de quem toma crédito. Por real de prêmio, a PJ tem ${escrever(c.indenizacao_pj, 'num')} vez a indenização e ${escrever(c.comissao_pj, 'num')} vez a comissão da PF.`,
+    ['| Cliente | Prêmio | Indenização que reduz | Comissão | Rendimento na base | Base | IBS e CBS | Crédito do cliente |', '|---|---|---|---|---|---|---|---|', ...linhas].join('\n'),
+    `Base é prêmio menos indenização que reduz, menos comissão, mais o rendimento. No cliente que toma crédito, nem a indenização nem o rendimento entram, e o tributo volta para ele. A soma das bases é ${escrever(a.base)}, e o tributo do ano é ${escrever(a.tributo)}.`,
+    `**Crédito tomado.** Compras de ${escrever(-hoje.dre.compras)} × ${pct(PREMISSAS.fracao_regular)} de fornecedores regulares × 10,5% ÷ 1,105 = **${escrever(a.credito_compras)}**. A guia do ano fica em ${escrever(a.a_recolher)}, contra ${escrever(a.hoje)} hoje.`,
+    `**Lucro.** Saem ${escrever(a.pis_cofins_hoje)} de PIS e Cofins da despesa e entra o crédito das compras. Com IR e contribuição social em ${pct(PREMISSAS.ir_efetivo)}, o lucro vai de ${escrever(hoje.dre.lucro)} para ${escrever(nova.dre.lucro)}.`,
+  ].join('\n\n');
+}
+
 export function metodologia(): string {
   const auto = escolher(produtosDe('seguradora'), 'automovel');
   const contrato = escolher(produtosDe('resseguradora'), 'quota-parte');
@@ -46,7 +62,7 @@ export function metodologia(): string {
     [
       '# Metodologia',
       '> Este arquivo é escrito pelo próprio código, com as mesmas funções que a página usa. A conferência falha se o texto e a conta se separarem. Para atualizar: `npm --prefix painel run metodologia`.',
-      'Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, todos inventados, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Calcular um mês*.',
+      'Cada conta desta plataforma cabe em poucos passos. Eles estão aqui com números de exemplo, nenhum de empresa real, e com a fonte de cada regra. Na página, os mesmos passos aparecem com os números de quem consulta, em *Calcular um mês*.',
       '## A ideia central',
       '- **Base.** No seguro, IBS e CBS incidem sobre a margem: o que entrou menos o que a lei deixa deduzir. Não incidem sobre o prêmio.',
       '- **Por fora.** O tributo se soma ao preço. Não é receita nem despesa e passa só pelo balanço.',
@@ -64,14 +80,16 @@ export function metodologia(): string {
       corretor('presumido'),
       corretor('simples'),
       exemplo(`Resseguro, ${contrato.nome.toLowerCase()}`, `${contrato.quem}. Soma do contrato.`, passosDaResseguradora(mesDaResseguradora(contrato))),
+      companhia(),
       '## Arredondamento',
       'Cada valor em reais fecha em centavos. Metade exata vai para o centavo par, como no código aberto da Receita: 2,005 vira 2,00 e 2,015 vira 2,02. ',
       'A nota fiscal arredonda CBS e IBS em separado. A apuração arredonda a soma. Por isso podem diferir em um centavo.',
       '## O que é estimativa',
-      '- Rendimento das reservas: valor inventado em cada exemplo.',
+      '- Rendimento das reservas: valor inventado em cada contrato de exemplo. Na companhia inteira, é uma parte da receita financeira.',
+      '- Companhia inteira: a divisão dos clientes, a parte de fornecedores regulares, o IR efetivo e a parte do rendimento que vem das reservas são hipóteses.',
       '- Preço: o prêmio sem tributo é igual nas duas regras. A companhia pode reprecificar, e o exemplo não prevê isso.',
       '- Tributo cobrado do cliente na contratação: uma parte inventada do prêmio, porque o sinistro ainda não é conhecido. O fim da história mostra os dois valores. A diferença fica na conta estimada e ajusta as estimativas seguintes, como manda o manual da SUSEP.',
-      '- Fornecedores: os exemplos supõem todos no regime regular.',
+      '- Fornecedores: os contratos de exemplo supõem todos no regime regular.',
       `- Corretora no Simples: receita de ${escrever(ALIQUOTAS.estimativas.receita_anual_corretora_simples)} por ano, usada para estimar o crédito que vem do DAS.`,
       '- Alíquota geral depois de 2027: repete a de 2027, porque a dos anos seguintes não foi localizada.',
       '## O que a conta não faz',

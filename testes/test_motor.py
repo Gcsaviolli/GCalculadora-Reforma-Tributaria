@@ -4,17 +4,26 @@ from __future__ import annotations
 import itertools
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from motor.base import desequilibrados, r2, totais, tributo
 from motor.regras import ANOS, aliquota_corretagem, aliquota_financeira
-from motor.registro import FUNCOES, calcular_corretor, calcular_seguradora, calcular_vida, calcular_vida_corretor, simples_nacional
+from motor.registro import FUNCOES, calcular_carteira, calcular_companhia, calcular_corretor, calcular_seguradora, calcular_vida, calcular_vida_corretor, simples_nacional
 from motor.corretor import REGIMES
 
 RAIZ = Path(__file__).resolve().parent.parent
 OURO = json.loads((RAIZ / "testes/casos.json").read_text(encoding="utf-8"))
+COMPANHIA = json.loads((RAIZ / "dados/companhia.json").read_text(encoding="utf-8"))
 VIDAS = json.loads((RAIZ / "dados/vidas.json").read_text(encoding="utf-8"))
+
+
+def achar(x: Any, campo: str) -> Any:
+    """Lê "grupos.2.tributo" dentro do resultado."""
+    for parte in campo.split("."):
+        x = x[int(parte)] if isinstance(x, list) else x[parte]
+    return x
 
 
 @pytest.mark.parametrize("caso", OURO["casos"], ids=lambda c: c["id"])
@@ -25,7 +34,7 @@ def test_caso_feito_a_mao(caso: dict) -> None:
         assert obtido == (esperado if esperado is None else pytest.approx(esperado, abs=1e-9))
         return
     for campo, valor in esperado.items():
-        assert obtido[campo] == pytest.approx(valor, abs=folga), campo
+        assert achar(obtido, campo) == pytest.approx(valor, abs=folga), campo
 
 
 def test_toda_conta_tem_caso_feito_a_mao() -> None:
@@ -134,3 +143,32 @@ def test_verticais_fecham_o_diario() -> None:
 
 def test_tributo_usa_aliquota_com_seis_casas() -> None:
     assert tributo(950, 0.0875) == 83.12
+
+
+@pytest.mark.parametrize(("pj", "credita"), itertools.product((0, 0.35, 1), (0, 0.6, 1)))
+def test_companhia_fecha_com_qualquer_carteira(pj: float, credita: float) -> None:
+    for ano, risco in itertools.product((2027, 2029, 2033), (0.5, 1, 2)):
+        clientes = {"participacao_pj": pj, "pj_com_credito": credita, "indenizacao_pj": risco, "comissao_pj": 0.85}
+        x = calcular_companhia(COMPANHIA["contas"], **clientes, **COMPANHIA["premissas"], ano=ano)
+        a, grupos = x["apuracao"], x["carteira"]["grupos"]
+        assert x["hoje"]["diferenca_do_balanco"] == x["nova"]["diferenca_do_balanco"] == 0
+        assert x["inicio"]["passivo"]["patrimonio"] > 0
+        # A soma dos clientes é a base da companhia. O tributo de cada um arredonda em separado.
+        assert r2(sum(g["base"] for g in grupos)) == a["margem"]
+        assert sum(g["tributo"] for g in grupos) == pytest.approx(a["tributo"], abs=0.02)
+        # A diferença de lucro é PIS e Cofins que saem da despesa mais o crédito tomado, menos o IR.
+        ganho = (a["pis_cofins_hoje"] + a["credito_compras"]) * (1 - COMPANHIA["premissas"]["ir_efetivo"])
+        assert x["nova"]["dre"]["lucro"] - x["hoje"]["dre"]["lucro"] == pytest.approx(ganho, abs=0.02)
+
+
+def test_quanto_mais_cliente_credita_maior_o_tributo_e_o_credito_concedido() -> None:
+    x = [calcular_companhia(COMPANHIA["contas"], pj_com_credito=c) for c in (0, 0.5, 1)]
+    assert x[0]["carteira"]["credito_concedido"] == 0
+    assert x[0]["apuracao"]["tributo"] < x[1]["apuracao"]["tributo"] < x[2]["apuracao"]["tributo"]
+    assert x[1]["carteira"]["credito_concedido"] < x[2]["carteira"]["credito_concedido"]
+
+
+@pytest.mark.parametrize("entrada", [{"participacao_pj": 1.1}, {"pj_com_credito": -0.1}, {"indenizacao_pj": 0}, {"comissao_pj": 0}])
+def test_carteira_recusa_fator_invalido(entrada: dict) -> None:
+    with pytest.raises(ValueError):
+        calcular_carteira(1000, 500, 200, **entrada)

@@ -129,7 +129,7 @@ export default function App() {
       <Balao abrir={abrir} />
       <footer className="rodape">
         <div className="miolo">
-          <p className="apoio">Entidades com o nome GCS são fictícias, sem relação com empresa existente, e seus números são inventados. Projeto independente de Gabriel Cardoso Saviolli, sem vínculo com órgão público. Não é parecer tributário nem contábil. Confira a fonte antes de decidir.</p>
+          <p className="apoio">Entidades com o nome GCS são fictícias, sem relação com empresa existente, e nenhum número é de empresa real. Projeto independente de Gabriel Cardoso Saviolli, sem vínculo com órgão público. Não é parecer tributário nem contábil. Confira a fonte antes de decidir.</p>
           <p className="apoio"><a href={LINKS.metodologia} target="_blank" rel="noreferrer">Metodologia</a> <a href={LINKS.repositorio} target="_blank" rel="noreferrer">Código no GitHub</a></p>
         </div>
       </footer>

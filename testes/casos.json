@@ -501,6 +501,100 @@
         "fica_novo": 608
       },
       "conta": "Hoje: ISS de 5%, 32,00, mais 3,65% sobre 95% da comissão, 22,19. Sobram 585,81. Em 2027 o IBS e a CBS de 640 × 95% × 8,85% = 53,81 são somados à nota e recolhidos. Só o ISS de 32,00 sai do corretor, e sobram 608,00."
+    },
+    {
+      "id": "carteira-tres-clientes",
+      "funcao": "calcular_carteira",
+      "entrada": {
+        "premios": 1000,
+        "sinistros": 500,
+        "comissoes": 200,
+        "participacao_pj": 0.5,
+        "pj_com_credito": 0.5,
+        "ano": 2027
+      },
+      "esperado": {
+        "grupos.0.base": 150,
+        "grupos.0.tributo": 16.28,
+        "grupos.1.tributo": 8.14,
+        "grupos.2.base": 200,
+        "grupos.2.tributo": 21.7,
+        "credito_concedido": 21.7,
+        "grupos.2.custo_hoje": 268.45,
+        "grupos.2.custo_novo": 250
+      },
+      "conta": "PF: 500 − 100 − 250 = 150, × 10,85% = 16,28. PJ sem crédito: 250 − 50 − 125 = 75, × 10,85% = 8,14. PJ com crédito: 250 − 50 = 200, sem deduzir a indenização, × 10,85% = 21,70, que volta inteiro para o cliente. Hoje a PJ paga 250 + 7,38% = 268,45."
+    },
+    {
+      "id": "companhia-um-ano",
+      "funcao": "calcular_companhia",
+      "entrada": {
+        "contas": {
+          "premios_emitidos": 110000,
+          "aumento_ppng": 10000,
+          "premios_a_receber": 20000,
+          "aumento_premios_a_receber": 10000,
+          "ppng": 40000,
+          "depositos": 0,
+          "indenizacoes": 40000,
+          "assistencia_e_despesas": 0,
+          "salvados_e_ressarcimentos": 0,
+          "aumento_ibnr": 0,
+          "sinistros_a_pagar": 0,
+          "ibnr": 0,
+          "aumento_sinistros_a_pagar": 0,
+          "salvados_em_estoque": 0,
+          "comissoes": 20000,
+          "aumento_comissao_diferida": 0,
+          "comissao_diferida": 0,
+          "debitos_operacionais": 0,
+          "resseguro_cedido": 0,
+          "recuperacao_resseguro": 0,
+          "creditos_de_resseguro": 0,
+          "pessoal": 5000,
+          "servicos_de_terceiros": 11050,
+          "instalacoes": 0,
+          "publicidade": 0,
+          "diversas": 0,
+          "outras_operacionais": 0,
+          "outros_tributos": 0,
+          "imobilizado_e_intangivel": 0,
+          "contas_a_pagar": 0,
+          "outros_debitos": 0,
+          "outros_creditos": 0,
+          "receitas_financeiras": 2000,
+          "despesas_financeiras": 0,
+          "caixa": 1000,
+          "aplicacoes": 60000,
+          "participacoes": 0,
+          "dividendos": 1000
+        },
+        "participacao_pj": 0.5,
+        "pj_com_credito": 0.5,
+        "fracao_do_rendimento": 1,
+        "fracao_regular": 1,
+        "ir_efetivo": 0.4,
+        "ano": 2027
+      },
+      "esperado": {
+        "apuracao.base": 51500,
+        "apuracao.tributo": 5587.75,
+        "apuracao.credito_compras": 1050,
+        "apuracao.a_recolher": 4537.75,
+        "apuracao.hoje": 10170,
+        "hoje.dre.antes_do_ir": 23160,
+        "hoje.dre.lucro": 13896,
+        "nova.dre.antes_do_ir": 27000,
+        "nova.dre.lucro": 16200,
+        "inicio.passivo.patrimonio": 40152.5,
+        "hoje.balanco.passivo.patrimonio": 53048.5,
+        "nova.balanco.passivo.patrimonio": 55352.5,
+        "nova.balanco.passivo.tributos_a_recolher": 378.15,
+        "nova.balanco.ativo.aplicacoes": 74730.65,
+        "hoje.diferenca_do_balanco": 0,
+        "nova.diferenca_do_balanco": 0
+      },
+      "conta": "Base: 100.000 de prêmio recebido + 1.500 de rendimento (75% dos 2.000) − 20.000 de comissão − 30.000 de indenização (75% dos 40.000) = 51.500, × 10,85% = 5.587,75. Crédito: 11.050 × 10,5% ÷ 1,105 = 1.050. Hoje: 7.380 de IOF + (100.000 − 40.000) × 4,65% = 2.790. Resultado de hoje: 100.000 − 40.000 − 20.000 − 5.000 − 11.050 + 2.000 − 2.790 = 23.160, menos 40% = 13.896. Na nova saem os 2.790 e as compras caem 1.050: 27.000, menos 40% = 16.200. Patrimônio no começo: 81.000 − 40.000 − 847,50 (um doze avos de 10.170) = 40.152,50. No fim: + 16.200 − 1.000 de dividendos = 55.352,50. Aplicações no fim: 60.000 + 107.587,75 − 92.857,10 = 74.730,65."
     }
   ]
 }
