@@ -1309,6 +1309,193 @@
     ]
   },
   {
+    "id": "regime-regular-credita",
+    "titulo": "Só o regime regular toma crédito",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "O contribuinte do regime regular recupera o IBS e a CBS das compras da atividade. Precisa da nota eletrônica e do tributo pago pelo fornecedor. Quem não opta pelo Simples nem pelo MEI está nesse regime.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 47",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
+      },
+      {
+        "nome": "LC 214, art. 41, § 1º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art41"
+      }
+    ]
+  },
+  {
+    "id": "simples-nao-credita",
+    "titulo": "No Simples, crédito só para quem compra",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "Quem paga IBS e CBS dentro do DAS não toma crédito. O comprador do regime regular credita o que foi pago no DAS. No Simples híbrido, IBS e CBS seguem o regime regular, com crédito dos dois lados.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 47, § 9º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
+      },
+      {
+        "nome": "LC 214, art. 41, §§ 2º e 3º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art41"
+      }
+    ]
+  },
+  {
+    "id": "quem-nao-e-contribuinte",
+    "titulo": "Quem fica fora de IBS e CBS",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "Condomínio, produtor rural pequeno, caminhoneiro autônomo e pessoa física de receita baixa não são contribuintes, e por isso não tomam crédito. A lei deixa que optem pelo regime regular.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 26",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26"
+      }
+    ]
+  },
+  {
+    "id": "imune-anula-credito",
+    "titulo": "Imunidade anula o crédito",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "Igreja, partido, sindicato de trabalhadores, escola e entidade de assistência sem fins lucrativos não pagam sobre o que fornecem. A imunidade não alcança as compras delas, e o crédito é anulado na proporção das operações imunes.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 9º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art9"
+      },
+      {
+        "nome": "LC 214, art. 51",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art51"
+      }
+    ]
+  },
+  {
+    "id": "presumido-sem-credito-hoje",
+    "titulo": "Hoje o lucro presumido não toma crédito",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lei-10833"
+    ],
+    "explicacao": "A regra de crédito da Cofins não vale para o lucro presumido nem para o Simples. Com a CBS, a empresa do lucro presumido passa a tomar crédito, porque entra no regime regular.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Lei 10.833, art. 10, II e III",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm"
+      },
+      {
+        "nome": "LC 214, art. 41, § 1º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art41"
+      }
+    ]
+  },
+  {
+    "id": "iss-do-municipio",
+    "titulo": "ISS é do município do corretor",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-116"
+    ],
+    "explicacao": "O imposto é devido onde fica o estabelecimento de quem presta o serviço ou, na falta dele, o domicílio. A lei municipal escolhe a alíquota, de no mínimo 2% e no máximo 5%.",
+    "codigo_oficial": "Corretagem de seguros é o subitem 10.01 da lista e o código 10.01.02 da nota nacional.",
+    "fontes": [
+      {
+        "nome": "LC 116, arts. 3º, 8º e 8º-A",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm"
+      }
+    ]
+  },
+  {
+    "id": "iss-diminui",
+    "titulo": "ISS diminui de 2029 a 2032",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-116",
+      "ec-132"
+    ],
+    "explicacao": "A alíquota do município cai 10% em 2029, 20% em 2030, 30% em 2031 e 40% em 2032. Em 2033 o ISS acaba.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 116, art. 8º-B",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm"
+      },
+      {
+        "nome": "EC 132",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+      }
+    ]
+  },
+  {
+    "id": "cadastro-de-iss",
+    "titulo": "Cadastro nacional de alíquotas",
+    "grau": "publicado",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "nfse-aliquotas"
+    ],
+    "explicacao": "É o que cada prefeitura informou ao sistema nacional da nota de serviço. Se o cadastro e a lei do município divergirem, vale a lei.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Portal da NFS-e, alíquotas de ISSQN",
+        "url": "https://www.gov.br/nfse/pt-br/biblioteca/aliquotas"
+      }
+    ]
+  },
+  {
     "id": "exemplos-ficticios",
     "titulo": "Pessoas, contratos e valores",
     "grau": "exemplo",

@@ -572,7 +572,7 @@ h4 {
 }
 .visoes {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(5, auto);
   gap: 6px;
   max-width: 1180px;
   margin: 0 auto;
@@ -1235,7 +1235,13 @@ fieldset > .dica {
 }
 @media (max-width: 700px) {
   .visoes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .visoes button {
+    grid-column: span 2;
+  }
+  .visoes button:nth-child(-n + 2) {
+    grid-column: span 3;
   }
   .visoes button {
     border-radius: 8px;
@@ -1723,7 +1729,8 @@ td > small.apoio {
   gap: 8px;
   margin-top: 20px;
 }
-.produto {
+.produto,
+.rumo {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1736,7 +1743,8 @@ td > small.apoio {
   font-weight: 400;
   line-height: 1.25;
 }
-.produto span {
+.produto span,
+.rumo span {
   font-size: 14px;
   color: var(--apoio);
 }
@@ -1746,7 +1754,8 @@ td > small.apoio {
 .produto strong.piora {
   color: var(--texto);
 }
-.produto:hover {
+.produto:hover,
+.rumo:hover {
   background: var(--suave);
 }
 .produto[aria-pressed="true"] {
@@ -2376,5 +2385,403 @@ input[type="range"] {
   .ajuste:has(.aviso-ajuste) .ao-vivo {
     margin-bottom: 0;
     border-radius: 0;
+  }
+}
+
+/* Visão geral: números, caminho do dinheiro e datas */
+.numeros,
+.caminho,
+.marcos,
+.condicoes,
+.queda {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 26px;
+}
+.numeros li {
+  border-top: 3px solid var(--texto);
+  padding-top: 12px;
+}
+.numeros b {
+  display: block;
+  font-size: clamp(28px, 3vw, 40px);
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.numeros strong {
+  display: block;
+  margin-top: 6px;
+}
+.numeros p {
+  margin: 4px 0 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.caminho {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.caminho li {
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.caminho .quem {
+  display: block;
+  font-weight: 600;
+}
+.caminho b {
+  font-size: 28px;
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-right: 8px;
+}
+.caminho p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.caminho .chega {
+  border: 2px solid var(--texto);
+}
+.caminho .volta {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--fundo);
+}
+.caminho .volta .apoio {
+  color: inherit;
+}
+.caminho-total {
+  margin-top: 14px;
+}
+.marcos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 26px;
+  margin-bottom: 20px;
+}
+.marcos li {
+  position: relative;
+  border-top: 3px solid var(--linha);
+  padding-top: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.marcos li::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--melhora);
+}
+.marcos b {
+  display: block;
+  font-size: 19px;
+  font-stretch: 78%;
+  font-weight: 800;
+}
+.quem-e-quem .elo {
+  min-height: 0;
+  text-align: left;
+}
+
+/* Visão geral: quem toma crédito */
+.condicoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  counter-reset: condicao;
+}
+.condicoes li {
+  counter-increment: condicao;
+  background: var(--suave);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.condicoes li::before {
+  content: counter(condicao);
+  display: block;
+  font-size: 34px;
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--melhora);
+  margin-bottom: 8px;
+}
+.condicoes p {
+  margin: 4px 0 8px;
+  font-size: 15px;
+}
+.grupo-credito {
+  margin-top: 22px;
+}
+.grupo-credito > h4 {
+  font-size: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--texto);
+}
+.caso {
+  border-bottom: 1px solid var(--linha);
+  scroll-margin-top: 64px;
+}
+.caso > summary {
+  display: grid;
+  grid-template-columns: 11.5em minmax(0, 1fr) minmax(0, 1.25fr) 14px;
+  gap: 6px 24px;
+  align-items: center;
+  padding: 14px 6px;
+  cursor: pointer;
+  list-style: none;
+}
+.caso > summary::-webkit-details-marker {
+  display: none;
+}
+.caso > summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid var(--apoio);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.caso[open] > summary::after {
+  rotate: 225deg;
+}
+.caso > summary:hover,
+.caso[open] > summary {
+  background: var(--suave);
+}
+.caso .nome b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.caso .nome small {
+  display: block;
+  line-height: 1.35;
+}
+.caso .resumo {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.credita {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding: 6px 12px 6px 8px;
+  border-radius: 6px;
+  border: 2px solid var(--texto);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.credita i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 14px;
+  background: var(--texto);
+  color: var(--fundo);
+}
+.credita.sim {
+  background: var(--melhora);
+  border-color: var(--melhora);
+  color: var(--fundo);
+}
+.credita.sim i {
+  background: var(--fundo);
+  color: var(--melhora);
+}
+.credita.depende {
+  border-style: dashed;
+  border-color: var(--piora);
+}
+.credita.depende i {
+  background: var(--piora);
+}
+.caso-corpo {
+  padding: 4px 6px 20px;
+}
+.caso-corpo dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 44px;
+}
+.caso-corpo dl div {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--linha);
+}
+.caso-corpo dt {
+  font-weight: 700;
+}
+.caso-corpo dd {
+  white-space: normal;
+  text-align: left;
+  margin: 2px 0 0;
+  line-height: 1.45;
+}
+.caso-corpo .apoio .elo {
+  display: inline;
+  min-height: 0;
+  font-size: 14px;
+  margin-right: 12px;
+}
+.no-seguro b {
+  font-size: 22px;
+  font-stretch: 78%;
+  font-weight: 800;
+}
+.conta-credito {
+  max-width: 720px;
+}
+.condicoes .elo {
+  display: inline;
+  min-height: 0;
+  font-size: 14px;
+}
+
+/* Visão geral: ISS por município */
+#busca-iss {
+  scroll-margin-top: 64px;
+}
+.lista-iss .elo {
+  min-height: 0;
+  text-align: left;
+}
+.lista-iss .taxa {
+  font-weight: 700;
+  width: 9em;
+  white-space: nowrap;
+}
+.lista-iss tr[aria-current] {
+  background: var(--suave);
+}
+.municipio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 20px 48px;
+  margin: 18px 0;
+}
+.municipio .taxa {
+  margin-top: 4px;
+  font-size: 52px;
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1;
+}
+.municipio small {
+  display: block;
+}
+.municipio h4:first-child {
+  margin-top: 0;
+}
+.resposta .fechar {
+  background: transparent;
+  color: var(--topo-texto);
+  border: 1px solid var(--topo-linha);
+}
+.queda {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.queda b,
+.queda span {
+  display: block;
+  font-size: 14px;
+}
+.queda span {
+  color: var(--topo-apoio);
+}
+.leitura-iss {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-width: 80ch;
+}
+.leitura-iss li {
+  padding: 8px 0;
+}
+@media (max-width: 900px) {
+  .numeros,
+  .marcos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 22px;
+  }
+  .caminho {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .caso > summary {
+    grid-template-columns: minmax(0, 1fr) 14px;
+  }
+  .caso > summary > span {
+    grid-column: 1;
+  }
+  .caso > summary::after {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .municipio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .caminho,
+  .condicoes,
+  .caso-corpo dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .queda {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 4px;
+  }
+}
+@media (max-width: 700px) {
+  .quem-e-quem td[data-c] {
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .quem-e-quem td[data-c] > span {
+    justify-self: end;
+    text-align: right;
+  }
+  .lista-iss tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 14px;
+    align-items: baseline;
+    padding: 10px 0;
+  }
+  .lista-iss td {
+    margin: 0;
+  }
+  .lista-iss .taxa {
+    width: auto;
+  }
+  .lista-iss .fonte {
+    grid-column: 1/-1;
+    font-size: 14px;
+    color: var(--apoio);
   }
 }

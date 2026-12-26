@@ -10,6 +10,15 @@ export const VISOES = [
     ],
   },
   {
+    id: 'geral',
+    nome: 'Visão geral',
+    abas: [
+      ['resumo', 'Tudo em uma tela'],
+      ['credito', 'Quem toma crédito'],
+      ['iss', 'ISS por município'],
+    ],
+  },
+  {
     id: 'seguradora',
     nome: 'Seguradora',
     abas: [

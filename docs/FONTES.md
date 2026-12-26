@@ -12,6 +12,28 @@ Lido palavra por palavra em 23/12/2026, no Planalto, na Câmara e em normas.leg.
 | [LC 214, art. 223](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223) | A base do seguro e a alíquota zero do resseguro (§ 4º) |
 | [LC 214, art. 228](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art228) | O crédito de quem contrata |
 
+Lido em 26/12/2026, para a visão geral:
+
+| Norma | O que define aqui |
+|---|---|
+| LC 214, arts. 9º, 26, 41, 47, 51 e 57 | Quem toma crédito, quem fica fora, a imunidade, o Simples e o uso pessoal |
+| Lei 10.833, art. 10, II e III | Por que o lucro presumido e o Simples não tomam crédito de Cofins hoje |
+| [LC 116](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm), arts. 3º, 8º, 8º-A e 8º-B e item 10.01 | O município que cobra o ISS da corretagem, o mínimo de 2%, o máximo de 5% e a queda até 2032 |
+
+## O ISS dos municípios
+
+A lista vem do arquivo de [alíquotas da NFS-e](https://www.gov.br/nfse/pt-br/biblioteca/aliquotas), de 03/09/2026, código 10.01.02, baixado em 26/12/2026. Ele traz a alíquota da corretagem de seguros em 5.276 dos 5.571 municípios.
+
+Doze capitais ficaram fora do arquivo ou sem essa alíquota. Para elas foi lida a norma municipal ou o documento da prefeitura que a resume, com o link em [`dados/iss.json`](../dados/iss.json): Belém, Belo Horizonte, Brasília, Campo Grande, Fortaleza, João Pessoa, Maceió, Manaus, Recife, Rio de Janeiro, São Paulo e Teresina. A leitura foi do trecho da alíquota, e não da lei inteira.
+
+- **Belém.** A alíquota vem da página da Secretaria de Finanças. O texto da lei não foi lido.
+- **Brasília.** A alíquota é de 5%, com a base reduzida a 40% pela Lei 3.736/2006. A página mostra 2%, que é o efeito. A redução foi lida no manual do ISS do Distrito Federal de novembro de 2024, itens 1.9 e 3.8. O texto da lei não foi lido.
+- **Campo Grande.** A corretagem entra em "Demais serviços", com 5%, na tabela da LC 496/2023.
+- **Recife.** A regra é 5%. A Lei 17.237/2006 reduz a alíquota de quem pede o benefício, e a página avisa.
+- **Rio de Janeiro.** A alíquota vem da tabela que a prefeitura publica, de 2025.
+
+Os outros 283 municípios aparecem como fora do cadastro. A lei deles não foi lida.
+
 ## O que foi lido nos documentos da SUSEP
 
 Lidos em 24/12/2026, nos arquivos da versão de dezembro de 2026, com vigência em janeiro de 2027. Do manual, a lista de alterações, os itens 3.1.1 e 3.1.6, os demais trechos que citam a CBS e o capítulo 4 inteiro. Do elenco, a lista de alterações e as contas usadas aqui.

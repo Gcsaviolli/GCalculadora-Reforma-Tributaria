@@ -3,7 +3,7 @@ import termosJson from '@regras/termos.json';
 import type { Vertical } from './catalogos';
 import type { VisaoId } from './rotas';
 
-export type PublicoId = Exclude<VisaoId, 'newsletter'>;
+export type PublicoId = Exclude<VisaoId, 'newsletter' | 'geral'>;
 /** Quem usa a plataforma: o que muda para essa pessoa, o que preparar e por onde começar. */
 export interface Publico {
   id: PublicoId;

@@ -265,8 +265,26 @@
     "nome": "LC 116/2003",
     "tipo": "hoje",
     "situacao": "Acaba em 2033",
-    "define": "Cria o ISS, de 2% a 5% sobre a corretagem.",
+    "define": "Cria o ISS, de 2% a 5% sobre a corretagem. O imposto é do município do corretor, diminui de 2029 a 2032 e acaba em 2033.",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm"
+  },
+  {
+    "id": "nfse-aliquotas",
+    "nome": "Portal da NFS-e, alíquotas de ISS",
+    "tipo": "hoje",
+    "situacao": "Dado oficial",
+    "quando": "Arquivo de 03/09/2026",
+    "define": "Reúne a alíquota que cada município cadastrou, por código de serviço. A corretagem de seguros é o 10.01.02.",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/aliquotas"
+  },
+  {
+    "id": "lei-10833",
+    "nome": "Lei 10.833/2003",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "quando": "Até fevereiro de 2027",
+    "define": "Dá crédito de Cofins a quem está na regra não cumulativa. O lucro presumido e o Simples ficam fora.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm"
   },
   {
     "id": "stf-tema-118",

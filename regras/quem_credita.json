@@ -1,0 +1,296 @@
+{
+  "condicoes": [
+    {
+      "titulo": "Estar no regime regular",
+      "texto": "É quem apura IBS e CBS pela regra geral: lucro real, lucro presumido, Simples híbrido e pessoa física contribuinte.",
+      "regra": "regime-regular-credita"
+    },
+    {
+      "titulo": "Comprar para a atividade",
+      "texto": "Compra para uso pessoal do dono, do sócio ou do empregado não dá crédito, salvo as exceções da lei.",
+      "regra": "uso-pessoal"
+    },
+    {
+      "titulo": "Ter a nota, com o tributo pago",
+      "texto": "O crédito nasce quando o fornecedor paga o tributo destacado na nota. Na corretagem, a nota precisa trazer o segurado.",
+      "regra": "quando-nasce-o-credito"
+    }
+  ],
+  "grupos": [
+    {
+      "id": "pf",
+      "nome": "Pessoa física"
+    },
+    {
+      "id": "pj",
+      "nome": "Empresa e entidade"
+    },
+    {
+      "id": "mercado",
+      "nome": "Mercado de seguros"
+    }
+  ],
+  "perfis": [
+    {
+      "id": "pf-consumidor",
+      "grupo": "pf",
+      "nome": "Pessoa física, para si",
+      "exemplo": "Quem segura o próprio carro, a casa ou a vida",
+      "credita": "nao",
+      "resumo": "Não é contribuinte. O tributo do seguro fica no custo.",
+      "compras": "Nenhum crédito.",
+      "seguro": "Nenhum crédito. Em troca, a indenização reduz a base da companhia, e o tributo do contrato fica menor.",
+      "repassa": {
+        "tipo": "nao_se_aplica",
+        "texto": "Não vende, então não há crédito a passar."
+      },
+      "cuidado": "Não há o que fazer para recuperar. Compare o preço final, com o tributo.",
+      "regras": [
+        "regime-regular-credita",
+        "sinistro-conforme-segurado"
+      ]
+    },
+    {
+      "id": "pf-pequena",
+      "grupo": "pf",
+      "nome": "Autônomo de receita baixa",
+      "exemplo": "Corretor pessoa física que recebe menos de R$ 40.500 por ano",
+      "credita": "nao",
+      "resumo": "Não paga IBS e CBS sobre o que cobra e não recupera o que paga nas compras.",
+      "compras": "Nenhum crédito, a menos que opte pelo regime regular.",
+      "seguro": "Nenhum crédito.",
+      "repassa": {
+        "tipo": "nao",
+        "texto": "O cliente dele não credita nada, porque não há tributo pago."
+      },
+      "cuidado": "Entre R$ 40.500 e R$ 55 mil por ano, ficar de fora depende da lei orçamentária.",
+      "regras": [
+        "quem-nao-e-contribuinte",
+        "nanoempreendedor"
+      ]
+    },
+    {
+      "id": "pf-contribuinte",
+      "grupo": "pf",
+      "nome": "Autônomo contribuinte",
+      "exemplo": "Corretor ou profissional liberal acima do limite de receita",
+      "credita": "sim",
+      "resumo": "Entra no regime regular. Paga sobre o que cobra e recupera o que comprou para trabalhar.",
+      "compras": "Credita sistema, equipamento, aluguel de empresa e outros gastos da atividade.",
+      "seguro": "Credita o seguro ligado à atividade. O do carro da família é uso pessoal.",
+      "repassa": {
+        "tipo": "cheio",
+        "texto": "O cliente do regime regular credita todo o tributo destacado."
+      },
+      "cuidado": "Separe o que é da profissão do que é da casa. A compra para si mesmo não dá crédito.",
+      "regras": [
+        "regime-regular-credita",
+        "uso-pessoal",
+        "nanoempreendedor"
+      ]
+    },
+    {
+      "id": "mei",
+      "grupo": "pj",
+      "nome": "MEI",
+      "exemplo": "Loja ou oficina de uma pessoa só. Corretor de seguros não pode ser MEI",
+      "credita": "nao",
+      "resumo": "Paga um valor fixo por mês e não recupera nada das compras.",
+      "compras": "Nenhum crédito.",
+      "seguro": "Nenhum crédito. A indenização reduz a base da companhia.",
+      "repassa": {
+        "tipo": "parte",
+        "texto": "No máximo o que paga de IBS e CBS na guia do MEI."
+      },
+      "cuidado": "Quem vende para empresas do regime regular pode perder preço, porque o cliente credita menos.",
+      "regras": [
+        "regime-regular-credita",
+        "simples-nao-credita",
+        "corretor-nao-e-mei"
+      ]
+    },
+    {
+      "id": "simples",
+      "grupo": "pj",
+      "nome": "Simples, tudo no DAS",
+      "exemplo": "Pequena empresa que paga tudo em uma guia só",
+      "credita": "nao",
+      "resumo": "Não toma crédito, e o cliente dela credita pouco.",
+      "compras": "Nenhum crédito.",
+      "seguro": "Nenhum crédito. A indenização reduz a base da companhia.",
+      "repassa": {
+        "tipo": "parte",
+        "texto": "Só a parte de IBS e CBS que está dentro do DAS."
+      },
+      "cuidado": "Se os clientes são empresas, compare com o Simples híbrido antes da próxima janela de opção.",
+      "regras": [
+        "simples-nao-credita",
+        "credito-de-quem-paga-comissao"
+      ]
+    },
+    {
+      "id": "hibrido",
+      "grupo": "pj",
+      "nome": "Simples híbrido",
+      "exemplo": "Empresa do Simples que paga IBS e CBS por fora do DAS",
+      "credita": "sim",
+      "resumo": "Continua no Simples para os outros tributos, mas credita como empresa grande.",
+      "compras": "Credita os gastos da atividade.",
+      "seguro": "Credita o tributo do prêmio e, se estiver na nota, o da corretagem.",
+      "repassa": {
+        "tipo": "cheio",
+        "texto": "O cliente do regime regular credita todo o tributo destacado."
+      },
+      "cuidado": "A opção tem janela. A próxima abre em março, com efeito em julho.",
+      "regras": [
+        "simples-nao-credita",
+        "regime-regular-credita",
+        "credito-do-segurado"
+      ]
+    },
+    {
+      "id": "presumido",
+      "grupo": "pj",
+      "nome": "Lucro presumido",
+      "exemplo": "Clínica, escritório, transportadora ou corretora média",
+      "credita": "sim",
+      "novidade": "Passa a creditar",
+      "resumo": "É quem mais muda. Hoje fica fora do crédito da Cofins e, com a CBS, passa a tomar.",
+      "compras": "Credita os gastos da atividade.",
+      "seguro": "Credita o tributo do prêmio e, se estiver na nota, o da corretagem.",
+      "repassa": {
+        "tipo": "cheio",
+        "texto": "O cliente do regime regular credita todo o tributo destacado."
+      },
+      "cuidado": "Comece a guardar as notas de entrada. Sem elas, o crédito não existe.",
+      "regras": [
+        "presumido-sem-credito-hoje",
+        "regime-regular-credita",
+        "credito-do-segurado"
+      ]
+    },
+    {
+      "id": "real",
+      "grupo": "pj",
+      "nome": "Lucro real",
+      "exemplo": "Empresa grande ou que escolheu esse regime",
+      "credita": "sim",
+      "resumo": "Recupera o tributo de todas as compras da atividade.",
+      "compras": "Credita os gastos da atividade.",
+      "seguro": "Credita o tributo do prêmio e, se estiver na nota, o da corretagem.",
+      "repassa": {
+        "tipo": "cheio",
+        "texto": "O cliente do regime regular credita todo o tributo destacado."
+      },
+      "cuidado": "Carro, moradia e seguro de sócio ou administrador são uso pessoal e não dão crédito.",
+      "regras": [
+        "regime-regular-credita",
+        "credito-do-segurado",
+        "credito-sobre-corretagem",
+        "uso-pessoal"
+      ]
+    },
+    {
+      "id": "fora",
+      "grupo": "pj",
+      "nome": "Condomínio, produtor rural pequeno e caminhoneiro",
+      "exemplo": "Prédio residencial, sítio com receita abaixo de R$ 3,6 milhões, transportador autônomo",
+      "credita": "nao",
+      "resumo": "A lei deixa fora de IBS e CBS. Só credita se optar pelo regime regular.",
+      "compras": "Nenhum crédito, salvo opção.",
+      "seguro": "Nenhum crédito. A indenização reduz a base da companhia.",
+      "repassa": {
+        "tipo": "nao_se_aplica",
+        "texto": "Tem regras próprias, que esta plataforma não calcula."
+      },
+      "cuidado": "Quem opta passa a pagar sobre o que cobra. Faça a conta dos dois lados.",
+      "regras": [
+        "quem-nao-e-contribuinte",
+        "sinistro-conforme-segurado"
+      ]
+    },
+    {
+      "id": "imune",
+      "grupo": "pj",
+      "nome": "Entidade imune",
+      "exemplo": "Igreja, sindicato de trabalhadores, escola ou entidade de assistência sem fins lucrativos",
+      "credita": "nao",
+      "resumo": "Não paga sobre o que faz, e por isso perde o crédito do que compra.",
+      "compras": "O crédito é anulado na proporção das operações imunes.",
+      "seguro": "O tributo do seguro fica no custo. A imunidade não alcança as compras.",
+      "repassa": {
+        "tipo": "nao",
+        "texto": "Operação imune não tem tributo para o cliente creditar."
+      },
+      "cuidado": "Se também vende algo tributado, a parte ligada a essa venda pode dar crédito.",
+      "regras": [
+        "imune-anula-credito"
+      ]
+    },
+    {
+      "id": "companhia",
+      "grupo": "mercado",
+      "nome": "Seguradora",
+      "exemplo": "GCS Seguradora",
+      "credita": "sim",
+      "resumo": "Credita o que compra para funcionar. O que já reduziu a base não dá crédito.",
+      "compras": "Credita tecnologia, consultoria, publicidade e aluguel. Folha de pagamento não dá crédito.",
+      "seguro": "Comissão e indenização reduzem a base em vez de dar crédito. Resseguro não faz nem uma coisa nem outra.",
+      "repassa": {
+        "tipo": "cheio",
+        "texto": "A empresa segurada do regime regular credita o tributo do prêmio."
+      },
+      "cuidado": "O mesmo gasto nunca deduz e credita. Guarde o regime de cada segurado.",
+      "regras": [
+        "deduzir-ou-creditar",
+        "comissao-de-quem-credita",
+        "resseguro-cedido",
+        "credito-do-segurado"
+      ],
+      "tela": "seguradora/creditos"
+    },
+    {
+      "id": "resseguradora",
+      "grupo": "mercado",
+      "nome": "Resseguradora local",
+      "exemplo": "GCS Resseguradora",
+      "credita": "sim",
+      "resumo": "Vende com alíquota zero e, mesmo assim, mantém o crédito das compras.",
+      "compras": "Credita as compras. Como não tem débito para abater, vira saldo a favor.",
+      "seguro": "A retrocessão tem alíquota zero e não dá crédito.",
+      "repassa": {
+        "tipo": "nao",
+        "texto": "A companhia que cede o risco não credita nada."
+      },
+      "cuidado": "A resseguradora que opera do exterior não tem esse crédito aqui, na leitura desta plataforma.",
+      "regras": [
+        "resseguro-mantem-credito",
+        "resseguro-sem-credito-ao-comprador",
+        "tipos-de-resseguradora"
+      ],
+      "tela": "resseguradora/vida"
+    },
+    {
+      "id": "corretora",
+      "grupo": "mercado",
+      "nome": "Corretora",
+      "exemplo": "GCS Corretora",
+      "credita": "depende",
+      "resumo": "Depende do regime. No DAS não credita. No híbrido, no presumido e no real, credita.",
+      "compras": "Fora do DAS, credita sistema, aluguel de empresa e publicidade. Salário e pró-labore não dão crédito.",
+      "seguro": "O crédito da corretagem é do segurado, e não de quem paga a comissão. Sem o segurado na nota, a companhia pode ficar com ele.",
+      "repassa": {
+        "tipo": "depende",
+        "texto": "Cheio fora do DAS. Dentro do DAS, só a parte de IBS e CBS da guia."
+      },
+      "cuidado": "A nota com o segurado certo é o que dá crédito ao cliente. Confira antes de enviar.",
+      "regras": [
+        "credito-sobre-corretagem",
+        "credito-de-quem-paga-comissao",
+        "creditos-das-compras",
+        "comissao-de-quem-credita"
+      ],
+      "tela": "corretor/calcular"
+    }
+  ]
+}
