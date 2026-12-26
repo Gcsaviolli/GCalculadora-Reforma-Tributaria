@@ -5,8 +5,10 @@ import { calcularCorretor, type Regime } from '../motor/corretor';
 import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente } from './ajustes';
 import { FUNDAMENTOS, NORMAS, normasDe } from './catalogos';
 import { montarCenario } from './comissao';
+import { contratoPara, creditoDaCompra, creditoDaCorretagem, FATIA_DO_DAS, PERFIS } from './credito';
 import { demonstrar, planoDe } from './contabil';
 import { diasAte } from './formato';
+import { ehCapital, issPorAno, MUNICIPIOS, municipioDe, procurar } from './iss';
 import { HISTORIA, NOTICIAS } from './noticias';
 import { marcarTermos, PUBLICOS, publicoDe, TERMOS } from './publicos';
 import { avaliar, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
@@ -141,7 +143,7 @@ describe('contrato que a pessoa ajusta', () => {
 
 describe('áreas e palavras', () => {
   it('cada área tem perguntas, mudanças e providências que levam a telas e regras que existem', () => {
-    expect(PUBLICOS.map((p) => p.id).sort()).toEqual(VISOES.map((v) => v.id).filter((v) => v !== 'newsletter').sort());
+    expect(PUBLICOS.map((p) => p.id).sort()).toEqual(VISOES.map((v) => v.id).filter((v) => v !== 'newsletter' && v !== 'geral').sort());
     for (const p of PUBLICOS) {
       for (const tela of [...p.perguntas.map((q) => q.tela), ...p.preparar.flatMap((x) => x.tela ?? [])]) expect(escreverEndereco(lerEndereco(tela))).toBe(`#${tela}`);
       for (const { regra } of [...p.muda, ...p.preparar]) expect(FUNDAMENTOS.find((f) => f.id === regra)?.normas.length, regra).toBeGreaterThan(0);
@@ -189,6 +191,53 @@ describe('tudo deriva da newsletter', () => {
       const e = lerEndereco(p.liga!.tela);
       expect(produtosDe(e.visao as 'seguradora').map((x) => x.id), p.id).toContain(e.item);
     }
+  });
+});
+
+describe('quem toma crédito', () => {
+  // Feito à mão: base 1.000 menos 200 de comissão, a 10,85%, dá 86,80. Comissão sem ISS de 5% é 190, a 8,85%, dá 16,815.
+  it('a empresa recupera o tributo do prêmio e o da corretagem', () => {
+    const x = contratoPara(true, { premio: 1000, comissao: 200 });
+    expect(x.tributo).toBe(86.8);
+    expect(x.corretagem).toBeCloseTo(16.815, 1);
+    expect(x.volta).toBeCloseTo(x.tributo + x.corretagem, 2);
+  });
+  // Base 1.000 menos 200 e menos 500 de indenização: 300 a 10,85% dá 32,55.
+  it('a pessoa física não recupera nada, e a indenização dela reduz a base', () => {
+    const contrato = { premio: 1000, comissao: 200, resseguro: 100, indenizacao: 500 };
+    expect(contratoPara(false, contrato)).toMatchObject({ base: 300, tributo: 32.55, volta: 0 });
+    expect(contratoPara(true, contrato).tributo).toBe(86.8);
+  });
+  it('fornecedor no DAS passa só a fatia de IBS e CBS da guia', () => {
+    expect(FATIA_DO_DAS).toBeGreaterThan(0);
+    expect(creditoDaCorretagem(200, 'simples')).toBeCloseTo(200 * FATIA_DO_DAS, 2);
+    expect(creditoDaCorretagem(200, 'simples')).toBeLessThan(creditoDaCorretagem(200, 'regular'));
+    expect(creditoDaCompra(1105, 'regular')).toBeCloseTo(105, 2);
+    expect(creditoDaCorretagem(0, 'regular')).toBe(0);
+  });
+  it('cada tela citada em um perfil existe', () => {
+    for (const p of PERFIS) if (p.tela) expect(escreverEndereco(lerEndereco(p.tela))).toBe(`#${p.tela}`);
+  });
+});
+
+describe('ISS por município', () => {
+  it('acha sem acento, põe a capital na frente e filtra por estado', () => {
+    expect(procurar('sao paulo', '', 'todas')[0]).toMatchObject({ id: 'sp-sao-paulo', aliquota: 2 });
+    expect(procurar('', '', 'todas').slice(0, 27).every(ehCapital)).toBe(true);
+    expect(procurar('', 'AC', 'todas').every((m) => m.uf === 'AC')).toBe(true);
+    expect(procurar('xyz', '', 'todas')).toEqual([]);
+  });
+  it('toda capital tem alíquota, e cada município tem um endereço só', () => {
+    const capitais = MUNICIPIOS.filter(ehCapital);
+    expect(capitais).toHaveLength(27);
+    expect(capitais.filter((m) => m.aliquota === null)).toEqual([]);
+    expect(new Set(MUNICIPIOS.map((m) => m.id)).size).toBe(MUNICIPIOS.length);
+    expect(municipioDe('rj-rio-de-janeiro')?.aliquota).toBe(5);
+  });
+  // 5% cai 10%, 20%, 30% e 40%: 4,5, 4, 3,5 e 3. Em 2033 acaba.
+  it('cai de 2029 a 2032 e acaba em 2033', () => {
+    expect(issPorAno(0.05).map((x) => Math.round(x.aliquota * 1e4) / 100)).toEqual([5, 5, 4.5, 4, 3.5, 3, 0]);
+    expect(issPorAno(0.025)[2].aliquota).toBeCloseTo(0.0225, 6);
   });
 });
 

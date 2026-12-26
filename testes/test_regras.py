@@ -121,9 +121,9 @@ def destino_existe(endereco: str) -> bool:
     return aba in ("vida", "calcular") and item[0] in {p["id"] for p in VIDAS[frente]}
 
 
-def test_a_newsletter_e_a_primeira_aba() -> None:
+def test_a_newsletter_abre_e_a_visao_geral_vem_em_seguida() -> None:
     codigo = (RAIZ / "painel/src/comum/rotas.ts").read_text(encoding="utf-8")
-    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "seguradora", "resseguradora", "corretor"]
+    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "geral", "seguradora", "resseguradora", "corretor"]
 
 
 def test_noticias_tem_data_aba_e_vertical_validas() -> None:
@@ -168,6 +168,33 @@ def test_cada_area_leva_a_uma_tela_e_a_uma_regra() -> None:
         assert {x["regra"] for x in (*p["muda"], *p["preparar"])} <= regras, p["id"]
         telas = [q["tela"] for q in p["perguntas"]] + [x["tela"] for x in p["preparar"] if "tela" in x]
         assert all(destino_existe(t) for t in telas), p["id"]
+
+
+def test_cada_perfil_diz_se_credita_e_com_que_regra() -> None:
+    dados, regras = ler("regras/quem_credita.json"), {f["id"] for f in FUNDAMENTOS}
+    assert len(dados["condicoes"]) == 3 and {c["regra"] for c in dados["condicoes"]} <= regras
+    grupos, ids = {g["id"] for g in dados["grupos"]}, [p["id"] for p in dados["perfis"]]
+    assert len(ids) == len(set(ids)) and {p["grupo"] for p in dados["perfis"]} == grupos
+    for p in dados["perfis"]:
+        assert p["credita"] in ("sim", "nao", "depende") and p["regras"] and set(p["regras"]) <= regras, p["id"]
+        assert p["repassa"]["tipo"] in ("cheio", "parte", "nao", "depende", "nao_se_aplica"), p["id"]
+        assert "tela" not in p or destino_existe(p["tela"]), p["id"]
+
+
+def test_iss_cobre_os_municipios_dentro_dos_limites_da_lei() -> None:
+    iss = ler("dados/iss.json")
+    cadastro = iss["cadastro"]
+    lugares = [(uf, m[0]) for uf, lista in cadastro.items() for m in lista]
+    assert len(cadastro) == 27 and len(lugares) == len(set(lugares)) == 5571
+    for uf, lista in cadastro.items():
+        for nome, aliquota, *desde in lista:
+            assert nome and (aliquota is None or 2 <= aliquota <= 5), (uf, nome)
+            assert bool(desde) == (aliquota is not None) and all(date.fromisoformat(d) <= date.fromisoformat(iss["arquivo"]) for d in desde), (uf, nome)
+    # A leitura da lei só entra para quem está fora do cadastro, sempre com o link e o dia da leitura.
+    fora = {(uf, m[0]) for uf, lista in cadastro.items() for m in lista if m[1] is None}
+    for lei in iss["leis"]:
+        assert (lei["uf"], lei["nome"]) in fora and 2 <= lei["aliquota"] <= 5, lei["nome"]
+        assert re.match(r"https?://", lei["url"]) and lei["norma"] and date.fromisoformat(lei["lida_em"]), lei["nome"]
 
 
 def test_a_pagina_nao_se_apresenta_como_versao_de_teste() -> None:

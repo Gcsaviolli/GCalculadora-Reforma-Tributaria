@@ -7,10 +7,11 @@ import { escreverEndereco, lerEndereco, LINKS, primeiraAba, VISOES, visaoDe, typ
 import { Newsletter } from './visoes/newsletter';
 
 // Cada frente chega em um arquivo próprio, baixado na primeira visita.
+const Geral = lazy(() => import('./visoes/geral').then((m) => ({ default: m.Geral })));
 const Seguradora = lazy(() => import('./visoes/Seguradora').then((m) => ({ default: m.Seguradora })));
 const Resseguradora = lazy(() => import('./visoes/Resseguradora').then((m) => ({ default: m.Resseguradora })));
 const Corretor = lazy(() => import('./visoes/corretor').then((m) => ({ default: m.Corretor })));
-const TELAS = { newsletter: Newsletter, seguradora: Seguradora, resseguradora: Resseguradora, corretor: Corretor };
+const TELAS = { newsletter: Newsletter, geral: Geral, seguradora: Seguradora, resseguradora: Resseguradora, corretor: Corretor };
 
 type Tema = 'light' | 'dark';
 

@@ -39,7 +39,7 @@
       {
         "titulo": "Alíquota de ISS (%)",
         "o_que_e": "É o imposto do município sobre a corretagem, item 10.01 da lista nacional. A lei federal fixa mínimo de 2% e máximo de 5%, e cada prefeitura escolhe a sua. O ISS sai da base de IBS e CBS, por isso muda a conta inteira.",
-        "como_decidir": "Na sua última nota de serviço, no campo alíquota, ou na tabela da prefeitura onde fica a corretora. Exemplos conferidos: São Paulo cobra 2% na corretagem de seguros e o Rio de Janeiro cobra 5%. Se o município isenta o autônomo ou cobra dele um valor fixo por ano, digite 0 e some esse valor à parte.",
+        "como_decidir": "Na sua última nota de serviço, no campo alíquota, ou na aba ISS por município, em Visão geral. São Paulo cobra 2% na corretagem de seguros e o Rio de Janeiro cobra 5%. Se o município isenta o autônomo ou cobra dele um valor fixo por ano, digite 0 e some esse valor à parte.",
         "valor_inicial": "5%, o teto da lei. É hipótese, porque a página não sabe o seu município. No Simples o ISS já está no DAS, e o campo só aparece na sexta faixa.",
         "graus": [
           "estimativa"

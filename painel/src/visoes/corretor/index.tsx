@@ -25,6 +25,17 @@ export function Corretor({ aba, ir, item, escolher, abrir }: PropsVisao) {
     setRegime(novo);
   };
 
+  // A lista de ISS por município abre esta tela com a alíquota escolhida: #corretor/calcular/iss-2.5.
+  const doMunicipio = item('calcular')?.match(/^iss-(\d(?:\.\d+)?)$/)?.[1];
+  const [aplicada, setAplicada] = useState<string>();
+  if (doMunicipio !== aplicada) {
+    setAplicada(doMunicipio);
+    if (doMunicipio) {
+      iss.mudar(doMunicipio);
+      if (noSimples(regime)) trocarRegime('presumido');
+    }
+  }
+
   const cenario = montarCenario({ regime, comissao: comissao.valor, iss: iss.valor / 100, modo, creditoCompras: creditoCompras.valor, creditoPisCofins: creditoPisCofins.valor });
   const issFora = !noSimples(regime) || !!simplesNacional({ receita_anual: 12 * comissao.valor, ano: 2027 })?.iss_fora;
   /** Os mesmos campos servem à nota e ao mês. O que muda em uma aba vale na outra. */
@@ -41,7 +52,12 @@ export function Corretor({ aba, ir, item, escolher, abrir }: PropsVisao) {
           opcoes={[['pf', 'Pessoa física'], ['simples', 'Simples'], ['hibrido', 'Simples híbrido'], ['presumido', 'Lucro presumido'], ['real', 'Lucro real']]}
         />
         <CampoNumero rotulo="Comissão por mês (R$)" ajuda={['corretor', 'Comissão por mês']} dica="Valor bruto, antes de ISS e estornos." campo={comissao} min={1} />
-        {issFora && <CampoNumero rotulo="Alíquota de ISS (%)" ajuda={['corretor', 'Alíquota de ISS (%)']} dica="De 2% a 5%. Veja na sua nota de serviço." campo={iss} max={5} />}
+        {issFora && (
+          <div>
+            <CampoNumero rotulo="Alíquota de ISS (%)" ajuda={['corretor', 'Alíquota de ISS (%)']} dica="De 2% a 5%, conforme o município." campo={iss} max={5} />
+            <button type="button" className="elo" onClick={() => abrir({ visao: 'geral', aba: 'iss' })}>Achar o meu município</button>
+          </div>
+        )}
         {('erro' in cenario || cenario.novo.destaque > 0) && (
           <CampoLista rotulo="O tributo novo" ajuda={['corretor', 'O tributo novo']} dica="Leia o contrato de corretagem ou pergunte à companhia." largo valor={modo} mudar={setModo} opcoes={[['fora', 'Somado à comissão'], ['dentro', 'Dentro da comissão atual']]} />
         )}

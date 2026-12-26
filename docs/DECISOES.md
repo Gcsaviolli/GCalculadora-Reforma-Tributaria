@@ -2,6 +2,15 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## Visão geral, crédito por perfil e ISS por município (26/12/2026)
+
+Pedido de Gabriel Saviolli: uma visão geral entre a newsletter e as áreas, a lista de ISS e o crédito de cada pessoa física ou jurídica em destaque.
+
+- **Tudo em uma tela.** Cinco números, o caminho de R$ 1.000 de prêmio e uma linha por tipo de empresa. As contas são as dos dois motores, sem fórmula nova.
+- **A resposta antes da explicação.** Cada um dos 13 perfis abre com um selo: toma, não toma ou depende. O detalhe, o cuidado e a norma ficam a um toque.
+- **ISS só da corretagem.** É o único serviço desta plataforma que paga ISS. A lista usa o cadastro nacional da nota de serviço. Quem não está nele só ganha alíquota depois da leitura da lei municipal. Sem isso, a página diz que o município está fora do cadastro.
+- **Da lista para a conta.** O município escolhido leva a alíquota para a calculadora da corretora.
+
 ## Previdência saiu, e o topo segue o tema (26/12/2026)
 
 - **Escopo.** Por decisão de Gabriel Saviolli, a previdência aberta saiu: a aba, os 6 planos, as contas e as regras que só ela usava. Ficam seguradora, resseguradora e corretora. O que estava publicado continua no histórico do repositório.

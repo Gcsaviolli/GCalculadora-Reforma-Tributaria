@@ -112,6 +112,12 @@ def conferir(navegador: Any, endereco: str, tela: str, visao: str, capturas: Pat
             pagina.eval_on_selector_all(f"{painel} details", "blocos => blocos.forEach(d => { d.open = true })")
             for achado in pagina.evaluate(EXAME):
                 anotar(f"produto {i + 1}: {achado}")
+        # Escolher um município abre a conta dele.
+        if pagina.locator(f"{painel} .lista-iss .elo:visible").count():
+            pagina.locator(f"{painel} .lista-iss .elo:visible").first.click()
+            pagina.wait_for_selector(f"{painel} .municipio")
+            for achado in [*pagina.evaluate(EXAME), *pagina.evaluate(ACESSIBILIDADE, "body")]:
+                anotar(f"município aberto: {achado}")
         # Leva cada controle deslizante aos dois extremos.
         for i in range(pagina.locator(f"{painel} input[type=range]:visible").count()):
             for tecla in ("Home", "End"):
@@ -134,6 +140,13 @@ def conferir(navegador: Any, endereco: str, tela: str, visao: str, capturas: Pat
         pagina.wait_for_timeout(60)
         for achado in [*pagina.evaluate(EXAME), *pagina.evaluate(ACESSIBILIDADE, "body")]:
             anotar(f"tudo aberto: {achado}")
+        # Cada cartão de caminho leva a uma tela que existe, e voltar traz de volta.
+        for i in range(pagina.locator(f"{painel} .rumo:visible").count()):
+            pagina.locator(f"{painel} .rumo:visible").nth(i).click()
+            if pagina.locator(f"#{aba}").get_attribute("aria-selected") == "true" and pagina.locator(painel).is_visible():
+                anotar(f"cartão {i + 1} não abriu outra tela")
+            pagina.go_back()
+            pagina.wait_for_selector(f"{painel} .rumo")
     pagina.context.close()
     return len(abas), problemas
 

@@ -24,7 +24,8 @@ Tudo começa na newsletter, que pergunta onde você trabalha e mostra o que muda
 
 | Visão | O que responde |
 |---|---|
-| **Newsletter** | O que saiu, a reforma em sete passos, as 34 normas que sustentam a plataforma e o calendário até 2033. |
+| **Newsletter** | O que saiu, a reforma em sete passos, as 36 normas que sustentam a plataforma e o calendário até 2033. |
+| **Visão geral** | O caminho do dinheiro em um contrato, quem toma crédito entre 13 perfis de pessoa física e empresa, e o ISS da corretagem em cada município. |
 | **Seguradora** | 12 seguros, da contratação ao encerramento, com o tributo de hoje e o novo em cada etapa. O que reduz a base e o que gera crédito. |
 | **Resseguradora** | 7 contratos, com alíquota zero para local, admitida e eventual, e o crédito que continua. |
 | **Corretora** | A comissão dos mesmos contratos, em cada regime, e a nota preenchida. |
@@ -47,7 +48,7 @@ Se a lei não responde, a página diz que não responde.
 - **Passo a passo conferido.** Os passos mostrados na tela são refeitos só com os números escritos neles.
 - **Nada solto.** A conferência percorre a cadeia de norma, regra, movimento e etapa. Se faltar um elo, a mudança não entra.
 - **Partidas dobradas.** Todo lançamento de toda etapa fecha.
-- **22 telas abertas a cada mudança, com todos os produtos**, no computador e no celular, com regras de acessibilidade WCAG 2.1 AA.
+- **28 telas abertas a cada mudança, com todos os produtos**, no computador e no celular, com regras de acessibilidade WCAG 2.1 AA.
 
 Nada disso prova que a leitura da lei está certa. Para isso existem as [fontes](docs/FONTES.md), os pontos em aberto e o seu apontamento.
 

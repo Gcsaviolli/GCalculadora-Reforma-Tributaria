@@ -40,11 +40,13 @@ A newsletter é a primeira aba porque tudo sai dela. Um teste confere cada elo: 
 | `regras/fundamentos.json` | Cada regra ou leitura, com grau, explicação, link e as normas de que depende |
 | `regras/movimentos.json` | O que cada movimento de dinheiro faz na base de hoje e na nova |
 | `regras/creditos.json` | O que deduz, o que credita e o que não faz nada |
+| `regras/quem_credita.json` | Os 13 perfis de quem toma ou não toma crédito, com a regra de cada resposta |
 | `regras/guias.json` | Ajuda de cada campo |
 | `regras/linha_do_tempo.json` | O calendário até 2033 |
 | `regras/termos.json` | O que cada palavra do setor quer dizer. A tela marca a palavra sozinha |
 | `dados/noticias.json` e `historia.json` | As publicações e a reforma em sete passos, com as áreas a que cada um interessa |
 | `dados/publicos.json` | O que muda, o que preparar e as perguntas de cada área |
+| `dados/iss.json` | O ISS da corretagem por município, do cadastro nacional e, fora dele, da lei municipal lida |
 | `dados/vidas.json` | Os 19 contratos de exemplo, etapa por etapa |
 | `motor/` e `painel/src/motor/` | As 10 contas, com os mesmos nomes nos dois lados |
 | `painel/src/comum/` | O que as telas compartilham: passos, formatos, endereços, catálogos |
@@ -63,6 +65,13 @@ Cada tela tem link próprio, no formato `#visao/aba`, como `#corretor/nota`. Um 
 4. Refaça a conta à mão em `testes/casos.json` e escreva a aritmética no campo `conta`.
 5. Rode `npm --prefix painel run metodologia` para atualizar a metodologia.
 6. Rode `python ferramentas/conferir_tudo.py --tela`.
+
+## Como atualizar o ISS dos municípios
+
+1. Baixe o arquivo novo de [alíquotas da NFS-e](https://www.gov.br/nfse/pt-br/biblioteca/aliquotas) e a [tabela de municípios da Receita](https://www.gov.br/receitafederal/dados/municipios.csv).
+2. Rode `python ferramentas/atualizar_iss.py aliquotas.zip municipios.csv --data AAAA-MM-DD`, com a data do arquivo.
+3. Ajuste a data em `regras/normas.json`, na norma `nfse-aliquotas`.
+4. Para um município fora do cadastro, leia a lei dele e acrescente um item em `leis`, com o link e o dia da leitura. A conferência recusa lei para quem já está no cadastro.
 
 ## Como criar uma tela
 
