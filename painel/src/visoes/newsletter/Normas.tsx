@@ -4,7 +4,7 @@ import seguradoras from '@regras/verticais/seguradoras.json';
 import { useEffect, useState } from 'react';
 import { Escolher } from '../../componentes/controles';
 import { Bloco, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
-import { Fontes, Selo } from '../../componentes/ui';
+import { Fontes, Selo } from '../../componentes/Selos';
 import { FUNDAMENTOS, fundamento, NORMAS, type Norma, type TipoNorma } from '../../comum/catalogos';
 import { plural } from '../../comum/formato';
 import { NOTICIAS, VERTICAL } from '../../comum/noticias';

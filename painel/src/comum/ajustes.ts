@@ -90,9 +90,3 @@ export function motivosDaMudanca(frente: Frente, perfil: string, x: Vida): { mot
   }
   return { motivos: motivos.filter((m) => m.valor), semEfeito };
 }
-
-/** O que mais aumenta e o que mais reduz o tributo do contrato. */
-export const extremos = (motivos: Motivo[]) => {
-  const ordem = [...motivos].sort((a, b) => a.valor - b.valor);
-  return { reduz: ordem[0]?.valor < 0 ? ordem[0] : undefined, aumenta: ordem.at(-1)! && ordem.at(-1)!.valor > 0 ? ordem.at(-1) : undefined };
-};

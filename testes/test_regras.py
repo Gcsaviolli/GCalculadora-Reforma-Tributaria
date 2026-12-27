@@ -6,7 +6,7 @@ import json
 import re
 import subprocess
 from collections.abc import Iterator
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -30,9 +30,16 @@ FUNDAMENTOS = ler("regras/fundamentos.json")
 NORMAS = ler("regras/normas.json")
 MOVIMENTOS = ler("regras/movimentos.json")
 VIDAS = ler("dados/vidas.json")
-HISTORIA = ler("dados/historia.json")
 FRENTES = ("seguradora", "resseguradora")
+MERCADO = (*FRENTES, "corretora")
 NOTICIAS = ler("dados/noticias.json")["itens"]
+CREDITO = ler("regras/quem_credita.json")
+COLABORADOR = ler("dados/colaborador.json")
+AUTONOMO = ler("dados/autonomo.json")
+EXECUTIVO = ler("dados/executivo.json")
+#: O que a página conta para cada público. Tudo aqui cita regra, norma ou tela por identificador.
+CONTEUDO = {"colaborador": COLABORADOR, "autonomo": AUTONOMO, "executivo": EXECUTIVO, "perguntas": ler("dados/perguntas.json"), "historia": ler("dados/historia.json"), "quem_credita": CREDITO}
+IDS = {nome: {x["id"] for x in lista} for nome, lista in (("regras", FUNDAMENTOS), ("normas", NORMAS), ("noticias", NOTICIAS))}
 
 
 def textos(x: Any, caminho: str = "") -> Iterator[tuple[str, str]]:
@@ -44,6 +51,24 @@ def textos(x: Any, caminho: str = "") -> Iterator[tuple[str, str]]:
             yield from textos(v, f"{caminho}[{i}]")
     elif isinstance(x, str):
         yield caminho, x
+
+
+def citados(x: Any, *chaves: str) -> Iterator[str]:
+    """Os identificadores guardados nas chaves pedidas, em qualquer nível."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k in chaves and v:
+                yield from [v] if isinstance(v, str) else v
+            else:
+                yield from citados(v, *chaves)
+    elif isinstance(x, list):
+        for v in x:
+            yield from citados(v, *chaves)
+
+
+def codigo_da_pagina() -> str:
+    arquivos = [p for p in (RAIZ / "painel/src").rglob("*.ts*") if ".test." not in p.name]
+    return "\n".join(p.read_text(encoding="utf-8") for p in arquivos)
 
 
 @pytest.mark.parametrize("vertical", VERTICAIS)
@@ -82,19 +107,21 @@ def test_o_que_vem_de_fora_tem_link() -> None:
             assert re.match(r"https?://", fonte["url"]) and fonte["nome"], item["id"]
 
 
-def test_ids_unicos_e_citados_na_pagina_existem() -> None:
+def test_ids_unicos_e_citados_existem() -> None:
     for lista in (FUNDAMENTOS, NORMAS, NOTICIAS):
         ids = [x["id"] for x in lista]
         assert len(ids) == len(set(ids))
-    fontes = "\n".join(p.read_text(encoding="utf-8") for p in (RAIZ / "painel/src").rglob("*.tsx"))
-    blocos = re.findall(r"ids=\{\[(.*?)\]\}", fontes, re.S)
-    citados = {i for b in blocos for i in re.findall(r"'([a-z0-9-]+)'", b)} - {"real", "pf", "simples", "hibrido", "presumido", "novo"}
-    regras = {f["id"] for f in FUNDAMENTOS}
-    assert citados and citados <= regras, citados - regras
-    # Regra que nenhuma tela mostra é informação perdida.
+    for nome, conteudo in CONTEUDO.items():
+        for chaves, tipo in ((("regras", "regra"), "regras"), (("normas",), "normas"), (("noticias",), "noticias")):
+            assert set(citados(conteudo, *chaves)) <= IDS[tipo], (nome, tipo)
+
+
+def test_toda_regra_aparece_em_alguma_tela() -> None:
+    """Regra que nenhuma tela mostra é informação perdida."""
+    no_codigo = set(re.findall(r"'([a-z0-9-]+)'", codigo_da_pagina()))
     movimentos = [m for f in FRENTES for m in MOVIMENTOS[f]["movimentos"].values()]
-    mostradas = set(re.findall(r"'([a-z0-9-]+)'", fontes)) | {r for m in movimentos for r in (m["regra"], m.get("regra_hoje"))}
-    assert regras <= mostradas, regras - mostradas
+    mostradas = no_codigo | {r for c in CONTEUDO.values() for r in citados(c, "regras", "regra")} | {r for m in movimentos for r in (m["regra"], m.get("regra_hoje"))}
+    assert IDS["regras"] <= mostradas, IDS["regras"] - mostradas
 
 
 def telas_da_pagina() -> set[str]:
@@ -108,22 +135,45 @@ def telas_da_pagina() -> set[str]:
     return telas
 
 
+#: O que pode vir depois de visao/aba, em cada tela que abre um item.
+ITENS_DA_TELA: dict[str, set[str]] = {
+    "newsletter/edicao": {*IDS["noticias"], *MERCADO},
+    "newsletter/normas": IDS["normas"],
+    "geral/credito": {p["id"] for p in CREDITO["perfis"]},
+    "geral/perguntas": {t["id"] for t in ler("regras/termos.json")},
+    **{f"executivo/{aba}": set(MERCADO) for aba in ("impacto", "decisoes", "resumo")},
+    **{f"colaborador/{frente}": {a["id"] for a in COLABORADOR[frente]} for frente in MERCADO},
+    "autonomo/caso": {p["id"] for p in AUTONOMO["perfis"]},
+    "autonomo/cliente": {m["para"] for m in AUTONOMO["mensagens"]},
+    "contratos/seguro": {p["id"] for p in VIDAS["seguradora"]},
+    "contratos/corretagem": {p["id"] for p in VIDAS["seguradora"]},
+    "contratos/resseguro": {p["id"] for p in VIDAS["resseguradora"]},
+    "contratos/calcular": {*MERCADO, *(f"{f}.{p['id']}" for f in FRENTES for p in VIDAS[f])},
+}
+
+
 def destino_existe(endereco: str) -> bool:
     """Endereço visao/aba ou visao/aba/item, com o item no catálogo certo."""
     visao, aba, *item = endereco.split("/")
-    if f"{visao}/{aba}" not in telas_da_pagina():
-        return False
-    if not item:
-        return True
-    if aba == "normas":
-        return item[0] in {n["id"] for n in NORMAS}
-    frente = "seguradora" if visao == "corretor" else visao
-    return aba in ("vida", "calcular") and item[0] in {p["id"] for p in VIDAS[frente]}
+    tela = f"{visao}/{aba}"
+    return tela in telas_da_pagina() and (not item or (len(item) == 1 and item[0] in ITENS_DA_TELA.get(tela, ())))
 
 
 def test_a_newsletter_abre_e_a_visao_geral_vem_em_seguida() -> None:
     codigo = (RAIZ / "painel/src/comum/rotas.ts").read_text(encoding="utf-8")
-    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "geral", "seguradora", "resseguradora", "corretor"]
+    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "geral", "executivo", "colaborador", "autonomo", "contratos"]
+
+
+def test_todo_link_leva_a_uma_tela_que_existe() -> None:
+    for nome, conteudo in CONTEUDO.items():
+        for tela in citados(conteudo, "tela"):
+            assert destino_existe(tela), (nome, tela)
+    visoes = "|".join(sorted({t.split("/")[0] for t in telas_da_pagina()}))
+    escritos = set(re.findall(rf"['\"]((?:{visoes})/[a-z-]+(?:/[a-z0-9.-]+)?)['\"]", codigo_da_pagina()))
+    assert len(escritos) > 20
+    # O mapa de endereços antigos cita telas que já não existem, e só do lado esquerdo.
+    antigos = {f"{v}/{a}" for v in ("seguradora", "resseguradora", "corretor") for a in ("vida", "companhia", "creditos", "calcular", "nota")}
+    assert not [t for t in escritos - antigos if not destino_existe(t)]
 
 
 def test_noticias_tem_data_aba_e_vertical_validas() -> None:
@@ -154,31 +204,43 @@ def test_tudo_deriva_de_uma_norma_da_newsletter() -> None:
             assert {c for e in p["etapas"] for c, _ in e["movimentos"]} <= movimentos.keys(), p["id"]
 
 
-def test_historia_so_cita_o_que_existe() -> None:
-    normas, noticias = {n["id"] for n in NORMAS}, {n["id"] for n in NOTICIAS}
-    for c in HISTORIA:
-        assert c["normas"] and set(c["normas"]) <= normas and set(c["noticias"]) <= noticias, c["titulo"]
-        assert destino_existe("/".join([c["exemplo"][0], "vida", c["exemplo"][1]]) if c["exemplo"] else c["tela"]), c["titulo"]
+def test_cada_area_tem_o_caminho_completo() -> None:
+    """Toda área diz o que muda, o que fazer e até quando, com um caso resolvido, o erro caro e as dúvidas."""
+    for frente in MERCADO:
+        areas = {a["id"]: a for a in COLABORADOR[frente]}
+        tarefas = [t["id"] for a in areas.values() for t in a["tarefas"]]
+        assert len(areas) == len(COLABORADOR[frente]) and len(tarefas) == len(set(tarefas)), frente
+        for a in areas.values():
+            onde = (frente, a["id"])
+            assert len(a["rotina"]) >= 3 and len(a["tarefas"]) >= 4 and len(a["perguntas"]) >= 3 and len(a["exemplo"]["passos"]) >= 3, onde
+            assert all(x["regras"] for x in (*a["rotina"], *a["tarefas"], *a["perguntas"], a["exemplo"], a["erro"])), onde
+            assert {x["area"] for x in a["fala_com"]} <= areas.keys() - {a["id"]}, onde
+        plano = EXECUTIVO[frente]
+        assert plano["decisoes"] and plano["riscos"] and plano["perguntas"], frente
+        assert {i for d in plano["decisoes"] for i in d["areas"]} | {x["area"] for x in (*plano["riscos"], *plano["perguntas"])} <= areas.keys(), frente
 
 
-def test_cada_area_leva_a_uma_tela_e_a_uma_regra() -> None:
-    regras = {f["id"] for f in FUNDAMENTOS}
-    for p in ler("dados/publicos.json"):
-        assert p["vertical"] in VERTICAIS and p["muda"] and p["preparar"] and p["perguntas"], p["id"]
-        assert {x["regra"] for x in (*p["muda"], *p["preparar"])} <= regras, p["id"]
-        telas = [q["tela"] for q in p["perguntas"]] + [x["tela"] for x in p["preparar"] if "tela" in x]
-        assert all(destino_existe(t) for t in telas), p["id"]
+def test_prazo_escrito_e_o_da_data() -> None:
+    """O marco traz o prazo em palavras. Quando existe data, o mês escrito é o dela."""
+    meses = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
+    itens = [t for frente in MERCADO for a in COLABORADOR[frente] for t in a["tarefas"]]
+    itens += [t for p in AUTONOMO["perfis"] for t in p["fazer"]] + [d for frente in MERCADO for d in EXECUTIVO[frente]["decisoes"]]
+    for t in itens:
+        assert t["marco"], t["id"]
+        if t["quando"]:
+            d = date.fromisoformat(t["quando"])
+            # "Antes da primeira nota de março" vence em 28 de fevereiro: vale o mês da data ou o do dia seguinte.
+            escritos = {f"{d:%d/%m/%Y}", *(meses[x.month - 1] for x in (d, d + timedelta(days=1)))}
+            assert any(x in t["marco"] for x in escritos), (t["id"], t["marco"], t["quando"])
 
 
 def test_cada_perfil_diz_se_credita_e_com_que_regra() -> None:
-    dados, regras = ler("regras/quem_credita.json"), {f["id"] for f in FUNDAMENTOS}
-    assert len(dados["condicoes"]) == 3 and {c["regra"] for c in dados["condicoes"]} <= regras
-    grupos, ids = {g["id"] for g in dados["grupos"]}, [p["id"] for p in dados["perfis"]]
-    assert len(ids) == len(set(ids)) and {p["grupo"] for p in dados["perfis"]} == grupos
-    for p in dados["perfis"]:
-        assert p["credita"] in ("sim", "nao", "depende") and p["regras"] and set(p["regras"]) <= regras, p["id"]
+    assert len(CREDITO["condicoes"]) == 3
+    grupos, ids = {g["id"] for g in CREDITO["grupos"]}, [p["id"] for p in CREDITO["perfis"]]
+    assert len(ids) == len(set(ids)) and {p["grupo"] for p in CREDITO["perfis"]} == grupos
+    for p in CREDITO["perfis"]:
+        assert p["credita"] in ("sim", "nao", "depende") and p["regras"], p["id"]
         assert p["repassa"]["tipo"] in ("cheio", "parte", "nao", "depende", "nao_se_aplica"), p["id"]
-        assert "tela" not in p or destino_existe(p["tela"]), p["id"]
 
 
 def test_iss_cobre_os_municipios_dentro_dos_limites_da_lei() -> None:
@@ -218,6 +280,7 @@ def test_cada_produto_tem_comeco_meio_e_fim(frente: str) -> None:
         for e in etapas:
             if frente != "resseguradora" and {"comissao", "estorno_comissao"} & {c for c, _ in e["movimentos"]}:
                 assert e.get("corretor"), (p["id"], e["quando"])
+        assert frente == "resseguradora" or p["para_o_corretor"].endswith("."), p["id"]
 
 
 def test_aliquota_escrita_na_etapa_e_a_do_ano() -> None:

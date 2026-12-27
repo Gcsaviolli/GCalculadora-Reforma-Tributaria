@@ -23,12 +23,14 @@
   .seguir,
   .acoes,
   .troca,
-  .nao-imprime,
   input[type="range"] {
     display: none !important;
   }
   .so-papel {
     display: block;
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: 1px solid var(--borda);
   }
   main {
     max-width: none;

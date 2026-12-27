@@ -3,7 +3,7 @@ import { Escolher } from '../../componentes/controles';
 import { Conta, Tabela, type Coluna } from '../../componentes/dados';
 import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal, Regras } from '../../componentes/Regras';
-import { Fontes, Selos } from '../../componentes/ui';
+import { Fontes, Selos } from '../../componentes/Selos';
 import type { Fonte, Grau } from '../../comum/catalogos';
 import { useCenario } from '../../comum/cenario';
 import { creditoDaCompra, creditoDaCorretagem } from '../../comum/credito';

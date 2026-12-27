@@ -4,7 +4,7 @@ import { Tabela } from '../../componentes/dados';
 import { Icone } from '../../componentes/Icone';
 import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
-import { Fontes, Selo } from '../../componentes/ui';
+import { Fontes, Selo } from '../../componentes/Selos';
 import type { Grau } from '../../comum/catalogos';
 import { num, pct } from '../../comum/formato';
 import { baixarAgenda } from '../../comum/levar';

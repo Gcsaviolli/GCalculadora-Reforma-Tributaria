@@ -18,9 +18,11 @@ export interface Perfil {
   nao_muda: Afirmacao[];
   fazer: Tarefa[];
 }
+/** Com quem o corretor conversa. O identificador é o que vai no endereço da tela. */
+export const PARA_QUEM = [['pessoa-fisica', 'Cliente pessoa física'], ['empresa', 'Cliente empresa'], ['companhia', 'Companhia']] as const;
 export interface Mensagem {
   id: string;
-  para: 'cliente pessoa física' | 'cliente empresa' | 'companhia';
+  para: (typeof PARA_QUEM)[number][0];
   situacao: string;
   texto: string;
   regras: string[];

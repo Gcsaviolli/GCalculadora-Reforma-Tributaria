@@ -94,6 +94,13 @@
   max-width: 68ch;
 }
 
+.ao-pe {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--e3);
+  max-width: 68ch;
+}
+
 /* Linha do tempo do contrato */
 .etapas > li {
   display: grid;
@@ -135,6 +142,12 @@
   border-radius: var(--canto);
   background: var(--suave);
   font-variant-numeric: tabular-nums;
+}
+.etapas .ate-aqui.parado {
+  display: block;
+  margin-top: 4px;
+  padding: 0;
+  background: none;
 }
 .ate-aqui > small,
 .ate-aqui > .par {

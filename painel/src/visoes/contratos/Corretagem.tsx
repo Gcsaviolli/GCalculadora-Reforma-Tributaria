@@ -39,6 +39,7 @@ export function Corretagem({ p, voltarALista, trocar, abrir }: { p: Produto; vol
   const seguinte = PRODUTOS[(PRODUTOS.indexOf(p) + 1) % PRODUTOS.length];
   const [leitura, regrasDoRegime] = LEITURA[regime];
   const temEstorno = etapas.some((e) => e.movimentos.some(([c]) => c === 'estorno_comissao'));
+  const variasNotas = x !== null && x.etapas.filter((e) => e.comissao !== 0).length > 1;
   const regras = ['uma-nota-por-negocio', ...regrasDoRegime, ...(destaca ? ['somado-ou-contido', 'iss-fora-da-base', 'iss-diminui'] : []), 'credito-de-quem-paga-comissao', ...(temEstorno ? ['estorno-de-comissao'] : []), 'exemplos-ficticios'];
   const onde = <OndeEstou todos="Todos os contratos" voltar={voltarALista} atual={p.id} opcoes={PRODUTOS} mudar={trocar} />;
   const painel = (
@@ -115,18 +116,20 @@ export function Corretagem({ p, voltarALista, trocar, abrir }: { p: Produto; vol
             })}
           />
         </Bloco>
-        <Bloco titulo="O contrato inteiro">
-          <div className="duas">
-            <div>
-              <h3>Pela regra de hoje</h3>
-              <Conta linhas={[{ nome: 'Comissão', valor: reais(x.comissao), nota: temEstorno ? 'já sem o que foi devolvido' : undefined }, { nome: 'Tributos', valor: reais(-x.hoje) }, { nome: 'Fica com o corretor', valor: reais(x.fica_hoje), total: true }]} />
+        {variasNotas && (
+          <Bloco titulo="O contrato inteiro">
+            <div className="duas">
+              <div>
+                <h3>Pela regra de hoje</h3>
+                <Conta linhas={[{ nome: 'Comissão', valor: reais(x.comissao), nota: temEstorno ? 'já sem o que foi devolvido' : undefined }, { nome: 'Tributos', valor: reais(-x.hoje) }, { nome: 'Fica com o corretor', valor: reais(x.fica_hoje), total: true }]} />
+              </div>
+              <div>
+                <h3>Pela regra nova</h3>
+                <Conta linhas={[{ nome: 'A companhia paga', valor: reais(x.pago), nota: destaca ? `com ${reais(x.destaque)} de IBS e CBS` : undefined }, { nome: 'Tributos', valor: reais(-x.novo) }, { nome: 'Fica com o corretor', valor: reais(x.fica_novo), total: true }]} />
+              </div>
             </div>
-            <div>
-              <h3>Pela regra nova</h3>
-              <Conta linhas={[{ nome: 'A companhia paga', valor: reais(x.pago), nota: destaca ? `com ${reais(x.destaque)} de IBS e CBS` : undefined }, { nome: 'Tributos', valor: reais(-x.novo) }, { nome: 'Fica com o corretor', valor: reais(x.fica_novo), total: true }]} />
-            </div>
-          </div>
-        </Bloco>
+          </Bloco>
+        )}
         {temEstorno && <Aviso titulo="A nota da comissão devolvida"><p>O tributo acompanha a comissão que ficou, mas ainda falta um modelo próprio de documento para o ajuste. <BaseLegal regras={['estorno-de-comissao']} /></p></Aviso>}
         <Bloco titulo="De onde vem">
           <div className="leva-a"><BaseLegal regras={[...new Set(regras)]} /></div>

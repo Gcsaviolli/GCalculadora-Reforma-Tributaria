@@ -406,6 +406,14 @@
             "contas-da-cbs"
           ],
           "tela": "contratos/creditos"
+        },
+        {
+          "pergunta": "Devolver em abril um prêmio recebido em fevereiro reduz a base?",
+          "resposta": "A página lê que não. A devolução só reduz a base quando o prêmio entrou nela, e o de fevereiro pagou IOF. Não foi localizada regra de transição para esse IOF.",
+          "regras": [
+            "devolucao-de-premio-antigo"
+          ],
+          "tela": null
         }
       ],
       "fala_com": [
@@ -598,6 +606,15 @@
           "resposta": "Entra, quando é recebido. O manual da DeRE põe na base os juros, as multas e os encargos que a companhia cobra do segurado, inclusive por atraso. Ele se apoia na LC 214, art. 12, e não cita o adicional de fracionamento pelo nome.",
           "regras": [
             "juros-do-parcelamento"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O banco já vai separar o tributo no pagamento?",
+          "resposta": "Ainda não por completo. O split payment entra em etapas, por ato conjunto, e não estará pronto em 1º de março. Não foi localizada data para o seguro. Até lá, o tributo sai pela guia.",
+          "regras": [
+            "split-payment-em-2027",
+            "prazo-de-pagamento"
           ],
           "tela": null
         }
@@ -995,6 +1012,15 @@
             "sinistro-conforme-segurado"
           ],
           "tela": null
+        },
+        {
+          "pergunta": "Sinistro de igreja ou entidade assistencial reduz a base?",
+          "resposta": "A página lê que sim. A entidade imune anula o crédito ligado à receita imune, e sem crédito a indenização reduz a base. Se ela também tem receita tributada, a parte com crédito não reduz.",
+          "regras": [
+            "sinistro-de-entidade-imune",
+            "imune-anula-credito"
+          ],
+          "tela": "geral/credito/imune"
         }
       ],
       "fala_com": [
@@ -1050,7 +1076,8 @@
           "nova": "Em contrato de quem toma crédito, não deduz. Gera crédito da nota.",
           "regras": [
             "comissao-de-quem-credita",
-            "dere-codigos-do-seguro"
+            "dere-codigos-do-seguro",
+            "bonus-sem-apolice"
           ]
         },
         {
@@ -1096,7 +1123,8 @@
           "marco": "Antes de 1º de março",
           "regras": [
             "comissao-de-quem-credita",
-            "dere-codigos-do-seguro"
+            "dere-codigos-do-seguro",
+            "bonus-sem-apolice"
           ],
           "tela": null
         },
@@ -1176,15 +1204,17 @@
           "resposta": "Deduz. O que foi deduzido não gera crédito. O crédito só aparece na parte que não pôde ser ligada a um contrato de quem toma crédito, como o bônus por meta.",
           "regras": [
             "deduzir-ou-creditar",
-            "comissao-de-quem-credita"
+            "comissao-de-quem-credita",
+            "bonus-sem-apolice"
           ],
           "tela": "contratos/creditos"
         },
         {
           "pergunta": "A dedução usa o valor da nota com ou sem o tributo?",
-          "resposta": "Com o tributo, pelo manual da DeRE. O valor da operação é o total da nota. Como o prêmio também entra com tributo, a DeRE divide a diferença por 1,1085. Os exemplos da página deduzem a comissão sem o tributo.",
+          "resposta": "Com o tributo, pelo manual da DeRE. O valor da operação é o total da nota. Como o prêmio também entra com tributo, a DeRE divide a diferença por 1,1085. Nos exemplos da página, a comissão já é o total da nota.",
           "regras": [
             "dere-relacao-de-deducoes",
+            "comissao-deduzida-com-tributo",
             "quanto-vale-deduzir"
           ],
           "tela": null
@@ -1205,6 +1235,14 @@
             "base-e-a-margem",
             "simples-nao-credita",
             "credito-sobre-corretagem"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Comissão de prêmio recebido em fevereiro, paga em março, reduz a base?",
+          "resposta": "Reduz, no mês em que é paga, com a nota do corretor. O manual da DeRE aceita até a nota emitida antes de março. A exceção é o seguro de empresa que toma crédito: ali a dedução fica presa ao registro do próprio prêmio, e para prêmio de antes de março não foi localizada saída.",
+          "regras": [
+            "comissao-de-premio-antigo"
           ],
           "tela": null
         }
@@ -1395,7 +1433,8 @@
           "resposta": "Não têm, salvo se optarem pelo regime regular. Sem crédito, a indenização paga a eles reduz a base da companhia, como na pessoa física.",
           "regras": [
             "quem-nao-e-contribuinte",
-            "sinistro-conforme-segurado"
+            "sinistro-conforme-segurado",
+            "sinistro-de-condominio-e-rural"
           ],
           "tela": "geral/credito/fora"
         },
@@ -1783,6 +1822,15 @@
             "simples-nao-credita"
           ],
           "tela": "geral/credito/simples"
+        },
+        {
+          "pergunta": "A companhia pode pagar o tributo no lugar do fornecedor?",
+          "resposta": "Pode. O comprador do regime regular tem essa opção quando o meio de pagamento não separa o tributo, e com o pagamento o crédito nasce. A Receita recomenda esse caminho a partir de 1º de março para quem vai usar o crédito.",
+          "regras": [
+            "recolhimento-pelo-comprador",
+            "quando-nasce-o-credito"
+          ],
+          "tela": null
         }
       ],
       "fala_com": [
@@ -2198,6 +2246,14 @@
             "garantia-e-coletivo"
           ],
           "tela": "contratos/seguro/garantia"
+        },
+        {
+          "pergunta": "Por quanto tempo guardar nota, recibo e proposta?",
+          "resposta": "Pelo prazo decadencial da lei tributária, segundo o manual da DeRE. O controle das deduções fecha cinco anos depois do primeiro dia do exercício seguinte ao do registro. O prazo próprio da nota de serviço depende de ato que não foi localizado.",
+          "regras": [
+            "guarda-de-documentos"
+          ],
+          "tela": null
         }
       ],
       "fala_com": [

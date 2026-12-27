@@ -577,7 +577,7 @@
   "mensagens": [
     {
       "id": "pf-renovacao",
-      "para": "cliente pessoa física",
+      "para": "pessoa-fisica",
       "situacao": "Renovação a partir de 1º de março",
       "texto": "Oi, [nome]. Seu seguro de [produto] vence em [data]. A partir de 1º de março os impostos do seguro mudam: sai o IOF e entram a CBS e o IBS. O preço final depende de cada companhia, e ainda não sei se sobe ou desce. Vou cotar e te mando o valor já com os impostos. Os dados da apólice atual continuam valendo?",
       "regras": [
@@ -588,7 +588,7 @@
     },
     {
       "id": "pf-esperar",
-      "para": "cliente pessoa física",
+      "para": "pessoa-fisica",
       "situacao": "Pergunta se vale esperar março para contratar",
       "texto": "Oi, [nome]. Não dá para dizer que em março fica mais barato. O IOF acaba, mas entram dois impostos novos, e cada companhia monta o próprio preço. O que é certo: sem apólice, você fica sem o seguro de [produto] até lá. Posso te mandar a cotação de hoje, de [valor], e fazer outra em março para comparar.",
       "regras": [
@@ -599,7 +599,7 @@
     },
     {
       "id": "pf-nada-a-pagar",
-      "para": "cliente pessoa física",
+      "para": "pessoa-fisica",
       "situacao": "Pergunta se precisa pagar guia ou fazer cadastro",
       "texto": "Oi, [nome]. Você não precisa pagar guia nem fazer cadastro por causa do seguro. O imposto já vem no valor cobrado pela companhia. Quem contrata para uso próprio não recupera esse imposto. Eu não cobro nada à parte por isso. Se alguém pedir um pagamento separado, me mostre antes de pagar.",
       "regras": [
@@ -609,7 +609,7 @@
     },
     {
       "id": "pj-com-credito",
-      "para": "cliente empresa",
+      "para": "empresa",
       "situacao": "Lucro real, lucro presumido ou Simples híbrido",
       "texto": "Olá, [nome]. A partir de 1º de março, empresa do lucro real, do presumido ou do Simples híbrido pode recuperar a CBS e o IBS do seguro da própria atividade. Para isso, o CNPJ certo precisa estar na apólice de [produto]. Pode confirmar com o contador o regime da empresa e o CNPJ? Seguro para uso pessoal de sócio, em regra, não entra.",
       "regras": [
@@ -621,7 +621,7 @@
     },
     {
       "id": "pj-no-das",
-      "para": "cliente empresa",
+      "para": "empresa",
       "situacao": "Empresa do Simples que paga tudo no DAS",
       "texto": "Olá, [nome]. Como a empresa paga tudo no DAS, ela não recupera a CBS e o IBS do seguro. Para o seguro de [produto], não é preciso mandar nenhum documento novo por causa disso. O preço a partir de 1º de março depende da companhia, e eu envio a cotação antes do vencimento. Se a empresa mudar de regime, me avise.",
       "regras": [

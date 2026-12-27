@@ -91,6 +91,8 @@ function Ficha({ frente, p }: { frente: Frente; p: Produto }) {
   );
 }
 
+const negativo = (frente: Frente) => (frente === 'resseguradora' ? 'O total negativo é crédito a favor da resseguradora.' : 'O total negativo reduz a base de outros contratos da companhia, no mês ou nos cinco anos seguintes.');
+
 function PorQueMuda({ frente, perfil, x }: { frente: Frente; perfil: string; x: Vida }) {
   const { motivos, semEfeito } = motivosDaMudanca(frente, perfil, x);
   if (!motivos.length) return null;
@@ -105,42 +107,11 @@ function PorQueMuda({ frente, perfil, x }: { frente: Frente; perfil: string; x: 
           { nome: x.liquido < 0 ? 'Na regra nova, a favor' : 'Tributo na regra nova', valor: x.liquido, tipo: 'total' },
         ]}
       />
-      {semEfeito.length > 0 && <p className="apoio">Passam pelo contrato sem mudar a conta nova: {semEfeito.map((s) => s.toLowerCase()).join(', ')}.</p>}
-    </Bloco>
-  );
-}
-
-const negativo = (frente: Frente) => (frente === 'resseguradora' ? 'O total negativo é crédito a favor da resseguradora.' : 'O total negativo reduz a base de outros contratos da companhia, no mês ou nos cinco anos seguintes.');
-
-/** A vida inteira nas duas regras, lado a lado. */
-function Fechamento({ frente, p, x }: { frente: Frente; p: Produto; x: Vida }) {
-  const resseguro = frente === 'resseguradora';
-  return (
-    <>
-      <div className="duas">
-        <div>
-          <h3>Pela regra de hoje</h3>
-          <Conta
-            linhas={[
-              !resseguro && { nome: 'IOF', valor: reais(x.iof), nota: `${pct(p.iof ?? 0, 2)} do prêmio, pago pelo cliente` },
-              { nome: 'PIS e Cofins', valor: reais(x.pis_cofins), nota: resseguro && p.perfil !== 'local' ? 'esta página não calcula para quem opera do exterior' : '4,65%, dentro do preço' },
-              { nome: 'Tributo do contrato', valor: reais(x.hoje), total: true },
-            ]}
-          />
-        </div>
-        <div>
-          <h3>Pela regra nova</h3>
-          <Conta
-            linhas={[
-              { nome: 'IBS e CBS', valor: reais(x.novo), nota: resseguro ? 'alíquota zero' : `sobre a base de ${reais(x.base)}` },
-              x.credito > 0 && { nome: 'Crédito das compras', valor: reais(-x.credito), nota: 'tributo que veio na nota do fornecedor' },
-              { nome: 'Tributo do contrato', valor: reais(x.liquido), total: true },
-            ]}
-          />
-        </div>
+      <div className="ao-pe apoio">
+        {(x.hoje < 0 || x.liquido < 0) && <p>{negativo(frente)}</p>}
+        {semEfeito.length > 0 && <p>Passam pelo contrato sem mudar a conta nova: {semEfeito.map((s) => s.toLowerCase()).join(', ')}.</p>}
       </div>
-      {(x.hoje < 0 || x.liquido < 0) && <p className="apoio">{negativo(frente)}</p>}
-    </>
+    </Bloco>
   );
 }
 
@@ -152,7 +123,7 @@ function Cobranca({ p, x }: { p: Produto; x: Vida }) {
       <Conta
         linhas={[
           { nome: 'Cobrado do cliente, por estimativa', valor: reais(x.cobrado) },
-          { nome: 'IBS e CBS do contrato, no fim', valor: reais(x.novo) },
+          { nome: 'IBS e CBS do contrato, no fim', valor: reais(x.novo), nota: `sobre a base de ${reais(x.base)}` },
           ajuste !== 0 && { nome: ajuste > 0 ? 'Sobra' : 'Falta', valor: reais(Math.abs(ajuste)), nota: `fica na conta 211672 e ${ajuste > 0 ? 'reduz' : 'aumenta'} as estimativas seguintes, sem passar pelo resultado`, total: true },
         ]}
       />
@@ -263,9 +234,6 @@ export function Contrato({ frente, original, voltarALista, trocar, abrir }: { fr
               };
             })}
           />
-        </Bloco>
-        <Bloco titulo="A vida inteira do contrato">
-          <Fechamento frente={frente} p={p} x={x} />
         </Bloco>
         {seguro && x.credito_do_cliente > 0 && <CreditoDoCliente comissao={comissao} x={x} />}
         {seguro && <Cobranca p={p} x={x} />}

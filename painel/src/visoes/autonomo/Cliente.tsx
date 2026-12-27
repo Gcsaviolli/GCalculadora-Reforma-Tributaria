@@ -2,22 +2,19 @@ import { Escolher } from '../../componentes/controles';
 import { Icone } from '../../componentes/Icone';
 import { Bloco, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
-import { CONTEUDO, type Mensagem } from '../../comum/autonomo';
+import { CONTEUDO, PARA_QUEM } from '../../comum/autonomo';
 import { copiar } from '../../comum/levar';
 import { useMemoria } from '../../comum/memoria';
 import type { Abrir } from '../../comum/rotas';
 import { textoPuro } from '../../comum/tipografia';
 
-const PARA = [['pessoa-fisica', 'Cliente pessoa física'], ['empresa', 'Cliente empresa'], ['companhia', 'Companhia']] as const;
-type Para = (typeof PARA)[number][0];
-const doGrupo: Record<Para, Mensagem['para']> = { 'pessoa-fisica': 'cliente pessoa física', empresa: 'cliente empresa', companhia: 'companhia' };
 /** Trecho entre colchetes é o que a pessoa preenche. */
 const LACUNA = /\[([^\]]+)\]/g;
 const maiuscula = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-export function Cliente({ item, escolher, abrir }: { item?: string; escolher: (id?: string) => void; abrir: Abrir }) {
-  const para = PARA.find(([p]) => p === item)?.[0] ?? 'pessoa-fisica';
-  const mensagens = CONTEUDO.mensagens.filter((m) => m.para === doGrupo[para]);
+export function Cliente({ item, escolher, abrir }: { item?: string; escolher: (id: string) => void; abrir: Abrir }) {
+  const [para, nomeDoGrupo] = PARA_QUEM.find(([p]) => p === item) ?? PARA_QUEM[0];
+  const mensagens = CONTEUDO.mensagens.filter((m) => m.para === para);
   // Só na memória da visita: nome de cliente não fica guardado no aparelho nem vai para o endereço.
   const [lacunas, setLacunas] = useMemoria<Record<string, string>>('lacunas', {});
   const campos = [...new Set(mensagens.flatMap((m) => [...m.texto.matchAll(LACUNA)].map((x) => x[1])))];
@@ -26,7 +23,7 @@ export function Cliente({ item, escolher, abrir }: { item?: string; escolher: (i
     <Pagina titulo="Mensagens prontas para copiar" guia="Escolha com quem é a conversa, preencha os campos uma vez e copie. Cada mensagem diz só o que a lei já define, sem prometer preço.">
       <div className="mesa das-mensagens">
         <div className="painel">
-          <div><Escolher className="de-um" titulo="A conversa é com" valor={para} opcoes={PARA} mudar={(p) => escolher(p === 'pessoa-fisica' ? undefined : p)} /></div>
+          <div><Escolher className="de-um" titulo="A conversa é com" valor={para} opcoes={PARA_QUEM} mudar={escolher} /></div>
           <div className="pilha">
             {campos.map((nome) => (
               <label key={nome} className="campo"><b>{maiuscula(nome)}</b><input value={lacunas[nome] ?? ''} placeholder={`[${nome}]`} onChange={(e) => setLacunas({ ...lacunas, [nome]: e.target.value })} /></label>
@@ -34,7 +31,7 @@ export function Cliente({ item, escolher, abrir }: { item?: string; escolher: (i
             <small>Fica só nesta tela. Some quando a página fecha.</small>
           </div>
         </div>
-        <Bloco titulo={PARA.find(([p]) => p === para)![1]}>
+        <Bloco titulo={nomeDoGrupo}>
           <ul className="mensagens">
             {mensagens.map((m) => (
               <li key={m.id}>

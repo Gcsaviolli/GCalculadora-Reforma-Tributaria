@@ -164,6 +164,7 @@ export default function App() {
             );
           })}
         </main>
+        <p className="so-papel apoio">GCalculadora Reforma Tributária, atualizada em {__ATUALIZADO_EM__}. Regras, alíquotas e datas são reais. Pessoas e empresas GCS são fictícias. Não é parecer tributário nem contábil. {LINKS.pagina}</p>
         <footer className="rodape">
           <div className="como-ler">
             <h2>Como ler</h2>

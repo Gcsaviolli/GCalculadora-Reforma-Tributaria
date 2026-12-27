@@ -5,7 +5,7 @@ import { Icone } from '../../componentes/Icone';
 import { Normas } from '../../componentes/Normas';
 import { Bloco, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
-import { Fontes, Selo } from '../../componentes/ui';
+import { Fontes, Selo } from '../../componentes/Selos';
 import { GRAUS, norma, type Grau } from '../../comum/catalogos';
 import { CLIENTES_INICIAIS, companhiaCom } from '../../comum/companhia';
 import { nomeDoDestino } from '../../comum/destino';

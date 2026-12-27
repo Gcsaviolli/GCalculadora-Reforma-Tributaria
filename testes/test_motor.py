@@ -78,7 +78,7 @@ def test_corretor_pessoa_fisica_paga_com_qualquer_receita() -> None:
         assert calcular_corretor(comissao, "pf", 2027)["credito_cliente"] == calcular_corretor(comissao, "presumido", 2027)["credito_cliente"]
 
 
-@pytest.mark.parametrize(("ano", "modo", "iss"), itertools.product((2026, 2027), ("fora", "dentro"), (0.02, 0.05)))
+@pytest.mark.parametrize(("ano", "modo", "iss"), list(itertools.product((2026, 2027), ("fora", "dentro"), (0.02, 0.05))))
 def test_a_comissao_do_autonomo_se_divide_sem_sobrar_nem_faltar(ano: int, modo: str, iss: float) -> None:
     for comissao, contador in itertools.product((1500, 8000, 60_000), (0, 300)):
         caminhos = comparar_autonomo(comissao, ano, iss, modo, contador=contador)
@@ -185,7 +185,7 @@ def test_tributo_usa_aliquota_com_seis_casas() -> None:
     assert tributo(950, 0.0875) == 83.12
 
 
-@pytest.mark.parametrize(("pj", "credita"), itertools.product((0, 0.35, 1), (0, 0.6, 1)))
+@pytest.mark.parametrize(("pj", "credita"), list(itertools.product((0, 0.35, 1), (0, 0.6, 1))))
 def test_companhia_fecha_com_qualquer_carteira(pj: float, credita: float) -> None:
     for ano, risco in itertools.product((2027, 2029, 2033), (0.5, 1, 2)):
         clientes = {"participacao_pj": pj, "pj_com_credito": credita, "indenizacao_pj": risco, "comissao_pj": 0.85}
@@ -208,7 +208,7 @@ def test_quanto_mais_cliente_credita_maior_o_tributo_e_o_credito_concedido() -> 
     assert x[1]["carteira"]["credito_concedido"] < x[2]["carteira"]["credito_concedido"]
 
 
-@pytest.mark.parametrize(("ano", "credita"), itertools.product((2027, 2033), (0, 0.6, 1)))
+@pytest.mark.parametrize(("ano", "credita"), list(itertools.product((2027, 2033), (0, 0.6, 1))))
 def test_repasse_vai_do_premio_cheio_ate_o_lucro_de_hoje(ano: int, credita: float) -> None:
     outros = {**COMPANHIA["premissas"], **COMPANHIA["clientes"], "pj_com_credito": credita, "ano": ano}
     x = [calcular_repasse(COMPANHIA["contas"], r, **outros) for r in (0, 0.5, 1)]

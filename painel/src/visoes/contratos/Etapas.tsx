@@ -16,18 +16,26 @@ export function Etapas({ paradas, medida, menorEMelhor }: { paradas: Parada[]; m
   const teto = Math.max(...paradas.flatMap((p) => [Math.abs(p.hoje), Math.abs(p.nova)]));
   return (
     <ol className="etapas">
-      {paradas.map((p) => (
-        <li key={p.quando + p.titulo}>
-          <p className="quando">{p.quando}</p>
-          <div className="corpo"><h3>{p.titulo}</h3>{p.children}</div>
-          <div className="ate-aqui">
-            <small>{medida} até aqui</small>
-            <Par antes={Math.abs(p.hoje)} depois={Math.abs(p.nova)} teto={teto} tom={tomDe(p.nova - p.hoje, menorEMelhor)} />
-            <p><span>Hoje</span> {reais(p.hoje)}</p>
-            <p><span>Nova</span> <b>{reais(p.nova)}</b></p>
-          </div>
-        </li>
-      ))}
+      {paradas.map((p, i) => {
+        const antes = paradas[i - 1];
+        const parado = i > 0 && p.hoje === antes.hoje && p.nova === antes.nova;
+        return (
+          <li key={p.quando + p.titulo}>
+            <p className="quando">{p.quando}</p>
+            <div className="corpo"><h3>{p.titulo}</h3>{p.children}</div>
+            {parado ? (
+              <p className="ate-aqui parado apoio">{medida} até aqui: não mudou.</p>
+            ) : (
+              <div className="ate-aqui">
+                <small>{medida} até aqui</small>
+                <Par antes={Math.abs(p.hoje)} depois={Math.abs(p.nova)} teto={teto} tom={tomDe(p.nova - p.hoje, menorEMelhor)} />
+                <p><span>Hoje</span> {reais(p.hoje)}</p>
+                <p><span>Nova</span> <b>{reais(p.nova)}</b></p>
+              </div>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }

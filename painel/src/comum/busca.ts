@@ -45,7 +45,6 @@ const DESCRICAO: Record<string, string> = {
   'contratos/calcular': 'A conta do mês com os seus valores',
 };
 
-const paraQuem = { 'cliente pessoa física': undefined, 'cliente empresa': 'empresa', companhia: 'companhia' };
 type NoIndice = { achado: Achado; titulo: string; tudo: string };
 const indexar = (achado: Achado): NoIndice => ({ achado, titulo: semAcento(achado.titulo), tudo: semAcento(`${achado.titulo} ${achado.texto} ${achado.outras ?? ''} ${achado.tipo}`) });
 
@@ -59,7 +58,7 @@ function montar() {
     ...CONTEUDO.perguntas.map((p) => ({ titulo: p.pergunta, tipo: 'Dúvida, autônomo', texto: p.resposta, tela: tela('autonomo', 'caso') })),
     ...FRENTES_DO_MERCADO.flatMap(([f]) => EXECUTIVO[f].decisoes.map((d) => ({ titulo: d.pergunta, tipo: `Decisão da ${f}`, texto: d.por_que, tela: tela('executivo', 'decisoes', f) }))),
     ...FRENTES_DO_MERCADO.flatMap(([f]) => COLABORADOR[f].flatMap((a) => a.tarefas.map((t) => ({ titulo: t.fazer, tipo: `Tarefa, ${a.nome}`, texto: `${t.marco}. ${t.como}`, tela: tela('colaborador', f, a.id) })))),
-    ...CONTEUDO.mensagens.map((m) => ({ titulo: m.situacao, tipo: 'Mensagem pronta', texto: m.texto, outras: m.para, tela: tela('autonomo', 'cliente', paraQuem[m.para]) })),
+    ...CONTEUDO.mensagens.map((m) => ({ titulo: m.situacao, tipo: 'Mensagem pronta', texto: m.texto, outras: PARA_QUEM.find(([p]) => p === m.para)![1], tela: tela('autonomo', 'cliente', m.para) })),
     ...produtosDe('seguradora').map((p) => ({ titulo: p.nome, tipo: 'Seguro', texto: `${p.quem}.`, outras: p.familia, tela: tela('contratos', 'seguro', p.id) })),
     ...produtosDe('resseguradora').map((p) => ({ titulo: p.nome, tipo: 'Resseguro', texto: `${p.quem}.`, outras: p.familia, tela: tela('contratos', 'resseguro', p.id) })),
     ...TERMOS.map((t) => ({ titulo: t.nome, tipo: 'Palavra', texto: t.texto, outras: t.formas.join(' '), tela: tela('geral', 'perguntas', t.id) })),

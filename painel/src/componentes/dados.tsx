@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Grau } from '../comum/catalogos';
 import { comSinal, num, pct, reais } from '../comum/formato';
-import { Selo } from './ui';
+import { Selo } from './Selos';
 
 const estilo = (v: Record<string, string | number>) => v as CSSProperties;
 const parte = (v: number, teto: number) => `${Math.max(0, Math.min(1, teto ? v / teto : 0)) * 100}%`;
@@ -18,8 +18,10 @@ export function Dif({ valor, tom, children }: { valor: number; tom: Tom; childre
 
 /** As duas linhas da marca: hoje em cinza, regra nova em roxo, na mesma escala. */
 export function Par({ antes, depois, teto, tom = 'bom' }: { antes: number; depois: number; teto?: number; tom?: Tom }) {
-  const t = teto ?? Math.max(antes, depois, 0);
-  return <span className={`par ${tom}`} aria-hidden="true"><i style={{ width: parte(antes, t) }} /><i style={{ width: parte(depois, t) }} /></span>;
+  if (antes <= 0 && depois <= 0) return null;
+  const t = teto ?? Math.max(antes, depois);
+  const barra = (v: number) => <i className={v > 0 ? undefined : 'zero'} style={{ width: parte(v, t) }} />;
+  return <span className={`par ${tom}`} aria-hidden="true">{barra(antes)}{barra(depois)}</span>;
 }
 
 export interface Medida {

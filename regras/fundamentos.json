@@ -3204,7 +3204,10 @@
     "verticais": [
       "corretores"
     ],
-    "normas": [],
+    "normas": [
+      "receita-irpf-2026",
+      "portaria-inss-2026"
+    ],
     "explicacao": "A conta supõe comissão igual todo mês. ISS, contador e pró-labore são trocados por quem consulta. IR e INSS de 2027 usam os valores de 2026, porque a tabela nova não foi localizada. IBS e CBS destacados ficam fora da base de IR e INSS, na leitura desta página.",
     "codigo_oficial": null,
     "fontes": []

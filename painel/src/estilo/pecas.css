@@ -320,6 +320,9 @@ button.selo:hover {
   border-radius: 0 3px 3px 0;
   background: var(--hoje);
 }
+.par .zero {
+  min-width: 0;
+}
 .par i + i {
   background: var(--nova);
 }
@@ -866,8 +869,7 @@ input[type="range"]:focus-visible {
   line-height: 1.25;
 }
 .campo input:not([type="range"]),
-.campo select,
-.busca-simples input {
+.campo select {
   width: 100%;
   min-height: var(--alvo);
   padding: 8px 12px;

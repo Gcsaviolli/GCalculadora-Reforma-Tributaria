@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Fonte } from '../comum/catalogos';
 import { marcarTermos, type Termo } from '../comum/termos';
 import type { Abrir } from '../comum/rotas';
+import { semQuebra } from '../comum/tipografia';
 import { Normas } from './Normas';
 
 export interface Explicacao {
@@ -69,13 +70,25 @@ export function Balao({ abrir }: { abrir: Abrir }) {
   );
 }
 
+const PONTUACAO = /^[,.:?!)]+/;
 const explicarTermo = (t: Termo): Explicacao => ({ titulo: t.nome, paragrafos: [t.texto], normas: t.normas });
 
 /** Texto em que as palavras do setor podem ser tocadas para ver o que querem dizer. */
 export function Texto({ children }: { children: string }) {
+  const partes = marcarTermos(semQuebra(children));
   return (
     <>
-      {marcarTermos(children).map((p, i) => typeof p === 'string' ? p : <button key={i} type="button" className="palavra" onClick={(e) => explicar(e, explicarTermo(p.termo))}>{p.escrito}</button>)}
+      {partes.map((p, i) => {
+        // A vírgula depois da palavra fica presa a ela, para não começar a linha seguinte.
+        if (typeof p === 'string') return i ? p.replace(PONTUACAO, '') : p;
+        const seguinte = partes[i + 1];
+        return (
+          <span key={i} className="nao-quebra">
+            <button type="button" className="palavra" onClick={(e) => explicar(e, explicarTermo(p.termo))}>{p.escrito}</button>
+            {typeof seguinte === 'string' && PONTUACAO.exec(seguinte)?.[0]}
+          </span>
+        );
+      })}
     </>
   );
 }

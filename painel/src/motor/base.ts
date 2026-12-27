@@ -44,8 +44,3 @@ export function lancamento(evento: string, base: string, debitos: Partida[], cre
 }
 
 export const diario = (itens: Lancamento[]) => itens.filter((x) => x.debitos.length || x.creditos.length);
-
-export function totais(itens: Lancamento[]): [debito: number, credito: number] {
-  const soma = (lado: 'debitos' | 'creditos') => r2(itens.flatMap((x) => x[lado]).reduce((s, [, v]) => s + v, 0));
-  return [soma('debitos'), soma('creditos')];
-}
