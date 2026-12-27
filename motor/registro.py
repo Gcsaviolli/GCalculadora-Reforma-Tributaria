@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from motor.apuracao import calcular_resseguradora, calcular_seguradora, credito_de_compras
+from motor.autonomo import comparar_autonomo, ir_do_mes, virada_autonomo
 from motor.base import r2, tributo
 from motor.companhia import calcular_carteira, calcular_companhia, calcular_repasse
 from motor.corretor import calcular_corretor, calcular_nota, simples_nacional
@@ -14,7 +15,7 @@ FUNCOES: dict[str, Callable[..., Any]] = {
     for f in (
         r2, tributo, simples_nacional, calcular_corretor, calcular_nota, credito_de_compras,
         calcular_seguradora, calcular_resseguradora, calcular_vida, calcular_vida_corretor,
-        calcular_carteira, calcular_companhia, calcular_repasse,
+        calcular_carteira, calcular_companhia, calcular_repasse, ir_do_mes, comparar_autonomo, virada_autonomo,
     )
 }
 

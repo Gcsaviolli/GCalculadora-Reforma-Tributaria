@@ -1,0 +1,70 @@
+{
+  "nota": "IR e INSS de quem recebe comissão. A reforma não mexe neles, mas a comparação entre pessoa física e empresa depende dos dois.",
+  "salario_minimo": {
+    "2026": 1621,
+    "2027": 1743
+  },
+  "inss": {
+    "pessoa": 0.11,
+    "teto": 8475.55,
+    "empresa": 0.2
+  },
+  "irpf": {
+    "faixas": [
+      {
+        "ate": 2428.8,
+        "aliquota": 0,
+        "deduzir": 0
+      },
+      {
+        "ate": 2826.65,
+        "aliquota": 0.075,
+        "deduzir": 182.16
+      },
+      {
+        "ate": 3751.05,
+        "aliquota": 0.15,
+        "deduzir": 394.16
+      },
+      {
+        "ate": 4664.68,
+        "aliquota": 0.225,
+        "deduzir": 675.49
+      },
+      {
+        "ate": null,
+        "aliquota": 0.275,
+        "deduzir": 908.73
+      }
+    ],
+    "desconto_simplificado": 607.2,
+    "reducao": {
+      "ate": 5000,
+      "maximo": 312.89,
+      "fim": 7350,
+      "fixo": 978.62,
+      "fator": 0.133145
+    }
+  },
+  "presumido": {
+    "presuncao": 0.32,
+    "irpj": 0.15,
+    "adicional": 0.1,
+    "adicional_acima_de": 20000,
+    "csll": 0.09
+  },
+  "lucro": {
+    "isento_ate": 50000,
+    "retencao": 0.1
+  },
+  "estimado_em_2027": "A tabela do IR e o teto do INSS de 2027 não foram localizados até 27/12/2026. A conta de março usa os valores de 2026. O salário mínimo já é o de 2027.",
+  "regras": [
+    "ir-mensal-2026",
+    "inss-retido-do-autonomo",
+    "inss-da-empresa-no-das",
+    "presumido-ir-e-csll",
+    "lucro-sem-ir",
+    "salario-minimo-2027",
+    "conta-do-autonomo"
+  ]
+}

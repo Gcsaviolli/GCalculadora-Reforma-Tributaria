@@ -10,7 +10,11 @@ import pytest
 
 from motor.base import desequilibrados, r2, totais, tributo
 from motor.regras import ANOS, aliquota_corretagem, aliquota_financeira
-from motor.registro import FUNCOES, calcular_carteira, calcular_companhia, calcular_corretor, calcular_repasse, calcular_seguradora, calcular_vida, calcular_vida_corretor, simples_nacional
+from motor.autonomo import CAMINHOS
+from motor.registro import (
+    FUNCOES, calcular_carteira, calcular_companhia, calcular_corretor, calcular_repasse, calcular_seguradora, calcular_vida, calcular_vida_corretor, comparar_autonomo, ir_do_mes, simples_nacional,
+    virada_autonomo,
+)
 from motor.corretor import REGIMES
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -66,11 +70,47 @@ def test_diario_do_corretor_fecha_em_todos_os_cenarios(regime: str) -> None:
             assert x["total_pago"] == r2(comissao)
 
 
-def test_nanoempreendedor_so_vale_para_pessoa_fisica_e_tem_faixa_de_duvida() -> None:
-    assert (lambda x: (x["nano"], x["duvida"], x["destaque"]))(calcular_corretor(3374.99, "pf", 2027)) == (True, False, 0.0)
-    assert (lambda x: (x["nano"], x["duvida"]))(calcular_corretor(3375, "pf", 2027)) == (True, True)
-    assert (lambda x: (x["nano"], x["duvida"]))(calcular_corretor(13500, "pf", 2027)) == (False, False)
-    assert not calcular_corretor(1000, "presumido", 2027)["nano"]
+def test_corretor_pessoa_fisica_paga_com_qualquer_receita() -> None:
+    """A dispensa por receita baixa só vale para ocupação da lista do MEI, e a corretagem não está nela."""
+    for comissao in (100, 3374.99, 3375, 13500):
+        assert calcular_corretor(comissao, "pf", 2026)["destaque"] == 0
+        assert calcular_corretor(comissao, "pf", 2027, 0)["destaque"] == tributo(comissao, 0.0885)
+        assert calcular_corretor(comissao, "pf", 2027)["credito_cliente"] == calcular_corretor(comissao, "presumido", 2027)["credito_cliente"]
+
+
+@pytest.mark.parametrize(("ano", "modo", "iss"), itertools.product((2026, 2027), ("fora", "dentro"), (0.02, 0.05)))
+def test_a_comissao_do_autonomo_se_divide_sem_sobrar_nem_faltar(ano: int, modo: str, iss: float) -> None:
+    for comissao, contador in itertools.product((1500, 8000, 60_000), (0, 300)):
+        caminhos = comparar_autonomo(comissao, ano, iss, modo, contador=contador)
+        assert list(caminhos) == list(CAMINHOS)
+        assert (caminhos["hibrido"] is None) == (ano == 2026)
+        for x in filter(None, caminhos.values()):
+            assert r2(sum(x[k] for k in ("iss", "da_nota", "ir", "inss", "contador", "sobra"))) == comissao, x["caminho"]
+            assert x["ir"] == r2(x["ir_da_pessoa"] + x["irpj"] + x["csll"] + x["ir_do_lucro"]), x["caminho"]
+            if modo == "dentro":
+                assert x["pago_pela_companhia"] == comissao, x["caminho"]
+
+
+def test_ir_do_mes_segue_a_tabela_e_a_reducao() -> None:
+    assert [ir_do_mes(x)["imposto"] for x in (1621, 3036, 5000)] == [0, 0, 0]
+    # Acima de R$ 7.350 não há redução. A curva não tem degrau nem cai quando a renda sobe.
+    assert ir_do_mes(7350.01)["reducao"] == 0
+    valores = [ir_do_mes(x)["imposto"] for x in range(1000, 12_000, 50)]
+    assert valores == sorted(valores)
+    assert max(b - a for a, b in itertools.pairwise(valores)) < 25
+
+
+def test_virada_e_a_primeira_comissao_em_que_o_outro_caminho_ganha() -> None:
+    v = virada_autonomo(2027, contador=300)
+    antes, depois = (comparar_autonomo(x, 2027, contador=300) for x in (v - 1, v))
+    assert antes["simples"]["sobra"] <= antes["pf"]["sobra"] and depois["simples"]["sobra"] > depois["pf"]["sobra"]
+    assert virada_autonomo(2026, de="pf", para="hibrido") is None
+
+
+@pytest.mark.parametrize("entrada", [{"ano": 2028}, {"pro_labore": -1}, {"contador": -1}, {"modo": "meio"}])
+def test_comparacao_do_autonomo_recusa_entrada_invalida(entrada: dict) -> None:
+    with pytest.raises(ValueError):
+        comparar_autonomo(5000, **entrada)
 
 
 def test_simples_respeita_o_teto_e_separa_ibs_e_cbs() -> None:

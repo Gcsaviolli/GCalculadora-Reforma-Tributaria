@@ -663,6 +663,83 @@
         "companhia.nova.diferenca_do_balanco": 0
       },
       "conta": "Mesma companhia do caso anterior. Antes do IR ela ganha 27.000 − 23.160 = 3.840 a mais na regra nova. Cada 1% a menos no prêmio tira 1.000 de prêmio ganho e devolve 200 de comissão, ou seja, 800. O limite é 3.840 ÷ 800 = 4,8%. Metade é 2,4%: prêmio de 97.600 e comissão de 19.520. Lucro antes do IR: 27.000 − 2.400 + 480 = 25.080, menos 40% = 15.048, que é 1.152 acima dos 13.896 de hoje. IR: 10.032 − 9.264 = 768. Base: 97.600 + 1.500 − 19.520 − 30.000 = 49.580, × 10,85% = 5.379,43. Os clientes pagavam 107.380 e passam a pagar 97.600 mais o tributo de quem não credita, 2.174,34 + 1.087,17 = 100.861,51. Ganham 6.518,49."
+    },
+    {
+      "id": "ir-do-mes-8-mil",
+      "funcao": "ir_do_mes",
+      "entrada": {
+        "rendimento": 8000,
+        "inss": 880,
+        "despesas": 400
+      },
+      "esperado": {
+        "imposto": 939.27,
+        "base": 6720,
+        "deducao": 1280,
+        "reducao": 0,
+        "simplificado": false
+      },
+      "conta": "Deduções de 880 mais 400 passam dos 607,20. Base de 6.720 x 27,5% = 1.848, menos 908,73 = 939,27. Acima de 7.350 não há redução."
+    },
+    {
+      "id": "ir-do-mes-na-reducao",
+      "funcao": "ir_do_mes",
+      "entrada": {
+        "rendimento": 6000,
+        "inss": 660,
+        "despesas": 0
+      },
+      "esperado": {
+        "imposto": 380.02,
+        "base": 5340,
+        "deducao": 660,
+        "reducao": 179.75,
+        "simplificado": false
+      },
+      "conta": "Base de 5.340 x 27,5% = 1.468,50, menos 908,73 = 559,77. Redução de 978,62 menos 0,133145 x 6.000 = 179,75. Sobra 380,02."
+    },
+    {
+      "id": "autonomo-8-mil-em-marco",
+      "funcao": "comparar_autonomo",
+      "entrada": {
+        "comissao": 8000,
+        "ano": 2027,
+        "aliquota_iss": 0.05,
+        "contador": 300
+      },
+      "esperado": {
+        "pf.iss": 400,
+        "pf.ibs_cbs": 672.6,
+        "pf.pago_pela_companhia": 8672.6,
+        "pf.inss": 880,
+        "pf.ir": 939.27,
+        "pf.sobra": 5780.73,
+        "simples.da_nota": 480,
+        "simples.inss": 191.73,
+        "simples.ir": 0,
+        "simples.sobra": 7028.27,
+        "hibrido.da_nota": 405.12,
+        "hibrido.ibs_cbs": 693.77,
+        "hibrido.sobra": 7103.15,
+        "presumido.iss": 400,
+        "presumido.da_nota": 0,
+        "presumido.irpj": 384,
+        "presumido.csll": 230.4,
+        "presumido.inss": 540.33,
+        "presumido.sobra": 6145.27
+      },
+      "conta": "Pessoa física: ISS de 5% = 400. INSS retido, 11% = 880. IR sobre 8.000 − 880 − 400 = 6.720, × 27,5% = 1.848 − 908,73 = 939,27. Sobram 5.780,73. A nota leva 8.000 − 400 = 7.600 × 8,85% = 672,60 a mais, pagos pela companhia. Simples: DAS de 6% = 480, INSS de 11% sobre o pró-labore de 1.743 = 191,73, contador de 300. Sobram 7.028,27. Híbrido: a fatia de IBS e CBS, 15,6% do DAS, sai da guia: 480 − 74,88 = 405,12. O tributo por fora é 8.000 × (1 − 2,01% de ISS do DAS) × 8,85% = 693,77. Sobram 7.103,15. Presumido: ISS de 400, IRPJ de 15% e CSLL de 9% sobre 32% da receita, 2.560, = 384 e 230,40. INSS de 191,73 mais 20% da empresa, 348,60. Contador de 300. Sobram 6.145,27."
+    },
+    {
+      "id": "virada-pf-para-simples",
+      "funcao": "virada_autonomo",
+      "entrada": {
+        "ano": 2027,
+        "aliquota_iss": 0.05,
+        "contador": 300
+      },
+      "esperado": 4918,
+      "conta": "Sem IR, a pessoa física fica com 84% da comissão e o Simples com 94% menos 300 e 191,73. Empatam em 491,73 / 10% = 4.917,30."
     }
   ]
 }

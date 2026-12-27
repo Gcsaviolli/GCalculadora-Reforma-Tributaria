@@ -1,0 +1,3882 @@
+{
+  "seguradora": [
+    {
+      "id": "fiscal",
+      "nome": "Fiscal e tributário",
+      "titulo": "A base vira a margem, e o fechamento da DeRE confessa o débito",
+      "resumo": "Saem o IOF por ramo e os 4,65% de PIS e Cofins. Entra uma apuração por mês, pelo caixa, separada entre o segurado que toma crédito e o que não toma. A guia nasce dos eventos da DeRE.",
+      "rotina": [
+        {
+          "assunto": "Base do tributo",
+          "hoje": "IOF sobre o prêmio. PIS e Cofins sobre o prêmio retido menos o sinistro retido.",
+          "nova": "Prêmio recebido e rendimento das reservas, menos sinistro, comissão com nota, cosseguro e devolução.",
+          "regras": [
+            "iof-de-hoje",
+            "pis-cofins-de-hoje",
+            "base-e-a-margem"
+          ]
+        },
+        {
+          "assunto": "Segurado que toma crédito",
+          "hoje": "O regime dele não muda a conta.",
+          "nova": "Vai um a um no evento D-2252, sem deduzir o sinistro, até o dia 6 do mês seguinte.",
+          "regras": [
+            "dere-evento-do-segurado",
+            "credito-do-segurado",
+            "entregas-da-dere"
+          ]
+        },
+        {
+          "assunto": "Fechamento do mês",
+          "hoje": "IOF, PIS e Cofins em guias separadas, cada uma com a sua base.",
+          "nova": "Balancete, rendimentos e relação de deduções, depois o D-1199. Tudo até o dia 15.",
+          "regras": [
+            "iof-de-hoje",
+            "pis-cofins-de-hoje",
+            "entregas-da-dere"
+          ]
+        },
+        {
+          "assunto": "Nota de compra",
+          "hoje": "Não abate PIS nem Cofins da companhia.",
+          "nova": "Abate o tributo do mês, salvo a nota que já virou dedução, como a de corretor e a de oficina.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "deduzir-ou-creditar"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "fiscal-fechar-dezembro",
+          "fazer": "Entregar o balancete, os rendimentos e o fechamento de dezembro",
+          "como": "Transmitir o D-1101 e o D-1106 de dezembro e, por último, o D-1199. O dia 15 não anda quando cai em fim de semana ou feriado.",
+          "quando": "2027-01-15",
+          "marco": "Até 15/01/2027",
+          "regras": [
+            "entregas-da-dere",
+            "dere-ja-comecou"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "id": "fiscal-calendario-dos-segurados",
+          "fazer": "Pôr no calendário as seis datas mensais de envio dos segurados",
+          "como": "D-2251: dias 14, 21 e 28 do mês, depois 4 e 7 do mês seguinte. D-2252: dia 6 do mês seguinte. A contagem é em dias corridos e não se prorroga.",
+          "quando": "2027-01-14",
+          "marco": "Primeiro envio até 14/01/2027",
+          "regras": [
+            "entregas-da-dere",
+            "dere-ja-comecou"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "id": "fiscal-primeira-relacao",
+          "fazer": "Entregar a primeira relação de deduções (D-1121), com as notas de janeiro",
+          "como": "Relacionar por chave as notas de corretor e de oficina. Se a soma for menor que a conta no balancete, o fechamento é rejeitado.",
+          "quando": "2027-02-15",
+          "marco": "Até 15/02/2027",
+          "regras": [
+            "dere-relacao-de-deducoes",
+            "dere-ja-comecou"
+          ],
+          "tela": "newsletter/normas/dere-manual"
+        },
+        {
+          "id": "fiscal-codigos-do-plano",
+          "fazer": "Revisar o código de tributação de cada conta no plano enviado à DeRE (D-1011)",
+          "como": "Prêmio, sinistro, comissão, cosseguro e devolução têm código no grupo 111111, de quem toma crédito, e no 111112, de quem não toma. Conta nova ou código trocado pede outro D-1011.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-codigos-do-seguro"
+          ],
+          "tela": "newsletter/normas/dere-manual"
+        },
+        {
+          "id": "fiscal-duas-colunas",
+          "fazer": "Apurar CBS e IBS em colunas separadas até o fim de 2028",
+          "como": "São 10,75% de CBS e 0,10% de IBS. Crédito de CBS só abate CBS, e crédito de IBS só abate IBS. Cada saldo segue na própria coluna.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "aliquota-do-seguro",
+            "cbs-so-abate-cbs",
+            "divisao-ate-2028"
+          ],
+          "tela": "contratos/calcular/seguradora"
+        },
+        {
+          "id": "fiscal-pedir-credito-de-volta",
+          "fazer": "Pedir de volta o crédito da parte da nota que não virou dedução",
+          "como": "A nota relacionada no D-1121 perde o crédito inteiro no fechamento. A parte não deduzida volta pelo D-1122, motivo A01. A dedução revertida volta pelo motivo A02.",
+          "quando": null,
+          "marco": "Depois de fechar o mês da nota",
+          "regras": [
+            "dere-relacao-de-deducoes",
+            "deduzir-ou-creditar"
+          ],
+          "tela": "contratos/creditos"
+        }
+      ],
+      "exemplo": {
+        "titulo": "Um mês de 2027 na GCS Seguradora",
+        "texto": "A companhia recebe R$ 1.000.000 em prêmios, 70% de quem não toma crédito. Paga R$ 550.000 em sinistros, dos quais R$ 150.000 a empresas que creditam.",
+        "passos": [
+          {
+            "texto": "Prêmio recebido no mês, de todos os segurados",
+            "valor": "R$ 1.000.000,00"
+          },
+          {
+            "texto": "Rendimento de R$ 20.000 das reservas, só os 70% de quem não toma crédito",
+            "valor": "R$ 14.000,00"
+          },
+          {
+            "texto": "Saem R$ 400.000 de sinistro de quem não toma crédito e R$ 200.000 de comissão com nota",
+            "valor": "R$ 600.000,00"
+          },
+          {
+            "texto": "Base de R$ 414.000 a 10,85%",
+            "valor": "R$ 44.919,00"
+          },
+          {
+            "texto": "Crédito das compras de R$ 110.500 com nota",
+            "valor": "R$ 10.500,00"
+          }
+        ],
+        "fim": "A guia fica em R$ 34.419. Pela regra de hoje, com IOF de 7,38%, o mesmo mês pagaria R$ 94.725.",
+        "tela": "contratos/calcular/seguradora",
+        "regras": [
+          "base-e-a-margem",
+          "sinistro-conforme-segurado",
+          "rendimento-das-reservas",
+          "quando-nasce-o-credito"
+        ]
+      },
+      "erro": {
+        "erro": "Deduzir todo sinistro pago, como na base de PIS e Cofins.",
+        "certo": "Olhar o regime do segurado no dia do pagamento. O de quem toma crédito vai no código 111111801, sem dedução.",
+        "regras": [
+          "sinistro-conforme-segurado",
+          "cadastro-na-data-do-pagamento",
+          "dere-codigos-do-seguro"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "Parcela de apólice antiga recebida depois de 1º de março paga CBS?",
+          "resposta": "Paga, em regra, porque vale a data do recebimento. A exceção é a parte que já pagou PIS e Cofins (LC 214, art. 408), que vai no código 111112401 e deve só o IBS. A página lê que essa parte é a do risco já corrido, como a fatura de fevereiro recebida em março.",
+          "regras": [
+            "parcela-segue-o-recebimento",
+            "premio-que-ja-pagou-pis-cofins",
+            "quanto-ja-pagou-pis-cofins"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "A margem do mês ficou negativa. A dedução se perde?",
+          "resposta": "Não se perde. O excesso abate as bases positivas dos meses seguintes por até cinco anos, sem correção. No D-1199, a companhia informa como quer usar esse saldo.",
+          "regras": [
+            "base-negativa",
+            "dere-fechar-confessa"
+          ],
+          "tela": "contratos/seguro/agricola"
+        },
+        {
+          "pergunta": "Achei erro depois do fechamento. Como corrigir?",
+          "resposta": "Com a reabertura (D-1198), o evento corrigido e um novo D-1199. A correção vale no mês original, e a diferença de tributo leva acréscimos desde o vencimento. Devolução de prêmio posterior não pede reabertura.",
+          "regras": [
+            "correcao-da-dere",
+            "dere-devolucao"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O adiamento para março suspendeu as entregas da DeRE?",
+          "resposta": "Não suspendeu. Até 28 de fevereiro o tributo é informado sem cobrança, e as entregas seguem. A identificação do segurado começa em 1º de janeiro. A relação de deduções estreia em 15/02/2027.",
+          "regras": [
+            "dere-ja-comecou",
+            "inicio-em-marco"
+          ],
+          "tela": "newsletter/calendario"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "contabilidade",
+          "assunto": "Recebe cada conta com um só código de tributação da DeRE"
+        },
+        {
+          "area": "comissoes",
+          "assunto": "Recebe a chave de cada nota de corretor para a relação de deduções"
+        },
+        {
+          "area": "sistemas",
+          "assunto": "Recebe os arquivos do D-2251 e do D-2252 prontos para transmitir"
+        }
+      ]
+    },
+    {
+      "id": "contabilidade",
+      "nome": "Contabilidade",
+      "titulo": "O prêmio entra líquido, e o tributo fica em três contas novas",
+      "resumo": "O tributo deixa de ser despesa. A CBS nasce na 211672 quando o prêmio entra no banco, passa para a 211671 na aferição e é abatida pelo crédito da 114461.",
+      "rotina": [
+        {
+          "assunto": "Tributo no resultado",
+          "hoje": "PIS e Cofins entram como despesa.",
+          "nova": "O prêmio vai ao resultado já sem o tributo, que fica só no balanço.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "contas-da-cbs"
+          ]
+        },
+        {
+          "assunto": "Tributo estimado",
+          "hoje": "Não há conta de estimativa para o tributo do prêmio.",
+          "nova": "A 211672 recebe a estimativa no recebimento. A aferição leva o valor real para a 211671.",
+          "regras": [
+            "estimar-e-aferir",
+            "contas-da-cbs"
+          ]
+        },
+        {
+          "assunto": "Nota de fornecedor",
+          "hoje": "Valor cheio na despesa.",
+          "nova": "O tributo da nota vai para a 114461. Só o resto vira despesa.",
+          "regras": [
+            "contas-da-cbs",
+            "deduzir-ou-creditar"
+          ]
+        },
+        {
+          "assunto": "Cancelamento com devolução",
+          "hoje": "Estorno do prêmio emitido.",
+          "nova": "Estorna também a CBS, no mês da devolução. Não passa pelo saldo da estimativa.",
+          "regras": [
+            "estimar-e-aferir"
+          ]
+        },
+        {
+          "assunto": "Conferência do mês",
+          "hoje": "Razão contra as guias de IOF, PIS e Cofins.",
+          "nova": "211671 contra o retorno do fechamento (D-9199) mais o tributo dos D-2252 do mês.",
+          "regras": [
+            "estimar-e-aferir",
+            "dere-fechar-confessa",
+            "dere-evento-do-segurado"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "contabil-abrir-contas",
+          "fazer": "Abrir as contas 211672, 211671 e 114461 no plano da companhia",
+          "como": "O elenco de dezembro da SUSEP vale a partir de janeiro de 2027. O manual imprime 212671 em três lançamentos, e a página segue o elenco, 211671. O elenco não traz conta de IBS.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "contas-da-cbs",
+            "leitura-das-contas"
+          ],
+          "tela": "newsletter/normas/susep-elenco"
+        },
+        {
+          "id": "contabil-recebimento",
+          "fazer": "Ligar a baixa do prêmio a receber (113111) ao crédito na 211672",
+          "como": "No recebimento, debitar bancos (11131), creditar prêmios a receber (113111) e creditar a CBS na 211672. Parcela em atraso não gera CBS.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "cbs-na-emissao-ou-no-caixa",
+            "contas-da-cbs"
+          ],
+          "tela": "newsletter/normas/susep-manual"
+        },
+        {
+          "id": "contabil-desdobrar-contas",
+          "fazer": "Desdobrar prêmio, sinistro, comissão e devolução pelo regime do segurado",
+          "como": "Cada conta analítica leva um só código da DeRE. Criar uma para quem toma crédito, no grupo 111111, e outra para quem não toma, no 111112. Separar também o prêmio que já pagou PIS e Cofins.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-codigos-do-seguro",
+            "premio-que-ja-pagou-pis-cofins"
+          ],
+          "tela": "newsletter/normas/dere-manual"
+        },
+        {
+          "id": "contabil-criterio-da-estimativa",
+          "fazer": "Escrever o critério da estimativa e revisar em separado por tipo de segurado",
+          "como": "Estimar sinistro, salvado e rendimento só de quem não toma crédito. Comissão e cosseguro já são conhecidos na emissão. O manual da SUSEP pede as duas carteiras separadas.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "estimar-e-aferir",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": "newsletter/normas/susep-manual"
+        },
+        {
+          "id": "contabil-ajuste-do-balancete",
+          "fazer": "Tirar do balancete da DeRE a baixa de prêmio que não virou dinheiro",
+          "como": "No D-1101, a baixa por cancelamento da 113111 entra no campo vAjusteCred. O recebimento lançado como estorno entra no vAjusteDebt.",
+          "quando": null,
+          "marco": "A cada balancete mensal",
+          "regras": [
+            "dere-balancete-pelo-caixa"
+          ],
+          "tela": null
+        },
+        {
+          "id": "contabil-conferir-antes-de-pagar",
+          "fazer": "Conferir o saldo da 211671 com o retorno do fechamento antes de liberar a guia",
+          "como": "O D-9199 traz o débito do balancete, de quem não toma crédito. Somar o tributo dos D-2252 do mês e comparar com a 211671. O crédito da 114461 não aparece ali e abate depois.",
+          "quando": null,
+          "marco": "Todo mês, depois do fechamento",
+          "regras": [
+            "estimar-e-aferir",
+            "contas-da-cbs",
+            "dere-fechar-confessa",
+            "dere-evento-do-segurado"
+          ],
+          "tela": "contratos/calcular/seguradora"
+        }
+      ],
+      "exemplo": {
+        "titulo": "Responsabilidade civil, da estimativa à sobra",
+        "texto": "Uma clínica do Simples paga R$ 6.000 de prêmio em março de 2027. A reclamação do paciente só é paga em maio de 2029.",
+        "passos": [
+          {
+            "texto": "Tributo estimado sobre 55% do prêmio, cobrado junto. Crédito na 211672",
+            "valor": "R$ 358,05"
+          },
+          {
+            "texto": "Prêmio menos comissão de R$ 1.200, mais rendimento de R$ 600, a 10,85%",
+            "valor": "R$ 585,90"
+          },
+          {
+            "texto": "Acordo de R$ 2.100 pago em 2029 reduz, já a 11%",
+            "valor": "R$ 231,00"
+          },
+          {
+            "texto": "Total que passou da 211672 para a 211671",
+            "valor": "R$ 354,90"
+          }
+        ],
+        "fim": "Sobram R$ 3,15 na 211672. O valor não vai ao resultado e reduz as próximas estimativas.",
+        "tela": "contratos/seguro/responsabilidade",
+        "regras": [
+          "estimar-e-aferir",
+          "contas-da-cbs",
+          "leitura-das-contas"
+        ]
+      },
+      "erro": {
+        "erro": "Levar a sobra da 211672 para receita no fim do ano.",
+        "certo": "Manter o saldo na conta e abater das estimativas seguintes. Só fato novo, como cancelamento, muda o registro original.",
+        "regras": [
+          "estimar-e-aferir"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "A CBS é registrada na emissão ou no recebimento?",
+          "resposta": "No recebimento, pela leitura da página. O manual da SUSEP traz os dois textos: o item 3.1.1 soma a CBS ao prêmio a receber na emissão, e o capítulo 4 registra no recebimento. O capítulo 4 trata só desse tributo e acompanha o caixa.",
+          "regras": [
+            "cbs-na-emissao-ou-no-caixa"
+          ],
+          "tela": "newsletter/normas/susep-manual"
+        },
+        {
+          "pergunta": "Onde vai o IBS, se as contas novas citam só a CBS?",
+          "resposta": "Não há orientação da SUSEP. A página leva o IBS, de 0,10% em 2027 e 2028, nas mesmas três contas. Uma subconta para cada um ajuda, porque crédito de CBS não abate IBS.",
+          "regras": [
+            "leitura-das-contas",
+            "cbs-so-abate-cbs"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "A nota da oficina também vai para a 114461?",
+          "resposta": "Não, quando ela reduz a base como sinistro. Nesse caso a nota não gera crédito e o valor inteiro fica no sinistro. Vão para a 114461 as compras da companhia, como tecnologia e perícia.",
+          "regras": [
+            "deduzir-ou-creditar",
+            "contas-da-cbs"
+          ],
+          "tela": "contratos/creditos"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "financeiro",
+          "assunto": "Recebe o recebido e o pago do mês, separados do emitido"
+        },
+        {
+          "area": "fiscal",
+          "assunto": "Entrega o balancete por código de tributação e confere o retorno do fechamento"
+        },
+        {
+          "area": "produtos",
+          "assunto": "Recebe a margem estimada de cada produto para o saldo da 211672"
+        }
+      ]
+    },
+    {
+      "id": "financeiro",
+      "nome": "Financeiro e tesouraria",
+      "titulo": "O tributo entra com o prêmio e, em 2027, sai em duas datas",
+      "resumo": "A base é o caixa: vale o dia em que o prêmio entra e o dia em que o sinistro e a comissão saem. O boleto perde o IOF em 1º de março. O rendimento das reservas passa a pagar tributo no resgate.",
+      "rotina": [
+        {
+          "assunto": "Boleto do segurado",
+          "hoje": "Prêmio mais IOF de 7,38%, de 0,38% ou zero, conforme o ramo.",
+          "nova": "Sem IOF para o que for pago a partir de 1º de março. No contrato novo entram IBS e CBS.",
+          "regras": [
+            "iof-de-hoje",
+            "inicio-em-marco",
+            "contrato-vigente"
+          ]
+        },
+        {
+          "assunto": "Guia do mês",
+          "hoje": "IOF, PIS e Cofins, cada um na sua data.",
+          "nova": "CBS de março: estimativa até 30/04/2027 e saldo até 31/05/2027. IBS de março: até 30/04/2027.",
+          "regras": [
+            "prazo-de-pagamento"
+          ]
+        },
+        {
+          "assunto": "Rendimento das reservas",
+          "hoje": "Fora de PIS e Cofins.",
+          "nova": "Entra na base no resgate, na venda ou no cupom, pelos dias em que o ativo garantiu provisão.",
+          "regras": [
+            "rendimento-das-reservas",
+            "ativos-na-virada"
+          ]
+        },
+        {
+          "assunto": "Baixa do prêmio",
+          "hoje": "Boleto, parcela e valor.",
+          "nova": "Também o dia, o CPF ou CNPJ e o município de quem pagou. É o que a DeRE pede.",
+          "regras": [
+            "dere-evento-do-segurado",
+            "entregas-da-dere"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "financeiro-foto-das-reservas",
+          "fazer": "Guardar o valor contábil de cada ativo garantidor em 31/12/2026",
+          "como": "Esse valor vira o custo de aquisição no D-1106. Relacionar por código do ativo e por compra, e não pelo total da carteira. O adiamento ainda não mudou essa data.",
+          "quando": "2026-12-31",
+          "marco": "Em 31/12/2026",
+          "regras": [
+            "ativos-na-virada"
+          ],
+          "tela": "newsletter/normas/dere-manual"
+        },
+        {
+          "id": "financeiro-dias-em-cobertura",
+          "fazer": "Contar, compra por compra, os dias em que o ativo garantiu provisão",
+          "como": "O D-1106 pede os dias em cobertura e os dias em carteira. O ativo que sai da cobertura continua informado até ser vendido ou vencer.",
+          "quando": "2027-02-15",
+          "marco": "Para o D-1106 de janeiro, até 15/02/2027",
+          "regras": [
+            "ativos-na-virada",
+            "rendimento-das-reservas",
+            "entregas-da-dere"
+          ],
+          "tela": null
+        },
+        {
+          "id": "financeiro-tirar-iof",
+          "fazer": "Tirar o IOF de boleto, carnê e débito em conta com pagamento a partir de 1º de março",
+          "como": "Reemitir as parcelas já geradas para 2027. A SUSEP não aceita cobrança de tributo que deixou de incidir. O que for pago até 28 de fevereiro ainda leva IOF.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "contrato-vigente",
+            "inicio-em-marco"
+          ],
+          "tela": "newsletter/normas/susep-contratos"
+        },
+        {
+          "id": "financeiro-primeira-guia",
+          "fazer": "Reservar caixa para o IBS de março e para a CBS estimada de março",
+          "como": "As duas vencem em 30/04/2027, e o saldo da CBS em 31/05/2027. O ato que fixa as datas é anterior ao adiamento e pode ser ajustado.",
+          "quando": "2027-04-30",
+          "marco": "Até 30/04/2027",
+          "regras": [
+            "prazo-de-pagamento"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "id": "financeiro-deposito-sem-dono",
+          "fazer": "Identificar o depósito sem boleto antes de fechar o bloco da DeRE",
+          "como": "O prêmio vai no D-2251 com CPF ou CNPJ e município, até sete dias depois de cada bloco do mês. Sem dono, o valor fica em depósitos de terceiros.",
+          "quando": null,
+          "marco": "A cada bloco do D-2251",
+          "regras": [
+            "entregas-da-dere",
+            "dere-evento-do-segurado"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "Residencial: cobra de um jeito, paga de outro",
+        "texto": "Uma família paga R$ 650 de prêmio em março de 2027. A companhia estima o tributo sobre 46% do prêmio e não há sinistro.",
+        "passos": [
+          {
+            "texto": "IBS e CBS cobrados da família junto com o prêmio",
+            "valor": "R$ 32,44"
+          },
+          {
+            "texto": "Tributo apurado em março, ainda sem nada a deduzir",
+            "valor": "R$ 70,52"
+          },
+          {
+            "texto": "Comissão de R$ 195 paga em abril reduz",
+            "valor": "R$ 21,16"
+          },
+          {
+            "texto": "Rendimento de R$ 39 resgatado em fevereiro de 2028 soma",
+            "valor": "R$ 4,23"
+          }
+        ],
+        "fim": "O contrato paga R$ 53,59 e cobrou R$ 32,44. O primeiro mês pede o maior caixa, porque a comissão sai depois.",
+        "tela": "contratos/seguro/residencial",
+        "regras": [
+          "base-e-a-margem",
+          "estimar-e-aferir",
+          "rendimento-das-reservas"
+        ]
+      },
+      "erro": {
+        "erro": "Montar a guia pelo prêmio emitido.",
+        "certo": "Usar prêmio recebido, comissão paga e sinistro pago no mês. A parcela em atraso só entra na base quando o dinheiro chega.",
+        "regras": [
+          "base-e-a-margem",
+          "estimar-e-aferir"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "Parcela de apólice antiga paga em março ainda leva IOF?",
+          "resposta": "Não leva. O IOF do seguro acaba em 1º de março, e a parcela recebida depois entra na base de IBS e CBS da companhia. Somar esse tributo ao boleto de contrato em vigor depende de aceite expresso do segurado. A exceção na base é o prêmio que já pagou PIS e Cofins.",
+          "regras": [
+            "inicio-em-marco",
+            "parcela-segue-o-recebimento",
+            "contrato-vigente",
+            "premio-que-ja-pagou-pis-cofins"
+          ],
+          "tela": "colaborador/seguradora/fiscal"
+        },
+        {
+          "pergunta": "Dá para pagar a CBS de março em uma data só?",
+          "resposta": "Dá. Quem paga o saldo inteiro no mês seguinte não precisa estimar, e a guia sai uma vez, até 30/04/2027. Os exemplos da página usam esse caminho.",
+          "regras": [
+            "prazo-de-pagamento"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "pergunta": "Título comprado em 2025 paga sobre o rendimento antigo?",
+          "resposta": "Não paga. Só conta o rendimento auferido a partir de 1º de janeiro de 2027. O valor contábil de 31/12/2026 é o ponto de partida, e entra na base só a parte ligada a quem não toma crédito.",
+          "regras": [
+            "ativos-na-virada",
+            "rendimento-das-reservas"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O juro do prêmio parcelado entra na base?",
+          "resposta": "Entra, quando é recebido. O manual da DeRE põe na base os juros, as multas e os encargos que a companhia cobra do segurado, inclusive por atraso. Ele se apoia na LC 214, art. 12, e não cita o adicional de fracionamento pelo nome.",
+          "regras": [
+            "juros-do-parcelamento"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "fiscal",
+          "assunto": "Entrega os dias em cobertura e o resgate de cada ativo para o D-1106"
+        },
+        {
+          "area": "comercial",
+          "assunto": "Recebe CPF ou CNPJ e município de quem paga cada parcela"
+        },
+        {
+          "area": "contabilidade",
+          "assunto": "Entrega o extrato do recebido e do pago, por data"
+        }
+      ]
+    },
+    {
+      "id": "produtos",
+      "nome": "Produtos e precificação",
+      "titulo": "O preço passa a depender de quem compra, e não só do risco",
+      "resumo": "O IOF por ramo dá lugar a 10,85% sobre a margem. O tributo da proposta é estimado, porque o sinistro ainda não aconteceu. Para a empresa que toma crédito, o sinistro não entra na conta.",
+      "rotina": [
+        {
+          "assunto": "Tributo na tarifa",
+          "hoje": "IOF do ramo sobre o prêmio: 7,38%, 0,38% ou zero.",
+          "nova": "10,85% sobre a margem estimada do produto, em 2027 e 2028.",
+          "regras": [
+            "iof-de-hoje",
+            "aliquota-do-seguro",
+            "base-e-a-margem"
+          ]
+        },
+        {
+          "assunto": "Cliente empresa",
+          "hoje": "O IOF é custo para qualquer cliente.",
+          "nova": "A empresa do regime regular recupera o tributo do prêmio.",
+          "regras": [
+            "iof-de-hoje",
+            "credito-do-segurado",
+            "regime-regular-credita"
+          ]
+        },
+        {
+          "assunto": "Sinistro esperado",
+          "hoje": "Reduz PIS e Cofins em qualquer contrato.",
+          "nova": "Reduz a base só quando o segurado não toma crédito.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "sinistro-conforme-segurado"
+          ]
+        },
+        {
+          "assunto": "Contrato de vários anos",
+          "hoje": "A mesma alíquota de IOF em todas as parcelas.",
+          "nova": "Cada parcela paga a alíquota do ano: 10,85% em 2028, 11% em 2029, 12,50% em 2033.",
+          "regras": [
+            "iof-de-hoje",
+            "aliquota-do-seguro"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "produtos-margem-estimada",
+          "fazer": "Definir a margem estimada de cada produto para o tributo da proposta",
+          "como": "Partir do sinistro e da comissão esperados. Nos exemplos da página, a margem é de 26% do prêmio em automóvel, 46% em residencial e 86% em engenharia.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "estimar-e-aferir",
+            "exemplos-ficticios"
+          ],
+          "tela": "contratos/seguro/residencial"
+        },
+        {
+          "id": "produtos-duas-margens",
+          "fazer": "Separar na nota técnica o segurado que toma crédito do que não toma",
+          "como": "Para quem toma, sinistro e rendimento das reservas ficam fora da base. Para quem não toma, os dois entram. A mesma cobertura passa a ter duas margens.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "sinistro-conforme-segurado",
+            "rendimento-das-reservas",
+            "credito-do-segurado"
+          ],
+          "tela": "contratos/seguro/empresarial"
+        },
+        {
+          "id": "produtos-ramos-sem-iof",
+          "fazer": "Refazer a tarifa dos ramos com IOF zero ou de 0,38%",
+          "como": "Rural, garantia, habitacional do SFH, vida e acidentes têm pouco ou nenhum IOF para sair. Na garantia do exemplo, o tributo vai de R$ 325,50 para R$ 1.855,35.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "iof-de-hoje",
+            "base-e-a-margem"
+          ],
+          "tela": "contratos/seguro/garantia"
+        },
+        {
+          "id": "produtos-aliquota-por-ano",
+          "fazer": "Pôr a alíquota por ano de pagamento nos seguros que passam de 2028",
+          "como": "São 11% em 2029, 11,15% em 2030, 11,30% em 2031, 11,50% em 2032 e 12,50% em 2033. Vale para habitacional, garantia de obra e engenharia.",
+          "quando": null,
+          "marco": "Antes de vender contrato que passe de 2028",
+          "regras": [
+            "aliquota-do-seguro"
+          ],
+          "tela": "contratos/seguro/habitacional"
+        },
+        {
+          "id": "produtos-recalibrar-margem",
+          "fazer": "Comparar o sinistro real com a margem estimada de cada produto",
+          "como": "O saldo da conta 211672 mostra o erro da estimativa. Sobra reduz a margem dos próximos contratos, e falta aumenta.",
+          "quando": null,
+          "marco": "A cada revisão da estimativa",
+          "regras": [
+            "estimar-e-aferir"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "Garantia: o ramo que perde o IOF zero",
+        "texto": "A GCS Construções paga R$ 20.000 para garantir a entrega de uma escola ao município. A companhia cede 65% do risco em resseguro.",
+        "passos": [
+          {
+            "texto": "Preço final hoje, sem IOF",
+            "valor": "R$ 20.000,00"
+          },
+          {
+            "texto": "IBS e CBS somados ao prêmio em 2027, com margem estimada de 82%",
+            "valor": "R$ 1.779,40"
+          },
+          {
+            "texto": "Preço final em 2027",
+            "valor": "R$ 21.779,40"
+          },
+          {
+            "texto": "Tributo do contrato inteiro na companhia, contra R$ 325,50 hoje",
+            "valor": "R$ 1.855,35"
+          }
+        ],
+        "fim": "O cliente paga 8,9% a mais. O resseguro não reduz a base, e a leitura da página nega crédito ao tomador.",
+        "tela": "contratos/seguro/garantia",
+        "regras": [
+          "resseguro-cedido",
+          "garantia-e-coletivo",
+          "iof-de-hoje"
+        ]
+      },
+      "erro": {
+        "erro": "Trocar 7,38% por 10,85% na mesma linha da tarifa.",
+        "certo": "Aplicar 10,85% sobre a margem estimada. No residencial do exemplo, R$ 47,97 de IOF viram R$ 32,44 de IBS e CBS.",
+        "regras": [
+          "base-e-a-margem",
+          "iof-de-hoje"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "O sinistro saiu diferente do estimado. Devolvo ou cobro do cliente?",
+          "resposta": "Nem um nem outro. Pelo manual da SUSEP, a diferença fica na conta 211672, não passa pelo resultado e ajusta a estimativa dos períodos seguintes.",
+          "regras": [
+            "estimar-e-aferir"
+          ],
+          "tela": "colaborador/seguradora/contabilidade"
+        },
+        {
+          "pergunta": "Vida em grupo dá crédito para a empresa?",
+          "resposta": "Não dá, quando a empresa paga todo o prêmio. O manual da DeRE diz que o estipulante não toma crédito, mesmo no regime regular, porque não é o segurado. Como o empregado também não credita, a indenização reduz a base da companhia.",
+          "regras": [
+            "estipulante-sem-credito",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": "contratos/seguro/vida-em-grupo"
+        },
+        {
+          "pergunta": "O tributo vai por dentro ou por fora do preço?",
+          "resposta": "Por fora. A lei soma o tributo ao preço. Se a companhia fechar um valor total, com tributo dentro, a DeRE divide a base por 1,1085. Nesse caso, cada R$ 100 de sinistro ou comissão reduz R$ 9,79, e não R$ 10,85.",
+          "regras": [
+            "quanto-vale-deduzir"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Rural e garantia continuam sem tributo?",
+          "resposta": "Não continuam. O zero era do IOF, que acaba em 1º de março. Na LC 214, art. 223, a alíquota zero ficou para o resseguro e a retrocessão. Rural e garantia pagam 10,85% sobre a margem.",
+          "regras": [
+            "iof-de-hoje",
+            "resseguro-cedido",
+            "aliquota-do-seguro"
+          ],
+          "tela": "contratos/seguro/agricola"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "contabilidade",
+          "assunto": "Entrega a margem estimada e recebe o saldo da 211672"
+        },
+        {
+          "area": "resseguro",
+          "assunto": "Recebe o custo da cessão sem o abatimento de PIS e Cofins"
+        },
+        {
+          "area": "comercial",
+          "assunto": "Entrega o preço com e sem crédito para a proposta de empresa"
+        }
+      ]
+    },
+    {
+      "id": "sinistros",
+      "nome": "Sinistros",
+      "titulo": "Sinistro pago só reduz a base se o segurado não toma crédito",
+      "resumo": "Cada pagamento precisa dizer quem é o segurado, como foi pago e com qual nota. Dinheiro, oficina, salvado e ressarcimento têm códigos diferentes na DeRE. Aviso e provisão não contam.",
+      "rotina": [
+        {
+          "assunto": "Indenização paga",
+          "hoje": "A parte retida reduz PIS e Cofins em qualquer contrato.",
+          "nova": "Reduz a base no mês do pagamento, só se o segurado não toma crédito.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "sinistro-conforme-segurado"
+          ]
+        },
+        {
+          "assunto": "Conserto na oficina",
+          "hoje": "A nota comprova a despesa do sinistro.",
+          "nova": "A chave da nota vai na relação de deduções (D-1121), com a companhia como tomadora.",
+          "regras": [
+            "dere-relacao-de-deducoes",
+            "deduzir-ou-creditar"
+          ]
+        },
+        {
+          "assunto": "Salvado e ressarcimento",
+          "hoje": "Diminuem o sinistro na base de PIS e Cofins.",
+          "nova": "Somam na base no mês em que o dinheiro entra, em códigos próprios.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "salvados",
+            "dere-codigos-do-seguro"
+          ]
+        },
+        {
+          "assunto": "Aviso e provisão (PSL, IBNR)",
+          "hoje": "Fora da base de PIS e Cofins.",
+          "nova": "Continuam fora. Só conta pagamento, inteiro ou parcial.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "sinistro-conforme-segurado"
+          ]
+        },
+        {
+          "assunto": "Regime do segurado",
+          "hoje": "Não entra na regulação.",
+          "nova": "É lido no dia de cada pagamento. Se mudou, muda a dedução.",
+          "regras": [
+            "cadastro-na-data-do-pagamento"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "sinistros-regime-no-pagamento",
+          "fazer": "Gravar o regime do segurado em cada ordem de pagamento",
+          "como": "Quem toma crédito vai no código 111111801, sem dedução. Quem não toma vai no 111112611, se recebeu em dinheiro, ou no 111112612, se a companhia pagou o conserto.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-codigos-do-seguro",
+            "sinistro-conforme-segurado",
+            "cadastro-na-data-do-pagamento"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sinistros-nota-da-oficina",
+          "fazer": "Combinar com a rede a nota com o CNPJ da companhia como tomadora",
+          "como": "A DeRE confere se o CNPJ do tomador é o da companhia e se o valor bate com o total da nota. O número do sinistro na descrição liga a nota ao pagamento.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-relacao-de-deducoes"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sinistros-nota-no-mes",
+          "fazer": "Mandar a nota da oficina ao fiscal no mês em que ela foi emitida",
+          "como": "O primeiro registro no D-1121 é no mês da emissão, mesmo que o pagamento saia depois. Quem registra em outro mês fica sujeito a encargo pelo estorno atrasado do crédito.",
+          "quando": null,
+          "marco": "Todo mês, antes do dia 15",
+          "regras": [
+            "dere-relacao-de-deducoes",
+            "entregas-da-dere"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sinistros-salvado-e-ressarcimento",
+          "fazer": "Separar por sinistro o que entra de salvado e de ressarcimento",
+          "como": "Venda de salvado usa o código 111112102, e ressarcimento, o 111112103. O recebimento precisa do número do sinistro e do regime do segurado.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-codigos-do-seguro",
+            "salvados"
+          ],
+          "tela": "contratos/seguro/automovel"
+        },
+        {
+          "id": "sinistros-cosseguro-lider",
+          "fazer": "Marcar no cosseguro a parte do sinistro que é da companhia",
+          "como": "A líder pode pagar tudo ao segurado, mas deduz só a fração do risco que assumiu. A fração das outras companhias é dedução delas.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "cosseguro-cada-um-a-sua-parte"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "A batida do carro de passeio",
+        "texto": "A motorista paga R$ 3.200 em abril de 2027 e bate o carro em agosto. A companhia paga R$ 1.920 de conserto e vende as peças trocadas.",
+        "passos": [
+          {
+            "texto": "Tributo sobre o prêmio recebido em abril",
+            "valor": "R$ 347,20"
+          },
+          {
+            "texto": "Conserto de R$ 1.920 pago em agosto reduz",
+            "valor": "R$ 208,32"
+          },
+          {
+            "texto": "Salvado de R$ 120 vendido em setembro soma",
+            "valor": "R$ 13,02"
+          },
+          {
+            "texto": "Redução que o sinistro deixou, sobre R$ 1.800",
+            "valor": "R$ 195,30"
+          }
+        ],
+        "fim": "Se o carro fosse de empresa que toma crédito, a redução seria zero, e o salvado também não entraria na conta.",
+        "tela": "contratos/seguro/automovel",
+        "regras": [
+          "sinistro-conforme-segurado",
+          "salvados"
+        ]
+      },
+      "erro": {
+        "erro": "Deduzir a indenização quando o sinistro é avisado ou provisionado.",
+        "certo": "Deduzir só o que saiu do banco no mês, inclusive pagamento parcial. PSL e IBNR não entram na conta.",
+        "regras": [
+          "sinistro-conforme-segurado"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "O segurado virou contribuinte no meio da apólice. O sinistro deduz?",
+          "resposta": "Não deduz, se o pagamento saiu depois da mudança. A Receita olha a situação do segurado no dia em que a indenização é paga. O valor vai no código 111111801.",
+          "regras": [
+            "cadastro-na-data-do-pagamento"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Frota de empresa: a nota da oficina dá crédito à companhia?",
+          "resposta": "A página lê que sim, quando a empresa toma crédito. Nesse caso não há dedução, e o texto só veda o crédito onde há. Não foi localizada manifestação da Receita sobre o caso.",
+          "regras": [
+            "reparo-contratado",
+            "deduzir-ou-creditar"
+          ],
+          "tela": "contratos/creditos"
+        },
+        {
+          "pergunta": "Paguei em dinheiro e o segurado consertou. Preciso da nota?",
+          "resposta": "Não para a DeRE. A indenização paga direto ao segurado usa o código 111112611, que fica fora da relação de deduções. Vale o comprovante do pagamento.",
+          "regras": [
+            "dere-codigos-do-seguro",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Sinistro de apólice paga antes de março reduz a base?",
+          "resposta": "A página lê que sim, no mês em que a companhia paga. A lei não exige que o prêmio daquela apólice tenha entrado na base. Em sentido contrário, o regulamento liga a dedução à receita correspondente. Não foi localizada manifestação da Receita.",
+          "regras": [
+            "sinistro-de-premio-antigo",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "comercial",
+          "assunto": "Recebe o regime do segurado e a data em que ele mudou"
+        },
+        {
+          "area": "fiscal",
+          "assunto": "Entrega a chave das notas de oficina para o D-1121"
+        },
+        {
+          "area": "resseguro",
+          "assunto": "Entrega o valor pago por sinistro, sem descontar a recuperação"
+        }
+      ]
+    },
+    {
+      "id": "comissoes",
+      "nome": "Comissões",
+      "titulo": "A comissão passa a reduzir o tributo, desde que venha com nota",
+      "resumo": "Hoje a comissão não reduz PIS e Cofins. Em março ela passa a reduzir a base, no mês em que é paga. A chave da nota vai para a DeRE, e o nome do segurado na nota abre o crédito dele.",
+      "rotina": [
+        {
+          "assunto": "Comissão na base",
+          "hoje": "Não reduz PIS e Cofins, na leitura da Receita.",
+          "nova": "Reduz a base no mês do pagamento, com nota do corretor.",
+          "regras": [
+            "comissao-nao-reduz-pis-cofins",
+            "base-e-a-margem"
+          ]
+        },
+        {
+          "assunto": "Nota do corretor",
+          "hoje": "Uma nota pelo total do extrato.",
+          "nova": "Uma nota por negócio: companhia tomadora, segurado destinatário, comissão cheia.",
+          "regras": [
+            "uma-nota-por-negocio"
+          ]
+        },
+        {
+          "assunto": "Contrato de empresa",
+          "hoje": "Mesmo extrato da pessoa física.",
+          "nova": "Só deduz se o segurado estiver identificado no D-2252.",
+          "regras": [
+            "comissao-de-quem-credita",
+            "dere-evento-do-segurado"
+          ]
+        },
+        {
+          "assunto": "Bônus e campanha",
+          "hoje": "Pagos junto com a comissão.",
+          "nova": "Em contrato de quem toma crédito, não deduz. Gera crédito da nota.",
+          "regras": [
+            "comissao-de-quem-credita",
+            "dere-codigos-do-seguro"
+          ]
+        },
+        {
+          "assunto": "Estorno por cancelamento",
+          "hoje": "Desconto no extrato seguinte.",
+          "nova": "O valor devolvido volta para a base no mês do acerto.",
+          "regras": [
+            "estorno-de-comissao"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "comissoes-chave-da-nota",
+          "fazer": "Gravar a chave da nota e a apólice em cada pagamento de comissão",
+          "como": "A chave alimenta o D-1121, nas contas com código 111112614 ou 111111612. Se a soma das notas ficar menor que a conta no balancete, o fechamento é rejeitado.",
+          "quando": "2027-02-15",
+          "marco": "Para o D-1121 de janeiro, até 15/02/2027",
+          "regras": [
+            "dere-relacao-de-deducoes",
+            "dere-codigos-do-seguro",
+            "dere-ja-comecou"
+          ],
+          "tela": null
+        },
+        {
+          "id": "comissoes-dados-da-nota",
+          "fazer": "Mandar ao corretor os dados da nota junto com o extrato",
+          "como": "CNPJ da companhia como tomadora, CPF ou CNPJ do segurado como destinatário, número da apólice e comissão cheia. Sem o segurado, a empresa perde o crédito da corretagem.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "uma-nota-por-negocio",
+            "credito-sobre-corretagem"
+          ],
+          "tela": "autonomo/nota"
+        },
+        {
+          "id": "comissoes-separar-bonus",
+          "fazer": "Separar bônus por meta e campanha da comissão por apólice",
+          "como": "Em carteira de quem toma crédito, o bônus usa o código 111111802 e não deduz. A nota dele vira crédito da companhia.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "comissao-de-quem-credita",
+            "dere-codigos-do-seguro"
+          ],
+          "tela": null
+        },
+        {
+          "id": "comissoes-regime-do-corretor",
+          "fazer": "Cadastrar o regime tributário de cada corretor",
+          "como": "Simples no DAS, Simples híbrido, presumido, real ou pessoa física contribuinte. O regime muda o tributo destacado na nota e o crédito do segurado empresa. Sem nota, a comissão não reduz a base.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "credito-de-quem-paga-comissao",
+            "documento-da-comissao",
+            "corretor-pf-e-contribuinte"
+          ],
+          "tela": null
+        },
+        {
+          "id": "comissoes-colunas-no-extrato",
+          "fazer": "Mostrar no extrato a comissão e o tributo em colunas separadas",
+          "como": "Por fora, a comissão combinada fica inteira, e a companhia paga o tributo além dela, a 8,85% em 2027. Por dentro, o total é dividido. O contrato precisa dizer qual.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "somado-ou-contido",
+            "aliquota-da-corretagem"
+          ],
+          "tela": "contratos/calcular/corretora"
+        },
+        {
+          "id": "comissoes-paga-depois",
+          "fazer": "Avisar o fiscal da comissão paga em mês diferente do prêmio",
+          "como": "No contrato de quem toma crédito, ela vai no D-2252 com a finalidade 21, dedução extemporânea, e com a chave do prêmio original.",
+          "quando": null,
+          "marco": "No mês em que a comissão sair",
+          "regras": [
+            "dere-deducao-em-outro-mes"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "Transporte: comissão paga e devolvida",
+        "texto": "A GCS Eletrônicos segura as entregas do ano. O corretor recebe R$ 2.400 em abril de 2027 e devolve R$ 300 no acerto de março de 2028.",
+        "passos": [
+          {
+            "texto": "Comissão de R$ 2.400 reduz o tributo da companhia",
+            "valor": "R$ 260,40"
+          },
+          {
+            "texto": "R$ 300 devolvidos voltam para a base",
+            "valor": "R$ 32,55"
+          },
+          {
+            "texto": "Redução que ficou, sobre R$ 2.100",
+            "valor": "R$ 227,85"
+          }
+        ],
+        "fim": "A dedução vale porque a apólice está no D-2252. O crédito da empresa sobre a corretagem depende do nome dela na nota.",
+        "tela": "contratos/seguro/transporte",
+        "regras": [
+          "comissao-de-quem-credita",
+          "estorno-de-comissao",
+          "credito-sobre-corretagem"
+        ]
+      },
+      "erro": {
+        "erro": "Aceitar nota única pelo total do mês de corretor que atende empresas.",
+        "certo": "Pedir uma nota por negócio. A nota global até serve à dedução da companhia, mas tira do segurado o crédito da corretagem.",
+        "regras": [
+          "uma-nota-por-negocio",
+          "credito-sobre-corretagem"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "A companhia deduz a comissão ou toma crédito dela?",
+          "resposta": "Deduz. O que foi deduzido não gera crédito. O crédito só aparece na parte que não pôde ser ligada a um contrato de quem toma crédito, como o bônus por meta.",
+          "regras": [
+            "deduzir-ou-creditar",
+            "comissao-de-quem-credita"
+          ],
+          "tela": "contratos/creditos"
+        },
+        {
+          "pergunta": "A dedução usa o valor da nota com ou sem o tributo?",
+          "resposta": "Com o tributo, pelo manual da DeRE. O valor da operação é o total da nota. Como o prêmio também entra com tributo, a DeRE divide a diferença por 1,1085. Os exemplos da página deduzem a comissão sem o tributo.",
+          "regras": [
+            "dere-relacao-de-deducoes",
+            "quanto-vale-deduzir"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Corretor pessoa física sem nota: a comissão deduz?",
+          "resposta": "Em geral, não. A página lê que o corretor pessoa física é contribuinte e emite nota, porque a corretagem não está na lista do MEI. A DeRE só aceita comissão sem nota de quem é dispensado dela, nos códigos 111112617 e 111111614.",
+          "regras": [
+            "corretor-pf-e-contribuinte",
+            "comissao-sem-nota"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Corretor do Simples reduz menos a base?",
+          "resposta": "Não. A companhia deduz o valor pago em qualquer regime. O que muda é o crédito do segurado empresa: se o corretor paga tudo no DAS, ele recupera só a fatia de IBS e CBS.",
+          "regras": [
+            "base-e-a-margem",
+            "simples-nao-credita",
+            "credito-sobre-corretagem"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "fiscal",
+          "assunto": "Entrega a chave e a conta de cada nota de corretor para o D-1121"
+        },
+        {
+          "area": "comercial",
+          "assunto": "Recebe CPF ou CNPJ do segurado e número da apólice para a nota"
+        },
+        {
+          "area": "financeiro",
+          "assunto": "Recebe a data em que a comissão saiu, que é o mês da dedução"
+        }
+      ]
+    },
+    {
+      "id": "comercial",
+      "nome": "Comercial e cadastro",
+      "titulo": "O regime tributário do segurado entra na proposta",
+      "resumo": "A mesma apólice paga conta diferente para a empresa que toma crédito e para quem não toma. A resposta vem do cadastro: CPF ou CNPJ, município e regime, com a data de cada mudança.",
+      "rotina": [
+        {
+          "assunto": "Cadastro do segurado",
+          "hoje": "CPF ou CNPJ e endereço.",
+          "nova": "CPF ou CNPJ, município e regime: regular, Simples, híbrido, não contribuinte ou imune.",
+          "regras": [
+            "regime-regular-credita",
+            "simples-nao-credita",
+            "quem-nao-e-contribuinte"
+          ]
+        },
+        {
+          "assunto": "Preço para empresa",
+          "hoje": "Prêmio mais IOF, que não volta.",
+          "nova": "Prêmio mais tributo, que a segurada do regime regular recupera.",
+          "regras": [
+            "iof-de-hoje",
+            "credito-do-segurado"
+          ]
+        },
+        {
+          "assunto": "Seguro coletivo",
+          "hoje": "Cadastro do estipulante.",
+          "nova": "Quem paga o prêmio. Se os segurados dividem, vai a lista com o valor de cada um.",
+          "regras": [
+            "dere-evento-do-segurado"
+          ]
+        },
+        {
+          "assunto": "Apólice em vigor",
+          "hoje": "Parcela com IOF.",
+          "nova": "Parcela sem IOF a partir de 1º de março. Somar tributo novo pede aceite expresso.",
+          "regras": [
+            "contrato-vigente",
+            "inicio-em-marco"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "comercial-perguntar-regime",
+          "fazer": "Perguntar na proposta se o segurado está no regime regular",
+          "como": "Opções: lucro real, presumido, Simples no DAS, Simples híbrido, pessoa física, condomínio, produtor rural e entidade imune. Guardar a data da resposta.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "regime-regular-credita",
+            "simples-nao-credita",
+            "quem-nao-e-contribuinte",
+            "imune-anula-credito"
+          ],
+          "tela": "geral/credito/presumido"
+        },
+        {
+          "id": "comercial-carteira-de-empresas",
+          "fazer": "Completar o regime das empresas que já são clientes",
+          "como": "Começar por frota, empresarial, transporte, engenharia e responsabilidade. A parcela paga depois da mudança de regime já vai no evento de quem toma crédito.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "cadastro-na-data-do-pagamento",
+            "dere-evento-do-segurado"
+          ],
+          "tela": null
+        },
+        {
+          "id": "comercial-lista-do-estipulante",
+          "fazer": "Pedir ao estipulante a lista dos segurados que pagam parte do prêmio",
+          "como": "CPF ou CNPJ, município e valor de cada um. A DeRE exige a lista quando o segurado divide o custo e aceita até 2.000 nomes por operação.",
+          "quando": "2027-01-01",
+          "marco": "A partir de 1º de janeiro de 2027",
+          "regras": [
+            "dere-evento-do-segurado",
+            "dere-ja-comecou"
+          ],
+          "tela": null
+        },
+        {
+          "id": "comercial-linha-da-proposta",
+          "fazer": "Trocar a linha de IOF por IBS e CBS na proposta e no endosso",
+          "como": "Para quem não toma crédito, escrever que o valor é estimado. Para a empresa que toma, mostrar o tributo separado, porque é o crédito dela.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "inicio-em-marco",
+            "estimar-e-aferir",
+            "credito-do-segurado"
+          ],
+          "tela": null
+        },
+        {
+          "id": "comercial-resposta-do-credito",
+          "fazer": "Preparar a resposta para a empresa que pergunta do crédito",
+          "como": "O crédito é de quem é segurado e paga, e nasce quando a companhia paga o tributo. O manual da DeRE nega o crédito ao estipulante do coletivo. Em garantia, a página lê que o tomador também não tem.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "credito-do-segurado",
+            "quando-nasce-o-credito",
+            "estipulante-sem-credito",
+            "garantia-e-coletivo"
+          ],
+          "tela": "geral/credito/real"
+        }
+      ],
+      "exemplo": {
+        "titulo": "A loja da GCS Móveis compara a proposta",
+        "texto": "A loja está no regime regular e paga R$ 8.000 de prêmio em março de 2027, no seguro contra incêndio e roubo.",
+        "passos": [
+          {
+            "texto": "Custo hoje, com IOF que não volta",
+            "valor": "R$ 8.590,40"
+          },
+          {
+            "texto": "Valor cobrado em 2027, com IBS e CBS",
+            "valor": "R$ 8.642,32"
+          },
+          {
+            "texto": "Crédito da loja sobre o prêmio",
+            "valor": "R$ 642,32"
+          },
+          {
+            "texto": "Custo líquido em 2027",
+            "valor": "R$ 8.000,00"
+          }
+        ],
+        "fim": "A proposta parece maior, mas o custo cai R$ 590,40. Se a loja pagasse tudo no DAS do Simples, não teria crédito.",
+        "tela": "contratos/seguro/empresarial",
+        "regras": [
+          "credito-do-segurado",
+          "simples-nao-credita"
+        ]
+      },
+      "erro": {
+        "erro": "Marcar como contribuinte toda empresa que tem CNPJ.",
+        "certo": "Perguntar o regime. Simples no DAS e condomínio têm CNPJ e não tomam crédito, e o sinistro deles reduz a base.",
+        "regras": [
+          "simples-nao-credita",
+          "quem-nao-e-contribuinte",
+          "sinistro-conforme-segurado"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "Posso cobrar o tributo novo na apólice que já está em vigor?",
+          "resposta": "Só com aceite expresso do segurado. A SUSEP não aceita mudança unilateral nem aceite pelo pagamento do boleto. No coletivo de pessoas, é preciso a concordância de três quartos do grupo.",
+          "regras": [
+            "contrato-vigente"
+          ],
+          "tela": "colaborador/seguradora/juridico"
+        },
+        {
+          "pergunta": "Cliente do Simples híbrido toma crédito do seguro?",
+          "resposta": "Toma. No híbrido, IBS e CBS seguem o regime regular. A apólice dele vai no D-2252, e o sinistro deixa de reduzir a base da companhia.",
+          "regras": [
+            "simples-nao-credita",
+            "credito-do-segurado",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": "geral/credito/hibrido"
+        },
+        {
+          "pergunta": "Condomínio e produtor rural pequeno têm crédito?",
+          "resposta": "Não têm, salvo se optarem pelo regime regular. Sem crédito, a indenização paga a eles reduz a base da companhia, como na pessoa física.",
+          "regras": [
+            "quem-nao-e-contribuinte",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": "geral/credito/fora"
+        },
+        {
+          "pergunta": "Carro da empresa usado pelo sócio dá crédito?",
+          "resposta": "Não dá. Bem ou serviço dado a sócio, administrador ou empregado é uso pessoal, e o texto cita o seguro do veículo. Sem crédito, a apólice vai no D-2251, e o sinistro reduz a base da companhia.",
+          "regras": [
+            "uso-pessoal",
+            "dere-evento-do-segurado",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "sinistros",
+          "assunto": "Entrega o regime do segurado e a data da mudança"
+        },
+        {
+          "area": "sistemas",
+          "assunto": "Pede os campos de regime, município e tipo de custeio"
+        },
+        {
+          "area": "juridico",
+          "assunto": "Recebe o modelo de aceite para apólice em vigor"
+        }
+      ]
+    },
+    {
+      "id": "resseguro",
+      "nome": "Resseguro",
+      "titulo": "O prêmio cedido em resseguro deixa de reduzir o tributo",
+      "resumo": "Resseguro e retrocessão têm alíquota zero e saem da conta. O prêmio cedido não reduz a base, e a recuperação não soma. Cosseguro é outro caso: o prêmio cedido ali continua reduzindo.",
+      "rotina": [
+        {
+          "assunto": "Prêmio cedido em resseguro",
+          "hoje": "Sai da base de PIS e Cofins.",
+          "nova": "Fica na base. A cessão não muda o tributo.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "resseguro-cedido"
+          ]
+        },
+        {
+          "assunto": "Recuperação de sinistro",
+          "hoje": "Diminui o sinistro que reduz a base.",
+          "nova": "Fica fora. O sinistro reduz pelo valor pago ao segurado, na leitura da página.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "recuperacao-de-resseguro"
+          ]
+        },
+        {
+          "assunto": "Cosseguro cedido",
+          "hoje": "Sai da base de PIS e Cofins.",
+          "nova": "Sai da base de IBS e CBS no mês do repasse.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "base-e-a-margem",
+            "cosseguro-cada-um-a-sua-parte"
+          ]
+        },
+        {
+          "assunto": "Informação ao fisco",
+          "hoje": "A cessão aparece na conta de PIS e Cofins.",
+          "nova": "A cessão não vai no D-2251 nem no D-2252.",
+          "regras": [
+            "dere-evento-do-segurado",
+            "resseguro-cedido"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "resseguro-contas-separadas",
+          "fazer": "Separar em contas diferentes o cosseguro cedido e o resseguro cedido",
+          "como": "Cosseguro usa o código 111112615 ou, para quem toma crédito, o 111111613, e reduz a base. Resseguro cedido não tem código de dedução.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-codigos-do-seguro",
+            "resseguro-cedido",
+            "cosseguro-cada-um-a-sua-parte"
+          ],
+          "tela": null
+        },
+        {
+          "id": "resseguro-custo-da-cessao",
+          "fazer": "Refazer o custo da cessão sem o abatimento de PIS e Cofins",
+          "como": "Cada R$ 1.000 cedidos reduzem hoje R$ 46,50 de PIS e Cofins. Em março, reduzem zero. Nos exemplos da página, garantia cede 65% do prêmio, e o rural, 60%.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "resseguro-cedido",
+            "exemplos-ficticios"
+          ],
+          "tela": "contratos/seguro/agricola"
+        },
+        {
+          "id": "resseguro-clausula-de-tributos",
+          "fazer": "Conferir a cláusula de tributos dos contratos de resseguro",
+          "como": "A alíquota é zero também no prêmio cedido ao exterior. Cláusula que some IBS e CBS ao prêmio cedido precisa sair.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "resseguro-cedido"
+          ],
+          "tela": null
+        },
+        {
+          "id": "resseguro-retencao",
+          "fazer": "Levar a nova conta para a negociação de retenção e comissão",
+          "como": "O tributo da companhia passa a ser o mesmo com retenção de 30% ou de 100%. A comparação entre reter e ceder deixa de ter esse desconto.",
+          "quando": null,
+          "marco": "Na próxima renovação dos contratos",
+          "regras": [
+            "resseguro-cedido"
+          ],
+          "tela": "contratos/resseguro/quota-parte"
+        },
+        {
+          "id": "resseguro-cosseguro-pago-depois",
+          "fazer": "Avisar o fiscal do cosseguro repassado em mês diferente do prêmio",
+          "como": "No contrato de quem toma crédito, o repasse vai no D-2252 com a finalidade 21 e a chave do prêmio original. Nos demais, reduz o balancete do mês do repasse.",
+          "quando": null,
+          "marco": "No mês do repasse",
+          "regras": [
+            "dere-deducao-em-outro-mes",
+            "base-e-a-margem"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "Soja com 60% cedido",
+        "texto": "O produtor paga R$ 18.000 em setembro de 2027, e a companhia cede R$ 10.800. Em fevereiro de 2028, a seca custa R$ 30.000.",
+        "passos": [
+          {
+            "texto": "A cessão de R$ 10.800 reduz hoje, em PIS e Cofins",
+            "valor": "R$ 502,20"
+          },
+          {
+            "texto": "A mesma cessão reduz, em IBS e CBS",
+            "valor": "R$ 0,00"
+          },
+          {
+            "texto": "A indenização de R$ 30.000 reduz o tributo pelo valor cheio",
+            "valor": "R$ 3.255,00"
+          },
+          {
+            "texto": "A recuperação de R$ 18.000 da resseguradora soma ao tributo",
+            "valor": "R$ 0,00"
+          }
+        ],
+        "fim": "O contrato fecha com base negativa de R$ 14.160, que abate outros contratos por até cinco anos.",
+        "tela": "contratos/seguro/agricola",
+        "regras": [
+          "resseguro-cedido",
+          "recuperacao-de-resseguro",
+          "base-negativa"
+        ]
+      },
+      "erro": {
+        "erro": "Tirar da base o prêmio cedido em resseguro, como na planilha de PIS e Cofins.",
+        "certo": "Manter o prêmio recebido inteiro na base. Só o prêmio de cosseguro cedido reduz.",
+        "regras": [
+          "resseguro-cedido",
+          "base-e-a-margem"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "A recuperação da resseguradora diminui o sinistro que deduz?",
+          "resposta": "A página lê que não. A lei manda tirar da indenização os salvados e os demais ressarcimentos, e não cita a recuperação de resseguro. Não foi localizada orientação da Receita, e a leitura contrária é possível.",
+          "regras": [
+            "recuperacao-de-resseguro"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O cosseguro segue a mesma regra do resseguro?",
+          "resposta": "Não segue. O prêmio de cosseguro cedido reduz a base no mês do repasse. No sinistro, cada companhia deduz só a fração do risco que assumiu, seja líder ou não.",
+          "regras": [
+            "cosseguro-cada-um-a-sua-parte",
+            "base-e-a-margem"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "A companhia toma crédito do prêmio pago à resseguradora?",
+          "resposta": "Não toma. A alíquota é zero, e sem tributo pago não há crédito. Vale para resseguradora local e para prêmio cedido ao exterior.",
+          "regras": [
+            "resseguro-cedido"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "produtos",
+          "assunto": "Entrega o custo da cessão sem o abatimento de PIS e Cofins"
+        },
+        {
+          "area": "sinistros",
+          "assunto": "Combina a fração da companhia em cada sinistro de cosseguro"
+        },
+        {
+          "area": "contabilidade",
+          "assunto": "Pede contas separadas para cosseguro e resseguro cedidos"
+        }
+      ]
+    },
+    {
+      "id": "compras",
+      "nome": "Compras e contratos",
+      "titulo": "A nota certa do fornecedor abate o tributo da companhia",
+      "resumo": "Tecnologia, perícia, vistoria e telefonia passam a dar crédito. Ele só nasce com nota eletrônica no CNPJ da companhia e com o tributo pago pelo fornecedor. Preço se compara pelo líquido.",
+      "rotina": [
+        {
+          "assunto": "Comparação de preço",
+          "hoje": "Valor total da nota.",
+          "nova": "Valor sem o tributo que volta como crédito.",
+          "regras": [
+            "aliquota-geral",
+            "regime-regular-credita"
+          ]
+        },
+        {
+          "assunto": "Regime do fornecedor",
+          "hoje": "Não muda o custo da compra.",
+          "nova": "Regime regular dá crédito cheio. Simples no DAS dá só a fatia de IBS e CBS.",
+          "regras": [
+            "simples-nao-credita",
+            "regime-regular-credita"
+          ]
+        },
+        {
+          "assunto": "Nota do sinistro",
+          "hoje": "Mesmo fluxo das outras compras.",
+          "nova": "Oficina de segurado sem crédito vira dedução. A mesma nota não dá crédito.",
+          "regras": [
+            "deduzir-ou-creditar"
+          ]
+        },
+        {
+          "assunto": "Benefício a empregado",
+          "hoje": "Despesa sem crédito.",
+          "nova": "Sem crédito, salvo as exceções da lei, como vale-refeição e vale-transporte.",
+          "regras": [
+            "uso-pessoal"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "compras-cotacao-em-duas-colunas",
+          "fazer": "Pedir em toda cotação o preço sem tributo e o IBS e a CBS destacados",
+          "como": "De R$ 110.500 pagos a fornecedor do regime regular, R$ 10.500 são tributo e voltam como crédito. A disputa é pelos R$ 100.000.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "aliquota-geral",
+            "regime-regular-credita"
+          ],
+          "tela": "contratos/creditos"
+        },
+        {
+          "id": "compras-regime-do-fornecedor",
+          "fazer": "Incluir o regime tributário no cadastro de fornecedor",
+          "como": "Regular, Simples no DAS, Simples híbrido ou não contribuinte. Pedir a confirmação por escrito e a data. O regime define quanto do valor pago volta.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "simples-nao-credita",
+            "quem-nao-e-contribuinte"
+          ],
+          "tela": "geral/credito/companhia"
+        },
+        {
+          "id": "compras-contratos-em-curso",
+          "fazer": "Rever preço e tributo nos contratos que passam de 1º de março",
+          "como": "Escrever se o preço é com ou sem IBS e CBS, quem absorve a diferença e a obrigação de emitir nota no CNPJ da companhia.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "aliquota-geral",
+            "inicio-em-marco"
+          ],
+          "tela": null
+        },
+        {
+          "id": "compras-separar-pedido",
+          "fazer": "Marcar no pedido se o gasto é de sinistro ou da companhia",
+          "como": "Oficina e peça de segurado sem crédito vão para a relação de deduções. Tecnologia, perícia e telefonia vão para o crédito. A mesma nota não serve aos dois.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "deduzir-ou-creditar",
+            "dere-relacao-de-deducoes"
+          ],
+          "tela": null
+        },
+        {
+          "id": "compras-fornecedor-que-nao-pagou",
+          "fazer": "Cruzar as notas recebidas com o crédito liberado na apuração",
+          "como": "O crédito nasce quando o débito do fornecedor é pago. Listar as notas sem crédito e cobrar o fornecedor antes de renovar.",
+          "quando": null,
+          "marco": "Todo mês, a partir da primeira apuração",
+          "regras": [
+            "quando-nasce-o-credito"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "Dois orçamentos para o mesmo sistema",
+        "texto": "O fornecedor A está no regime regular. O B está no Simples, Anexo III, paga tudo no DAS e fatura R$ 600.000 por ano.",
+        "passos": [
+          {
+            "texto": "A cobra, com tributo dentro",
+            "valor": "R$ 110.500,00"
+          },
+          {
+            "texto": "Crédito da nota de A",
+            "valor": "R$ 10.500,00"
+          },
+          {
+            "texto": "B cobra",
+            "valor": "R$ 104.000,00"
+          },
+          {
+            "texto": "Crédito da nota de B, só a fatia de IBS e CBS do DAS",
+            "valor": "R$ 1.823,08"
+          }
+        ],
+        "fim": "A sai por R$ 100.000 e B por R$ 102.176,92. O preço menor na proposta era o mais caro.",
+        "tela": "contratos/creditos",
+        "regras": [
+          "aliquota-geral",
+          "simples-nao-credita",
+          "simples-aliquota"
+        ]
+      },
+      "erro": {
+        "erro": "Escolher o fornecedor pelo menor total da nota.",
+        "certo": "Comparar o total menos o crédito. Fornecedor do Simples no DAS devolve pouco, e não contribuinte não devolve nada.",
+        "regras": [
+          "simples-nao-credita",
+          "quem-nao-e-contribuinte"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "Nota de fevereiro dá crédito?",
+          "resposta": "Não dá. Até 28 de fevereiro o IBS e a CBS aparecem na nota sem cobrança, e sem tributo pago não há crédito.",
+          "regras": [
+            "inicio-em-marco",
+            "quando-nasce-o-credito"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Advogado e contador dão o mesmo crédito?",
+          "resposta": "Dão menos, porque o tributo da nota é menor. A LC 214, art. 127, reduz em 30% a alíquota de 18 profissões, como advogado, contador e engenheiro. Em 2027, ela cai de 10,5% para 7,35%. Vistoriador e regulador de sinistro não estão na lista.",
+          "regras": [
+            "profissoes-com-reducao",
+            "regime-regular-credita"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Vale-refeição e carro de diretor dão crédito?",
+          "resposta": "O vale dá, o carro não. A LC 214, art. 57, trata como uso pessoal o que vai para sócio, administrador ou empregado, e abre exceções. Vale-refeição, vale-alimentação e vale-transporte estão na lista, com crédito igual ao débito do fornecedor do vale.",
+          "regras": [
+            "uso-pessoal"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Fornecedor do Simples deixa de valer a pena?",
+          "resposta": "Não por isso. Ele dá crédito menor, e a conta é pelo custo líquido. No Simples híbrido, o crédito é o do regime regular.",
+          "regras": [
+            "simples-nao-credita"
+          ],
+          "tela": "geral/credito/simples"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "contabilidade",
+          "assunto": "Entrega a nota com o tributo separado para a 114461"
+        },
+        {
+          "area": "sinistros",
+          "assunto": "Recebe a marca de quais notas são de sinistro"
+        },
+        {
+          "area": "juridico",
+          "assunto": "Pede a cláusula de preço com e sem tributo"
+        }
+      ]
+    },
+    {
+      "id": "sistemas",
+      "nome": "Sistemas",
+      "titulo": "O sistema passa a guardar regime, data do caixa e chave da nota",
+      "resumo": "A emissão já não basta. A DeRE lê parcela recebida, sinistro pago e nota do fornecedor, com o regime do segurado em cada data. D-2251 e D-2252 valem desde 1º de janeiro de 2027.",
+      "rotina": [
+        {
+          "assunto": "O que dispara o tributo",
+          "hoje": "IOF calculado por ramo na cobrança.",
+          "nova": "A baixa da parcela. O dia e a hora vão no campo dhOper.",
+          "regras": [
+            "iof-de-hoje",
+            "dere-evento-do-segurado"
+          ]
+        },
+        {
+          "assunto": "Tabela de alíquota",
+          "hoje": "Uma alíquota de IOF por ramo.",
+          "nova": "Uma alíquota por ano de pagamento, com CBS e IBS separados até 2028.",
+          "regras": [
+            "iof-de-hoje",
+            "aliquota-do-seguro",
+            "divisao-ate-2028"
+          ]
+        },
+        {
+          "assunto": "Envio por segurado",
+          "hoje": "Tributo apurado pelo total do ramo.",
+          "nova": "D-2251 em cinco blocos no mês e D-2252 até o dia 6 do mês seguinte.",
+          "regras": [
+            "entregas-da-dere",
+            "dere-evento-do-segurado"
+          ]
+        },
+        {
+          "assunto": "Cancelamento com devolução",
+          "hoje": "Estorno na apólice.",
+          "nova": "Novo registro com finalidade 31 e a chave do registro original.",
+          "regras": [
+            "dere-devolucao"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "sistemas-campos-da-proposta",
+          "fazer": "Criar os campos regime, município e tipo de custeio, com data",
+          "como": "Cada parcela lê o regime do dia do pagamento. Tipo de custeio (tpCusteio): 1 individual, 2 pago só pelo estipulante, 3 dividido com os segurados.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-evento-do-segurado",
+            "cadastro-na-data-do-pagamento"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sistemas-gerar-d2251",
+          "fazer": "Gerar o D-2251 a partir da baixa da parcela",
+          "como": "Levar CPF ou CNPJ, município (cMun), dia do pagamento (dhOper) e prêmio inteiro (vBCDistr). No seguro, que não paga ISS, o código de base é o 3020.",
+          "quando": "2027-01-14",
+          "marco": "Primeiro bloco até 14/01/2027",
+          "regras": [
+            "dere-evento-do-segurado",
+            "dere-ja-comecou",
+            "entregas-da-dere"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sistemas-gerar-d2252",
+          "fazer": "Gerar um D-2252 para cada segurado que toma crédito",
+          "como": "Código de base 3010. A companhia faz a conta da base (vBCApur): prêmio recebido menos comissão e cosseguro do contrato, dividido por 1,1085. No balancete, quem divide é a DeRE.",
+          "quando": "2027-02-06",
+          "marco": "Janeiro, até 06/02/2027",
+          "regras": [
+            "dere-evento-do-segurado",
+            "quanto-vale-deduzir",
+            "entregas-da-dere"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sistemas-guardar-chave",
+          "fazer": "Guardar a chave e a sequência de cada registro aceito pela DeRE",
+          "como": "Devolução usa finEvt 31. Comissão ou cosseguro pago em outro mês usa finEvt 21. Os dois pedem a chave (chAgrupRef) e a sequência (seqRef) de origem.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-devolucao",
+            "dere-deducao-em-outro-mes"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sistemas-carga-do-d1121",
+          "fazer": "Montar a carga do D-1121 com as notas de corretor e de oficina",
+          "como": "Por nota: chave, emissão, total (vOper), teto da dedução (vDedTotal), valor usado no mês (vDed) e conta. Cada evento leva até 2.000 registros, e o mês aceita vários.",
+          "quando": "2027-02-15",
+          "marco": "Para o D-1121 de janeiro, até 15/02/2027",
+          "regras": [
+            "dere-relacao-de-deducoes",
+            "dere-ja-comecou"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sistemas-virada-do-iof",
+          "fazer": "Programar a troca do IOF por IBS e CBS pela data do recebimento",
+          "como": "Recebido até 28/02/2027 leva IOF. De 1º de março em diante, 10,75% de CBS e 0,10% de IBS sobre a margem. Marcar à parte o prêmio que já pagou PIS e Cofins.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "inicio-em-marco",
+            "aliquota-do-seguro",
+            "parcela-segue-o-recebimento",
+            "premio-que-ja-pagou-pis-cofins"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "Prestamista: os registros de um contrato",
+        "texto": "O cliente paga R$ 800 em março de 2027, junto com o empréstimo, e quita a dívida em janeiro de 2028.",
+        "passos": [
+          {
+            "texto": "Março de 2027: baixa do prêmio. D-2251 com finEvt 11",
+            "valor": "R$ 800,00"
+          },
+          {
+            "texto": "Abril de 2027: comissão paga. Chave da nota no D-1121",
+            "valor": "R$ 320,00"
+          },
+          {
+            "texto": "Janeiro de 2028: prêmio devolvido. D-2251 com finEvt 31 e a chave de março",
+            "valor": "R$ 466,67"
+          },
+          {
+            "texto": "Janeiro de 2028: comissão devolvida pelo intermediário",
+            "valor": "R$ 186,67"
+          },
+          {
+            "texto": "Tributo da vida inteira, que sai do balancete",
+            "valor": "R$ 26,04"
+          }
+        ],
+        "fim": "O sistema precisa achar em 2028 a chave gravada em 2027. Sem ela, o registro da devolução não é aceito.",
+        "tela": "contratos/seguro/prestamista",
+        "regras": [
+          "dere-devolucao",
+          "dere-evento-do-segurado",
+          "dere-relacao-de-deducoes"
+        ]
+      },
+      "erro": {
+        "erro": "Usar a finalidade 41 para todo cancelamento de apólice.",
+        "certo": "Com prêmio já recebido, usar a 31, no mês da devolução. A 41 só anula registro errado ou operação desfeita antes de acontecer.",
+        "regras": [
+          "dere-devolucao"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "O prazo do D-2251 muda quando cai em feriado?",
+          "resposta": "Não muda. São sete dias corridos depois de cada bloco: dias 1 a 7, 8 a 14, 15 a 21, do 22 até sobrarem três dias, e os três últimos dias do mês.",
+          "regras": [
+            "entregas-da-dere"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "pergunta": "Apólice coletiva gera um registro ou vários?",
+          "resposta": "Depende de quem paga. Só o estipulante: um registro no D-2251, sem lista. Dividido com os segurados: o D-2251 leva o valor de cada um, e o segurado que toma crédito sai dele e vai no D-2252.",
+          "regras": [
+            "dere-evento-do-segurado",
+            "estipulante-sem-credito"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O D-2251 calcula imposto?",
+          "resposta": "Não calcula. Ele diz quem pagou e quanto, para dividir o IBS entre estados e municípios. O tributo desses contratos sai do balancete. No D-2252 é o contrário: base e tributo vão em cada registro.",
+          "regras": [
+            "dere-evento-do-segurado"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Em janeiro e fevereiro o arquivo vai com alíquota?",
+          "resposta": "Vai, com a alíquota real de 2027. De 1º de janeiro a 28 de fevereiro o tributo é destacado sem cobrança e sem recolhimento. A Receita e o Comitê Gestor avisaram que não haverá responsabilização por erro nesse período.",
+          "regras": [
+            "destaque-antes-da-cobranca",
+            "dere-ja-comecou"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "comercial",
+          "assunto": "Recebe a lista de regimes e de tipos de custeio para a tela"
+        },
+        {
+          "area": "fiscal",
+          "assunto": "Entrega D-2251 e D-2252 prontos e o retorno de cada envio"
+        },
+        {
+          "area": "comissoes",
+          "assunto": "Recebe a chave da nota de cada corretor"
+        }
+      ]
+    },
+    {
+      "id": "juridico",
+      "nome": "Jurídico e controles",
+      "titulo": "A apólice em vigor não muda sozinha com o tributo novo",
+      "resumo": "A SUSEP não aceita aumento unilateral por causa da reforma. A área cuida do aceite, da cláusula de tributos, do registro das leituras sem resposta oficial e dos controles sobre a DeRE.",
+      "rotina": [
+        {
+          "assunto": "Repasse do tributo",
+          "hoje": "Cláusula que transfere tributo novo ao segurado.",
+          "nova": "Só com aceite expresso. No coletivo de pessoas, de três quartos do grupo.",
+          "regras": [
+            "contrato-vigente"
+          ]
+        },
+        {
+          "assunto": "Condições gerais",
+          "hoje": "Citam IOF por ramo.",
+          "nova": "Citam IBS e CBS, com valor estimado e alíquota do ano do pagamento.",
+          "regras": [
+            "iof-de-hoje",
+            "estimar-e-aferir",
+            "aliquota-do-seguro"
+          ]
+        },
+        {
+          "assunto": "Dúvida de interpretação",
+          "hoje": "Parecer arquivado.",
+          "nova": "Registro com artigo, leitura e data. Em 2027, afasta multa por obrigação acessória.",
+          "regras": [
+            "programa-de-conformidade"
+          ]
+        },
+        {
+          "assunto": "Controle da declaração",
+          "hoje": "Revisão das guias pagas.",
+          "nova": "Conferência antes do dia 15, porque o fechamento confessa o débito.",
+          "regras": [
+            "dere-fechar-confessa",
+            "entregas-da-dere"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "juridico-modelo-de-aceite",
+          "fazer": "Escrever o modelo de aceite para apólice em vigor",
+          "como": "Mostrar a conta do efeito do tributo, dizer que a recusa não encerra o contrato e colher a concordância expressa. Pagar o boleto não vale como aceite.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "contrato-vigente"
+          ],
+          "tela": "newsletter/normas/susep-contratos"
+        },
+        {
+          "id": "juridico-clausula-de-tributos",
+          "fazer": "Reescrever a cláusula de tributos das condições gerais",
+          "como": "Trocar IOF por IBS e CBS, dizer que o valor é estimado quando o segurado não toma crédito e prever a alíquota do ano de cada pagamento.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "estimar-e-aferir",
+            "aliquota-do-seguro",
+            "inicio-em-marco"
+          ],
+          "tela": null
+        },
+        {
+          "id": "juridico-registro-das-leituras",
+          "fazer": "Registrar por escrito cada leitura que a companhia adotou",
+          "como": "Conserto de frota de empresa, garantia, recuperação de resseguro, salvado, parcela e sinistro de apólice antiga. Em cada um: artigo, leitura, quem aprovou e data.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "programa-de-conformidade",
+            "reparo-contratado",
+            "garantia-e-coletivo",
+            "recuperacao-de-resseguro",
+            "quanto-ja-pagou-pis-cofins",
+            "sinistro-de-premio-antigo"
+          ],
+          "tela": null
+        },
+        {
+          "id": "juridico-guarda-das-propostas",
+          "fazer": "Guardar cada proposta de repactuação com a conta e o aceite",
+          "como": "A SUSEP pede proposta, cálculo, comunicação e aceite, pelo prazo do art. 3º da Circular 605/2020.",
+          "quando": null,
+          "marco": "A cada proposta enviada",
+          "regras": [
+            "contrato-vigente"
+          ],
+          "tela": null
+        },
+        {
+          "id": "juridico-tres-conferencias",
+          "fazer": "Criar três conferências antes do fechamento da DeRE",
+          "como": "Notas do D-1121 contra o balancete. Prêmio do D-2251 e do D-2252 contra o banco. Regime do segurado contra o cadastro na data do pagamento.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "dere-relacao-de-deducoes",
+            "dere-evento-do-segurado",
+            "cadastro-na-data-do-pagamento"
+          ],
+          "tela": null
+        },
+        {
+          "id": "juridico-acompanhar-stf",
+          "fazer": "Acompanhar o plenário do STF e o ajuste dos atos da Receita",
+          "como": "A decisão que levou a cobrança para março já vale e espera o plenário. A Receita e o Comitê Gestor avisaram que vão ajustar os atos publicados.",
+          "quando": null,
+          "marco": "Sem data marcada",
+          "regras": [
+            "inicio-em-marco"
+          ],
+          "tela": "newsletter/normas/stf-adiamento"
+        }
+      ],
+      "exemplo": {
+        "titulo": "Repassar o tributo à apólice da GCS Têxtil",
+        "texto": "A apólice de vida cobre 200 empregados, e a empresa paga o prêmio. A companhia quer somar IBS e CBS no meio da vigência.",
+        "passos": [
+          {
+            "texto": "Custo do contrato para a empresa hoje, com IOF de 0,38%",
+            "valor": "R$ 119.251,44"
+          },
+          {
+            "texto": "Custo com IBS e CBS somados ao mesmo prêmio",
+            "valor": "R$ 123.440,33"
+          },
+          {
+            "texto": "Aumento que a companhia quer repassar",
+            "valor": "R$ 4.188,89"
+          },
+          {
+            "texto": "Aceites necessários: três quartos dos 200 segurados, ou 150 pessoas",
+            "valor": null
+          }
+        ],
+        "fim": "Sem os 150 aceites, o contrato segue nas condições contratadas, e o tributo novo fica com a companhia até a renovação.",
+        "tela": "contratos/seguro/vida-em-grupo",
+        "regras": [
+          "contrato-vigente",
+          "estipulante-sem-credito"
+        ]
+      },
+      "erro": {
+        "erro": "Mandar o boleto maior e tratar o pagamento como concordância.",
+        "certo": "Pedir aceite expresso e informado. A SUSEP veda aceite tácito ou presumido, inclusive pelo pagamento.",
+        "regras": [
+          "contrato-vigente"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "Seguir uma leitura que depois cai gera multa?",
+          "resposta": "Em 2027, não há multa por obrigação acessória se a leitura era razoável, fundamentada e nada foi omitido. O ato não trata do tributo, que pode ser cobrado.",
+          "regras": [
+            "programa-de-conformidade"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "A LC 214 dá direito a reequilíbrio no contrato de seguro?",
+          "resposta": "Não dá. O art. 373, § 2º, deixa os contratos privados fora do reequilíbrio, e eles seguem a legislação própria. Para a SUSEP, a reforma sozinha não autoriza revisão automática.",
+          "regras": [
+            "contrato-vigente"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "A cobrança pode voltar para janeiro?",
+          "resposta": "A data que vale é 1º de março de 2027. A decisão do STF já produz efeito para todos e falta a confirmação do plenário, sem data marcada. A Receita e o Comitê Gestor chamam a data de definitiva e improrrogável.",
+          "regras": [
+            "inicio-em-marco"
+          ],
+          "tela": "newsletter/normas/stf-adiamento"
+        },
+        {
+          "pergunta": "O tomador da garantia pede crédito. O que responder?",
+          "resposta": "Que a leitura literal nega. O crédito é de quem contrata e é segurado, e na garantia o segurado é o credor da obra. Há artigos que defendem o contrário, e a página segue a leitura literal.",
+          "regras": [
+            "garantia-e-coletivo"
+          ],
+          "tela": "contratos/seguro/garantia"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "comercial",
+          "assunto": "Entrega o modelo de aceite e a resposta padrão sobre crédito"
+        },
+        {
+          "area": "produtos",
+          "assunto": "Entrega a cláusula de tributos com valor estimado"
+        },
+        {
+          "area": "fiscal",
+          "assunto": "Registra as leituras adotadas e recebe o artigo que as apoia"
+        }
+      ]
+    }
+  ],
+  "resseguradora": [
+    {
+      "id": "contratos",
+      "nome": "Contratos e subscrição",
+      "titulo": "O prêmio de resseguro fica em alíquota zero e sem crédito",
+      "resumo": "Prêmio aceito, retrocessão e remessa ao exterior não levam CBS nem IBS. A cedente perde a dedução que tem hoje e vai pedir explicação. A compra feita para o contrato passa a gerar crédito.",
+      "rotina": [
+        {
+          "assunto": "Prêmio aceito",
+          "hoje": "Entra na base de PIS e Cofins, menos retrocessão e sinistro.",
+          "nova": "Alíquota zero no proporcional, no não proporcional e no facultativo.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "resseguro-aliquota-zero"
+          ]
+        },
+        {
+          "assunto": "Conta da cedente",
+          "hoje": "O prêmio cedido sai da base de PIS e Cofins dela.",
+          "nova": "Não reduz a base de CBS e IBS dela nem lhe dá crédito.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "resseguro-cedido",
+            "resseguro-sem-credito-ao-comprador"
+          ]
+        },
+        {
+          "assunto": "Cláusula de tributos",
+          "hoje": "Costuma citar PIS, Cofins e o tributo que vier a substituir os dois.",
+          "nova": "Diz que o prêmio tem alíquota zero de CBS e IBS e cita o art. 223 da LC 214.",
+          "regras": [
+            "resseguro-aliquota-zero"
+          ]
+        },
+        {
+          "assunto": "Compra para o contrato",
+          "hoje": "Inspeção, dado de clima e auditoria são custo cheio.",
+          "nova": "O tributo da nota vira crédito a receber, na resseguradora local.",
+          "regras": [
+            "resseguro-mantem-credito",
+            "tipos-de-resseguradora"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "clausula-de-tributos",
+          "fazer": "Trocar a cláusula de tributos nos contratos que renovam a partir de março",
+          "como": "Escrever que depósito, ajuste, reintegração e retrocessão têm alíquota zero de CBS e IBS, pelo art. 223, § 4º, da LC 214. Dizer quem paga se a alíquota mudar durante o contrato.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "resseguro-aliquota-zero"
+          ],
+          "tela": "contratos/resseguro/catastrofe"
+        },
+        {
+          "id": "explicar-a-conta-a-cedente",
+          "fazer": "Mandar à cedente a explicação da conta dela junto da cotação",
+          "como": "Bastam duas frases. O prêmio cedido vem sem tributo destacado e não dá crédito. Ele também deixa de reduzir tributo, porque hoje sai da base de PIS e Cofins, de 4,65%.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "resseguro-cedido",
+            "resseguro-sem-credito-ao-comprador",
+            "pis-cofins-de-hoje"
+          ],
+          "tela": "contratos/seguro/engenharia"
+        },
+        {
+          "id": "separar-linhas-do-slip",
+          "fazer": "Separar no slip o prêmio, a comissão à cedente e a corretagem",
+          "como": "São três tratamentos. O prêmio tem alíquota zero. A comissão à cedente não tem regra localizada. A corretagem segue o serviço intermediado, e falta resposta oficial no caso do resseguro.",
+          "quando": null,
+          "marco": "Na próxima colocação",
+          "regras": [
+            "resseguro-aliquota-zero",
+            "comissao-a-cedente",
+            "corretagem-de-resseguro"
+          ],
+          "tela": null
+        },
+        {
+          "id": "registrar-tipo-da-resseguradora",
+          "fazer": "Registrar no contrato se quem aceita é local, admitida ou eventual",
+          "como": "A alíquota é zero para as três. Muda o crédito das compras no Brasil. A conta desta página só o reconhece para a local, porque não foi localizada orientação sobre as outras duas.",
+          "quando": null,
+          "marco": "Na próxima renovação",
+          "regras": [
+            "tipos-de-resseguradora",
+            "resseguro-aliquota-zero"
+          ],
+          "tela": "contratos/resseguro/excesso-por-risco"
+        },
+        {
+          "id": "numero-do-contrato-na-compra",
+          "fazer": "Pôr o número do contrato em todo pedido de compra",
+          "como": "Vale para satélite, dado de clima, inspeção, auditoria de lavoura e mapeamento de imóvel. Com o número na nota, o crédito entra no resultado do contrato certo.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "resseguro-mantem-credito",
+            "regime-regular-credita"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "A quota-parte agrícola, do prêmio ao fim",
+        "texto": "A GCS Seguradora repassa 60% da carteira agrícola à GCS Resseguradora, que retrocede 30%. Depois vem a seca, e a resseguradora paga R$ 420.000 de sinistro.",
+        "passos": [
+          {
+            "texto": "Prêmio aceito, com CBS e IBS a zero",
+            "valor": "R$ 1.080.000,00"
+          },
+          {
+            "texto": "Retrocessão, também a zero",
+            "valor": "R$ 324.000,00"
+          },
+          {
+            "texto": "PIS e Cofins que o contrato pagaria pela regra de hoje",
+            "valor": "R$ 15.624,00"
+          },
+          {
+            "texto": "Crédito das compras de R$ 22.100, de satélite, clima e auditoria",
+            "valor": "R$ 2.100,00"
+          }
+        ],
+        "fim": "O contrato deixa de pagar R$ 15.624 e tem R$ 2.100 a receber. São R$ 17.724 para levar à conversa de preço.",
+        "tela": "contratos/resseguro/quota-parte",
+        "regras": [
+          "resseguro-aliquota-zero",
+          "resseguro-mantem-credito",
+          "pis-cofins-supervisionadas",
+          "exemplos-ficticios"
+        ]
+      },
+      "erro": {
+        "erro": "Somar 10,85% ao prêmio de resseguro, como se fosse prêmio de seguro.",
+        "certo": "Não há tributo a somar. A alíquota é zero na aceitação, na retrocessão e no prêmio cedido ao exterior.",
+        "regras": [
+          "resseguro-aliquota-zero",
+          "aliquota-do-seguro"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "A cedente pode pedir desconto porque perdeu a dedução?",
+          "resposta": "Pode pedir, e os dois lados têm número. Hoje o prêmio cedido sai da base de PIS e Cofins dela, de 4,65%, e em março deixa de reduzir tributo. A resseguradora, por sua vez, para de pagar PIS e Cofins sobre a margem retida. O preço é decisão do contrato.",
+          "regras": [
+            "pis-cofins-de-hoje",
+            "resseguro-cedido",
+            "pis-cofins-supervisionadas"
+          ],
+          "tela": "contratos/seguro/engenharia"
+        },
+        {
+          "pergunta": "Reintegração e ajuste de prêmio também ficam a zero?",
+          "resposta": "Sim. A lei fala em operações de resseguro e retrocessão, sem separar depósito, ajuste e reintegração. Esta página aplica alíquota zero aos três.",
+          "regras": [
+            "resseguro-aliquota-zero"
+          ],
+          "tela": "contratos/resseguro/catastrofe"
+        },
+        {
+          "pergunta": "Contrato assinado em 2026 precisa de aditivo?",
+          "resposta": "Para a alíquota zero, não, porque ela vem da lei. O aditivo ajuda em dois casos: se o texto atual manda repassar à outra parte qualquer tributo novo, ou se cedente e resseguradora querem dividir o fim de PIS e Cofins no preço.",
+          "regras": [
+            "resseguro-aliquota-zero",
+            "inicio-em-marco"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "fiscal",
+          "assunto": "Avisa serviço cobrado fora do prêmio, que pede nota e pode mudar a DeRE."
+        },
+        {
+          "area": "contabilidade",
+          "assunto": "Entrega prêmio, comissão à cedente e corretagem em linhas separadas."
+        },
+        {
+          "area": "financeiro",
+          "assunto": "Informa retrocessão paga ao exterior, com data e moeda."
+        }
+      ]
+    },
+    {
+      "id": "fiscal",
+      "nome": "Fiscal e tributário",
+      "titulo": "Acaba a guia sobre prêmio e começa o pedido de ressarcimento",
+      "resumo": "Sem débito de CBS e IBS para abater, o crédito das compras vira saldo todo mês. O fiscal passa a juntar nota, medir a média, pedir no prazo e manter em dia o cadastro da DeRE.",
+      "rotina": [
+        {
+          "assunto": "Tributo sobre prêmio",
+          "hoje": "PIS e Cofins de 4,65% sobre prêmio retido menos sinistro.",
+          "nova": "CBS e IBS a zero. PIS e Cofins param em 1º de março.",
+          "regras": [
+            "pis-cofins-supervisionadas",
+            "resseguro-aliquota-zero",
+            "inicio-em-marco"
+          ]
+        },
+        {
+          "assunto": "Nota de compra",
+          "hoje": "Prova a despesa.",
+          "nova": "Prova o crédito. Precisa de CNPJ, CBS e IBS destacados e tributo pago pelo fornecedor.",
+          "regras": [
+            "regime-regular-credita",
+            "quando-nasce-o-credito"
+          ]
+        },
+        {
+          "assunto": "Saldo do mês",
+          "hoje": "A pagar, ou zero.",
+          "nova": "A recuperar. Vira pedido de ressarcimento ou fica guardado, sem correção.",
+          "regras": [
+            "pedido-de-ressarcimento",
+            "resseguro-mantem-credito"
+          ]
+        },
+        {
+          "assunto": "Declaração",
+          "hoje": "Escrituração de PIS e Cofins todo mês, até a de fevereiro.",
+          "nova": "Na DeRE, só o evento D-1001, de cadastro. Os outros são dispensados.",
+          "regras": [
+            "entregas-da-resseguradora-e-da-corretora",
+            "inicio-em-marco"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "recibo-do-d1001",
+          "fazer": "Conferir se o evento D-1001 da DeRE foi aceito",
+          "como": "Procurar o número do recibo, no campo nrRecibo. O protocolo de envio não prova a entrega. Conferir a atividade 12A, operações de resseguros, e a alíquota zero no campo indNatTrib.",
+          "quando": "2026-10-01",
+          "marco": "Exigido desde 1º de outubro de 2026",
+          "regras": [
+            "entregas-da-resseguradora-e-da-corretora"
+          ],
+          "tela": "newsletter/normas/dere-manual"
+        },
+        {
+          "id": "listar-outras-receitas",
+          "fazer": "Listar toda receita que não é resseguro nem retrocessão",
+          "como": "Cada uma pede o documento fiscal próprio. Se for outro serviço da lista da DeRE, a dispensa acaba. Entram plano de contas D-1011, balancete D-1101 e fechamento D-1199, com o resseguro junto.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "entregas-da-resseguradora-e-da-corretora"
+          ],
+          "tela": null
+        },
+        {
+          "id": "pedir-saldo-de-marco",
+          "fazer": "Pedir o ressarcimento do saldo de março até o último dia útil de abril",
+          "como": "São dois pedidos pela matriz: CBS na Receita e IBS no Comitê Gestor. A nota cujo tributo o fornecedor ainda não pagou fica fora e entra no saldo do mês em que ele pagar.",
+          "quando": "2027-04-30",
+          "marco": "Até 30 de abril de 2027",
+          "regras": [
+            "pedido-de-ressarcimento",
+            "quando-nasce-o-credito"
+          ],
+          "tela": "contratos/calcular/resseguradora"
+        },
+        {
+          "id": "medir-a-media",
+          "fazer": "Calcular a média mensal de CBS antes de cada pedido",
+          "como": "Créditos menos débitos, só dos meses com cobrança, sem o imobilizado. Pedido de até 150% da média tem resposta em 60 dias. O pedido pode ser parcial, para caber no limite.",
+          "quando": null,
+          "marco": "Antes de cada pedido",
+          "regras": [
+            "prazo-de-ressarcimento",
+            "media-do-ressarcimento",
+            "pedido-de-ressarcimento"
+          ],
+          "tela": null
+        },
+        {
+          "id": "separar-imobilizado",
+          "fazer": "Separar as notas do imobilizado das outras compras",
+          "como": "Servidor, móvel e obra que vão para o imobilizado têm resposta em 60 dias, sem depender da média, e ficam fora da conta dos 150%. Marcar a nota na entrada, com o número do bem.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "prazo-de-ressarcimento",
+            "media-do-ressarcimento"
+          ],
+          "tela": null
+        },
+        {
+          "id": "regime-dos-fornecedores",
+          "fazer": "Levantar o regime dos maiores fornecedores",
+          "como": "Compra de R$ 22.100 só de fornecedor regular dá R$ 2.100 de crédito. Com 20% dela sem crédito, dá R$ 1.680. Fornecedor que paga tudo no DAS passa só a fatia de CBS e IBS do DAS.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "regime-regular-credita",
+            "simples-nao-credita",
+            "aliquota-geral"
+          ],
+          "tela": "geral/credito/resseguradora"
+        }
+      ],
+      "exemplo": {
+        "titulo": "Quanto pedir para cair no prazo de 60 dias",
+        "texto": "Desde março de 2027 a GCS Resseguradora compra R$ 110.500 por mês de fornecedores regulares, com o tributo já pago. Em setembro entra uma auditoria, e as compras vão a R$ 331.500.",
+        "passos": [
+          {
+            "texto": "CBS das compras em um mês comum, que é a média",
+            "valor": "R$ 10.400,00"
+          },
+          {
+            "texto": "Limite do pedido, de 150% da média",
+            "valor": "R$ 15.600,00"
+          },
+          {
+            "texto": "CBS das compras de setembro",
+            "valor": "R$ 31.200,00"
+          },
+          {
+            "texto": "Pedido parcial, com resposta em até 60 dias",
+            "valor": "R$ 15.600,00"
+          },
+          {
+            "texto": "Saldo que fica para o pedido seguinte",
+            "valor": "R$ 15.600,00"
+          }
+        ],
+        "fim": "Pedir os R$ 31.200 de uma vez levaria a resposta para até 180 dias. O IBS segue em pedido separado.",
+        "tela": "contratos/calcular/resseguradora",
+        "regras": [
+          "prazo-de-ressarcimento",
+          "media-do-ressarcimento",
+          "aliquota-geral",
+          "cbs-so-abate-cbs"
+        ]
+      },
+      "erro": {
+        "erro": "Enviar balancete e relação de deduções na DeRE, como faz a cedente.",
+        "certo": "Só o D-1001, enquanto toda a receita for de resseguro e retrocessão. Enviar de novo quando o cadastro mudar.",
+        "regras": [
+          "entregas-da-resseguradora-e-da-corretora",
+          "entregas-da-dere"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "Em quantos dias sai a resposta do ressarcimento?",
+          "resposta": "Em até 60 dias para crédito de imobilizado e para pedido de até 150% da média mensal. Em até 30 dias se a empresa, além disso, tem selo de conformidade. Em até 180 dias no resto. Sem resposta no prazo, o dinheiro sai nos 15 dias seguintes.",
+          "regras": [
+            "prazo-de-ressarcimento"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O primeiro pedido, sem histórico, cai em qual prazo?",
+          "resposta": "Não foi localizada regra para ele. Em 2027 a média usa só os meses com cobrança de CBS, e março não tem mês anterior. Esta página conta com 180 dias no primeiro pedido, salvo crédito de imobilizado.",
+          "regras": [
+            "saldo-credor-da-resseguradora",
+            "media-do-ressarcimento"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O saldo de CBS pode pagar o IBS?",
+          "resposta": "Não. CBS só abate CBS, e IBS só abate IBS. Por isso são dois saldos e dois pedidos. Nas compras comuns de 2027, de cada R$ 105 de tributo, R$ 104 são CBS.",
+          "regras": [
+            "cbs-so-abate-cbs",
+            "aliquota-geral"
+          ],
+          "tela": "contratos/creditos"
+        },
+        {
+          "pergunta": "E se abrirem fiscalização sobre o pedido?",
+          "resposta": "O prazo da resposta para de contar. A fiscalização pode durar até 360 dias, e o crédito reconhecido é pago em até 15 dias depois dela. A pasta do pedido deve nascer com nota, contrato e prova do tributo pago pelo fornecedor.",
+          "regras": [
+            "correcao-do-ressarcimento",
+            "quando-nasce-o-credito"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "contratos",
+          "assunto": "Recebe o número do contrato nas compras e o aviso de serviço cobrado à parte."
+        },
+        {
+          "area": "contabilidade",
+          "assunto": "Recebe o saldo da 114461 conciliado com as notas."
+        },
+        {
+          "area": "financeiro",
+          "assunto": "Entrega a data de cada pedido e o limite da resposta."
+        }
+      ]
+    },
+    {
+      "id": "contabilidade",
+      "nome": "Contabilidade",
+      "titulo": "O tributo da compra sai da despesa e vira direito a receber",
+      "resumo": "O prêmio de resseguro segue lançado sem tributo, e a provisão de PIS e Cofins acaba em fevereiro. O que muda é a compra: CBS e IBS saem da despesa e esperam o ressarcimento na conta 114461.",
+      "rotina": [
+        {
+          "assunto": "Compra de fornecedor",
+          "hoje": "O valor total da nota vai para a despesa.",
+          "nova": "A despesa fica sem CBS e IBS. O crédito vai para a conta 114461.",
+          "regras": [
+            "leitura-das-contas",
+            "resseguro-mantem-credito"
+          ]
+        },
+        {
+          "assunto": "PIS e Cofins",
+          "hoje": "Provisão mensal de 4,65% sobre prêmio retido menos sinistro.",
+          "nova": "Última provisão em fevereiro. Não há CBS estimada sobre prêmio de resseguro.",
+          "regras": [
+            "pis-cofins-supervisionadas",
+            "inicio-em-marco",
+            "resseguro-aliquota-zero"
+          ]
+        },
+        {
+          "assunto": "Créditos tributários",
+          "hoje": "Não têm saldo de CBS nem de IBS.",
+          "nova": "Crescem com cada compra e baixam quando o ressarcimento é pago.",
+          "regras": [
+            "leitura-das-contas",
+            "pedido-de-ressarcimento"
+          ]
+        },
+        {
+          "assunto": "Comissão à cedente",
+          "hoje": "Conta redutora do prêmio de resseguro.",
+          "nova": "Continua igual, sem linha de CBS e IBS. Não foi localizada regra própria.",
+          "regras": [
+            "comissao-a-cedente"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "abrir-conta-114461",
+          "fazer": "Abrir a conta 114461 com um desdobramento para CBS e outro para IBS",
+          "como": "O elenco de dezembro marca essa conta só para a companhia de seguros. O uso na resseguradora é leitura desta página. Registrar a escolha em nota interna e confirmar com a SUSEP.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "leitura-das-contas",
+            "contas-da-cbs",
+            "cbs-so-abate-cbs"
+          ],
+          "tela": "newsletter/normas/susep-elenco"
+        },
+        {
+          "id": "novo-lancamento-de-compra",
+          "fazer": "Mudar o lançamento de compra no contas a pagar",
+          "como": "Débito de despesa pelo valor sem tributo, débito de 114461 pelo crédito e crédito de fornecedor pelo total. Só separar o tributo de nota que dá crédito. O resto continua em despesa.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "leitura-das-contas",
+            "regime-regular-credita"
+          ],
+          "tela": "contratos/resseguro/stop-loss"
+        },
+        {
+          "id": "conciliar-114461",
+          "fazer": "Conciliar a 114461 com as notas no fechamento",
+          "como": "Relação por nota: fornecedor, contrato, CBS, IBS e data em que o fornecedor pagou o tributo. O que ele ainda não pagou fica marcado, porque não pode entrar no pedido.",
+          "quando": null,
+          "marco": "Todo fechamento, a partir de março",
+          "regras": [
+            "quando-nasce-o-credito",
+            "regime-regular-credita"
+          ],
+          "tela": null
+        },
+        {
+          "id": "ultima-provisao-de-pis-cofins",
+          "fazer": "Encerrar a provisão de PIS e Cofins com o fechamento de fevereiro",
+          "como": "Até 28 de fevereiro valem a regra e a escrituração de hoje. Em março, desligar o cálculo sobre prêmio aceito, retrocessão e sinistro. Manter a conta aberta até pagar a última guia.",
+          "quando": "2027-02-28",
+          "marco": "No fechamento de fevereiro de 2027",
+          "regras": [
+            "inicio-em-marco",
+            "pis-cofins-supervisionadas"
+          ],
+          "tela": null
+        },
+        {
+          "id": "credito-na-ficha-do-contrato",
+          "fazer": "Pôr compra e crédito na ficha de resultado de cada contrato",
+          "como": "Colunas: prêmio, retrocessão, comissão, sinistro, compra sem tributo e crédito a receber. Sem a última, o contrato com muita inspeção parece mais caro do que é.",
+          "quando": null,
+          "marco": "Quando o sistema for ajustado",
+          "regras": [
+            "resseguro-mantem-credito"
+          ],
+          "tela": "contratos/resseguro/quota-parte"
+        }
+      ],
+      "exemplo": {
+        "titulo": "O lançamento dos modelos de clima",
+        "texto": "Para o contrato de limite de sinistralidade, a GCS Resseguradora compra modelos de clima por R$ 33.150. O fornecedor está no regime regular.",
+        "passos": [
+          {
+            "texto": "Crédito em bancos, pelo total da nota",
+            "valor": "R$ 33.150,00"
+          },
+          {
+            "texto": "Débito em despesa, sem o tributo",
+            "valor": "R$ 30.000,00"
+          },
+          {
+            "texto": "Débito em 114461, desdobramento da CBS",
+            "valor": "R$ 3.120,00"
+          },
+          {
+            "texto": "Débito em 114461, desdobramento do IBS",
+            "valor": "R$ 30,00"
+          }
+        ],
+        "fim": "A despesa do contrato fica R$ 3.150 menor. O dinheiro só entra quando o ressarcimento for pago.",
+        "tela": "contratos/resseguro/stop-loss",
+        "regras": [
+          "leitura-das-contas",
+          "resseguro-mantem-credito",
+          "aliquota-geral"
+        ]
+      },
+      "erro": {
+        "erro": "Lançar em receita o ressarcimento que caiu na conta do banco.",
+        "certo": "Baixar a 114461. O ganho já apareceu na compra, quando a despesa ficou menor. A Selic, se vier, vai em linha separada.",
+        "regras": [
+          "leitura-das-contas",
+          "correcao-do-ressarcimento"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "As contas 211671 e 211672 servem para a resseguradora?",
+          "resposta": "Não para prêmio. Elas guardam a CBS a recolher e a CBS estimada, e o prêmio de resseguro tem alíquota zero. Só teriam uso se a resseguradora prestasse outro serviço tributado.",
+          "regras": [
+            "contas-da-cbs",
+            "resseguro-aliquota-zero"
+          ],
+          "tela": "newsletter/normas/susep-elenco"
+        },
+        {
+          "pergunta": "O IBS vai na mesma conta da CBS?",
+          "resposta": "Pela leitura desta página, vai na 114461, em desdobramento próprio. O elenco cita só a CBS. Convém separar desde o início, porque o IBS não abate CBS e tem outro pedido de ressarcimento, no Comitê Gestor.",
+          "regras": [
+            "leitura-das-contas",
+            "cbs-so-abate-cbs",
+            "pedido-de-ressarcimento"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O saldo de CBS de 2026 na apuração vale como crédito?",
+          "resposta": "Não. O regulamento manda desconsiderar o saldo de 31 de dezembro de 2026, e ele não pode ser ressarcido. Em janeiro e fevereiro também não há cobrança. A primeira compra que conta é a de março.",
+          "regras": [
+            "saldo-de-2026-nao-vale",
+            "destaque-antes-da-cobranca",
+            "quando-nasce-o-credito"
+          ],
+          "tela": null
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "fiscal",
+          "assunto": "Entrega a relação de notas conciliada e recebe a data do pedido."
+        },
+        {
+          "area": "financeiro",
+          "assunto": "Recebe o aviso do depósito para baixar a 114461."
+        },
+        {
+          "area": "contratos",
+          "assunto": "Recebe a divisão entre prêmio, comissão e corretagem."
+        }
+      ]
+    },
+    {
+      "id": "financeiro",
+      "nome": "Financeiro e tesouraria",
+      "titulo": "Sai uma guia mensal e entra dinheiro que volta com prazo",
+      "resumo": "A guia de PIS e Cofins sobre prêmio acaba em março. A CBS e o IBS das compras saem com o pagamento ao fornecedor e voltam depois do pedido, com resposta em até 30, 60 ou 180 dias.",
+      "rotina": [
+        {
+          "assunto": "Guia sobre prêmio",
+          "hoje": "PIS e Cofins saem do caixa todo mês.",
+          "nova": "Acaba. A última apuração é a de fevereiro.",
+          "regras": [
+            "pis-cofins-supervisionadas",
+            "inicio-em-marco"
+          ]
+        },
+        {
+          "assunto": "Pagamento a fornecedor",
+          "hoje": "O valor inteiro da nota é custo.",
+          "nova": "Parte da nota é CBS e IBS, que voltam como ressarcimento.",
+          "regras": [
+            "resseguro-mantem-credito",
+            "pedido-de-ressarcimento"
+          ]
+        },
+        {
+          "assunto": "Previsão de caixa",
+          "hoje": "Tributo só aparece como saída.",
+          "nova": "Ganha uma entrada por pedido, com data do envio e data limite da resposta.",
+          "regras": [
+            "prazo-de-ressarcimento"
+          ]
+        },
+        {
+          "assunto": "Retrocessão ao exterior",
+          "hoje": "Remessa do prêmio, com IOF sobre o câmbio quando couber.",
+          "nova": "CBS e IBS a zero sobre o prêmio. O IOF do câmbio continua, quando couber.",
+          "regras": [
+            "resseguro-aliquota-zero",
+            "iof-cambio-continua"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "agenda-do-ressarcimento",
+          "fazer": "Montar a agenda de entrada do ressarcimento no fluxo de caixa",
+          "como": "Uma linha por pedido, com três datas: envio, limite da resposta e mais 15 dias para o depósito. Usar 180 dias até haver média mensal. Separar CBS e IBS.",
+          "quando": "2027-04-30",
+          "marco": "Antes do primeiro pedido, em abril de 2027",
+          "regras": [
+            "prazo-de-ressarcimento",
+            "saldo-credor-da-resseguradora"
+          ],
+          "tela": null
+        },
+        {
+          "id": "caixa-para-tributo-em-aberto",
+          "fazer": "Reservar caixa para o tributo das compras até ele voltar",
+          "como": "Compra de R$ 110.500 por mês leva R$ 10.500 de CBS e IBS. Com resposta em 180 dias, são ao menos seis meses em aberto, ou R$ 63.000. Em 60 dias, são ao menos dois meses, ou R$ 21.000.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "prazo-de-ressarcimento",
+            "aliquota-geral"
+          ],
+          "tela": "contratos/calcular/resseguradora"
+        },
+        {
+          "id": "tirar-pis-cofins-do-orcamento",
+          "fazer": "Tirar PIS e Cofins de prêmio do orçamento a partir de março",
+          "como": "Na quota-parte de exemplo são R$ 15.624 a menos no contrato inteiro. Manter a guia da apuração de fevereiro, que ainda segue a regra de hoje.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "inicio-em-marco",
+            "pis-cofins-supervisionadas",
+            "exemplos-ficticios"
+          ],
+          "tela": "contratos/resseguro/quota-parte"
+        },
+        {
+          "id": "conta-da-matriz",
+          "fazer": "Conferir os dados bancários da matriz para receber o ressarcimento",
+          "como": "O regulamento reúne na matriz o pagamento da CBS e o pedido de volta. Compra de filial entra na mesma apuração. Conferir com o fiscal o CNPJ da matriz antes do primeiro envio.",
+          "quando": "2027-04-30",
+          "marco": "Antes do primeiro pedido, em abril de 2027",
+          "regras": [
+            "pedido-de-ressarcimento"
+          ],
+          "tela": null
+        },
+        {
+          "id": "conferir-selic-do-deposito",
+          "fazer": "Conferir a Selic no ressarcimento que demorar",
+          "como": "Pedido feito em abril e pago de 1º de junho em diante já vem com Selic. Se a resposta passar do prazo, a correção conta desde o início dele. Comparar o depósito com o valor pedido.",
+          "quando": null,
+          "marco": "A cada depósito",
+          "regras": [
+            "correcao-do-ressarcimento"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "Quando volta o crédito de agosto",
+        "texto": "Em agosto de 2027 a GCS Resseguradora compra mapeamento de imóveis por R$ 11.050 e modelos de clima por R$ 33.150. Os fornecedores pagam o tributo das notas no mesmo mês.",
+        "passos": [
+          {
+            "texto": "Crédito do mapeamento, no contrato de excedente",
+            "valor": "R$ 1.050,00"
+          },
+          {
+            "texto": "Crédito dos modelos de clima, no limite de sinistralidade",
+            "valor": "R$ 3.150,00"
+          },
+          {
+            "texto": "Total pedido em 30/09/2027, em um pedido de CBS e um de IBS",
+            "valor": "R$ 4.200,00"
+          },
+          {
+            "texto": "No prazo de 60 dias: resposta até 29/11/2027 e depósito até 14/12/2027",
+            "valor": null
+          },
+          {
+            "texto": "No prazo de 180 dias: resposta até 28/03/2028 e depósito até 12/04/2028",
+            "valor": null
+          }
+        ],
+        "fim": "Entre pagar o fornecedor e receber podem passar oito meses. Se ele só pagar o tributo da nota em setembro, o pedido passa para outubro.",
+        "tela": "contratos/resseguro/stop-loss",
+        "regras": [
+          "prazo-de-ressarcimento",
+          "pedido-de-ressarcimento",
+          "quando-nasce-o-credito",
+          "aliquota-geral"
+        ]
+      },
+      "erro": {
+        "erro": "Contar com o dinheiro do ressarcimento no mês seguinte ao do pedido.",
+        "certo": "Usar o prazo do pedido, de 60 ou 180 dias, mais 15 dias para o depósito se não houver resposta.",
+        "regras": [
+          "prazo-de-ressarcimento"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "Vale mais guardar o saldo ou pedir de volta?",
+          "resposta": "Pedir, se toda a receita é de resseguro. Sem débito de CBS e IBS não há o que abater, e o crédito guardado não tem correção. Guardar só faz sentido se houver outra receita tributada nos meses seguintes.",
+          "regras": [
+            "pedido-de-ressarcimento",
+            "resseguro-aliquota-zero"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "O ressarcimento vem com correção?",
+          "resposta": "Vem com Selic se o pagamento ocorrer a partir do primeiro dia do segundo mês seguinte ao do pedido. Pedido de abril pago em maio não tem correção. Pago em junho, tem.",
+          "regras": [
+            "correcao-do-ressarcimento"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Dá para usar o saldo enquanto o pedido está em análise?",
+          "resposta": "A parte pedida, não. Ela fica travada até a resposta. Se o pedido for cancelado, o saldo volta a abater débito, pelo valor nominal. A parte que não foi pedida continua livre.",
+          "regras": [
+            "pedido-de-ressarcimento"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "A remessa de retrocessão ao exterior paga CBS?",
+          "resposta": "Não. A alíquota é zero também no prêmio cedido ao exterior. O IOF que acaba em março é o do seguro. O do câmbio da remessa é outro e continua, quando couber.",
+          "regras": [
+            "resseguro-aliquota-zero",
+            "iof-cambio-continua"
+          ],
+          "tela": "contratos/resseguro/catastrofe"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "fiscal",
+          "assunto": "Recebe data do envio, valor e prazo de cada pedido."
+        },
+        {
+          "area": "contabilidade",
+          "assunto": "Avisa o depósito e a Selic para a baixa."
+        },
+        {
+          "area": "contratos",
+          "assunto": "Recebe datas e moeda da retrocessão ao exterior."
+        }
+      ]
+    }
+  ],
+  "corretora": [
+    {
+      "id": "emissao",
+      "nome": "Emissão de notas",
+      "titulo": "Cada comissão vira uma nota, com o segurado em Destinatário",
+      "resumo": "A nota deixa de ser um total por companhia no mês. Sai uma por negócio, com a companhia em Tomador, o segurado em Destinatário e, para quem está fora do DAS, CBS e IBS destacados.",
+      "rotina": [
+        {
+          "assunto": "Quantas notas emitir",
+          "hoje": "Costuma sair uma nota por companhia no mês, pelo total do extrato.",
+          "nova": "Sai uma nota por negócio, com o valor cheio da comissão daquela apólice.",
+          "regras": [
+            "uma-nota-por-negocio"
+          ]
+        },
+        {
+          "assunto": "Campo Destinatário",
+          "hoje": "Fica em branco ou repete a companhia.",
+          "nova": "Recebe o CPF ou o CNPJ do segurado. A companhia continua em Tomador.",
+          "regras": [
+            "uma-nota-por-negocio",
+            "credito-sobre-corretagem"
+          ]
+        },
+        {
+          "assunto": "Tributo na nota",
+          "hoje": "Só o ISS aparece como tributo do serviço.",
+          "nova": "Fora do DAS, 8,75% de CBS e 0,10% de IBS sobre a comissão menos o ISS.",
+          "regras": [
+            "aliquota-da-corretagem",
+            "iss-fora-da-base"
+          ]
+        },
+        {
+          "assunto": "Classificação do serviço",
+          "hoje": "Item 10.01 da lista do ISS e a alíquota do município.",
+          "nova": "Além do item 10.01, a classificação tributária 010002, dos serviços financeiros.",
+          "regras": [
+            "codigo-da-corretagem"
+          ]
+        },
+        {
+          "assunto": "Nota errada",
+          "hoje": "Cancela e emite outra.",
+          "nova": "Dado errado pede nota substituta. Cancelar, só quando o serviço não foi prestado.",
+          "regras": [
+            "cancelamento-da-nota"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "segurado-em-cada-linha",
+          "fazer": "Pôr CPF ou CNPJ do segurado em cada linha do extrato de comissão",
+          "como": "Cruzar o extrato da companhia com o cadastro de apólices. Se faltar CPF ou CNPJ, pedir à companhia antes de emitir. Sem o segurado na nota, a empresa cliente perde o crédito da corretagem.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "uma-nota-por-negocio",
+            "credito-sobre-corretagem"
+          ],
+          "tela": "autonomo/nota"
+        },
+        {
+          "id": "gravar-codigo-010002",
+          "fazer": "Gravar a classificação 010002 no cadastro do serviço 10.01",
+          "como": "No sistema de notas, trocar o código 000001, da alíquota geral de 10,5%, pelo 010002, da corretagem de 8,85%. Emitir uma nota e conferir se a CBS saiu a 8,75% e o IBS a 0,10%.",
+          "quando": "2027-01-01",
+          "marco": "Na primeira nota de janeiro, para quem está fora do Simples",
+          "regras": [
+            "codigo-da-corretagem",
+            "aliquota-da-corretagem",
+            "destaque-antes-da-cobranca"
+          ],
+          "tela": "autonomo/nota"
+        },
+        {
+          "id": "destacar-sem-cobrar",
+          "fazer": "Destacar CBS e IBS nas notas de janeiro e fevereiro, sem cobrar da companhia",
+          "como": "Fora do Simples, a nota mostra os dois tributos e a companhia paga só a comissão. O contas a receber fica sem o tributo até 28/02. Quem paga tudo no DAS não precisa destacar nesses dois meses.",
+          "quando": "2027-01-01",
+          "marco": "De 1º de janeiro a 28 de fevereiro",
+          "regras": [
+            "destaque-antes-da-cobranca",
+            "inicio-em-marco"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "id": "emissor-nacional",
+          "fazer": "Emitir pelo emissor nacional, se a corretora é do Simples",
+          "como": "Conferir o acesso do CNPJ ao portal da nota nacional e cadastrar o serviço 10.01. Quem paga tudo no DAS passa a emitir pelas regras novas em 1º de março. O prazo maior não vale para o híbrido.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "documento-da-comissao"
+          ],
+          "tela": null
+        },
+        {
+          "id": "nota-da-parte-de-cada-uma",
+          "fazer": "Emitir só a parte da corretora na apólice com duas corretoras",
+          "como": "Cada uma emite a sua nota contra a companhia, com o mesmo segurado em Destinatário e o percentual que está na proposta. Pedir à companhia que pague cada parte em separado.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "comissao-dividida",
+            "uma-nota-por-negocio"
+          ],
+          "tela": null
+        },
+        {
+          "id": "revisar-notas-do-mes",
+          "fazer": "Comparar as notas do mês com o extrato antes de fechar",
+          "como": "Valor, segurado ou código errado: transmitir nova DPS, e a nota substituta anula a original. Negócio que não saiu: cancelar. Em 2028 o cancelamento passa a ter limite, até o dia 5 do mês seguinte.",
+          "quando": null,
+          "marco": "Todo mês, no fechamento",
+          "regras": [
+            "cancelamento-da-nota"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "A nota do seguro da loja da GCS Móveis",
+        "texto": "A corretora está no lucro presumido, com ISS de 5%. A GCS Móveis segurou a loja e a comissão combinada é de R$ 2.080, com o tributo somado.",
+        "passos": [
+          {
+            "texto": "Valor do serviço, que é a comissão combinada",
+            "valor": "R$ 2.080,00"
+          },
+          {
+            "texto": "ISS de 5%, que sai da base antes de CBS e IBS",
+            "valor": "R$ 104,00"
+          },
+          {
+            "texto": "CBS de 8,75% sobre R$ 1.976",
+            "valor": "R$ 172,90"
+          },
+          {
+            "texto": "IBS de 0,10% sobre a mesma base",
+            "valor": "R$ 1,98"
+          },
+          {
+            "texto": "Total que a companhia paga pela nota",
+            "valor": "R$ 2.254,88"
+          }
+        ],
+        "fim": "Com o CNPJ da GCS Móveis em Destinatário, ela credita R$ 174,88. Se o campo ficar vazio, esse crédito se perde.",
+        "tela": "contratos/corretagem/empresarial",
+        "regras": [
+          "aliquota-da-corretagem",
+          "iss-fora-da-base",
+          "arredondamento",
+          "credito-sobre-corretagem"
+        ]
+      },
+      "erro": {
+        "erro": "Emitir uma nota só, com o total do mês e a companhia em Tomador e em Destinatário.",
+        "certo": "Uma nota por apólice, com o segurado em Destinatário. É o que dá crédito ao cliente e dedução à companhia.",
+        "regras": [
+          "uma-nota-por-negocio",
+          "comissao-de-quem-credita"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "A comissão foi dividida com outra corretora. Quem emite?",
+          "resposta": "Cada uma emite a nota da parte que recebe da companhia. Se uma recebe tudo e repassa, a nota dela sai pelo total e a outra emite contra ela. O desconto do repasse na base só foi localizado para corretor de imóveis. Por isso o melhor caminho é pedir pagamento separado.",
+          "regras": [
+            "comissao-dividida"
+          ],
+          "tela": null
+        },
+        {
+          "pergunta": "Segurado pessoa física também vai em Destinatário?",
+          "resposta": "Vai, com o CPF. A Receita pede o segurado como destinatário da intermediação, sem separar pessoa física de empresa. A pessoa física não toma crédito, mas a companhia usa a nota para deduzir a comissão.",
+          "regras": [
+            "uma-nota-por-negocio",
+            "base-e-a-margem"
+          ],
+          "tela": "autonomo/nota"
+        },
+        {
+          "pergunta": "Quem está no DAS destaca CBS e IBS na nota?",
+          "resposta": "Não. Os dois continuam dentro do DAS, com a guia de sempre. A nota de cada apólice continua necessária, porque a empresa cliente do regime regular credita a fatia de CBS e IBS do DAS. Para isso o CNPJ dela precisa estar em Destinatário.",
+          "regras": [
+            "simples-nao-credita",
+            "credito-de-quem-paga-comissao",
+            "uma-nota-por-negocio"
+          ],
+          "tela": "autonomo/regime"
+        },
+        {
+          "pergunta": "O sistema trouxe o código 000001. Está errado?",
+          "resposta": "Pela leitura desta página, está. O 000001 aplica a alíquota geral, de 10,5%, e a lei dá à corretagem a alíquota do seguro com redução, de 8,85%. O Anexo VIII da nota nacional indica o 010002. O código aberto da Receita ainda traz o outro, então vale guardar a cópia do anexo.",
+          "regras": [
+            "codigo-da-corretagem",
+            "aliquota-da-corretagem",
+            "aliquota-geral"
+          ],
+          "tela": "newsletter/normas/nfse-anexo8"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "comercial",
+          "assunto": "Entrega CPF ou CNPJ do segurado e o percentual de cada corretora na proposta."
+        },
+        {
+          "area": "financeiro",
+          "assunto": "Recebe as notas para conferir se o pagamento veio com o tributo somado."
+        },
+        {
+          "area": "gestao",
+          "assunto": "Confirma o regime da corretora e a alíquota de ISS do município."
+        }
+      ]
+    },
+    {
+      "id": "financeiro",
+      "nome": "Financeiro",
+      "titulo": "O extrato passa a trazer tributo que não é da corretora",
+      "resumo": "Fora do DAS, a comissão chega com CBS e IBS somados. O trabalho é conferir se vieram, separar o dinheiro da guia, usar o crédito das compras e anotar o tributo de cada estorno.",
+      "rotina": [
+        {
+          "assunto": "Conferência do extrato",
+          "hoje": "Confere o percentual de comissão e o ISS retido.",
+          "nova": "Confere também se CBS e IBS vieram somados ou tirados de dentro da comissão.",
+          "regras": [
+            "somado-ou-contido"
+          ]
+        },
+        {
+          "assunto": "Guia do mês",
+          "hoje": "No lucro presumido, PIS e Cofins de 3,65% sobre a comissão.",
+          "nova": "CBS e IBS das notas, menos o crédito das compras. PIS e Cofins param em 1º de março.",
+          "regras": [
+            "pis-cofins-presumido",
+            "regime-regular-credita",
+            "inicio-em-marco"
+          ]
+        },
+        {
+          "assunto": "Nota de fornecedor",
+          "hoje": "No lucro presumido, serve só para pagar e lançar a despesa.",
+          "nova": "Fora do DAS, a CBS e o IBS da nota abatem a guia.",
+          "regras": [
+            "presumido-sem-credito-hoje",
+            "regime-regular-credita"
+          ]
+        },
+        {
+          "assunto": "Estorno de comissão",
+          "hoje": "Vem descontado no extrato seguinte, só a comissão.",
+          "nova": "Leva junto a CBS e o IBS, pela alíquota da nota original.",
+          "regras": [
+            "estorno-de-comissao"
+          ]
+        },
+        {
+          "assunto": "Corretora no DAS",
+          "hoje": "Paga o DAS sobre a comissão do mês.",
+          "nova": "Continua igual, sem tributo somado no extrato.",
+          "regras": [
+            "simples-aliquota",
+            "simples-nao-credita"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "conferir-tributo-somado",
+          "fazer": "Conferir em cada pagamento se a companhia somou o tributo à comissão",
+          "como": "Com ISS de 5%, a comissão de R$ 1.000 chega como R$ 1.084,07. Se chegou R$ 1.000, a comissão virou R$ 922,45 e o resto é tributo. Pedir a diferença antes de emitir a nota.",
+          "quando": "2027-03-01",
+          "marco": "Do primeiro extrato de março em diante",
+          "regras": [
+            "somado-ou-contido",
+            "aliquota-da-corretagem",
+            "iss-fora-da-base"
+          ],
+          "tela": "contratos/calcular/corretora"
+        },
+        {
+          "id": "reservar-tributo",
+          "fazer": "Separar CBS e IBS da comissão no dia em que o dinheiro entra",
+          "como": "Levar o tributo destacado para uma conta de reserva. Comissão de R$ 50.000 no lucro presumido, com ISS de 5%, traz R$ 4.203,75 que não são da corretora, antes do crédito das compras.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "aliquota-da-corretagem",
+            "regime-regular-credita"
+          ],
+          "tela": "contratos/calcular/corretora"
+        },
+        {
+          "id": "nota-com-cnpj-da-corretora",
+          "fazer": "Pedir nota com o CNPJ da corretora em toda compra",
+          "como": "Sistema de gestão, telefonia, contador e anúncio. Compra de R$ 1.105 de fornecedor do regime regular traz R$ 105 de crédito. Folha e pró-labore não trazem nada. Quem está no DAS não toma crédito.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "regime-regular-credita",
+            "creditos-das-compras",
+            "aliquota-geral",
+            "simples-nao-credita"
+          ],
+          "tela": "geral/credito/corretora"
+        },
+        {
+          "id": "primeira-guia",
+          "fazer": "Pagar a CBS estimada e o IBS de março até 30 de abril",
+          "como": "Fora do DAS, a CBS de março sai em duas partes: a estimada até 30/04 e o saldo até 31/05. Quem paga o total até 30/04 não precisa estimar. O ato é anterior ao adiamento e pode mudar.",
+          "quando": "2027-04-30",
+          "marco": "Até 30 de abril de 2027",
+          "regras": [
+            "prazo-de-pagamento"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "id": "planilha-de-estornos",
+          "fazer": "Abrir uma planilha de estornos, com a nota original de cada um",
+          "como": "Por apólice: número da nota, comissão devolvida, CBS e IBS pela alíquota daquela nota. O regulamento pede documento no valor devolvido, e o modelo para nota de serviço não foi localizado.",
+          "quando": null,
+          "marco": "No primeiro estorno depois de 1º de março",
+          "regras": [
+            "estorno-de-comissao"
+          ],
+          "tela": "contratos/corretagem/prestamista"
+        },
+        {
+          "id": "pagar-parceira-com-nota",
+          "fazer": "Pagar a corretora parceira só com a nota dela em mãos",
+          "como": "Vale quando uma corretora recebe o total e repassa. Para quem está fora do DAS, a nota da parceira é compra e o tributo dela abate a guia. Se a parceira está no DAS, o crédito é só a fatia do DAS.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "comissao-dividida",
+            "regime-regular-credita",
+            "simples-nao-credita"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "O empréstimo foi quitado e a comissão voltou",
+        "texto": "O cliente de um prestamista de 24 meses quita o empréstimo em janeiro de 2028. A companhia desconta parte da comissão. A corretora está no lucro presumido, com ISS de 5%.",
+        "passos": [
+          {
+            "texto": "Abril de 2027: comissão recebida",
+            "valor": "R$ 320,00"
+          },
+          {
+            "texto": "CBS e IBS da nota de abril",
+            "valor": "R$ 26,90"
+          },
+          {
+            "texto": "Janeiro de 2028: comissão devolvida no extrato",
+            "valor": "R$ 186,67"
+          },
+          {
+            "texto": "CBS e IBS dessa parte, pela alíquota da nota original",
+            "valor": "R$ 15,69"
+          },
+          {
+            "texto": "Tributo da comissão que ficou, de R$ 133,33",
+            "valor": "R$ 11,21"
+          }
+        ],
+        "fim": "O tributo acompanha os R$ 133,33 que ficaram. Os R$ 15,69 já pagos ficam na planilha até haver documento para recuperar.",
+        "tela": "contratos/corretagem/prestamista",
+        "regras": [
+          "estorno-de-comissao",
+          "aliquota-da-corretagem"
+        ]
+      },
+      "erro": {
+        "erro": "Tratar os R$ 1.084,07 que entraram como comissão e gastar o dinheiro da guia.",
+        "certo": "Lançar R$ 1.000 em receita e R$ 84,07 em tributos a recolher. Esse valor só passa pela conta da corretora.",
+        "regras": [
+          "somado-ou-contido",
+          "aliquota-da-corretagem"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "A companhia pode tirar o tributo de dentro da minha comissão?",
+          "resposta": "Depende do acordo. A lei fixa a alíquota e não diz se a comissão combinada já inclui o tributo. Com R$ 1.000 fechados e ISS de 5%, a comissão vira R$ 922,45. A saída é ter por escrito que o percentual é sem CBS e IBS.",
+          "regras": [
+            "somado-ou-contido"
+          ],
+          "tela": "contratos/calcular/corretora"
+        },
+        {
+          "pergunta": "O estorno devolve o tributo também?",
+          "resposta": "Devolve, pela alíquota da nota original. O regulamento chama de devolução a operação desfeita depois do serviço e pede um documento no valor devolvido. Aplicar isso ao desconto de comissão é leitura desta página, e o modelo para nota de serviço não foi localizado.",
+          "regras": [
+            "estorno-de-comissao"
+          ],
+          "tela": "contratos/corretagem/prestamista"
+        },
+        {
+          "pergunta": "A corretora está no DAS. O extrato muda?",
+          "resposta": "O valor que entra não muda. Quem paga tudo no DAS não recebe tributo somado, e a guia segue igual: R$ 50.000 de comissão pagam R$ 5.280 antes e depois de março. O que muda é a nota, uma por apólice.",
+          "regras": [
+            "simples-aliquota",
+            "simples-nao-credita",
+            "uma-nota-por-negocio"
+          ],
+          "tela": "autonomo/quanto"
+        },
+        {
+          "pergunta": "O tributo muda de uma cidade para outra?",
+          "resposta": "Muda pouco, por causa do ISS. Ele sai da base, então cidade com ISS menor tem CBS e IBS maiores. Na comissão de R$ 1.000, o tributo somado é de R$ 84,07 com ISS de 5% e de R$ 86,73 com ISS de 2%.",
+          "regras": [
+            "iss-fora-da-base",
+            "iss-do-municipio"
+          ],
+          "tela": "geral/iss"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "emissao",
+          "assunto": "Libera a nota depois de saber se o tributo veio somado."
+        },
+        {
+          "area": "comercial",
+          "assunto": "Cobra da companhia a diferença quando o tributo não veio."
+        },
+        {
+          "area": "gestao",
+          "assunto": "Recebe o total de compras com crédito, para a decisão de março."
+        }
+      ]
+    },
+    {
+      "id": "comercial",
+      "nome": "Comercial e atendimento",
+      "titulo": "Sai o IOF da proposta e entra o crédito da empresa cliente",
+      "resumo": "A proposta perde o IOF e ganha CBS e IBS. Empresa do regime regular recupera o tributo do prêmio e o da corretagem. Pessoa física e empresa no DAS não recuperam. O regime do cliente vira dado de cotação.",
+      "rotina": [
+        {
+          "assunto": "Imposto na proposta",
+          "hoje": "IOF de 7,38% na regra geral e de 0,38% em vida e acidentes.",
+          "nova": "CBS e IBS de 10,85% sobre a margem da companhia, e não sobre o prêmio inteiro.",
+          "regras": [
+            "iof-de-hoje",
+            "aliquota-do-seguro",
+            "base-e-a-margem"
+          ]
+        },
+        {
+          "assunto": "Cadastro do cliente",
+          "hoje": "CPF ou CNPJ, endereço e dados do risco.",
+          "nova": "Entra o regime tributário: regular, DAS, híbrido ou não contribuinte.",
+          "regras": [
+            "regime-regular-credita",
+            "simples-nao-credita",
+            "quem-nao-e-contribuinte"
+          ]
+        },
+        {
+          "assunto": "Argumento para empresa",
+          "hoje": "Compara preço e cobertura.",
+          "nova": "Mostra também o custo depois do crédito do prêmio e da corretagem.",
+          "regras": [
+            "credito-do-segurado",
+            "credito-sobre-corretagem"
+          ]
+        },
+        {
+          "assunto": "Conversa com a companhia",
+          "hoje": "Negocia o percentual de comissão.",
+          "nova": "Negocia o percentual e se CBS e IBS vêm por cima.",
+          "regras": [
+            "somado-ou-contido"
+          ]
+        },
+        {
+          "assunto": "Apólice cancelada",
+          "hoje": "Pede a baixa e avisa o cliente.",
+          "nova": "Avisa também o financeiro, porque a comissão volta com o tributo.",
+          "regras": [
+            "estorno-de-comissao"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "campo-regime-do-cliente",
+          "fazer": "Criar o campo regime tributário no cadastro de todo cliente com CNPJ",
+          "como": "Opções: regular, DAS, híbrido e não contribuinte. Perguntar na cotação e conferir na renovação. O campo define se o cliente toma crédito e se a companhia deduz o sinistro do contrato.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "regime-regular-credita",
+            "simples-nao-credita",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": "geral/credito/simples"
+        },
+        {
+          "id": "trocar-linha-do-iof",
+          "fazer": "Trocar a linha de IOF pela de CBS e IBS no modelo de proposta",
+          "como": "Pedir à companhia o tributo calculado por proposta, porque ele depende da margem do contrato. Não aplicar 10,85% sobre o prêmio inteiro. Até 28 de fevereiro o IOF continua.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "iof-de-hoje",
+            "base-e-a-margem",
+            "inicio-em-marco"
+          ],
+          "tela": "contratos/seguro/automovel"
+        },
+        {
+          "id": "lista-de-empresas-com-credito",
+          "fazer": "Listar os clientes do regime regular e mostrar o custo com crédito",
+          "como": "Filtrar lucro presumido, lucro real e híbrido. Na renovação, levar três números: prêmio, tributo e custo depois do crédito. Começar por empresarial, engenharia e transporte de carga.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "credito-do-segurado",
+            "credito-sobre-corretagem"
+          ],
+          "tela": "contratos/seguro/empresarial"
+        },
+        {
+          "id": "pergunta-as-companhias",
+          "fazer": "Perguntar por escrito a cada companhia se a comissão é sem CBS e IBS",
+          "como": "Uma mensagem para cada gerente comercial: sobre o percentual da tabela, os dois tributos vêm somados? Incluir campanha e premiação. Guardar a resposta junto do acordo de comissão.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "somado-ou-contido"
+          ],
+          "tela": null
+        },
+        {
+          "id": "avisar-mudanca-de-regime",
+          "fazer": "Avisar a companhia quando o cliente mudar de regime no meio da apólice",
+          "como": "As parcelas pagas depois passam a dar crédito, e o sinistro pago depois deixa de ser deduzido pela companhia. Mandar o número da apólice e o comprovante da opção do cliente.",
+          "quando": null,
+          "marco": "Sempre que o cliente mudar de regime",
+          "regras": [
+            "cadastro-na-data-do-pagamento"
+          ],
+          "tela": "contratos/seguro/empresarial"
+        },
+        {
+          "id": "resposta-para-vida-em-grupo",
+          "fazer": "Preparar a conversa de vida em grupo, em que a conta tende a subir",
+          "como": "O IOF de hoje é de só 0,38%, e o tributo novo incide sobre a margem. No exemplo de 200 empregados, o total vai de R$ 119.251,44 para R$ 123.440,33, com o prêmio igual.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "iof-de-hoje",
+            "base-e-a-margem",
+            "exemplos-ficticios"
+          ],
+          "tela": "contratos/seguro/vida-em-grupo"
+        }
+      ],
+      "exemplo": {
+        "titulo": "Quanto a GCS Móveis paga pelo seguro da loja",
+        "texto": "A empresa está no regime regular e o prêmio sem tributo é de R$ 8.000, antes e depois de março. A corretora está no lucro presumido.",
+        "passos": [
+          {
+            "texto": "Hoje: prêmio mais IOF de 7,38%",
+            "valor": "R$ 8.590,40"
+          },
+          {
+            "texto": "De março em diante: prêmio mais CBS e IBS",
+            "valor": "R$ 8.642,32"
+          },
+          {
+            "texto": "Crédito que a empresa toma do prêmio",
+            "valor": "R$ 642,32"
+          },
+          {
+            "texto": "Custo do seguro depois desse crédito",
+            "valor": "R$ 8.000,00"
+          },
+          {
+            "texto": "Crédito da corretagem, pela nota da corretora",
+            "valor": "R$ 174,88"
+          }
+        ],
+        "fim": "O boleto sobe R$ 51,92 e o custo cai R$ 590,40. Quem olha só o boleto acha que o seguro ficou mais caro.",
+        "tela": "contratos/seguro/empresarial",
+        "regras": [
+          "iof-de-hoje",
+          "credito-do-segurado",
+          "credito-sobre-corretagem",
+          "exemplos-ficticios"
+        ]
+      },
+      "erro": {
+        "erro": "Dizer a todo cliente com CNPJ que ele recupera o tributo do seguro.",
+        "certo": "Só o regime regular recupera. Empresa no DAS, condomínio e entidade imune não tomam esse crédito.",
+        "regras": [
+          "regime-regular-credita",
+          "simples-nao-credita",
+          "quem-nao-e-contribuinte",
+          "imune-anula-credito"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "O seguro da pessoa física vai ficar mais barato?",
+          "resposta": "Depende do ramo e do preço da companhia. No automóvel de exemplo, com o prêmio igual, o total cai de R$ 3.436,16 para R$ 3.290,27. Em vida em grupo ele sobe, porque o IOF de hoje é de só 0,38%. Sem a cotação de março, não dá para prometer queda.",
+          "regras": [
+            "iof-de-hoje",
+            "base-e-a-margem",
+            "exemplos-ficticios"
+          ],
+          "tela": "contratos/seguro/automovel"
+        },
+        {
+          "pergunta": "O cliente está no Simples. Ele toma crédito do seguro?",
+          "resposta": "Só no híbrido, em que a CBS e o IBS dele saem do DAS e seguem o regime regular. No DAS não há crédito, e o tributo do seguro é custo. Se ele mudar para o híbrido no meio da apólice, as parcelas pagas depois passam a dar crédito.",
+          "regras": [
+            "simples-nao-credita",
+            "cadastro-na-data-do-pagamento"
+          ],
+          "tela": "geral/credito/hibrido"
+        },
+        {
+          "pergunta": "O que o cliente precisa para creditar a corretagem?",
+          "resposta": "Do CNPJ dele em Destinatário na nota da comissão e do tributo pago pela corretora. Na comissão de R$ 2.080, são R$ 174,88 se a corretora está no lucro presumido, com ISS de 5%. Se ela está no DAS e fatura R$ 50.000 por mês, são R$ 36,46.",
+          "regras": [
+            "credito-sobre-corretagem",
+            "credito-de-quem-paga-comissao"
+          ],
+          "tela": "contratos/corretagem/empresarial"
+        },
+        {
+          "pergunta": "Carro do sócio segurado em nome da empresa dá crédito?",
+          "resposta": "Não, se o carro é de uso pessoal. A lei trata bem ou serviço dado a sócio, administrador ou empregado como uso pessoal, com exceções, e cita o seguro do veículo. Nesse contrato a companhia deduz o sinistro, como no de pessoa física.",
+          "regras": [
+            "uso-pessoal",
+            "sinistro-conforme-segurado"
+          ],
+          "tela": "contratos/seguro/automovel"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "emissao",
+          "assunto": "Entrega CPF ou CNPJ e regime do segurado quando a proposta fecha."
+        },
+        {
+          "area": "financeiro",
+          "assunto": "Avisa apólice cancelada, com data e motivo."
+        },
+        {
+          "area": "gestao",
+          "assunto": "Leva a resposta das companhias e o número de clientes do regime regular."
+        }
+      ]
+    },
+    {
+      "id": "gestao",
+      "nome": "Gestão e contador",
+      "titulo": "Março é a janela para escolher entre o DAS e o híbrido",
+      "resumo": "De 1º a 31 de março, a corretora do Simples decide se CBS e IBS ficam no DAS ou saem dele em 1º de julho. No lucro presumido, os dois entram no lugar de PIS e Cofins e as compras dão crédito.",
+      "rotina": [
+        {
+          "assunto": "Simples, tudo no DAS",
+          "hoje": "Guia única, pelo Anexo III.",
+          "nova": "A mesma guia. A empresa cliente credita só a fatia de CBS e IBS do DAS.",
+          "regras": [
+            "simples-aliquota",
+            "credito-de-quem-paga-comissao"
+          ]
+        },
+        {
+          "assunto": "Simples híbrido",
+          "hoje": "Não existe.",
+          "nova": "DAS menor. CBS e IBS de 8,85% vão na nota, e as compras dão crédito.",
+          "regras": [
+            "simples-nao-credita",
+            "aliquota-da-corretagem",
+            "janelas-do-hibrido"
+          ]
+        },
+        {
+          "assunto": "Lucro presumido",
+          "hoje": "PIS e Cofins de 3,65%, sem crédito de compras.",
+          "nova": "CBS e IBS de 8,85% na nota, menos o crédito das compras.",
+          "regras": [
+            "pis-cofins-presumido",
+            "presumido-sem-credito-hoje",
+            "aliquota-da-corretagem"
+          ]
+        },
+        {
+          "assunto": "Regime de caixa no Simples",
+          "hoje": "A comissão entra na base quando é recebida.",
+          "nova": "Acaba em 2027. O que ficou a receber em 31/12/2026 entra na base de dezembro.",
+          "regras": [
+            "fim-do-regime-de-caixa"
+          ]
+        },
+        {
+          "assunto": "ISS",
+          "hoje": "De 2% a 5%, conforme o município.",
+          "nova": "Igual até 2028. Cai de 2029 a 2032 e acaba em 2033.",
+          "regras": [
+            "iss-do-municipio",
+            "iss-diminui"
+          ]
+        }
+      ],
+      "tarefas": [
+        {
+          "id": "comissao-a-receber-de-dezembro",
+          "fazer": "Levantar a comissão faturada e não recebida em 31 de dezembro",
+          "como": "Só para corretora do Simples que usou o regime de caixa em 2026. O total entra na base de dezembro, mesmo com parcela a vencer. Quando o dinheiro chegar em 2027, não é somado de novo.",
+          "quando": "2026-12-31",
+          "marco": "Em 31 de dezembro de 2026",
+          "regras": [
+            "fim-do-regime-de-caixa"
+          ],
+          "tela": null
+        },
+        {
+          "id": "comparar-das-e-hibrido",
+          "fazer": "Comparar o DAS e o híbrido com os números da própria corretora",
+          "como": "Reunir receita de 12 meses, compras com nota, clientes do regime regular e a resposta das companhias. Rodar dois cenários: tributo por cima da comissão e total fechado.",
+          "quando": "2027-03-01",
+          "marco": "Antes de a janela abrir, em 1º de março",
+          "regras": [
+            "janelas-do-hibrido",
+            "somado-ou-contido"
+          ],
+          "tela": "autonomo/regime"
+        },
+        {
+          "id": "registrar-a-opcao",
+          "fazer": "Registrar a opção ou a renúncia ao híbrido no Portal do Simples Nacional",
+          "como": "O efeito começa em 1º de julho e vale pelo semestre. Dá para cancelar até 31 de maio, sem poder pedir de novo para o mesmo semestre. Quem já está no híbrido e não faz nada continua nele.",
+          "quando": "2027-03-31",
+          "marco": "De 1º a 31 de março de 2027",
+          "regras": [
+            "janelas-do-hibrido"
+          ],
+          "tela": "autonomo/regime"
+        },
+        {
+          "id": "contas-com-o-contador",
+          "fazer": "Combinar com o contador as contas de CBS e IBS",
+          "como": "Três pontos: tributo da nota no passivo, crédito de compra fora da despesa e CBS separada de IBS, porque um não abate o outro. A nota de R$ 1.084,07 é receita de R$ 1.000.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "aliquota-da-corretagem",
+            "regime-regular-credita",
+            "quando-nasce-o-credito"
+          ],
+          "tela": null
+        },
+        {
+          "id": "conferir-iss-do-municipio",
+          "fazer": "Conferir a alíquota de ISS do município na lei e no cadastro nacional",
+          "como": "O ISS sai da base de CBS e IBS, então muda a nota inteira. Se o cadastro da nota nacional e a lei do município divergirem, vale a lei. Guardar a cópia da lei.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "iss-fora-da-base",
+            "cadastro-de-iss",
+            "iss-do-municipio"
+          ],
+          "tela": "geral/iss"
+        },
+        {
+          "id": "escrever-as-leituras",
+          "fazer": "Escrever a leitura adotada nos pontos em dúvida",
+          "como": "Uma página para cada: código 010002, estorno e corretagem dividida, com a norma lida e a data. Em 2027, leitura razoável e fundamentada afasta multa por obrigação acessória, e não o tributo.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "programa-de-conformidade",
+            "codigo-da-corretagem",
+            "comissao-dividida"
+          ],
+          "tela": null
+        }
+      ],
+      "exemplo": {
+        "titulo": "DAS ou híbrido, com R$ 50.000 de comissão por mês",
+        "texto": "A GCS Corretora fatura R$ 600.000 por ano. A conta mostra o que sobra da comissão depois das guias, antes de folha e despesas.",
+        "passos": [
+          {
+            "texto": "DAS do mês, igual antes e depois de março",
+            "valor": "R$ 5.280,00"
+          },
+          {
+            "texto": "Sobra com tudo no DAS",
+            "valor": "R$ 44.720,00"
+          },
+          {
+            "texto": "DAS do mês no híbrido, sem CBS e IBS",
+            "valor": "R$ 4.403,52"
+          },
+          {
+            "texto": "Sobra no híbrido, se a companhia somar o tributo",
+            "valor": "R$ 45.596,48"
+          },
+          {
+            "texto": "Sobra no híbrido, com o total fechado em R$ 50.000",
+            "valor": "R$ 42.006,50"
+          }
+        ],
+        "fim": "O híbrido rende R$ 876,48 a mais por mês se a companhia somar o tributo. Se não somar, tira R$ 2.713,50.",
+        "tela": "autonomo/regime",
+        "regras": [
+          "simples-aliquota",
+          "simples-nao-credita",
+          "somado-ou-contido",
+          "janelas-do-hibrido"
+        ]
+      },
+      "erro": {
+        "erro": "Ir para o híbrido só porque a empresa cliente ganha mais crédito.",
+        "certo": "Antes, ter por escrito que a companhia soma o tributo. No exemplo, sem isso a corretora perde R$ 2.713,50 por mês.",
+        "regras": [
+          "somado-ou-contido",
+          "simples-nao-credita"
+        ]
+      },
+      "perguntas": [
+        {
+          "pergunta": "Quem foi para o híbrido pode voltar para o DAS?",
+          "resposta": "Pode, na janela seguinte. A renúncia feita de 1º a 31 de março vale a partir de 1º de julho. A feita em setembro vale a partir de janeiro. Quem recebeu ressarcimento de crédito no ano ou no ano anterior não pode voltar.",
+          "regras": [
+            "janelas-do-hibrido",
+            "ressarcimento-prende-no-regular"
+          ],
+          "tela": "autonomo/regime"
+        },
+        {
+          "pergunta": "E se a corretora não fizer nada em março?",
+          "resposta": "Fica como está. Quem está no DAS continua no DAS, e quem está no híbrido continua no híbrido. A janela seguinte vai de 1º a 30 de setembro, com efeito em janeiro de 2028. O prazo para cancelar a opção do primeiro semestre de 2027 terminou em 20 de dezembro.",
+          "regras": [
+            "janelas-do-hibrido"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "pergunta": "No lucro presumido, a corretora vai ficar com menos?",
+          "resposta": "Depende de a companhia somar o tributo. Com R$ 50.000 de comissão e ISS de 5%, sobram hoje R$ 45.766,25, antes do IR. Com o tributo somado, sobram R$ 47.500. Com o total fechado em R$ 50.000, sobram R$ 43.816,16. O crédito das compras melhora os dois casos.",
+          "regras": [
+            "pis-cofins-presumido",
+            "somado-ou-contido",
+            "aliquota-da-corretagem"
+          ],
+          "tela": "contratos/calcular/corretora"
+        }
+      ],
+      "fala_com": [
+        {
+          "area": "financeiro",
+          "assunto": "Recebe dele as compras com crédito e as comissões sem tributo somado."
+        },
+        {
+          "area": "comercial",
+          "assunto": "Recebe a resposta das companhias e a lista de clientes do regime regular."
+        },
+        {
+          "area": "emissao",
+          "assunto": "Informa o regime, a data da mudança e a alíquota de ISS."
+        }
+      ]
+    }
+  ]
+}

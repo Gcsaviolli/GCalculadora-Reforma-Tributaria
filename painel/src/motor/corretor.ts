@@ -59,8 +59,6 @@ export interface ResultadoCorretor {
   faixa: number | null;
   aliquota_efetiva: number;
   iss_da_base: number;
-  nano: boolean;
-  duvida: boolean;
   lancamentos: Lancamento[];
 }
 
@@ -85,8 +83,6 @@ export function calcularCorretor({ comissao, regime = 'simples', ano = 2027, ali
   let issDaBase = issFora;
   let guia = 0;
   let creditoDas = 0;
-  let nano = false;
-  let duvida = false;
   let destaca: boolean;
 
   if (regime === 'simples' || regime === 'hibrido') {
@@ -105,10 +101,8 @@ export function calcularCorretor({ comissao, regime = 'simples', ano = 2027, ali
     }
     destaca = !atual && regime === 'hibrido';
   } else if (regime === 'pf') {
-    const pf = ALIQUOTAS.pessoa_fisica;
-    nano = !atual && receita < pf.limite_condicionado;
-    duvida = nano && receita >= pf.limite_certo;
-    destaca = !atual && !nano;
+    // A dispensa por receita baixa só vale para ocupação da lista do MEI, e a corretagem não está nela.
+    destaca = !atual;
   } else {
     const r = ALIQUOTAS.regra_atual;
     if (atual) guia = (regime === 'real' ? r.pis_cofins_real : r.pis_cofins_presumido) * (1 - issFora);
@@ -146,8 +140,6 @@ export function calcularCorretor({ comissao, regime = 'simples', ano = 2027, ali
     faixa,
     aliquota_efetiva: efetiva,
     iss_da_base: issDaBase,
-    nano,
-    duvida,
     lancamentos: [],
   };
   if (regime !== 'pf') saida.lancamentos = diarioCorretor(saida, credito_pis_cofins);

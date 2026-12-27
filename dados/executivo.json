@@ -1,0 +1,739 @@
+{
+  "seguradora": {
+    "decisoes": [
+      {
+        "id": "preco",
+        "pergunta": "Quanto do ganho vai para o preço?",
+        "por_que": "PIS e Cofins saem da despesa, e as compras passam a dar crédito. Esse ganho fica na companhia, vira preço menor ou se divide.",
+        "numero": "limite_do_preco",
+        "opcoes": [
+          {
+            "nome": "Manter o prêmio",
+            "efeito": "O lucro sobe. Quem não credita já paga menos, porque o IOF acaba."
+          },
+          {
+            "nome": "Dividir o ganho",
+            "efeito": "Parte vira preço. A comissão cai junto, porque é uma porcentagem do prêmio."
+          },
+          {
+            "nome": "Repassar tudo",
+            "efeito": "O lucro volta ao de hoje. É o menor preço sem perder resultado."
+          }
+        ],
+        "leitura": "Decida por tipo de cliente. A empresa que credita já recupera o tributo inteiro, então o desconto pesa mais para quem não credita.",
+        "quando": "2027-03-01",
+        "marco": "Antes de enviar as renovações de março",
+        "areas": [
+          "produtos",
+          "comercial"
+        ],
+        "regras": [
+          "pis-cofins-de-hoje",
+          "aliquota-geral",
+          "base-e-a-margem",
+          "companhia-gcs"
+        ],
+        "tela": "executivo/impacto/seguradora"
+      },
+      {
+        "id": "produtos-que-sobem",
+        "pergunta": "O que fazer com os produtos que passam a pagar mais?",
+        "por_que": "Vida, garantia e habitacional pagam pouco ou nenhum IOF hoje. Com 10,85% sobre a margem, o preço sobe sem o risco ter mudado.",
+        "numero": "produtos_que_sobem",
+        "opcoes": [
+          {
+            "nome": "Repassar na renovação",
+            "efeito": "O segurado precisa aceitar. No coletivo de pessoas, três quartos do grupo."
+          },
+          {
+            "nome": "Absorver",
+            "efeito": "O contrato segue igual e a margem diminui até o vencimento."
+          },
+          {
+            "nome": "Redesenhar o produto",
+            "efeito": "Cobertura, franquia e comissão mudam para o preço final caber no cliente."
+          }
+        ],
+        "leitura": "Contrato em vigor não muda sozinho. Comece pelos coletivos que renovam no primeiro semestre.",
+        "quando": "2027-03-01",
+        "marco": "Antes de 1º de março",
+        "areas": [
+          "produtos",
+          "juridico"
+        ],
+        "regras": [
+          "iof-de-hoje",
+          "aliquota-do-seguro",
+          "contrato-vigente"
+        ],
+        "tela": "contratos/seguro/garantia"
+      },
+      {
+        "id": "regime-do-cliente",
+        "pergunta": "Perguntar o regime da empresa já na proposta?",
+        "por_que": "O regime decide duas coisas: se a indenização reduz a base e se o cliente toma crédito. Vale o cadastro no dia de cada pagamento.",
+        "numero": "indenizacao_sem_deducao",
+        "opcoes": [
+          {
+            "nome": "Perguntar e conferir",
+            "efeito": "Um campo a mais na proposta e uma consulta antes de pagar o sinistro."
+          },
+          {
+            "nome": "Tratar toda empresa como sem crédito",
+            "efeito": "Deduz indenização que não podia e deixa o cliente sem o crédito dele."
+          }
+        ],
+        "leitura": "Pergunte. O erro muda o imposto da companhia e o crédito do cliente ao mesmo tempo.",
+        "quando": "2027-03-01",
+        "marco": "Antes de 1º de março",
+        "areas": [
+          "comercial",
+          "sinistros",
+          "sistemas"
+        ],
+        "regras": [
+          "sinistro-conforme-segurado",
+          "cadastro-na-data-do-pagamento",
+          "credito-do-segurado"
+        ],
+        "tela": "contratos/creditos"
+      },
+      {
+        "id": "tributo-da-comissao",
+        "pergunta": "Quem paga os 8,85% da comissão?",
+        "por_que": "A lei calcula o tributo por fora da comissão. Se a companhia soma, a nota fica maior. Se mantém o total pago, o corretor recebe menos.",
+        "numero": "tributo_das_comissoes",
+        "opcoes": [
+          {
+            "nome": "Somar à comissão",
+            "efeito": "O custo sobe, e a companhia deduz o total da nota, com o tributo dentro."
+          },
+          {
+            "nome": "Manter o total pago",
+            "efeito": "O tributo sai do corretor. O custo da companhia não muda."
+          },
+          {
+            "nome": "Negociar corretora por corretora",
+            "efeito": "Os dois casos convivem, e o sistema precisa separar um do outro."
+          }
+        ],
+        "leitura": "Escolha uma regra geral e avise o canal por escrito antes da primeira nota de março.",
+        "quando": "2027-03-01",
+        "marco": "Antes da primeira nota de março",
+        "areas": [
+          "comissoes",
+          "comercial"
+        ],
+        "regras": [
+          "somado-ou-contido",
+          "comissao-deduzida-com-tributo",
+          "credito-de-quem-paga-comissao"
+        ],
+        "tela": "contratos/corretagem/empresarial"
+      },
+      {
+        "id": "resseguro",
+        "pergunta": "Renegociar o preço do resseguro?",
+        "por_que": "Hoje o prêmio cedido reduz a base de PIS e Cofins. Com alíquota zero, a cessão não reduz a base nova nem dá crédito.",
+        "numero": "perda_na_cessao",
+        "opcoes": [
+          {
+            "nome": "Renegociar",
+            "efeito": "A resseguradora deixa de pagar PIS e Cofins sobre o contrato. Esse valor pode voltar no preço."
+          },
+          {
+            "nome": "Manter como está",
+            "efeito": "A companhia perde a redução de hoje sem nada em troca."
+          }
+        ],
+        "leitura": "Leve a conta para a renovação do contrato. Ceder mais ou menos continua sendo decisão de risco, e não de imposto.",
+        "quando": null,
+        "marco": "Na próxima renovação do contrato",
+        "areas": [
+          "resseguro",
+          "financeiro"
+        ],
+        "regras": [
+          "resseguro-cedido",
+          "resseguro-aliquota-zero",
+          "pis-cofins-de-hoje"
+        ],
+        "tela": "contratos/resseguro/quota-parte"
+      },
+      {
+        "id": "apolices-em-vigor",
+        "pergunta": "O que fazer com as apólices que atravessam março?",
+        "por_que": "A parcela recebida até 28 de fevereiro paga IOF. A recebida desde 1º de março entra na base de IBS e CBS, mesmo em apólice antiga.",
+        "numero": "premios_a_receber",
+        "opcoes": [
+          {
+            "nome": "Tirar o IOF e absorver o tributo novo",
+            "efeito": "O boleto diminui, e a companhia paga IBS e CBS com a própria margem."
+          },
+          {
+            "nome": "Pedir o aceite do segurado",
+            "efeito": "O tributo novo só entra com aceite expresso. Pagar o boleto não vale como aceite."
+          }
+        ],
+        "leitura": "Tire agora a lista das parcelas que vencem depois de fevereiro. Sem ela, não dá para saber o tamanho do efeito.",
+        "quando": "2027-03-01",
+        "marco": "Antes de 1º de março",
+        "areas": [
+          "financeiro",
+          "juridico",
+          "sistemas"
+        ],
+        "regras": [
+          "parcela-segue-o-recebimento",
+          "contrato-vigente",
+          "premio-que-ja-pagou-pis-cofins",
+          "sinistro-de-premio-antigo"
+        ],
+        "tela": "colaborador/seguradora/financeiro"
+      },
+      {
+        "id": "estimativa",
+        "pergunta": "Pagar uma estimativa ou o saldo inteiro no mês seguinte?",
+        "por_que": "Em 2027 a companhia pode pagar uma estimativa no mês seguinte e o saldo um mês depois. Quem paga tudo no mês seguinte não precisa estimar.",
+        "numero": "tributo_por_mes",
+        "opcoes": [
+          {
+            "nome": "Pagar uma estimativa",
+            "efeito": "Dá mais um mês para fechar a conta. A diferença exige controle contábil."
+          },
+          {
+            "nome": "Pagar o saldo inteiro",
+            "efeito": "Dispensa a estimativa, e o fechamento precisa sair antes."
+          }
+        ],
+        "leitura": "Enquanto o fechamento depender de planilha, a estimativa dá folga. Reveja quando o sistema estiver pronto.",
+        "quando": "2027-04-30",
+        "marco": "Antes do primeiro pagamento, em 30 de abril",
+        "areas": [
+          "fiscal",
+          "contabilidade",
+          "financeiro"
+        ],
+        "regras": [
+          "prazo-de-pagamento",
+          "estimar-e-aferir"
+        ],
+        "tela": "colaborador/seguradora/fiscal"
+      }
+    ],
+    "riscos": [
+      {
+        "id": "data",
+        "risco": "A data de início pode mudar de novo",
+        "efeito": "A decisão que adiou a cobrança já vale, mas o plenário do STF ainda vai julgar, sem data marcada.",
+        "resposta": "Deixar a data como parâmetro do sistema, e não escrita no código.",
+        "area": "sistemas",
+        "regras": [
+          "inicio-em-marco"
+        ]
+      },
+      {
+        "id": "cadastro",
+        "risco": "Regime do segurado errado no cadastro",
+        "efeito": "A companhia deduz indenização que não podia, ou deixa de deduzir. O cliente fica sem o crédito.",
+        "resposta": "Conferir o regime antes de receber o prêmio e antes de pagar o sinistro.",
+        "area": "sinistros",
+        "regras": [
+          "cadastro-na-data-do-pagamento",
+          "sinistro-conforme-segurado"
+        ]
+      },
+      {
+        "id": "nota-da-comissao",
+        "risco": "Comissão paga sem nota ou sem o segurado na nota",
+        "efeito": "A dedução é feita nota por nota, no mês da emissão. Sem o segurado, a empresa perde o crédito da corretagem.",
+        "resposta": "Pagar a comissão só depois de conferir a nota.",
+        "area": "comissoes",
+        "regras": [
+          "dere-relacao-de-deducoes",
+          "uma-nota-por-negocio",
+          "credito-sobre-corretagem"
+        ]
+      },
+      {
+        "id": "codigo",
+        "risco": "Dois códigos oficiais para a mesma corretagem",
+        "efeito": "A nota nacional aponta 010002, e a base da Receita, 000001. O código errado aplica outra alíquota.",
+        "resposta": "Combinar um código com as corretoras e guardar por escrito a leitura usada.",
+        "area": "juridico",
+        "regras": [
+          "codigo-da-corretagem",
+          "programa-de-conformidade"
+        ]
+      },
+      {
+        "id": "reparo",
+        "risco": "Crédito do conserto contratado pela companhia",
+        "efeito": "Para segurado que credita, a lei não veda esse crédito, mas o conserto também pode ser lido como indenização.",
+        "resposta": "Separar essas notas e decidir a leitura antes de usar o crédito.",
+        "area": "sinistros",
+        "regras": [
+          "reparo-contratado"
+        ]
+      },
+      {
+        "id": "dere",
+        "risco": "Fechar a DeRE com número provisório",
+        "efeito": "O fechamento do mês confessa o débito. Registro em outro mês fica sujeito a encargo.",
+        "resposta": "Usar a entrega sobre janeiro, até 15 de fevereiro, como ensaio do fechamento.",
+        "area": "fiscal",
+        "regras": [
+          "dere-fechar-confessa",
+          "dere-relacao-de-deducoes",
+          "dere-ja-comecou"
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "area": "financeiro",
+        "pergunta": "Quantas parcelas vencem depois de 28 de fevereiro, e quanto somam?"
+      },
+      {
+        "area": "comercial",
+        "pergunta": "Quantos clientes empresa estão sem o regime no cadastro?"
+      },
+      {
+        "area": "comissoes",
+        "pergunta": "Quantas corretoras já mandam a nota com o segurado identificado?"
+      },
+      {
+        "area": "sinistros",
+        "pergunta": "O sistema sabe se o segurado toma crédito antes de pagar a indenização?"
+      },
+      {
+        "area": "compras",
+        "pergunta": "Quanto compramos de fornecedor do Simples, e quanto crédito isso custa?"
+      },
+      {
+        "area": "fiscal",
+        "pergunta": "De onde vem cada número da margem de março, e quem assina?"
+      },
+      {
+        "area": "sistemas",
+        "pergunta": "O que precisa mudar se a data de início for outra?"
+      }
+    ]
+  },
+  "resseguradora": {
+    "decisoes": [
+      {
+        "id": "preco-do-contrato",
+        "pergunta": "Quanto do PIS e da Cofins vira preço menor?",
+        "por_que": "A resseguradora deixa de pagar PIS e Cofins. A companhia que cede perde a redução da base e tende a pedir desconto.",
+        "numero": "tributo_do_mes_hoje",
+        "opcoes": [
+          {
+            "nome": "Manter o preço",
+            "efeito": "A margem sobe. A perda fica com quem cede."
+          },
+          {
+            "nome": "Baixar o preço",
+            "efeito": "O que deixou de ser pago compensa quem cede."
+          },
+          {
+            "nome": "Tratar contrato por contrato",
+            "efeito": "O desconto acompanha a recuperação esperada de cada um."
+          }
+        ],
+        "leitura": "Chegue à renovação com a conta pronta por contrato. Quem cede terá a dele.",
+        "quando": null,
+        "marco": "Na próxima renovação do contrato",
+        "areas": [
+          "contratos",
+          "financeiro"
+        ],
+        "regras": [
+          "pis-cofins-supervisionadas",
+          "resseguro-aliquota-zero",
+          "resseguro-sem-credito-ao-comprador"
+        ],
+        "tela": "contratos/resseguro/quota-parte"
+      },
+      {
+        "id": "saldo-de-credito",
+        "pergunta": "Pedir o saldo de crédito todo mês ou acumular?",
+        "por_que": "A venda tem alíquota zero, e as compras dão crédito. Todo mês sobra um saldo a receber.",
+        "numero": "credito_do_mes",
+        "opcoes": [
+          {
+            "nome": "Pedir todo mês",
+            "efeito": "O dinheiro volta antes. As notas e os cadastros precisam estar em ordem a cada mês."
+          },
+          {
+            "nome": "Acumular",
+            "efeito": "Menos trabalho agora, com dinheiro parado e sem correção."
+          }
+        ],
+        "leitura": "Peça todo mês. O pedido que não passa de 150% da média é analisado em 60 dias. Conte com 180 no primeiro.",
+        "quando": null,
+        "marco": "Desde o fechamento de março",
+        "areas": [
+          "fiscal",
+          "financeiro"
+        ],
+        "regras": [
+          "saldo-credor-da-resseguradora",
+          "prazo-de-ressarcimento",
+          "media-do-ressarcimento",
+          "pedido-de-ressarcimento"
+        ],
+        "tela": "colaborador/resseguradora/fiscal"
+      },
+      {
+        "id": "fornecedores",
+        "pergunta": "Rever os fornecedores que dão pouco crédito?",
+        "por_que": "O fornecedor do regime regular dá crédito do tributo destacado, de 10,5% em 2027. O do Simples dá só a fatia que paga no DAS.",
+        "numero": "credito_por_mil",
+        "opcoes": [
+          {
+            "nome": "Negociar o preço",
+            "efeito": "O fornecedor do Simples precisa custar menos para empatar."
+          },
+          {
+            "nome": "Trocar de fornecedor",
+            "efeito": "Só compensa se o serviço for igual."
+          }
+        ],
+        "leitura": "Compare o custo já sem o crédito, e não o preço da nota.",
+        "quando": null,
+        "marco": "Na renovação de cada contrato de serviço",
+        "areas": [
+          "financeiro",
+          "fiscal"
+        ],
+        "regras": [
+          "aliquota-geral",
+          "simples-nao-credita",
+          "resseguro-mantem-credito"
+        ],
+        "tela": "geral/credito/resseguradora"
+      },
+      {
+        "id": "tipo-de-resseguradora",
+        "pergunta": "Por qual resseguradora do grupo aceitar o risco?",
+        "por_que": "Local, admitida e eventual vendem com alíquota zero. Nesta conta, só a local credita as compras feitas no Brasil.",
+        "numero": null,
+        "opcoes": [
+          {
+            "nome": "Local",
+            "efeito": "Mantém o crédito das compras e pede o saldo de volta."
+          },
+          {
+            "nome": "Admitida ou eventual",
+            "efeito": "Não foi localizada orientação sobre crédito, e a remessa ao exterior pode pagar IOF do câmbio."
+          }
+        ],
+        "leitura": "O crédito das compras é pequeno perto do prêmio. Ele não deve decidir sozinho onde o risco fica.",
+        "quando": null,
+        "marco": "Sem prazo",
+        "areas": [
+          "contratos",
+          "fiscal"
+        ],
+        "regras": [
+          "tipos-de-resseguradora",
+          "resseguro-aliquota-zero",
+          "iof-cambio-continua"
+        ],
+        "tela": "contratos/calcular/resseguradora"
+      }
+    ],
+    "riscos": [
+      {
+        "id": "prazo-do-dinheiro",
+        "risco": "O ressarcimento demora mais que o previsto",
+        "efeito": "O primeiro pedido não tem média anterior e pode levar até 180 dias.",
+        "resposta": "Projetar o caixa com 180 dias no primeiro pedido e 60 nos seguintes.",
+        "area": "financeiro",
+        "regras": [
+          "saldo-credor-da-resseguradora",
+          "prazo-de-ressarcimento"
+        ]
+      },
+      {
+        "id": "fornecedor",
+        "risco": "O fornecedor não paga o tributo da nota",
+        "efeito": "O crédito só nasce quando o fornecedor paga. Nota sem pagamento não vira saldo.",
+        "resposta": "Acompanhar, no portal, o crédito confirmado de cada nota.",
+        "area": "fiscal",
+        "regras": [
+          "quando-nasce-o-credito"
+        ]
+      },
+      {
+        "id": "comissao-cedente",
+        "risco": "Comissão paga à companhia que cede",
+        "efeito": "Não foi localizada regra própria de IBS e CBS. Esta página trata a comissão como parte do contrato.",
+        "resposta": "Registrar a leitura usada e acompanhar as respostas da Receita.",
+        "area": "contratos",
+        "regras": [
+          "comissao-a-cedente",
+          "programa-de-conformidade"
+        ]
+      },
+      {
+        "id": "outro-servico",
+        "risco": "Vender um serviço fora do resseguro",
+        "efeito": "A dispensa dos eventos da DeRE acaba se houver outro serviço da lista.",
+        "resposta": "Conferir se alguma receita não é resseguro nem retrocessão.",
+        "area": "contabilidade",
+        "regras": [
+          "entregas-da-resseguradora-e-da-corretora"
+        ]
+      },
+      {
+        "id": "data",
+        "risco": "A data de início pode mudar de novo",
+        "efeito": "O plenário do STF ainda vai julgar o adiamento, sem data marcada.",
+        "resposta": "Deixar a data como parâmetro nos contratos e nos sistemas.",
+        "area": "contratos",
+        "regras": [
+          "inicio-em-marco"
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "area": "contratos",
+        "pergunta": "Quais contratos renovam no primeiro semestre, e quanto pagam hoje de PIS e Cofins?"
+      },
+      {
+        "area": "fiscal",
+        "pergunta": "Quem faz o pedido de ressarcimento de março, e até que dia?"
+      },
+      {
+        "area": "financeiro",
+        "pergunta": "Quanto das compras vem de fornecedor do Simples?"
+      },
+      {
+        "area": "contabilidade",
+        "pergunta": "Alguma receita nossa não é resseguro nem retrocessão?"
+      }
+    ]
+  },
+  "corretora": {
+    "decisoes": [
+      {
+        "id": "regime",
+        "pergunta": "Ficar no DAS ou pagar IBS e CBS por fora?",
+        "por_que": "A empresa do Simples escolhe em março, com efeito em julho. Por fora, o cliente empresa credita o tributo inteiro da corretagem.",
+        "numero": "diferenca_do_hibrido",
+        "opcoes": [
+          {
+            "nome": "Tudo no DAS",
+            "efeito": "Nada muda na rotina. O cliente empresa credita só a fatia do DAS."
+          },
+          {
+            "nome": "Simples híbrido",
+            "efeito": "O tributo vai na nota, o cliente credita tudo e a corretora credita as próprias compras."
+          }
+        ],
+        "leitura": "O híbrido só ajuda se as companhias aceitarem somar o tributo. Se o total pago não mudar, o DAS deixa mais dinheiro na corretora.",
+        "quando": "2027-03-31",
+        "marco": "De 1º a 31 de março",
+        "areas": [
+          "financeiro",
+          "gestao"
+        ],
+        "regras": [
+          "janelas-do-hibrido",
+          "simples-nao-credita",
+          "somado-ou-contido"
+        ],
+        "tela": "executivo/impacto/corretora"
+      },
+      {
+        "id": "quem-paga",
+        "pergunta": "Combinar com as companhias quem paga o tributo?",
+        "por_que": "Somado, a companhia paga a mais e a corretora fica igual. Por dentro, o tributo sai da comissão.",
+        "numero": "tributo_da_comissao",
+        "opcoes": [
+          {
+            "nome": "Pedir que some",
+            "efeito": "A comissão combinada fica inteira."
+          },
+          {
+            "nome": "Aceitar o total de hoje",
+            "efeito": "A comissão líquida diminui, e a corretora precisa cortar custo ou vender mais."
+          }
+        ],
+        "leitura": "Peça a regra por escrito a cada companhia antes de março. A resposta muda a conta do regime.",
+        "quando": "2027-03-01",
+        "marco": "Antes de 1º de março",
+        "areas": [
+          "comercial",
+          "gestao"
+        ],
+        "regras": [
+          "somado-ou-contido",
+          "aliquota-da-corretagem",
+          "comissao-deduzida-com-tributo"
+        ],
+        "tela": "executivo/impacto/corretora"
+      },
+      {
+        "id": "emissao",
+        "pergunta": "Como emitir uma nota por negócio?",
+        "por_que": "A orientação da Receita é uma nota por negócio, com a companhia como tomadora e o segurado como destinatário.",
+        "numero": null,
+        "opcoes": [
+          {
+            "nome": "Integrar o sistema ao emissor",
+            "efeito": "Custa mais no começo e aguenta volume."
+          },
+          {
+            "nome": "Emitir à mão",
+            "efeito": "Serve enquanto os negócios do mês são poucos."
+          }
+        ],
+        "leitura": "Multiplique os negócios de um mês pelo tempo de uma nota. A conta mostra se vale integrar.",
+        "quando": "2027-03-01",
+        "marco": "Antes de 1º de março",
+        "areas": [
+          "emissao"
+        ],
+        "regras": [
+          "uma-nota-por-negocio",
+          "documento-da-comissao",
+          "credito-sobre-corretagem"
+        ],
+        "tela": "autonomo/nota"
+      },
+      {
+        "id": "cliente-empresa",
+        "pergunta": "Usar o crédito como argumento com o cliente empresa?",
+        "por_que": "A empresa do regime regular recupera o tributo do prêmio e o da corretagem. Para ela, o seguro tende a ficar mais barato que hoje.",
+        "numero": "custo_da_pj",
+        "opcoes": [
+          {
+            "nome": "Levar a conta ao cliente",
+            "efeito": "Exige separar a carteira entre quem credita e quem não credita."
+          },
+          {
+            "nome": "Esperar o cliente perguntar",
+            "efeito": "Outra corretora pode levar a conta antes."
+          }
+        ],
+        "leitura": "Comece pelas empresas do lucro presumido. São as que mais mudam, porque hoje não tomam crédito.",
+        "quando": "2027-03-01",
+        "marco": "Antes de 1º de março",
+        "areas": [
+          "comercial"
+        ],
+        "regras": [
+          "credito-do-segurado",
+          "credito-sobre-corretagem",
+          "presumido-sem-credito-hoje"
+        ],
+        "tela": "geral/credito/presumido"
+      },
+      {
+        "id": "prepostos",
+        "pergunta": "Como pagar prepostos e parceiros?",
+        "por_que": "Quem recebe repasse por conta própria também entra em IBS e CBS e precisa de nota. Salário não paga.",
+        "numero": null,
+        "opcoes": [
+          {
+            "nome": "Contratar com carteira",
+            "efeito": "O salário fica fora de IBS e CBS, com os encargos de sempre."
+          },
+          {
+            "nome": "Receber nota de serviço",
+            "efeito": "Fora do DAS, a corretora credita o tributo dessa nota. No DAS, ele vira custo."
+          }
+        ],
+        "leitura": "Resolva primeiro quem recebe repasse todo mês sem nota.",
+        "quando": "2027-03-01",
+        "marco": "Antes de 1º de março",
+        "areas": [
+          "gestao",
+          "financeiro"
+        ],
+        "regras": [
+          "preposto-recebe-do-corretor",
+          "salario-fora-do-imposto",
+          "comissao-dividida"
+        ],
+        "tela": "autonomo/regime"
+      }
+    ],
+    "riscos": [
+      {
+        "id": "nota-sem-segurado",
+        "risco": "Nota sem o segurado identificado",
+        "efeito": "O cliente empresa perde o crédito da corretagem, e a companhia pode segurar o pagamento.",
+        "resposta": "Pedir o CPF ou o CNPJ do segurado junto com a proposta.",
+        "area": "emissao",
+        "regras": [
+          "credito-sobre-corretagem",
+          "uma-nota-por-negocio"
+        ]
+      },
+      {
+        "id": "regime-de-caixa",
+        "risco": "Comissão de 2026 ainda não recebida",
+        "efeito": "No Simples, quem usou o regime de caixa soma à base de dezembro o que faturou e não recebeu até o dia 31.",
+        "resposta": "Levantar a lista com o contador antes de fechar o DAS de dezembro.",
+        "area": "financeiro",
+        "regras": [
+          "fim-do-regime-de-caixa"
+        ]
+      },
+      {
+        "id": "janela",
+        "risco": "Perder a janela de março",
+        "efeito": "A próxima é em setembro, com efeito em janeiro de 2028.",
+        "resposta": "Fechar a comparação de regimes até o meio de março.",
+        "area": "gestao",
+        "regras": [
+          "janelas-do-hibrido"
+        ]
+      },
+      {
+        "id": "codigo",
+        "risco": "Código errado na nota",
+        "efeito": "Duas fontes oficiais apontam códigos diferentes. O código errado aplica outra alíquota.",
+        "resposta": "Confirmar com cada companhia o código aceito e guardar a resposta.",
+        "area": "emissao",
+        "regras": [
+          "codigo-da-corretagem",
+          "programa-de-conformidade"
+        ]
+      },
+      {
+        "id": "comissao-antiga",
+        "risco": "Comissão de antes de março recebida depois",
+        "efeito": "Fora do Simples, ela paga PIS e Cofins pela regra antiga, e não a CBS.",
+        "resposta": "Separar no controle o que foi intermediado até 28 de fevereiro.",
+        "area": "financeiro",
+        "regras": [
+          "comissao-de-antes-recebida-depois"
+        ]
+      }
+    ],
+    "perguntas": [
+      {
+        "area": "emissao",
+        "pergunta": "Quantas notas vamos emitir em março, e quem emite?"
+      },
+      {
+        "area": "financeiro",
+        "pergunta": "Quanto temos de comissão de 2026 a receber?"
+      },
+      {
+        "area": "comercial",
+        "pergunta": "Quantos clientes empresa são do lucro real ou presumido?"
+      },
+      {
+        "area": "gestao",
+        "pergunta": "Quais companhias já disseram se vão somar o tributo?"
+      }
+    ]
+  }
+}

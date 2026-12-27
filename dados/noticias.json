@@ -1,6 +1,6 @@
 {
   "edicao": 0,
-  "atualizado_em": "2026-12-24",
+  "atualizado_em": "2026-12-27",
   "proximas_datas": [
     {
       "data": "2026-12-31",
@@ -35,6 +35,16 @@
       "selo": "contorno"
     },
     {
+      "data": "2027-02-28",
+      "rotulo": "28/02/2027",
+      "titulo": "Corretor e prestador pessoa física precisam ter o CNPJ de cadastro e emitir nota.",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs",
+      "verticais": [
+        "corretores"
+      ],
+      "selo": "contorno"
+    },
+    {
       "data": "2027-03-01",
       "rotulo": "1º/03/2027",
       "titulo": "Começa a cobrança de IBS e CBS no seguro e na corretagem. IOF, PIS e Cofins param.",
@@ -58,9 +68,9 @@
     },
     {
       "data": "2027-03-01",
-      "rotulo": "Março de 2027",
-      "titulo": "Abre a próxima janela do Simples híbrido, com efeito em julho.",
-      "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria",
+      "rotulo": "1º a 31/03/2027",
+      "titulo": "Janela para entrar no Simples híbrido ou sair dele, com efeito em 1º de julho.",
+      "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-190-de-4-de-agosto-de-2026-724454118",
       "verticais": [
         "corretores"
       ],
@@ -831,6 +841,37 @@
       "checagem_manual": false,
       "normas": [
         "nfse-anexo8"
+      ]
+    },
+    {
+      "id": "ed0-lc-238",
+      "data": "2026-10-21",
+      "data_texto": "21/10",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Senado Federal",
+      "tier": 1,
+      "titulo": "LC 238 leva o limite do MEI a R$ 110 mil em 2027",
+      "resumo": "O limite do MEI vai a R$ 110 mil em 2027 e a R$ 140 mil a partir de 2028, se a lei orçamentária previr a perda de receita. A pessoa física que recebe menos da metade e tem ocupação da lista do MEI fica fora de IBS e CBS. A corretagem de seguros não está nessa lista.",
+      "url": "https://legis.senado.leg.br/norma/44276013/publicacao/44280206",
+      "fontes": [
+        {
+          "nome": "Senado Federal, LC 238/2026",
+          "url": "https://legis.senado.leg.br/norma/44276013/publicacao/44280206"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "O corretor pessoa física paga IBS e CBS com qualquer receita. O limite de R$ 55 mil só aparece para outras ocupações.",
+      "aba": "geral/credito/pf-pequena",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "lc-238",
+        "lc-214"
       ]
     },
     {

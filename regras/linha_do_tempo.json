@@ -76,6 +76,23 @@
     },
     {
       "ano": 2027,
+      "quando": "Até 15/02/2027",
+      "titulo": "Primeira relação de deduções na DeRE",
+      "texto": "A companhia entrega, nota por nota, o que reduziu a base em janeiro. O calendário das declarações não foi adiado.",
+      "grau": "orientacao",
+      "fontes": [
+        {
+          "nome": "Receita e Comitê Gestor, 24/12",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+        },
+        {
+          "nome": "Ato Conjunto 7",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf"
+        }
+      ]
+    },
+    {
+      "ano": 2027,
       "quando": "Até 28/02/2027",
       "titulo": "Últimos dois meses da regra atual",
       "texto": "Janeiro e fevereiro seguem com IOF, PIS e Cofins. A nota mostra IBS e CBS, sem cobrança.",
@@ -88,6 +105,23 @@
         {
           "nome": "Receita e Comitê Gestor, 24/12",
           "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+        }
+      ]
+    },
+    {
+      "ano": 2027,
+      "quando": "Até 28/02/2027",
+      "titulo": "CNPJ de cadastro da pessoa física",
+      "texto": "O corretor e o prestador sem empresa se inscrevem de graça. O CNPJ serve só para IBS e CBS e não cria empresa.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "Receita e Comitê Gestor, 24/12",
+          "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+        },
+        {
+          "nome": "Decreto 12.955, art. 105",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
         }
       ]
     },
@@ -110,14 +144,18 @@
     },
     {
       "ano": 2027,
-      "quando": "Março de 2027",
-      "titulo": "Abre a janela do Simples híbrido",
-      "texto": "A corretora do Simples pode escolher pagar IBS e CBS por fora do DAS, com efeito em julho.",
-      "grau": "setor",
+      "quando": "1º a 31/03/2027",
+      "titulo": "Janela do Simples híbrido",
+      "texto": "A empresa do Simples escolhe pagar IBS e CBS por fora do DAS, ou desiste disso, com efeito em 1º de julho.",
+      "grau": "norma",
       "fontes": [
         {
-          "nome": "Fenacor, perguntas e respostas",
-          "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
+          "nome": "LC 123, art. 13, § 10",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+        },
+        {
+          "nome": "Resolução CGSN 190, art. 40-D",
+          "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-190-de-4-de-agosto-de-2026-724454118"
         }
       ]
     },

@@ -75,7 +75,6 @@ def calcular_corretor(
     iss_da_base = iss_fora
     guia = 0.0
     credito_das = 0.0
-    nano = duvida = False
 
     if no_simples:
         s = simples_nacional(receita, ano)
@@ -93,10 +92,8 @@ def calcular_corretor(
             credito_das = s["aliquota_ibs_cbs"] + ibs_extra
         destaca = not atual and regime == "hibrido"
     elif regime == "pf":
-        pf = regras["pessoa_fisica"]
-        nano = not atual and receita < pf["limite_condicionado"]
-        duvida = nano and receita >= pf["limite_certo"]
-        destaca = not atual and not nano
+        # A dispensa por receita baixa só vale para ocupação da lista do MEI, e a corretagem não está nela.
+        destaca = not atual
     else:
         if atual:
             guia = regras["regra_atual"][f"pis_cofins_{regime}"] * (1 - iss_fora)
@@ -139,8 +136,6 @@ def calcular_corretor(
         "faixa": faixa,
         "aliquota_efetiva": efetiva,
         "iss_da_base": iss_da_base,
-        "nano": nano,
-        "duvida": duvida,
         "lancamentos": [],
     }
     if regime != "pf":

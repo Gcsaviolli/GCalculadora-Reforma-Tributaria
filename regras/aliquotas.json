@@ -190,18 +190,22 @@
     ]
   },
   "pessoa_fisica": {
-    "limite_certo": 40500,
-    "limite_condicionado": 55000,
+    "limite_anual": 55000,
+    "limite_sem_a_lei_orcamentaria": 40500,
     "selo": "contorno",
-    "nota": "Abaixo do limite anual a pessoa física não é contribuinte de IBS e CBS. O valor maior depende da lei orçamentária.",
+    "nota": "Abaixo do limite anual, a pessoa física com ocupação da lista do MEI não é contribuinte de IBS e CBS. O valor maior depende da lei orçamentária. O corretor de seguros não está na lista e paga com qualquer receita.",
     "fontes": [
       {
         "nome": "LC 214, art. 26, IV",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26"
       },
       {
-        "nome": "LC 238",
+        "nome": "LC 238, arts. 2º e 3º",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+      },
+      {
+        "nome": "Receita, guia do CNPJ da pessoa física, pergunta 16",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
       }
     ]
   },

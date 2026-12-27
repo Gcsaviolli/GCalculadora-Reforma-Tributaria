@@ -75,6 +75,19 @@ def montar_casos() -> list[dict[str, Any]]:
         caso("calcular_companhia", contas=contas, reducao_do_premio=sorteio.choice([0, 0.05, -0.03]), **premissas, **fatores)
         caso("calcular_repasse", contas=contas, repasse=sorteio.choice([0, 0.25, 1]), **premissas, **fatores)
 
+    # Quem vive de comissão: os degraus da tabela do IR e valores sorteados nos quatro caminhos.
+    for v in (0.01, 1743, 2428.8, 3036, 5000, 5000.01, 7350, 7350.01, 8475.55, 20000, 62500, 62500.01, 90000):
+        caso("ir_do_mes", rendimento=v, inss=reais(900), despesas=reais(v * 0.05))
+        for ano, modo in itertools.product((2026, 2027), ("fora", "dentro")):
+            caso("comparar_autonomo", comissao=v, ano=ano, modo=modo, contador=300)
+    for _ in range(300):
+        c = max(0.01, reais(sorteio.choice([8000, 60000, 420000])))
+        caso("ir_do_mes", rendimento=c, inss=reais(932), despesas=reais(c * 0.1))
+        caso("comparar_autonomo", comissao=c, ano=sorteio.choice([2026, 2027]), aliquota_iss=sorteio.choice([0, 0.02, 0.05]), modo=sorteio.choice(["fora", "dentro"]), pro_labore=sorteio.choice([None, 0, reais(9000)]), contador=reais(900), credito_compras=reais(c * 0.02))
+    for ano, modo, iss, contador in itertools.product((2026, 2027), ("fora", "dentro"), (0.02, 0.05), (0, 300, 500)):
+        caso("virada_autonomo", ano=ano, modo=modo, aliquota_iss=iss, contador=contador)
+    caso("virada_autonomo", de="simples", para="presumido", contador=300)
+
     # A vida: todos os contratos da página e contratos sorteados com qualquer movimento de cada frente.
     vidas = json.loads((RAIZ / "dados/vidas.json").read_text(encoding="utf-8"))
     for frente, regra in carregar_movimentos().items():

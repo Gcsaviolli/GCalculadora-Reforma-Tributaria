@@ -310,5 +310,117 @@
     "situacao": "Vincula o fisco",
     "define": "Aplica PIS e Cofins de 9,25% à corretora no lucro real.",
     "url": "https://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=43349"
+  },
+  {
+    "id": "cgsn-190",
+    "nome": "Resolução CGSN 190/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "define": "Fixa as janelas de março e de setembro para a empresa do Simples pagar IBS e CBS fora do DAS.",
+    "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-190-de-4-de-agosto-de-2026-724454118"
+  },
+  {
+    "id": "cronograma",
+    "nome": "Cronograma dos documentos fiscais da reforma",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "define": "Mostra quando começa cada documento e cada evento da DeRE.",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma"
+  },
+  {
+    "id": "decreto-13219",
+    "nome": "Decreto 13.219/2026",
+    "tipo": "hoje",
+    "situacao": "Vale a partir de 1º/01/2027",
+    "define": "Fixa o salário mínimo de 2027 em R$ 1.743.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm"
+  },
+  {
+    "id": "guia-cnpj-pf",
+    "nome": "Receita, guia do CNPJ da pessoa física",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "define": "Diz quem precisa do CNPJ da pessoa física e que só fica fora de IBS e CBS quem tem ocupação da lista do MEI.",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
+  },
+  {
+    "id": "lc-238",
+    "nome": "LC 238/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "define": "Fixa em R$ 110.000 o limite do MEI em 2027 e condiciona o aumento à lei orçamentária.",
+    "url": "https://legis.senado.leg.br/norma/44276013/publicacao/44280206"
+  },
+  {
+    "id": "lei-15270",
+    "nome": "Lei 15.270/2025",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Zera o IR de rendimento até R$ 5.000 no mês, reduz até R$ 7.350 e retém 10% do lucro acima de R$ 50 mil no mês.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+  },
+  {
+    "id": "lei-4594",
+    "nome": "Lei 4.594/1964",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Regula a profissão de corretor de seguros. Diz quem recebe a comissão e trata do preposto.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l4594.htm"
+  },
+  {
+    "id": "lei-8212",
+    "nome": "Lei 8.212/1991",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Define o INSS do autônomo, do sócio e da empresa que paga pessoa física.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+  },
+  {
+    "id": "lei-9249",
+    "nome": "Lei 9.249/1995",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Traz os 32% do lucro presumido de serviços e a alíquota do IRPJ.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+  },
+  {
+    "id": "lei-9701",
+    "nome": "Lei 9.701/1998",
+    "tipo": "hoje",
+    "situacao": "Param em 1º/03/2027",
+    "define": "Lista o que a companhia tira da base de PIS e Cofins, como a parcela do prêmio destinada às provisões.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
+  },
+  {
+    "id": "portaria-inss-2026",
+    "nome": "Portaria MPS/MF 13/2026",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Fixa o teto do INSS de 2026 em R$ 8.475,55.",
+    "url": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
+  },
+  {
+    "id": "receita-irpf-2026",
+    "nome": "Receita, tabela do IR de 2026",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Traz a tabela do mês, da Lei 15.191/2025, e o desconto simplificado de R$ 607,20.",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
+  },
+  {
+    "id": "stj-sumula-458",
+    "nome": "STJ, Súmula 458",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Diz que a contribuição previdenciária incide sobre a comissão paga ao corretor de seguros.",
+    "url": "https://arquivocidadao.stj.jus.br/index.php/sumula-458-2"
+  },
+  {
+    "id": "susep-contratos",
+    "nome": "SUSEP, diretrizes para contratos vigentes",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "define": "Veda à companhia mudar sozinha o preço de contrato em vigor e tira do boleto o tributo extinto.",
+    "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-divulga-manifestacao-complementar-sobre-impactos-da-reforma-tributaria-em-contratos-vigentes"
   }
 ]
