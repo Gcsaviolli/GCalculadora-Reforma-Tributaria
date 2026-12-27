@@ -13,7 +13,7 @@ import { Painel } from '../../componentes/Painel';
 
 const porcento = (v: number) => `${v}%`;
 const inteiro = (x: number) => reais(x, 0);
-const mil = (x: number) => (Math.abs(x) >= 10_000 ? `${reais(x / 1000, 0)} mil` : reais(x, 0));
+const mil = (x: number) => (Math.abs(x) >= 10_000 ? `${reais(x / 1000, 0)}\u00a0mil` : reais(x, 0));
 const total = CONTRATOS_DE_RESSEGURO.reduce((s, x) => ({ ...s, hoje: s.hoje + x.hoje, credito: s.credito + x.credito }), { hoje: 0, importacao: 0, credito: 0 });
 const PELA_CEDENTE = CONTRATOS_DE_RESSEGURO.filter((l) => l.importacao).length;
 

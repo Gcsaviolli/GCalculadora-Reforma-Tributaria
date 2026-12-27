@@ -133,7 +133,7 @@ Cada tela tem link próprio, no formato `#visao/aba`, como `#autonomo/nota`. Um 
 | `pytest -q testes` | Regra incoerente ou sem uso, fonte sem link, conta errada, lançamento que não fecha, prazo ou valor escrito que não bate, estilo do texto |
 | `npm --prefix painel test` | Conta errada no navegador, passo a passo que não bate, endereço quebrado, estilo que vaza de uma visão para outra, metodologia desatualizada |
 | `python ferramentas/conferir_paridade.py` | Diferença entre os dois motores, inclusive no que cada um recusa |
-| `python ferramentas/conferir_tela.py` | Percorre todos os endereços no computador e no celular, mexe nos campos e procura erro, estouro de largura, pedido externo, folha impressa cortada e falha de acessibilidade |
+| `python ferramentas/conferir_tela.py` | Percorre todos os endereços no computador e no celular, mexe nos campos e procura erro, estouro de largura, pedido externo, folha impressa cortada e falha de acessibilidade. Repete cada tipo de tela nas larguras de tablet e notebook pequeno |
 | `python ferramentas/conferir_tudo.py --tela` | Tudo acima, com um quadro no fim |
 
 Para conferir só uma visão enquanto trabalha nela, use `python ferramentas/conferir_tela.py --visao contratos`.

@@ -5,7 +5,8 @@ Começa pelas abas do menu e segue todo link interno que encontra, até não sob
 erro de console, pedido a servidor de fora, estouro de largura, tela vazia, "NaN" ou "undefined" no texto, letra miúda,
 id repetido e campo ou botão sem nome. Em cada aba, e no primeiro item dela, também mexe em tudo: opções, listas,
 réguas nos dois extremos, campos com zero e com valor enorme, blocos abertos, balão de explicação, arquivos que baixam,
-a folha impressa e um endereço com valores que não existem. O axe-core confere as regras de acessibilidade WCAG 2.2 A e AA.
+a folha impressa, as larguras de tablet e de notebook pequeno e um endereço com valores que não existem. O axe-core
+confere as regras de acessibilidade WCAG 2.2 A e AA.
 
 Preparo: pip install -e ".[browser]"  e  python -m playwright install chromium
 Uso: npm --prefix painel run build  e depois  python ferramentas/conferir_tela.py [--capturas PASTA]
@@ -32,6 +33,8 @@ TELAS = {
     "celular-escuro": {"viewport": {"width": 375, "height": 812}, "color_scheme": "dark"},
 }
 FOLHA_A4 = {"width": 718, "height": 1000}
+#: Tablet e notebook pequeno, nas larguras em que o desenho da página muda.
+LARGURAS = (600, 768, 860, 1040, 1240)
 ABERTA = ".tela:not([hidden])"
 ENORME = "99999999999"
 #: Valores que nenhuma tela conhece. O endereço pode chegar cortado ou mexido.
@@ -69,6 +72,17 @@ EXAME = r"""(menorLetra) => {
   }
   return achados;
 }"""
+# Conteúdo mais largo que a própria caixa invade a coluna do lado, mesmo quando cabe na janela.
+APERTO = r"""() => [...document.querySelectorAll('.tela:not([hidden]) *')]
+  // O cabeçalho da tabela empilhada só existe para o leitor de tela.
+  .filter((e) => e.checkVisibility() && e.clientWidth && !e.closest('svg, .empilhada thead'))
+  .filter((e) => {
+    const { display, overflowX } = getComputedStyle(e);
+    // Até 6 px é de propósito: a área de toque do selo e o destaque da tabela passam da caixa.
+    return display !== 'inline' && overflowX === 'visible' && e.scrollWidth > e.clientWidth + 6;
+  })
+  .slice(-1)
+  .map((e) => `conteúdo mais largo que a coluna: ${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.slice(0, 40)}"`)"""
 ACESSIBILIDADE = r"""async () => {
   const r = await axe.run('body', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], resultTypes: ['violations'] });
   const motivo = (n) => (n.any[0] ?? n.all[0] ?? n.none[0])?.message ?? '';
@@ -175,6 +189,8 @@ class Percurso:
         if self.capturas:
             self.pagina.screenshot(path=self.capturas / f"{self.tela}-{re.sub(r'[^a-z0-9]+', '-', endereco).strip('-')}.png", full_page=True)
         self.baixar()
+        if self.tela.startswith("computador"):
+            self.estreitar()
         for i in range(len(self.visiveis(".segmento label"))):
             # Uma escolha pode mudar os campos da tela. A lista é lida de novo a cada volta.
             opcoes = self.visiveis(".segmento label")
@@ -197,6 +213,14 @@ class Percurso:
         self.examinar("tudo aberto, com valores extremos", a_fundo=True)
         self.balao()
         self.imprimir()
+
+    def estreitar(self) -> None:
+        """A mesma tela no tablet e no notebook pequeno."""
+        for largura in LARGURAS:
+            self.pagina.set_viewport_size({"width": largura, "height": 900})
+            for achado in self.pagina.evaluate(EXAME, 12) + self.pagina.evaluate(APERTO):
+                self.anotar(f"com {largura} px de largura: {achado}")
+        self.pagina.set_viewport_size(TELAS[self.tela]["viewport"])
 
     def baixar(self) -> None:
         for botao in self.visiveis("button:has-text('Baixar'), button:has-text('agenda')"):

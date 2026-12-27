@@ -192,7 +192,7 @@ export function Conta({ linhas, className }: { linhas: (LinhaDaConta | false | n
 }
 
 /** Valores grandes: "R$ 25,1 milhões". */
-export const milhoes = (x: number, casas = 1) => `${reais(x / 1e6, casas)} ${Math.abs(x) < 2e6 && Math.abs(x) >= 1e6 ? 'milhão' : 'milhões'}`;
+export const milhoes = (x: number, casas = 1) => `${reais(x / 1e6, casas)}\u00a0${Math.abs(x) < 2e6 && Math.abs(x) >= 1e6 ? 'milhão' : 'milhões'}`;
 /** Curto, para barra e tabela: "25,1 mi". */
-export const emMi = (x: number) => `${reais(x / 1e6, 1)} mi`;
-export const mi = (x: number, casas = 1) => `${x < 0 ? '−\u00a0' : ''}${num(Math.abs(x) / 1e6, casas)} mi`;
+export const emMi = (x: number) => `${reais(x / 1e6, 1)}\u00a0mi`;
+export const mi = (x: number, casas = 1) => `${x < 0 ? '−\u00a0' : ''}${num(Math.abs(x) / 1e6, casas)}\u00a0mi`;

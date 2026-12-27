@@ -128,7 +128,7 @@ export interface NumeroDaDecisao {
   valor: string;
   nome: string;
 }
-const compacto = (x: number) => (Math.abs(x) >= 1e6 ? `${reais(x / 1e6, 1)} mi` : Math.abs(x) >= 10_000 ? `${reais(x / 1000, 0)} mil` : reais(x, x && Math.abs(x) < 100 ? 2 : 0));
+const compacto = (x: number) => (Math.abs(x) >= 1e6 ? `${reais(x / 1e6, 1)}\u00a0mi` : Math.abs(x) >= 10_000 ? `${reais(x / 1000, 0)}\u00a0mil` : reais(x, x && Math.abs(x) < 100 ? 2 : 0));
 
 export function numerosDaSeguradora(c: CenarioSeguradora, x: ResultadoSeguradora): Record<string, NumeroDaDecisao> {
   const [, , comCredito] = x.companhia.carteira.grupos;

@@ -42,7 +42,7 @@
 .na-area {
   margin-top: var(--e5);
 }
-@media (min-width: 1040px) {
+@media (min-width: 1240px) {
   .na-area > .painel {
     margin-top: var(--e5);
   }

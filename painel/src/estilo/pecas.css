@@ -80,7 +80,8 @@
 .mesa > .bloco {
   margin-top: var(--e3);
 }
-@media (min-width: 1040px) {
+/* O menu abre em 1040. O painel só vai para o lado em 1240, quando sobra largura para a conta. */
+@media (min-width: 1240px) {
   /* O painel ocupa todas as linhas. Com espaço entre linhas, as vazias abririam um buraco no fim. */
   .mesa {
     grid-template-columns: minmax(0, 1fr) 312px;
@@ -158,7 +159,7 @@
   font-weight: 750;
   font-stretch: 86%;
 }
-@media (min-width: 1040px) {
+@media (min-width: 1240px) {
   .ao-vivo {
     display: none;
   }
@@ -415,25 +416,27 @@ button.selo:hover {
   line-height: 1.25;
 }
 .numeros dd {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px 12px;
   align-items: baseline;
   margin-top: 6px;
 }
 .numeros .numero {
-  grid-column: 1 / -1;
+  flex: 0 0 100%;
   font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.4rem);
 }
 .numeros .par {
-  grid-column: 1 / -1;
+  flex: 0 0 100%;
 }
+/* Sem largura para os dois, a diferença desce para a linha de baixo. */
 .numeros .de-hoje {
+  flex: 1 0 auto;
   font-size: 0.94rem;
   color: var(--apoio);
 }
 .numeros small {
-  grid-column: 1 / -1;
+  flex: 0 0 100%;
 }
 .numeros small .selo {
   margin-right: 6px;
@@ -447,6 +450,15 @@ button.selo:hover {
   }
   .numeros .numero {
     font-size: clamp(1.8rem, 1.1rem + 1.4vw, 2.2rem);
+  }
+}
+/* Quatro números sem largura para quatro colunas ficam dois a dois, e nenhum sobra sozinho. */
+@media screen and (min-width: 620px) and (max-width: 1239px) {
+  .numeros:has(> div:nth-child(4):last-child) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .numeros:has(> div:nth-child(4):last-child) > div:nth-child(n + 3) {
+    border-top: 1px solid var(--linha);
   }
 }
 
@@ -988,7 +1000,7 @@ input[type="range"]:focus-visible {
   display: grid;
   gap: var(--e4);
 }
-@media (min-width: 560px) and (max-width: 1039px) {
+@media (min-width: 560px) and (max-width: 1239px) {
   .campos {
     grid-template-columns: 1fr 1fr;
   }

@@ -21,6 +21,7 @@
 }
 .portas > li {
   display: grid;
+  container-type: inline-size;
 }
 .portas a {
   display: grid;
@@ -57,7 +58,7 @@
 .portas .numero {
   align-self: end;
   margin-top: 10px;
-  font-size: 1.7rem;
+  font-size: clamp(1.2rem, 8cqi, 1.7rem);
   letter-spacing: -0.01em;
 }
 .portas small {
@@ -76,7 +77,7 @@
   display: grid;
   gap: 0 var(--e7);
 }
-@media (min-width: 1040px) {
+@media (min-width: 1240px) {
   .capa {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     align-items: start;
@@ -183,7 +184,7 @@
 .saiu + .dobra {
   margin-top: var(--e5);
 }
-@media (min-width: 1040px) {
+@media (min-width: 1240px) {
   .saiu {
     grid-template-columns: 64px minmax(0, 1fr) 250px;
   }

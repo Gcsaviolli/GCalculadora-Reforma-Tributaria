@@ -28,7 +28,7 @@ const { hoje, a_recolher } = companhiaCom(CLIENTES_INICIAIS).apuracao;
 const sobra = (ano: 2026 | 2027) => compararMes(MES, ano, 'dentro').pf!.sobra;
 
 const PORTAS = [
-  { visao: 'executivo', nome: 'Executivo', para: 'executivo/impacto/seguradora', pergunta: 'Quanto muda no resultado, no preço e no caixa?', numero: `${emMilhoes(hoje)} para ${emMilhoes(a_recolher)} mi`, nota: 'é o tributo por ano da GCS Seguradora, uma companhia fictícia, se vender igual' },
+  { visao: 'executivo', nome: 'Executivo', para: 'executivo/impacto/seguradora', pergunta: 'Quanto muda no resultado, no preço e no caixa?', numero: `${emMilhoes(hoje)} para ${emMilhoes(a_recolher)}\u00a0mi`, nota: 'é o tributo por ano da GCS Seguradora, uma companhia fictícia, se vender igual' },
   { visao: 'colaborador', nome: 'Colaborador', para: 'colaborador/seguradora', pergunta: 'O que muda na sua rotina, e o que fazer até março?', numero: `${__AREAS__} áreas`, nota: 'de seguradora, resseguradora e corretora, com tarefas, prazos e um caso resolvido' },
   { visao: 'autonomo', nome: 'Autônomo', para: 'autonomo/caso', pergunta: 'Quanto sobra da comissão, e vale abrir empresa?', numero: `${reais(sobra(2026), 0)} para ${reais(sobra(2027), 0)}`, nota: `é o que sobra de ${reais(MES.comissao, 0)} por mês, se a companhia não somar o tributo à comissão` },
 ] as const;
