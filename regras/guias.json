@@ -37,6 +37,25 @@
         ]
       },
       {
+        "titulo": "Comissão devolvida",
+        "o_que_e": "É a comissão que a companhia desconta quando a apólice é cancelada, reduzida ou deixa de ser paga. O IBS e a CBS da nota voltam junto, na mesma proporção.",
+        "como_decidir": "No extrato de comissões, nas linhas de estorno ou débito do mês. Digite o valor sem o sinal de menos.",
+        "valor_inicial": "Zero. O tributo devolvido usa a alíquota deste mês. Se a nota é de outro ano, vale a alíquota daquela nota.",
+        "graus": [
+          "interpretacao"
+        ],
+        "fontes": [
+          {
+            "nome": "Decreto 12.955, arts. 18 e 57",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+          },
+          {
+            "nome": "LC 214, art. 47, §§ 8º e 12",
+            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
+          }
+        ]
+      },
+      {
         "titulo": "Alíquota de ISS (%)",
         "o_que_e": "É o imposto do município sobre a corretagem, item 10.01 da lista nacional. A lei federal fixa mínimo de 2% e máximo de 5%, e cada prefeitura escolhe a sua. O ISS sai da base de IBS e CBS, por isso muda a conta inteira.",
         "como_decidir": "Na sua última nota de serviço, no campo alíquota, ou na aba ISS por município, em Visão geral. São Paulo cobra 2% na corretagem de seguros e o Rio de Janeiro cobra 5%. Se o município isenta o autônomo ou cobra dele um valor fixo por ano, digite 0 e some esse valor à parte.",

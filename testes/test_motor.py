@@ -62,12 +62,22 @@ def test_aliquotas_do_artigo_233() -> None:
 @pytest.mark.parametrize("regime", REGIMES)
 def test_diario_do_corretor_fecha_em_todos_os_cenarios(regime: str) -> None:
     for ano, modo, iss, comissao in itertools.product((2026, *ANOS), ("fora", "dentro"), (0, 0.02, 0.05), (0.01, 3374.99, 50000, 399999.99)):
-        x = calcular_corretor(comissao, regime, ano, iss, modo, credito_compras=comissao * 0.03, credito_pis_cofins=comissao * 0.01)
+        estorno = r2(comissao * 0.1)
+        x = calcular_corretor(comissao, regime, ano, iss, modo, credito_compras=comissao * 0.03, credito_pis_cofins=comissao * 0.01, estorno=estorno)
         assert x is not None
         assert desequilibrados(x["lancamentos"]) == [], (ano, modo, iss, comissao)
         assert x["carga"] >= 0 and x["total_pago"] == r2(x["valor"] + x["destaque"])
         if modo == "dentro":
-            assert x["total_pago"] == r2(comissao)
+            assert x["total_pago"] == r2(comissao - estorno)
+
+
+@pytest.mark.parametrize("regime", REGIMES)
+def test_comissao_devolvida_e_comissao_que_nao_entrou(regime: str) -> None:
+    """O tributo acompanha o que ficou. O resto da conta é o de quem recebeu só essa parte."""
+    for ano, modo in itertools.product((2026, 2027, 2033), ("fora", "dentro")):
+        com, sem = (calcular_corretor(c, regime, ano, modo=modo, estorno=e) for c, e in ((50_000, 1_234.56), (48_765.44, 0)))
+        iguais = com.keys() - {"estorno", "lancamentos"}
+        assert {k: com[k] for k in iguais} == {k: sem[k] for k in iguais}
 
 
 def test_corretor_pessoa_fisica_paga_com_qualquer_receita() -> None:
@@ -119,7 +129,7 @@ def test_simples_respeita_o_teto_e_separa_ibs_e_cbs() -> None:
     assert simples_nacional(600_000, 2027)["aliquota_ibs_cbs"] > 0
 
 
-@pytest.mark.parametrize("entrada", [{"comissao": 0}, {"comissao": 100, "aliquota_iss": 0.06}, {"comissao": 100, "regime": "mei"}, {"comissao": 100, "modo": "meio"}])
+@pytest.mark.parametrize("entrada", [{"comissao": 0}, {"comissao": 100, "aliquota_iss": 0.06}, {"comissao": 100, "regime": "mei"}, {"comissao": 100, "modo": "meio"}, {"comissao": 100, "estorno": 100}, {"comissao": 100, "estorno": -1}])
 def test_corretor_recusa_entrada_invalida(entrada: dict) -> None:
     with pytest.raises(ValueError):
         calcular_corretor(**entrada)

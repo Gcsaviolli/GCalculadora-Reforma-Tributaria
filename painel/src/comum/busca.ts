@@ -1,4 +1,4 @@
-import { CONTEUDO } from './autonomo';
+import { CONTEUDO, PARA_QUEM } from './autonomo';
 import { FUNDAMENTOS, NORMAS } from './catalogos';
 import { COLABORADOR } from './colaborador';
 import { EXECUTIVO } from './executivo';

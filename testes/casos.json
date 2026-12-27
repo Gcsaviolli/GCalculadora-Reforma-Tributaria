@@ -196,6 +196,43 @@
       "conta": "2.000 ÷ 1,0885 = 1.837,39. O que falta para 2.000 é o tributo: 162,61."
     },
     {
+      "id": "corretor-com-estorno",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 50000,
+        "regime": "presumido",
+        "ano": 2027,
+        "aliquota_iss": 0.05,
+        "estorno": 2000
+      },
+      "esperado": {
+        "valor": 48000,
+        "estorno": 2000,
+        "iss": 2400,
+        "destaque": 4035.6,
+        "total_pago": 52035.6,
+        "liquido": 45600
+      },
+      "conta": "Ficam 50.000 − 2.000 = 48.000. ISS: 48.000 × 5% = 2.400. Base: 45.600. 45.600 × 8,85% = 4.035,60, somado à nota. Sobram 48.000 − 2.400 = 45.600."
+    },
+    {
+      "id": "corretor-com-estorno-no-das",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 52000,
+        "regime": "simples",
+        "ano": 2027,
+        "estorno": 2000
+      },
+      "esperado": {
+        "valor": 50000,
+        "estorno": 2000,
+        "guia": 5280,
+        "liquido": 44720
+      },
+      "conta": "Ficam 52.000 − 2.000 = 50.000, e a conta é a mesma de quem recebeu 50.000: DAS de 10,56%, 5.280, e sobram 44.720."
+    },
+    {
       "id": "corretor-presumido-2033",
       "funcao": "calcular_corretor",
       "entrada": {

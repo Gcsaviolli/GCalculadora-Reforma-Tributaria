@@ -4,16 +4,15 @@ import { calcularResseguradora, calcularSeguradora } from '../motor/apuracao';
 import { calcularCorretor, type Regime } from '../motor/corretor';
 import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente } from './ajustes';
 import { FUNDAMENTOS, NORMAS, normasDe } from './catalogos';
-import { montarCenario } from './comissao';
 import { contratoPara, creditoDaCompra, creditoDaCorretagem, FATIA_DO_DAS, PERFIS } from './credito';
 import { demonstrar, planoDe } from './contabil';
-import { diasAte } from './formato';
+import { diasAte, escreverNumero, lerNumero, reais, taxa } from './formato';
 import { ehCapital, issPorAno, MUNICIPIOS, municipioDe, procurar } from './iss';
 import { HISTORIA, NOTICIAS } from './noticias';
-import { marcarTermos, PUBLICOS, publicoDe, TERMOS } from './termos';
+import { marcarTermos, TERMOS } from './termos';
 import { buscar } from './busca';
 import { escreverCenario, lerCenario } from './cenario';
-import { textoCsv } from './levar';
+import { textoCsv, textoIcs } from './levar';
 import { avaliar, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
 import { abasDe, escreverEndereco, lerEndereco, LINKS, VISOES } from './rotas';
 import { escolher, etapasDoCorretor, FRENTES, mesDaResseguradora, mesDaSeguradora, produtosDe, produtosDoCorretor, vidaDe, vidaDoCorretor } from './vidas';
@@ -30,17 +29,6 @@ describe('demonstrações tiradas dos lançamentos', () => {
     const x = calcularSeguradora({ premios: 1e6, sinistros_sem_credito: 4.8e5, comissoes: 1.8e5, resseguro_cedido: 4e4, rendimento_reservas: 6e4, compras_pagas: 8e4 });
     const d = demonstrar(x.lancamentos, planoDe('seguradora'));
     expect(d.totalAtivo).toBeCloseTo(d.totalPassivo, 2);
-  });
-});
-
-describe('cenário do corretor', () => {
-  const base = { regime: 'simples' as Regime, comissao: 1000, iss: 0.05, modo: 'fora' as const, creditoCompras: 50, creditoPisCofins: 20 };
-  it('explica por que não calcula', () => {
-    expect(montarCenario({ ...base, comissao: 0 })).toHaveProperty('erro');
-    expect(montarCenario({ ...base, comissao: 500_000 })).toHaveProperty('erro');
-  });
-  it('ignora crédito de compras em regime que não toma crédito', () => {
-    expect(montarCenario(base)).toMatchObject({ creditoCompras: 0, creditoPisCofins: 0 });
   });
 });
 
@@ -144,22 +132,15 @@ describe('contrato que a pessoa ajusta', () => {
   });
 });
 
-describe('áreas e palavras', () => {
-  it('cada área tem perguntas, mudanças e providências que levam a telas e regras que existem', () => {
-    expect(PUBLICOS.map((p) => p.id).sort()).toEqual(VISOES.map((v) => v.id).filter((v) => v !== 'newsletter' && v !== 'geral').sort());
-    for (const p of PUBLICOS) {
-      for (const tela of [...p.perguntas.map((q) => q.tela), ...p.preparar.flatMap((x) => x.tela ?? [])]) expect(escreverEndereco(lerEndereco(tela))).toBe(`#${tela}`);
-      for (const { regra } of [...p.muda, ...p.preparar]) expect(FUNDAMENTOS.find((f) => f.id === regra)?.normas.length, regra).toBeGreaterThan(0);
-      expect(new Set(p.preparar.map((x) => x.area)).size).toBe(p.preparar.length);
-      expect(HISTORIA.some((c) => c.publicos.includes(p.id)), p.id).toBe(true);
-    }
-    for (const c of HISTORIA) expect(c.publicos.every(publicoDe), c.titulo).toBe(true);
-  });
+describe('palavras do setor', () => {
   it('marca cada palavra uma vez, sem mudar o texto e sem confundir sigla com palavra comum', () => {
     const texto = 'A base das notas é a base do DAS. O salvado reduz a base negativa.';
     const partes = marcarTermos(texto);
     expect(partes.map((p) => (typeof p === 'string' ? p : p.escrito)).join('')).toBe(texto);
     expect(partes.flatMap((p) => (typeof p === 'string' ? [] : p.termo.id))).toEqual(['base', 'das', 'salvado', 'base-negativa']);
+  });
+  it('base legal é o fundamento, e não a base do tributo', () => {
+    expect(marcarTermos('Ver a base legal desta conta.')).toEqual(['Ver a base legal desta conta.']);
   });
   it('toda norma citada em uma palavra existe', () => {
     for (const t of TERMOS) expect(NORMAS.map((n) => n.id), t.id).toEqual(expect.arrayContaining(t.normas));
@@ -174,25 +155,20 @@ describe('tudo deriva da newsletter', () => {
     }
     expect(new Set(FUNDAMENTOS.flatMap((f) => f.normas))).toEqual(new Set(NORMAS.map((n) => n.id)));
   });
-  it('a história cita publicações, normas e contratos que existem', () => {
+  it('cada passo da Visão geral cita publicações, normas, regras e uma tela que existem', () => {
     const noticias = NOTICIAS.itens.map((n) => n.id);
     for (const c of HISTORIA) {
       expect(NORMAS.map((n) => n.id), c.titulo).toEqual(expect.arrayContaining(c.normas));
+      expect(FUNDAMENTOS.map((f) => f.id), c.titulo).toEqual(expect.arrayContaining(c.regras));
       expect(noticias, c.titulo).toEqual(expect.arrayContaining(c.noticias));
-      if (!c.exemplo) expect(escreverEndereco(lerEndereco(c.tela!))).toBe(`#${c.tela}`);
-      else {
-        const [frente, id] = c.exemplo;
-        const lista = frente === 'corretor' ? produtosDoCorretor() : produtosDe(frente);
-        expect(lista.map((p) => p.id), c.titulo).toContain(id);
-      }
+      expect(escreverEndereco(lerEndereco(c.tela))).toBe(`#${c.tela}`);
     }
-    // As quatro frentes aparecem na história.
-    expect(new Set(HISTORIA.map((c) => c.exemplo?.[0]).filter(Boolean))).toEqual(new Set([...FRENTES, 'corretor']));
   });
   it('a ligação entre contratos leva ao contrato certo', () => {
     for (const p of FRENTES.flatMap(produtosDe).filter((x) => x.liga)) {
-      const e = lerEndereco(p.liga!.tela);
-      expect(produtosDe(e.visao as 'seguradora').map((x) => x.id), p.id).toContain(e.item);
+      const { visao, aba, item } = lerEndereco(p.liga!.tela);
+      expect(visao, p.id).toBe('contratos');
+      expect(produtosDe(aba === 'seguro' ? 'seguradora' : 'resseguradora').map((x) => x.id), p.id).toContain(item);
     }
   });
 });
@@ -281,6 +257,19 @@ describe('endereços', () => {
   });
 });
 
+describe('números escritos e digitados', () => {
+  it('lê o valor com ponto, vírgula, os dois ou o cifrão', () => {
+    for (const [texto, valor] of [['1.234,56', 1234.56], ['1234,56', 1234.56], ['1234.56', 1234.56], ['1.234', 1234], ['12.345.678', 12_345_678], ['R$ 8.000', 8000], ['0,5', 0.5], ['', 0], ['abc', 0]] as const) expect(lerNumero(texto), texto).toBe(valor);
+  });
+  it('o que o campo escreve, ele lê de volta', () => {
+    for (const x of [0, 0.5, 8000, 1234.56, 12_345_678.9]) expect(lerNumero(escreverNumero(x))).toBe(x);
+  });
+  it('alíquota sai só com as casas que tem, e o sinal vem antes do cifrão', () => {
+    expect([0.05, 0.025, 0.1085, 0].map(taxa)).toEqual(['5%', '2,5%', '10,85%', '0%']);
+    expect([reais(-1234.5), reais(-0.001), reais(1000, 0)]).toEqual(['−\u00a0R$\u00a01.234,50', 'R$\u00a00,00', 'R$\u00a01.000']);
+  });
+});
+
 it('contagem de dias pelo horário de Brasília', () => {
   expect(diasAte('2027-03-01', new Date('2027-02-28T12:00:00Z'))).toBe(1);
   expect(diasAte('2027-03-01', new Date('2027-03-01T02:00:00Z'))).toBe(1);
@@ -317,11 +306,11 @@ describe('conta passo a passo', () => {
       for (const comissao of [1000, 10_000, 47_123.45, 120_000, 390_000])
         for (const modo of ['fora', 'dentro'] as const)
           for (const ano of [2027, 2029, 2033]) {
-            for (const credito_compras of [0, 87.65]) {
-              const e = { comissao, regime, ano, modo, aliquota_iss: 0.05, credito_compras, credito_pis_cofins: credito_compras / 2 };
+            for (const [credito_compras, estorno] of [[0, 0], [87.65, 0], [87.65, 333.33]]) {
+              const e = { comissao, regime, ano, modo, aliquota_iss: 0.05, credito_compras, credito_pis_cofins: credito_compras / 2, estorno };
               const passos = passosDoCorretor(e);
               conferir(passos);
-              const onde = `${regime} ${comissao} ${modo} ${ano} ${credito_compras}`;
+              const onde = `${regime} ${comissao} ${modo} ${ano} ${credito_compras} ${estorno}`;
               expect(ultimo(passos, 'nova'), onde).toBe(calcularCorretor(e)!.liquido);
               expect(ultimo(passos, 'hoje'), onde).toBe(calcularCorretor({ ...e, ano: 2026 })!.liquido);
             }
@@ -346,6 +335,20 @@ describe('cenário no endereço', () => {
 describe('planilha', () => {
   it('usa vírgula decimal, separa por ponto e vírgula e protege texto que parece fórmula', () => {
     expect(textoCsv([['Conta', 'Valor'], ['=SOMA(A1)', 10.5], ['a;b', -3]])).toBe('\uFEFFConta;Valor\r\n\'=SOMA(A1);10,5\r\n"a;b";-3');
+  });
+});
+
+describe('agenda', () => {
+  const arquivo = textoIcs([{ id: 'x', data: '2027-02-28', titulo: 'Prazo: rever preço, tarifa e contrato', texto: `Linha 1\nLinha 2; ${'comissão '.repeat(20)}` }], new Date('2026-12-27T10:00:00Z'));
+
+  it('o compromisso ocupa o dia inteiro e avisa uma semana antes', () => {
+    expect(arquivo).toContain('DTSTART;VALUE=DATE:20270228\r\nDTEND;VALUE=DATE:20270301');
+    expect(arquivo).toContain('TRIGGER:-P7D');
+    expect(arquivo).toContain('SUMMARY:Prazo: rever preço\\, tarifa e contrato');
+  });
+  it('nenhuma linha passa de 75 bytes, e o texto se remonta sem perda', () => {
+    for (const linha of arquivo.split('\r\n')) expect(new TextEncoder().encode(linha).length).toBeLessThanOrEqual(75);
+    expect(arquivo.replaceAll('\r\n ', '')).toContain(`DESCRIPTION:Linha 1\\nLinha 2\\; ${'comissão '.repeat(20)}`);
   });
 });
 

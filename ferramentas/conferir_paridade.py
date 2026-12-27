@@ -46,7 +46,7 @@ def montar_casos() -> list[dict[str, Any]]:
 
     comissoes = (0.01, 1000, 3374.99, 3375, 4583.33, 4583.34, 15000, 15000.01, 50000, 150000, 300000, 399999.99, 400000, 400000.01)
     for regime, ano, modo, c, iss in itertools.product(REGIMES, (2026, *ANOS), ("fora", "dentro"), comissoes, (0, 0.02, 0.05)):
-        caso("calcular_corretor", comissao=c, regime=regime, ano=ano, aliquota_iss=iss, modo=modo, credito_compras=reais(c * 0.1), credito_pis_cofins=reais(c * 0.02))
+        caso("calcular_corretor", comissao=c, regime=regime, ano=ano, aliquota_iss=iss, modo=modo, credito_compras=reais(c * 0.1), credito_pis_cofins=reais(c * 0.02), estorno=reais(c * 0.5) if c >= 1 and sorteio.random() < 0.5 else 0)
     for regime, modo, destaca in itertools.product(REGIMES, ("fora", "dentro"), (True, False)):
         for _ in range(10):
             caso("calcular_nota", comissao=max(0.01, reais(3000)), regime=regime, modo=modo, destaca=destaca, ano=sorteio.choice([2027, 2028]))

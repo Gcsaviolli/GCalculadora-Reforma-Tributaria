@@ -8,7 +8,6 @@ from motor.regras import aliquota_corretagem, aliquota_financeira, carregar_aliq
 
 REGIMES = ("pf", "simples", "hibrido", "presumido", "real")
 MODOS = ("fora", "dentro")
-FRACAO_ESTORNO = 0.02
 
 
 def simples_nacional(receita_anual: float, ano: int) -> dict[str, Any] | None:
@@ -51,10 +50,12 @@ def calcular_corretor(
     modo: str = "fora",
     credito_compras: float = 0.0,
     credito_pis_cofins: float = 0.0,
+    estorno: float = 0.0,
 ) -> dict[str, Any] | None:
     """Um mês de comissão. ano=2026 representa a regra atual, que vale até fevereiro de 2027.
 
     modo "fora": a companhia soma o tributo à comissão. modo "dentro": o total pago não muda.
+    estorno é a parte da comissão que voltou para a companhia no mês. A conta usa o que ficou.
     Devolve None quando a receita não cabe no Simples.
     """
     if regime not in REGIMES:
@@ -63,6 +64,9 @@ def calcular_corretor(
         raise ValueError(f"Modo desconhecido: {modo}")
     if comissao <= 0 or not 0 <= aliquota_iss <= 0.05:
         raise ValueError("Comissão deve ser positiva e ISS deve ficar entre 0 e 5%")
+    if not 0 <= estorno < comissao:
+        raise ValueError("O estorno não pode ser negativo nem chegar à comissão do mês")
+    comissao = r2(comissao - estorno)
     regras = carregar_aliquotas()
     atual = ano < 2027
     aliq = 0.0 if atual else aliquota_corretagem(ano)
@@ -100,12 +104,16 @@ def calcular_corretor(
         destaca = not atual
 
     fator = aliq * (1 - iss_da_base) if destaca else 0.0
-    if destaca and modo == "dentro":
-        valor = r2(comissao / (1 + fator))
-        destaque = r2(comissao - valor)
-    else:
-        valor = r2(comissao)
-        destaque = r2(comissao * fator)
+
+    def abrir(total: float) -> tuple[float, float]:
+        """Comissão e tributo. Por dentro, o tributo sai do próprio total."""
+        if destaca and modo == "dentro":
+            sem_tributo = r2(total / (1 + fator))
+            return sem_tributo, r2(total - sem_tributo)
+        return r2(total), r2(total * fator)
+
+    valor, destaque = abrir(comissao)
+    devolvido, tributo_devolvido = abrir(estorno)
     iss = r2(valor * iss_fora)
     guia_valor = r2(valor * guia)
     if atual and regime == "real":
@@ -122,6 +130,7 @@ def calcular_corretor(
         "ano": ano,
         "modo": modo,
         "valor": valor,
+        "estorno": devolvido,
         "destaque": destaque,
         "cbs": cbs,
         "ibs": ibs,
@@ -139,15 +148,15 @@ def calcular_corretor(
         "lancamentos": [],
     }
     if regime != "pf":
-        saida["lancamentos"] = _diario_corretor(saida, credito_pis_cofins)
+        saida["lancamentos"] = _diario_corretor(saida, tributo_devolvido, bool(credito_pis_cofins))
     return saida
 
 
-def _diario_corretor(x: dict[str, Any], credito_pis_cofins: float) -> list[dict[str, Any]]:
-    """Mês da corretora, com 2% das apólices canceladas como exemplo."""
+def _diario_corretor(x: dict[str, Any], tributo_devolvido: float, com_credito_de_pis: bool) -> list[dict[str, Any]]:
+    """Mês da corretora. O resultado dos lançamentos é o que a conta do mês diz que fica, antes do crédito das compras."""
     atual = x["ano"] < 2027
     no_simples = x["regime"] in ("simples", "hibrido")
-    valor, destaque, iss = x["valor"], x["destaque"], x["iss"]
+    valor, devolvido, destaque, iss, guia = x["valor"], x["estorno"], x["destaque"], x["iss"], x["guia"]
     fracao_ibs = 0.0 if x["ibs"] is None or not destaque else x["ibs"] / destaque
 
     def partir(v: float) -> tuple[float, float]:
@@ -155,17 +164,11 @@ def _diario_corretor(x: dict[str, Any], credito_pis_cofins: float) -> list[dict[
         return ibs, r2(v - ibs)
 
     ibs, cbs = partir(destaque)
-    est = r2(valor * FRACAO_ESTORNO)
-    est_trib = r2(destaque * FRACAO_ESTORNO)
-    est_ibs, est_cbs = partir(est_trib)
-    guia = r2(x["guia"] * (1 - FRACAO_ESTORNO))
-    iss_mes = r2(iss * (1 - FRACAO_ESTORNO))
-    credito = r2(min(x["credito_usado"], destaque - est_trib))
-    cred_ibs, cred_cbs = partir(credito)
-    a_receber = r2(valor + destaque)
-    recebido = r2(a_receber - est - est_trib)
-    pagar_ibs = r2(ibs - est_ibs - cred_ibs)
-    pagar_cbs = r2(cbs - est_cbs - cred_cbs)
+    dev_ibs, dev_cbs = partir(tributo_devolvido)
+    cred_ibs, cred_cbs = partir(x["credito_usado"])
+    pagar_ibs, pagar_cbs = r2(ibs - cred_ibs), r2(cbs - cred_cbs)
+    das_notas = r2(valor + devolvido + destaque + tributo_devolvido)
+    recebido = x["total_pago"]
 
     if destaque:
         nota = "Tributo destacado vai para o passivo e não é receita."
@@ -175,16 +178,16 @@ def _diario_corretor(x: dict[str, Any], credito_pis_cofins: float) -> list[dict[
         nota = "Receita pelo valor da nota."
     conta_guia = ("ds", "sn") if no_simples else ("dp", "pc")
     evento_guia = ("DAS dos demais tributos" if x["regime"] == "hibrido" and not atual else "DAS do mês") if no_simples else "PIS e Cofins do mês"
-    base_guia = "Já sem os estornos e líquido de créditos." if credito_pis_cofins and not no_simples else "Já sem os estornos."
+    base_guia = "Já descontado o crédito do mês." if com_credito_de_pis and not no_simples else "Sobre a comissão que ficou."
     return diario([
-        lancamento("Notas de comissão emitidas", nota, [["cr", a_receber]], [["sv", valor], ["ib", ibs], ["cb", cbs]]),
-        lancamento("Estorno de comissão", "Exemplo: 2% das apólices canceladas. Reduz também o tributo destacado.", [["dv", est], ["ib", est_ibs], ["cb", est_cbs]], [["cr", r2(est + est_trib)]]),
+        lancamento("Notas de comissão emitidas", nota, [["cr", das_notas]], [["sv", r2(valor + devolvido)], ["ib", r2(ibs + dev_ibs)], ["cb", r2(cbs + dev_cbs)]]),
+        lancamento("Estorno de comissão", "Desconto no extrato. O tributo da nota volta junto.", [["dv", devolvido], ["ib", dev_ibs], ["cb", dev_cbs]], [["cr", r2(devolvido + tributo_devolvido)]]),
         lancamento(evento_guia, base_guia, [[conta_guia[0], guia]], [[conta_guia[1], guia]]),
-        lancamento("ISS do mês", "Continua até 2032.", [["di", iss_mes]], [["mu", iss_mes]]),
-        lancamento("Recebimento das companhias", "Líquido dos estornos.", [["cx", recebido]], [["cr", recebido]]),
-        lancamento("Crédito nas compras", "Tributo destacado pelo fornecedor, separado da despesa.", [["ri", cred_ibs], ["rc", cred_cbs]], [["fo", credito]]),
+        lancamento("ISS do mês", "Continua até 2032.", [["di", iss]], [["mu", iss]]),
+        lancamento("Recebimento das companhias", "O total das notas, menos o que foi devolvido." if devolvido else "O total das notas.", [["cx", recebido]], [["cr", recebido]]),
+        lancamento("Crédito nas compras", "Tributo destacado pelo fornecedor, separado da despesa.", [["ri", cred_ibs], ["rc", cred_cbs]], [["fo", x["credito_usado"]]]),
         lancamento("Compensação", "Crédito abate o débito.", [["ib", cred_ibs], ["cb", cred_cbs]], [["ri", cred_ibs], ["rc", cred_cbs]]),
-        lancamento("Pagamento dos tributos", "No mês seguinte.", [[conta_guia[1], guia], ["mu", iss_mes], ["ib", pagar_ibs], ["cb", pagar_cbs]], [["cx", r2(guia + iss_mes + pagar_ibs + pagar_cbs)]]),
+        lancamento("Pagamento dos tributos", "No mês seguinte.", [[conta_guia[1], guia], ["mu", iss], ["ib", pagar_ibs], ["cb", pagar_cbs]], [["cx", r2(guia + iss + pagar_ibs + pagar_cbs)]]),
     ])
 
 

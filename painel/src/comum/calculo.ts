@@ -3,7 +3,7 @@ import { calcularSeguradora, type EntradaResseguradora, type EntradaSeguradora, 
 import { r2, type Lancamento } from '../motor/base';
 import type { ResultadoCorretor } from '../motor/corretor';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira } from '../motor/regras';
-import { FAIXAS, noSimples } from './comissao';
+import { ANTES_DE, FAIXAS, noSimples } from './comissao';
 import { CLIENTES_INICIAIS, companhiaCom, PREMISSAS } from './companhia';
 import { demonstrar, type ContaDoPlano } from './contabil';
 import { RESSEGURADORA, resseguradoraCom } from './executivo';
@@ -113,18 +113,11 @@ function guiaDe(x: ResultadoCorretor): Pick<LinhaDoMes, 'nome' | 'nota'> {
   return { nome, nota: `faixa ${x.faixa}, ${FAIXAS[x.faixa! - 1]}, com alíquota efetiva de ${taxa(x.aliquota_efetiva)}` };
 }
 
-const ANTES_DE: Record<ResultadoCorretor['regime'], string> = {
-  pf: 'antes de INSS e IR',
-  simples: 'antes dos custos',
-  hibrido: 'antes dos custos',
-  presumido: 'antes de IR, contribuição social e custos',
-  real: 'antes de IR, contribuição social e custos',
-};
-
 /** O mês do corretor, da comissão ao que fica. iss é a alíquota do município, sem a redução que começa em 2029. */
 export function linhasDoCorretor(x: ResultadoCorretor, iss: number): LinhaDoMes[] {
   return semZeros([
-    { nome: x.destaque && x.modo === 'dentro' ? 'Comissão sem o tributo' : 'Comissão', valor: x.valor },
+    { nome: x.destaque && x.modo === 'dentro' ? 'Comissão sem o tributo' : 'Comissão', valor: r2(x.valor + x.estorno) },
+    { nome: 'Comissão devolvida', valor: -x.estorno, nota: x.destaque ? 'o tributo da nota volta junto' : undefined },
     x.destaque > 0 && { nome: 'IBS e CBS na nota', valor: x.destaque, nota: `${taxa(aliquotaCorretagem(x.ano))} da comissão sem o ISS${x.cbs !== null ? `: CBS de ${reais(x.cbs)} e IBS de ${reais(x.ibs!)}` : ''}` },
     x.destaque > 0 && { nome: 'A companhia paga', valor: x.total_pago, total: true },
     { nome: 'ISS', valor: -x.iss, nota: `${taxa(iss)} no município${x.ano > 2028 ? `, reduzido em ${x.ano}` : ''}` },

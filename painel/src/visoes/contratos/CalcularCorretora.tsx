@@ -5,7 +5,7 @@ import { Aviso, Bloco, BotaoCompartilhar, BotaoImprimir, Ir, Pagina, Seguir } fr
 import { Painel } from '../../componentes/Painel';
 import { linhasDoCorretor, planilhaDoMes, type Contas } from '../../comum/calculo';
 import { useCenario, type Limites } from '../../comum/cenario';
-import { noSimples, NOMES_REGIME, tomaCredito } from '../../comum/comissao';
+import { FAIXAS, noSimples, NOMES_REGIME, tomaCredito } from '../../comum/comissao';
 import type { ContaDoPlano } from '../../comum/contabil';
 import { comSinal, reais, taxa } from '../../comum/formato';
 import { baixarCsv } from '../../comum/levar';
@@ -16,8 +16,8 @@ import { ANOS } from '../../motor/regras';
 import { DuasContas, OndeAchar, ParaConferir, type PropsDoMes } from './Mes';
 
 const PLANO = contas.corretor as Record<string, ContaDoPlano>;
-const INICIO = { regime: REGIMES.indexOf('simples'), comissao: 50_000, iss: 5, dentro: 0, compras: 0, pis: 0, ano: 2027 };
-const LIMITES: Limites<typeof INICIO> = { regime: [0, REGIMES.length - 1], comissao: [1, 1e8], iss: [0, 5], dentro: [0, 1], compras: [0, 1e8], pis: [0, 1e8], ano: [ANOS[0], ANOS.at(-1)!] };
+const INICIO = { regime: REGIMES.indexOf('simples'), comissao: 50_000, estorno: 0, iss: 5, dentro: 0, compras: 0, pis: 0, ano: 2027 };
+const LIMITES: Limites<typeof INICIO> = { regime: [0, REGIMES.length - 1], comissao: [1, 1e8], estorno: [0, 1e8], iss: [0, 5], dentro: [0, 1], compras: [0, 1e8], pis: [0, 1e8], ano: [ANOS[0], ANOS.at(-1)!] };
 
 const MUDA: Record<Regime, string> = {
   pf: 'Hoje a pessoa física não paga PIS nem Cofins. Desde março ela paga IBS e CBS, com qualquer receita, porque a corretagem não está na lista do MEI.',
@@ -33,7 +33,7 @@ const REGRAS: Record<Regime, string[]> = {
   presumido: ['pis-cofins-presumido', 'presumido-sem-credito-hoje', 'creditos-das-compras'],
   real: ['pis-cofins-real', 'creditos-das-compras'],
 };
-const REGRAS_DE_TODOS = ['corretor-nao-e-mei', 'inicio-em-marco', 'credito-de-quem-paga-comissao', 'prazo-de-pagamento'];
+const REGRAS_DE_TODOS = ['corretor-nao-e-mei', 'estorno-de-comissao', 'inicio-em-marco', 'credito-de-quem-paga-comissao', 'prazo-de-pagamento'];
 const REGRAS_DO_DESTAQUE = ['aliquota-da-corretagem', 'iss-fora-da-base', 'iss-diminui', 'somado-ou-contido', 'divisao-ate-2028'];
 
 export function CalcularCorretora({ exemplo, troca, abrir }: PropsDoMes) {
@@ -53,16 +53,21 @@ export function CalcularCorretora({ exemplo, troca, abrir }: PropsDoMes) {
     modo: v.dentro ? 'dentro' : 'fora',
     credito_compras: creditoDeCompras({ compras_pagas: compras, fracao_regular: 1 }).total,
     credito_pis_cofins: regime === 'real' ? v.pis : 0,
+    // Quem devolveu a comissão inteira não tem mês para calcular.
+    estorno: Math.min(v.estorno, v.comissao - 0.01),
   };
   const hoje = calcularCorretor({ ...entrada, ano: 2026 });
   const nova = calcularCorretor(entrada);
+  // Na sexta faixa do Simples, o ISS é pago à cidade, fora do DAS.
+  const pagaIss = !noSimples(regime) || hoje?.faixa === FAIXAS.length;
   const curto = (x: number) => reais(x, v.comissao >= 100_000 ? 0 : 2);
   const painel = (
     <Painel titulo="Os valores do mês" mudou={mudou} voltar={voltar} aoVivo={hoje && nova ? [['Hoje', curto(hoje.liquido)], ['Regra nova', curto(nova.liquido)]] : []}>
       <div><Escolher titulo="Regime" className="de-um" valor={v.regime} opcoes={REGIMES.map((r, i) => [i, NOMES_REGIME[r]] as const)} mudar={(r) => mudar({ regime: r })} /></div>
       <div className="campos">
         <Digitar rotulo="Comissão do mês" dica={<>O total bruto do extrato. <OndeAchar de={['corretor', 'Comissão por mês']} /></>} valor={v.comissao} max={1e8} mudar={(comissao) => mudar({ comissao: Math.max(1, comissao) })} />
-        {!noSimples(regime) && <Digitar rotulo="ISS da cidade" dica={<>De 2% a 5%. <Ir para="geral/iss" abrir={abrir} className="elo">Procurar a cidade</Ir></>} unidade="%" valor={v.iss} max={5} mudar={(iss) => mudar({ iss })} />}
+        <Digitar rotulo="Comissão devolvida" dica={<>O estorno de apólice cancelada. <OndeAchar de={['corretor', 'Comissão devolvida']} /></>} valor={entrada.estorno} max={1e8} mudar={(estorno) => mudar({ estorno })} />
+        {pagaIss && <Digitar rotulo="ISS da cidade" dica={<>De 2% a 5%. <Ir para="geral/iss" abrir={abrir} className="elo">Procurar a cidade</Ir></>} unidade="%" valor={v.iss} max={5} mudar={(iss) => mudar({ iss })} />}
         {tomaCredito(regime) && <Digitar rotulo="Compras com nota" dica={<>Sistema, contador, aluguel de empresa. <OndeAchar de={['corretor', 'Compras com nota']} /></>} valor={v.compras} max={1e8} mudar={(c) => mudar({ compras: c })} />}
         {regime === 'real' && <Digitar rotulo="Crédito de PIS e Cofins hoje" dica={<>O que a empresa já desconta. <OndeAchar de={['corretor', 'Crédito de PIS e Cofins hoje']} /></>} valor={v.pis} max={1e8} mudar={(pis) => mudar({ pis })} />}
         {!noSimples(regime) && <Lista rotulo="Ano da regra nova" valor={v.ano} mudar={(a) => mudar({ ano: a })} opcoes={ANOS.map((a) => [a, a === 2027 ? '2027, de março em diante' : String(a)] as const)} />}
@@ -78,7 +83,7 @@ export function CalcularCorretora({ exemplo, troca, abrir }: PropsDoMes) {
     );
   const muda = nova.liquido - hoje.liquido;
   const duas: Contas = [linhasDoCorretor(hoje, entrada.aliquota_iss), linhasDoCorretor(nova, entrada.aliquota_iss)];
-  const campos: [string, number | string][] = [['Regime', NOMES_REGIME[regime]], ['Comissão do mês', v.comissao], ...(noSimples(regime) ? [] : [['ISS (%)', v.iss] as [string, number]]), ...(tomaCredito(regime) ? [['Compras com nota', v.compras] as [string, number]] : []), ...(destaca ? [['A companhia', v.dentro ? 'Mantém o total' : 'Soma o tributo'] as [string, string]] : []), ['Ano da regra nova', ano]];
+  const campos: [string, number | string][] = [['Regime', NOMES_REGIME[regime]], ['Comissão do mês', v.comissao], ['Comissão devolvida', entrada.estorno], ...(pagaIss ? [['ISS (%)', v.iss] as [string, number]] : []), ...(tomaCredito(regime) ? [['Compras com nota', v.compras] as [string, number]] : []), ...(destaca ? [['A companhia', v.dentro ? 'Mantém o total' : 'Soma o tributo'] as [string, string]] : []), ['Ano da regra nova', ano]];
   return (
     <Pagina
       troca={troca}
@@ -102,7 +107,7 @@ export function CalcularCorretora({ exemplo, troca, abrir }: PropsDoMes) {
         <ParaConferir
           passos={passosDoCorretor(entrada)}
           lancamentos={nova.lancamentos}
-          notaDosLancamentos="Com 2% da comissão estornada, como exemplo"
+          notaDosLancamentos="Da nota ao pagamento da guia"
           plano={PLANO}
           baixar={() => baixarCsv('mes-da-corretora', planilhaDoMes(campos, duas, nova.lancamentos, PLANO))}
           regras={[...REGRAS[regime], ...(destaca ? REGRAS_DO_DESTAQUE : []), ...REGRAS_DE_TODOS]}
