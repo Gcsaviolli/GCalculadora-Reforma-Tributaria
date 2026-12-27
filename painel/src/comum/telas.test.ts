@@ -10,7 +10,7 @@ import { agendaDe, COLABORADOR, porPrazo, tarefasDe } from './colaborador';
 import { CLIENTES_INICIAIS, companhiaCom } from './companhia';
 import { listaDe, sobraDe, tituloDe, vendasPorTipo } from './contratos';
 import { demonstrar, planoDe } from './contabil';
-import { CENARIOS, CONTRATOS_DE_RESSEGURO, custoPor100, DIFERENCA_POR_PRODUTO, EXECUTIVO, folhaDe, numerosDe, SEGURADORA, seguradoraCom } from './executivo';
+import { CENARIOS, CONTRATOS_DE_RESSEGURO, custoPor100, DIFERENCA_POR_PRODUTO, EXECUTIVO, folhaDe, numerosDe, pautaDe, RESSEGURADORA, SEGURADORA, seguradoraCom } from './executivo';
 import { altaDoInss, compararMes, hojeDe, linhasDoMes, MES, servicoDe, viradaDoMes } from './mes';
 import { DUVIDAS, filtrar, GERAIS } from './perguntas';
 import { FRENTES_DO_MERCADO } from './rotas';
@@ -43,10 +43,27 @@ describe('Calcular um mês', () => {
       expect(r2(x.tributo - x.credito_usado)).toBe(x.a_recolher);
     }
   });
+  it('a pauta da reunião não fala em crédito para quem não tem crédito', () => {
+    const local = pautaDe('resseguradora', RESSEGURADORA);
+    const eventual = pautaDe('resseguradora', { ...RESSEGURADORA, tipo: 3 });
+    expect(local.decisoes).toEqual(EXECUTIVO.resseguradora.decisoes);
+    expect(eventual.decisoes.map((d) => d.id)).toEqual(['preco-do-contrato', 'tipo-de-resseguradora']);
+    expect(eventual.riscos.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('no resseguro que vai para fora, quem paga hoje é a cedente, na importação', () => {
+    const e = { ...mesDaGcsResseguradora(), tipo: 'eventual' as const };
+    const x = calcularResseguradora(e);
+    const [hoje, nova] = contasDaResseguradora(e, x);
+    expect(x.hoje).toBe(0);
+    expect(hoje.at(-1)?.valor).toBe(r2(r2(e.premios_aceitos * 0.15) * 0.0925));
+    expect(nova.at(-1)?.valor).toBe(0);
+  });
+
   it('a resseguradora sai do mês sem tributo e com o crédito das compras', () => {
     const e = mesDaGcsResseguradora();
     const x = calcularResseguradora(e);
-    const [hoje, nova] = contasDaResseguradora(e, x, true);
+    const [hoje, nova] = contasDaResseguradora(e, x);
     expect(hoje.at(-1)!.valor).toBe(x.hoje);
     expect(nova.at(-1)!.valor).toBe(x.credito_compras);
   });

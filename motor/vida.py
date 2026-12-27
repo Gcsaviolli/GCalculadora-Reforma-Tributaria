@@ -9,7 +9,7 @@ import json
 from functools import lru_cache
 from typing import Any
 
-from motor.apuracao import credito_de_compras
+from motor.apuracao import credito_de_compras, importacao_no_resseguro
 from motor.base import diario, lancamento, r2, tributo
 from motor.corretor import calcular_corretor
 from motor.regras import RAIZ, aliquota_financeira, carregar_aliquotas, carregar_regra_vertical
@@ -49,6 +49,7 @@ def calcular_vida(frente: str, perfil: str, etapas: list[Etapa], iof: float = 0.
 
     margem_estimada é a parte do prêmio sobre a qual a companhia cobra o tributo do cliente antes de conhecer os sinistros.
     Sem ela, o cliente paga o próprio tributo da etapa.
+    O tributo de hoje soma tudo o que o contrato paga, seja quem for: o IOF do cliente, o PIS e a Cofins de quem assume o risco e os de importação, da cedente.
     """
     regra = carregar_movimentos().get(frente)
     if regra is None:
@@ -56,10 +57,10 @@ def calcular_vida(frente: str, perfil: str, etapas: list[Etapa], iof: float = 0.
     if perfil not in regra["perfis"]:
         raise ValueError(f"Perfil desconhecido: {perfil}")
     pis_cofins = carregar_aliquotas()["regra_atual"]["pis_cofins_companhia"]
-    toma_credito = True
+    toma_credito, cedente_importa = True, False
     if frente == "resseguradora":
         tipo = carregar_regra_vertical("resseguradoras")["parametros"]["tipos"][perfil]
-        pis_cofins, toma_credito = tipo["pis_cofins"], tipo["credito_no_pais"]
+        pis_cofins, toma_credito, cedente_importa = tipo["pis_cofins"], tipo["credito_no_pais"], tipo["cedente_importa"]
 
     saida: list[dict[str, Any]] = []
     acumulado_novo = acumulado_hoje = 0.0
@@ -77,10 +78,11 @@ def calcular_vida(frente: str, perfil: str, etapas: list[Etapa], iof: float = 0.
             movimentos.append({
                 "classe": classe, "valor": r2(valor), "base": base, "novo": _com_sinal(base, aliquota), "credito": credito,
                 "base_hoje": base_hoje, "pis_cofins": _com_sinal(base_hoje, pis_cofins), "iof": _com_sinal(r2(valor * m["iof"]), iof),
+                "importacao": importacao_no_resseguro(r2(valor * m["entrada"])) if cedente_importa else 0.0,
             })
             lancs.append(lancamento(m["nome"], "O tributo da nota vira direito." if credito else "", [[m["debito"], r2(valor - credito)], ["recuperar", credito]], [[m["credito"], valor]]))
         novo, credito = _somar(movimentos, "novo"), _somar(movimentos, "credito")
-        hoje = r2(_somar(movimentos, "pis_cofins") + _somar(movimentos, "iof"))
+        hoje = r2(_somar(movimentos, "pis_cofins") + _somar(movimentos, "iof") + _somar(movimentos, "importacao"))
         cobrado = novo if margem_estimada is None else _com_sinal(r2(entrada * margem_estimada), aliquota)
         acumulado_novo, acumulado_hoje = r2(acumulado_novo + novo - credito), r2(acumulado_hoje + hoje)
         saida.append({
@@ -93,7 +95,7 @@ def calcular_vida(frente: str, perfil: str, etapas: list[Etapa], iof: float = 0.
     entradas, cobrado, iof_total = _somar(saida, "entrada"), _somar(saida, "cobrado"), _somar(todos, "iof")
     novo = _somar(saida, "novo")
     return {
-        "etapas": saida, "iof": iof_total, "pis_cofins": _somar(todos, "pis_cofins"), "hoje": acumulado_hoje,
+        "etapas": saida, "iof": iof_total, "pis_cofins": _somar(todos, "pis_cofins"), "importacao": _somar(todos, "importacao"), "hoje": acumulado_hoje,
         "base": _somar(saida, "base"), "novo": novo, "credito": _somar(saida, "credito"), "liquido": acumulado_novo,
         "diferenca": r2(acumulado_novo - acumulado_hoje), "entradas": entradas, "cobrado": cobrado, "ajuste_da_estimativa": r2(cobrado - novo),
         "cliente_hoje": r2(entradas + iof_total), "cliente_novo": r2(entradas + cobrado),

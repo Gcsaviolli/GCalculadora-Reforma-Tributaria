@@ -226,6 +226,8 @@
     "pis_cofins_companhia": 0.0465,
     "pis_cofins_presumido": 0.0365,
     "pis_cofins_real": 0.0925,
+    "pis_cofins_importacao": 0.0925,
+    "base_do_resseguro_no_exterior": 0.15,
     "iss_padrao": 0.05,
     "nota": "IOF, PIS e Cofins seguem em janeiro e fevereiro de 2027. O ISS não entra na base de PIS e Cofins (STF, Tema 118).",
     "fontes": [
@@ -240,6 +242,10 @@
       {
         "nome": "STF, Tema 118",
         "url": "https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins"
+      },
+      {
+        "nome": "Lei 10.865, arts. 7º, § 1º, e 8º, II",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/L10.865compilado.htm"
       }
     ]
   },

@@ -283,15 +283,20 @@
       {
         "titulo": "Tipo de resseguradora",
         "o_que_e": "A local tem sede no Brasil. A admitida tem escritório aqui. A eventual opera do exterior.",
-        "como_decidir": "No cadastro da SUSEP.",
+        "como_decidir": "O tipo está no cadastro da SUSEP. Na admitida, veja se o representante fecha contratos em nome dela ou se o escritório só dá apoio.",
         "valor_inicial": "Local.",
         "graus": [
-          "exemplo"
+          "exemplo",
+          "orientacao"
         ],
         "fontes": [
           {
             "nome": "LC 126, art. 4º",
             "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp126.htm"
+          },
+          {
+            "nome": "Receita, Cosit 91/2018, cópia do IBET",
+            "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-91-de-02-de-agosto-de-2018/"
           }
         ]
       },

@@ -220,6 +220,22 @@
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
   },
   {
+    "id": "lei-10865",
+    "nome": "Lei 10.865/2004",
+    "tipo": "hoje",
+    "situacao": "Para em 1º/03/2027",
+    "define": "Cria o PIS e a Cofins de importação, que também incidem sobre o resseguro cedido ao exterior.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/L10.865compilado.htm"
+  },
+  {
+    "id": "cosit-91",
+    "nome": "Cosit 91/2018",
+    "tipo": "hoje",
+    "situacao": "Vincula o fisco",
+    "define": "Diz quando a resseguradora admitida paga PIS e Cofins como a local e quando quem cede paga na importação.",
+    "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-91-de-02-de-agosto-de-2018/"
+  },
+  {
     "id": "stf-reservas",
     "nome": "STF, reservas técnicas",
     "tipo": "hoje",

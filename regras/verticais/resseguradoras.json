@@ -1,8 +1,8 @@
 {
   "vertical": "resseguradoras",
   "titulo": "Resseguradora",
-  "versao": "1.1.0",
-  "atualizado_em": "2026-12-23",
+  "versao": "1.2.0",
+  "atualizado_em": "2026-12-27",
   "selo": "contorno",
   "base_legal": [
     {
@@ -32,6 +32,13 @@
       "selo": "contorno",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp126.htm",
       "nota": "Define ressegurador local, admitido e eventual."
+    },
+    {
+      "norma": "Cosit 91/2018",
+      "artigos": "Ementa",
+      "selo": "contorno",
+      "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-91-de-02-de-agosto-de-2018/",
+      "nota": "Diz quem paga PIS e Cofins hoje em cada tipo de resseguradora."
     }
   ],
   "parametros": {
@@ -40,17 +47,26 @@
       "local": {
         "nome": "Local, com sede no Brasil",
         "credito_no_pais": true,
-        "pis_cofins": 0.0465
+        "pis_cofins": 0.0465,
+        "cedente_importa": false
       },
       "admitida": {
-        "nome": "Admitida, com escritório no Brasil",
+        "nome": "Admitida, com representante que fecha contratos",
         "credito_no_pais": false,
-        "pis_cofins": 0
+        "pis_cofins": 0.0465,
+        "cedente_importa": false
+      },
+      "admitida_apoio": {
+        "nome": "Admitida, com escritório só de apoio",
+        "credito_no_pais": false,
+        "pis_cofins": 0,
+        "cedente_importa": true
       },
       "eventual": {
         "nome": "Eventual, sem escritório no Brasil",
         "credito_no_pais": false,
-        "pis_cofins": 0
+        "pis_cofins": 0,
+        "cedente_importa": true
       }
     }
   },
@@ -73,11 +89,11 @@
     },
     {
       "id": "res-hoje",
-      "titulo": "PIS e Cofins de hoje na resseguradora local",
+      "titulo": "PIS e Cofins de hoje na resseguradora",
       "selo": "dourado",
       "leitura_adotada": "Usa 4,65% sobre o prêmio retido menos sinistro, sem deduzir comissão.",
       "risco": "É a mesma leitura usada para a companhia de seguro.",
-      "referencia": "Lei 9.718, art. 3º, § 6º"
+      "referencia": "Lei 9.718, art. 3º, § 6º, e Cosit 91/2018"
     }
   ]
 }

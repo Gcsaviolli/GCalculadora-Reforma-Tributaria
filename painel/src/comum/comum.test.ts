@@ -56,7 +56,7 @@ describe('vida dos contratos', () => {
     }
     for (const p of produtosDe('resseguradora')) {
       const m = calcularResseguradora(mesDaResseguradora(p));
-      expect([m.hoje, m.saldo_credor], p.id).toEqual([vidaDe('resseguradora', p).hoje, vidaDe('resseguradora', p).credito]);
+      expect([m.hoje, m.importacao_hoje, m.saldo_credor], p.id).toEqual([vidaDe('resseguradora', p).pis_cofins, vidaDe('resseguradora', p).importacao, vidaDe('resseguradora', p).credito]);
     }
   });
   it('quem toma crédito recupera o tributo inteiro da vida', () => {

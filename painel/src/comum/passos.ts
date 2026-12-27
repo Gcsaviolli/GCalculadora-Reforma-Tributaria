@@ -173,9 +173,14 @@ export function passosDaResseguradora(e: Required<EntradaResseguradora>): Passo[
   ];
   if (cfg.credito_no_pais)
     passos.push({ regra: 'nova', titulo: 'Separe o crédito das compras', explica: 'Alíquota zero não é isenção: o crédito continua. O valor pago já traz o tributo dentro, e por isso a conta divide por 1,105.', termos: [mais(e.compras_pagas, 'compras pagas'), vezes(e.fracao_regular, 'fornecedores regulares'), vezes(geral, 'alíquota geral'), por(1 + geral, '1 mais a alíquota geral')], resultado: x.credito_compras, fundamento: 'resseguro-mantem-credito' });
+  if (cfg.cedente_importa) {
+    const { base_do_resseguro_no_exterior, pis_cofins_importacao } = ALIQUOTAS.regra_atual;
+    passos.push({ regra: 'hoje', titulo: 'Veja quem paga hoje', explica: 'Neste tipo a resseguradora não paga PIS e Cofins no Brasil. Quem cede paga na importação, sobre uma parte do prêmio.', termos: [mais(e.premios_aceitos, 'prêmio aceito'), vezes(base_do_resseguro_no_exterior, 'parte tributada'), vezes(pis_cofins_importacao, 'PIS e Cofins de importação')], resultado: x.importacao_hoje, fundamento: 'resseguro-ao-exterior-hoje' });
+    return passos;
+  }
   passos.push(
     { regra: 'hoje', titulo: 'Ache o que ficou com a resseguradora', explica: 'É o prêmio aceito menos o que foi repassado em retrocessão.', termos: semZeros([mais(e.premios_aceitos, 'prêmio aceito'), menos(e.retrocessao, 'retrocessão')]), resultado: x.premio_retido, piso: true, fundamento: 'pis-cofins-supervisionadas' },
-    { regra: 'hoje', titulo: 'Tire os sinistros e aplique PIS e Cofins', explica: cfg.credito_no_pais ? 'A comissão à cedente não deduz nesta leitura.' : 'Esta página não calcula PIS e Cofins para quem opera do exterior.', termos: [mais(base, 'retido menos sinistros'), vezes(cfg.pis_cofins, 'PIS e Cofins')], resultado: x.hoje, fundamento: 'intermediacao-hoje' },
+    { regra: 'hoje', titulo: 'Tire os sinistros e aplique PIS e Cofins', explica: 'A comissão à cedente não deduz nesta leitura.', termos: [mais(base, 'retido menos sinistros'), vezes(cfg.pis_cofins, 'PIS e Cofins')], resultado: x.hoje, fundamento: 'intermediacao-hoje' },
   );
   return passos;
 }

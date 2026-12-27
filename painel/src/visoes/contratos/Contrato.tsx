@@ -12,9 +12,11 @@ import { useCenario, type Limites } from '../../comum/cenario';
 import { planoDe } from '../../comum/contabil';
 import { sobraDe, tituloDe } from '../../comum/contratos';
 import { creditoDaCorretagem } from '../../comum/credito';
+import { IMPORTACAO_NO_RESSEGURO } from '../../comum/executivo';
 import { comSinal, pct, plural, reais } from '../../comum/formato';
 import { telaDoContrato, type Abrir } from '../../comum/rotas';
 import { produtosDe, somar, vidaDe, type Produto } from '../../comum/vidas';
+import { TIPOS_RESSEGURADORA, type TipoResseguradora } from '../../motor/apuracao';
 import { r2 } from '../../motor/base';
 import { calcularCorretor } from '../../motor/corretor';
 import { MOVIMENTOS, type EtapaCalculada, type Frente, type Vida } from '../../motor/vida';
@@ -38,7 +40,7 @@ function Movimentos({ frente, perfil, etapa }: { frente: Frente; perfil: string;
       colunas={[
         { nome: 'O que aconteceu', valor: (m) => <>{movimentos[m.classe].nome}<small>{porque(m.classe)}. <BaseLegal regras={[movimentos[m.classe].regra]} /></small></> },
         { nome: 'Valor', numero: true, valor: (m) => reais(m.valor) },
-        { nome: 'No tributo de hoje', numero: true, valor: (m) => <span className="de-hoje">{efeito(r2(m.pis_cofins + m.iof))}</span> },
+        { nome: 'No tributo de hoje', numero: true, valor: (m) => <span className="de-hoje">{efeito(r2(m.pis_cofins + m.iof + m.importacao))}</span> },
         { nome: 'Na regra nova', numero: true, valor: (m) => <b>{efeito(r2(m.novo - m.credito))}</b> },
       ]}
     />
@@ -58,7 +60,7 @@ function numeros(frente: Frente, x: Vida): Medida[] {
   };
   if (frente === 'resseguradora')
     return [
-      { rotulo: 'Tributo sobre o contrato', antes: x.hoje, depois: x.novo, formato: reais, tom: tomDe(x.novo - x.hoje), diferenca: comSinal(r2(x.novo - x.hoje)), nota: 'PIS e Cofins hoje. IBS e CBS com alíquota zero na regra nova.' },
+      { rotulo: 'Tributo sobre o contrato', antes: x.hoje, depois: x.novo, formato: reais, tom: tomDe(x.novo - x.hoje), diferenca: comSinal(r2(x.novo - x.hoje)), nota: x.importacao ? 'Hoje, PIS e Cofins de importação, pagos por quem cede. IBS e CBS com alíquota zero na regra nova.' : 'PIS e Cofins hoje. IBS e CBS com alíquota zero na regra nova.' },
       ...(x.credito ? [{ rotulo: 'Crédito das compras', antes: 0, depois: x.credito, formato: reais, tom: 'bom' as const, diferenca: comSinal(x.credito), nota: 'O tributo da nota do fornecedor, que volta.' }] : []),
       daCompanhia,
     ];
@@ -74,9 +76,10 @@ const REGRAS_FIXAS: Record<Frente, string[]> = {
   seguradora: ['credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'estimar-e-aferir', 'prazo-de-pagamento', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
   resseguradora: ['resseguro-aliquota-zero', 'tipos-de-resseguradora', 'contas-da-cbs', 'entregas-da-resseguradora-e-da-corretora', 'leitura-das-contas', 'exemplos-ficticios'],
 };
+const DO_TIPO: Record<TipoResseguradora, string[]> = { local: [], admitida: ['admitida-paga-como-local'], admitida_apoio: ['admitida-paga-como-local', 'resseguro-ao-exterior-hoje'], eventual: ['resseguro-ao-exterior-hoje'] };
 const regrasDe = (frente: Frente, p: Produto) => {
   const usadas = p.etapas.flatMap((e) => e.movimentos.map(([c]) => MOVIMENTOS[frente].movimentos[c]));
-  return [...new Set([...usadas.flatMap((m) => [m.regra, m.regra_hoje ?? m.regra]), ...REGRAS_FIXAS[frente]])];
+  return [...new Set([...usadas.flatMap((m) => [m.regra, m.regra_hoje ?? m.regra]), ...(frente === 'resseguradora' ? DO_TIPO[p.perfil as TipoResseguradora] : []), ...REGRAS_FIXAS[frente]])];
 };
 
 /** Quem é o segurado, quanto paga de IOF e quanto tempo o contrato dura. */
@@ -149,6 +152,23 @@ function CreditoDoCliente({ comissao, x }: { comissao: number; x: Vida }) {
   );
 }
 
+/** Quem paga o PIS e a Cofins de hoje depende do tipo de resseguradora, e de o risco ir ou não para o exterior. */
+function QuemPagaHoje({ p }: { p: Produto }) {
+  const tipo = TIPOS_RESSEGURADORA[p.perfil as TipoResseguradora];
+  const parte = pct(IMPORTACAO_NO_RESSEGURO, 2);
+  return (
+    <>
+      {tipo.cedente_importa ? (
+        <li>A resseguradora não paga PIS e Cofins no Brasil. Quem cede paga na importação, sobre 15% do prêmio, o que dá {parte} dele. <BaseLegal regras={['resseguro-ao-exterior-hoje']} /></li>
+      ) : (
+        somar(p)('retrocessao') > 0 && <li>A retrocessão fica no Brasil. Se fosse ao exterior, a resseguradora pagaria hoje {parte} dela em PIS e Cofins de importação. <BaseLegal regras={['resseguro-ao-exterior-hoje']} /></li>
+      )}
+      {p.perfil === 'admitida' && <li>O representante desta admitida fecha contratos no Brasil, e por isso ela paga PIS e Cofins como a local. Com escritório só de apoio, quem paga é a cedente. <BaseLegal regras={['admitida-paga-como-local']} /></li>}
+      {!tipo.credito_no_pais && <li>O crédito das compras no Brasil fica em zero, porque não foi localizada orientação para este tipo. <BaseLegal regras={['tipos-de-resseguradora']} /></li>}
+    </>
+  );
+}
+
 function Suposicoes({ frente, p, comissao }: { frente: Frente; p: Produto; comissao: number }) {
   const somado = comissao > 0 ? calcularCorretor({ comissao, regime: 'presumido' })!.destaque : 0;
   return (
@@ -158,12 +178,13 @@ function Suposicoes({ frente, p, comissao }: { frente: Frente; p: Produto; comis
           <>
             <li>O prêmio sem tributo é igual nas duas regras. Se a companhia mudar o preço, a conta muda. <BaseLegal regras={['exemplos-ficticios']} /></li>
             <li>O corretor recebe o mesmo total de hoje, com o tributo dentro. Se a companhia somar o tributo, paga até {reais(somado)} a mais e também reduz a base com esse valor. <BaseLegal regras={['comissao-deduzida-com-tributo', 'somado-ou-contido']} /></li>
+            {somar(p)('resseguro') > 0 && <li>O resseguro vai a uma resseguradora que paga PIS e Cofins no Brasil. Se fosse a uma que opera do exterior, a companhia pagaria hoje mais {pct(IMPORTACAO_NO_RESSEGURO, 2)} do prêmio cedido. <BaseLegal regras={['resseguro-ao-exterior-hoje']} /></li>}
           </>
         ) : (
           <>
             <li>O prêmio cedido é igual nas duas regras. A cedente deixa de reduzir a base dela com esse prêmio e pode pedir desconto. <BaseLegal regras={['resseguro-cedido']} /></li>
             <li>PIS e Cofins de hoje não são reduzidos pela comissão paga à cedente. <BaseLegal regras={['intermediacao-hoje', 'comissao-a-cedente']} /></li>
-            {p.perfil !== 'local' && <li>Para quem opera do exterior, PIS, Cofins e crédito de compras ficam em zero, porque não foi localizada orientação. <BaseLegal regras={['tipos-de-resseguradora']} /></li>}
+            <QuemPagaHoje p={p} />
           </>
         )}
         <li>As compras vêm todas de fornecedores do regime regular. Compra de quem está no Simples dá menos crédito. <BaseLegal regras={['aliquota-geral', 'simples-nao-credita']} /></li>

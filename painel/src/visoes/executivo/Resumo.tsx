@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useEscolhas } from '../../componentes/controles';
 import { Icone } from '../../componentes/Icone';
 import { BotaoCompartilhar, Pagina, Seguir } from '../../componentes/pagina';
-import { EXECUTIVO, folhaDe, numerosDe } from '../../comum/executivo';
+import { folhaDe, numerosDe, pautaDe } from '../../comum/executivo';
 import { copiar } from '../../comum/levar';
 import { proximasDatas } from '../../comum/noticias';
 import { FRENTES_DO_MERCADO, LINKS, type Abrir, type FrenteId } from '../../comum/rotas';
@@ -15,7 +15,7 @@ export function Resumo({ frente, troca, abrir }: { frente: FrenteId; troca: Reac
   const { escolhas } = useEscolhas(`decisoes-${frente}`);
   const folha = folhaDe(frente, valores);
   const numeros = numerosDe(frente, valores);
-  const { decisoes, riscos } = EXECUTIVO[frente];
+  const { decisoes, riscos } = pautaDe(frente, valores);
   const datas = proximasDatas(frente).slice(0, 5);
   const nome = FRENTES_DO_MERCADO.find(([f]) => f === frente)![1];
   const decidido = (id: string, opcoes: { nome: string }[]) => (escolhas[id] === undefined ? EM_ABERTO : opcoes[Number(escolhas[id])].nome);

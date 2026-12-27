@@ -79,6 +79,7 @@ export function motivosDaMudanca(frente: Frente, perfil: string, x: Vida): { mot
   const motivos: Motivo[] = [
     { nome: 'Sai o IOF', porque: 'Para no seguro em 1º de março de 2027', valor: r2(-x.iof) },
     { nome: 'Saem PIS e Cofins', porque: 'Param em 1º de março de 2027', valor: r2(-x.pis_cofins) },
+    { nome: 'Saem PIS e Cofins de importação', porque: 'Pagos hoje por quem cede. Param em 1º de março de 2027', valor: r2(-x.importacao) },
   ];
   const porClasse = new Map<string, number>();
   for (const m of x.etapas.flatMap((e) => e.movimentos)) porClasse.set(m.classe, r2((porClasse.get(m.classe) ?? 0) + m.novo - m.credito));

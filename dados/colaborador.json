@@ -1481,6 +1481,15 @@
           ]
         },
         {
+          "assunto": "Prêmio cedido ao exterior",
+          "hoje": "Além disso, a companhia paga PIS e Cofins de importação quando a resseguradora não paga aqui: 9,25% sobre 15% do prêmio.",
+          "nova": "Não paga. A alíquota de IBS e CBS é zero também na cessão ao exterior.",
+          "regras": [
+            "resseguro-ao-exterior-hoje",
+            "resseguro-aliquota-zero"
+          ]
+        },
+        {
           "assunto": "Recuperação de sinistro",
           "hoje": "Diminui o sinistro que reduz a base.",
           "nova": "Fica fora. O sinistro reduz pelo valor pago ao segurado, na leitura da página.",
@@ -1526,12 +1535,13 @@
         {
           "id": "resseguro-custo-da-cessao",
           "fazer": "Refazer o custo da cessão sem o abatimento de PIS e Cofins",
-          "como": "Cada R$ 1.000 cedidos reduzem hoje R$ 46,50 de PIS e Cofins. Em março, reduzem zero. Nos exemplos da página, garantia cede 65% do prêmio, e o rural, 60%.",
+          "como": "Cada R$ 1.000 cedidos reduzem hoje R$ 46,50 de PIS e Cofins. Em março, reduzem zero. Na cessão ao exterior, desconte dessa perda o PIS e a Cofins de importação, de R$ 13,88 por R$ 1.000, que também acabam. Nos exemplos da página, garantia cede 65% do prêmio, e o rural, 60%.",
           "quando": "2027-03-01",
           "marco": "Antes de 1º de março",
           "regras": [
             "pis-cofins-de-hoje",
             "resseguro-cedido",
+            "resseguro-ao-exterior-hoje",
             "exemplos-ficticios"
           ],
           "tela": "contratos/seguro/agricola"
@@ -2358,12 +2368,14 @@
         {
           "id": "registrar-tipo-da-resseguradora",
           "fazer": "Registrar no contrato se quem aceita é local, admitida ou eventual",
-          "como": "A alíquota é zero para as três. Muda o crédito das compras no Brasil. A conta desta página só o reconhece para a local, porque não foi localizada orientação sobre as outras duas.",
+          "como": "A alíquota é zero para as três. O crédito das compras no Brasil, nesta conta, é só da local, porque não foi localizada orientação sobre as outras. Até fevereiro, o tipo diz também quem paga PIS e Cofins: a resseguradora ou, na importação, a cedente.",
           "quando": null,
           "marco": "Na próxima renovação",
           "regras": [
             "tipos-de-resseguradora",
-            "resseguro-aliquota-zero"
+            "resseguro-aliquota-zero",
+            "admitida-paga-como-local",
+            "resseguro-ao-exterior-hoje"
           ],
           "tela": "contratos/resseguro/excesso-por-risco"
         },
@@ -2896,11 +2908,12 @@
         },
         {
           "assunto": "Retrocessão ao exterior",
-          "hoje": "Remessa do prêmio, com IOF sobre o câmbio quando couber.",
-          "nova": "CBS e IBS a zero sobre o prêmio. O IOF do câmbio continua, quando couber.",
+          "hoje": "Remessa do prêmio, com PIS e Cofins de importação (9,25% sobre 15% do valor) e, quando couber, IOF do câmbio.",
+          "nova": "IBS e CBS a zero sobre o prêmio, e PIS e Cofins param. O IOF do câmbio continua, quando couber.",
           "regras": [
             "resseguro-aliquota-zero",
-            "iof-cambio-continua"
+            "iof-cambio-continua",
+            "resseguro-ao-exterior-hoje"
           ]
         }
       ],
@@ -3034,10 +3047,11 @@
         },
         {
           "pergunta": "A remessa de retrocessão ao exterior paga CBS?",
-          "resposta": "Não. A alíquota é zero também no prêmio cedido ao exterior. O IOF que acaba em março é o do seguro. O do câmbio da remessa é outro e continua, quando couber.",
+          "resposta": "Não. A alíquota é zero também no prêmio cedido ao exterior, e o PIS e a Cofins de importação param em 1º de março. O IOF que acaba é o do seguro. O do câmbio da remessa é outro e continua, quando couber.",
           "regras": [
             "resseguro-aliquota-zero",
-            "iof-cambio-continua"
+            "iof-cambio-continua",
+            "resseguro-ao-exterior-hoje"
           ],
           "tela": "contratos/resseguro/catastrofe"
         }

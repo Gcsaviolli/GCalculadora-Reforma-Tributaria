@@ -1,5 +1,5 @@
 import companhiaJson from '@dados/companhia.json';
-import { calcularSeguradora, type EntradaResseguradora, type EntradaSeguradora, type calcularResseguradora } from '../motor/apuracao';
+import { calcularSeguradora, TIPOS_RESSEGURADORA, type calcularResseguradora, type EntradaResseguradora, type EntradaSeguradora } from '../motor/apuracao';
 import { r2, type Lancamento } from '../motor/base';
 import type { ResultadoCorretor } from '../motor/corretor';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira } from '../motor/regras';
@@ -86,17 +86,25 @@ export function contasDaSeguradora(e: Required<EntradaSeguradora>, x: ReturnType
   ];
 }
 
-export function contasDaResseguradora(e: Required<EntradaResseguradora>, x: ReturnType<typeof calcularResseguradora>, local: boolean): Contas {
+export function contasDaResseguradora(e: Required<EntradaResseguradora>, x: ReturnType<typeof calcularResseguradora>): Contas {
+  const { credito_no_pais, cedente_importa } = TIPOS_RESSEGURADORA[e.tipo];
+  const { pis_cofins_companhia, pis_cofins_importacao, base_do_resseguro_no_exterior } = ALIQUOTAS.regra_atual;
   return [
-    semZeros([
-      { nome: 'Prêmio aceito', valor: e.premios_aceitos },
-      { nome: 'Retrocessão', valor: -e.retrocessao },
-      { nome: 'Indenizações', valor: -e.sinistros },
-      { nome: 'PIS e Cofins', valor: x.hoje, total: true, nota: local ? `${taxa(ALIQUOTAS.regra_atual.pis_cofins_companhia)} sobre o que resta. A comissão à cedente não reduz` : 'esta página não calcula para quem opera do exterior' },
-    ]),
+    cedente_importa
+      ? [
+          { nome: 'Prêmio aceito', valor: e.premios_aceitos },
+          { nome: 'Parte tributada na importação', valor: r2(e.premios_aceitos * base_do_resseguro_no_exterior), nota: `${taxa(base_do_resseguro_no_exterior)} do prêmio` },
+          { nome: 'PIS e Cofins de importação', valor: x.importacao_hoje, total: true, nota: `${taxa(pis_cofins_importacao)}, pagos por quem cede. A resseguradora não paga` },
+        ]
+      : semZeros([
+          { nome: 'Prêmio aceito', valor: e.premios_aceitos },
+          { nome: 'Retrocessão', valor: -e.retrocessao },
+          { nome: 'Indenizações', valor: -e.sinistros },
+          { nome: 'PIS e Cofins', valor: x.hoje, total: true, nota: `${taxa(pis_cofins_companhia)} sobre o que resta. A comissão à cedente não reduz` },
+        ]),
     [
       { nome: 'IBS e CBS sobre o prêmio', valor: 0, nota: 'alíquota zero' },
-      { nome: 'Crédito das compras', valor: x.credito_compras, nota: local ? `tributo contido em ${reais(r2(e.compras_pagas * e.fracao_regular))} de compras` : 'a conta não dá crédito a este tipo' },
+      { nome: 'Crédito das compras', valor: x.credito_compras, nota: credito_no_pais ? `tributo contido em ${reais(r2(e.compras_pagas * e.fracao_regular))} de compras` : 'a conta não dá crédito a este tipo' },
       { nome: 'Saldo a favor', valor: x.saldo_credor, total: true },
     ],
   ];

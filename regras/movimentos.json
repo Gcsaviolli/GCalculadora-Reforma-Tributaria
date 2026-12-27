@@ -158,7 +158,8 @@
   "resseguradora": {
     "perfis": {
       "local": "Local",
-      "admitida": "Admitida",
+      "admitida": "Admitida, com representante que fecha contratos",
+      "admitida_apoio": "Admitida, com escritório só de apoio",
       "eventual": "Eventual"
     },
     "movimentos": {
@@ -171,7 +172,12 @@
         "compra": false,
         "debito": "bancos",
         "credito": "premios",
-        "porque": "Alíquota zero",
+        "porque": {
+          "local": "Alíquota zero",
+          "admitida": "Alíquota zero",
+          "admitida_apoio": "Alíquota zero. Hoje, quem cede paga PIS e Cofins de importação",
+          "eventual": "Alíquota zero. Hoje, quem cede paga PIS e Cofins de importação"
+        },
         "regra": "resseguro-aliquota-zero",
         "regra_hoje": "pis-cofins-supervisionadas"
       },
@@ -226,6 +232,7 @@
         "porque": {
           "local": "Gera crédito, mesmo com alíquota zero na venda",
           "admitida": "A conta não dá crédito a este tipo, por falta de orientação",
+          "admitida_apoio": "A conta não dá crédito a este tipo, por falta de orientação",
           "eventual": "A conta não dá crédito a este tipo, por falta de orientação"
         },
         "regra": "resseguro-mantem-credito"

@@ -378,9 +378,28 @@
       "esperado": {
         "tributo": 0,
         "credito_compras": 0,
-        "hoje": 0
+        "hoje": 0,
+        "importacao_hoje": 13875
       },
-      "conta": "Sem estabelecimento no Brasil não há crédito aqui, e a página não calcula PIS e Cofins de quem opera do exterior."
+      "conta": "A eventual não paga PIS e Cofins aqui. Quem cede paga na importação: 1.000.000 × 15% = 150.000, e 150.000 × 9,25% = 13.875. Sem estabelecimento no Brasil, a conta não dá crédito."
+    },
+    {
+      "id": "resseguradora-admitida",
+      "funcao": "calcular_resseguradora",
+      "entrada": {
+        "premios_aceitos": 1000000,
+        "sinistros": 400000,
+        "compras_pagas": 110500,
+        "tipo": "admitida"
+      },
+      "esperado": {
+        "tributo": 0,
+        "credito_compras": 0,
+        "hoje": 27900,
+        "importacao_hoje": 0,
+        "diferenca": -27900
+      },
+      "conta": "A admitida que fecha contratos aqui paga como a local: (1.000.000 − 400.000) × 4,65% = 27.900. Na regra nova, zero. A conta não lhe dá crédito das compras."
     },
     {
       "id": "vida-automovel",
@@ -509,6 +528,53 @@
         "diferenca": -44.25
       },
       "conta": "Hoje: (1.000 − 300 − 200) × 4,65% = 23,25. A comissão não deduz. Na regra nova a alíquota é zero e as compras deixam crédito de 221 × 10,5 ÷ 110,5 = 21,00."
+    },
+    {
+      "id": "vida-catastrofe",
+      "funcao": "calcular_vida",
+      "entrada": {
+        "frente": "resseguradora",
+        "perfil": "eventual",
+        "etapas": [
+          {
+            "ano": 2027,
+            "movimentos": [
+              [
+                "premio_aceito",
+                300000
+              ]
+            ]
+          },
+          {
+            "ano": 2027,
+            "movimentos": [
+              [
+                "sinistro",
+                250000
+              ]
+            ]
+          },
+          {
+            "ano": 2027,
+            "movimentos": [
+              [
+                "premio_aceito",
+                60000
+              ]
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "importacao": 4995,
+        "pis_cofins": 0,
+        "hoje": 4995,
+        "novo": 0,
+        "credito": 0,
+        "liquido": 0,
+        "diferenca": -4995
+      },
+      "conta": "Resseguradora eventual. Quem cede paga na importação 9,25% sobre 15% de cada prêmio: 300.000 × 15% × 9,25% = 4.162,50 e 60.000 × 15% × 9,25% = 832,50. Somam 4.995. A indenização não muda nada, e a regra nova é zero."
     },
     {
       "id": "vida-corretor-presumido",

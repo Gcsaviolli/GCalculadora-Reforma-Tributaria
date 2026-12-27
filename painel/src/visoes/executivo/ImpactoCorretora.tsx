@@ -6,7 +6,7 @@ import { Regras } from '../../componentes/Regras';
 import { useCenario } from '../../comum/cenario';
 import { NOMES_REGIME } from '../../comum/comissao';
 import { CORRETORA, corretoraCom, LIMITES_CORRETORA, mesDaCorretora, REGIMES_DA_CORRETORA } from '../../comum/executivo';
-import { pct, reais } from '../../comum/formato';
+import { comSinal, pct, reais } from '../../comum/formato';
 import type { Abrir } from '../../comum/rotas';
 import { aliquotaCorretagem, ANOS, fracaoIss } from '../../motor/regras';
 import { Painel } from '../../componentes/Painel';
@@ -16,7 +16,7 @@ const inteiro = (x: number) => reais(x, 0);
 function fica(novo: { liquido: number } | null, hoje: { liquido: number } | null): ReactNode {
   if (!novo || !hoje) return 'não cabe';
   const d = novo.liquido - hoje.liquido;
-  return <>{inteiro(novo.liquido)}<small><Dif valor={d} tom={tomDe(d, false)}>{Math.abs(d) < 0.005 ? 'Não muda' : inteiro(Math.abs(d))}</Dif></small></>;
+  return <>{inteiro(novo.liquido)}<small><Dif valor={d} tom={tomDe(d, false)}>{Math.abs(d) < 0.005 ? 'Não muda' : comSinal(d, inteiro)}</Dif></small></>;
 }
 
 export function ImpactoCorretora({ troca, abrir }: { troca: ReactNode; abrir: Abrir }) {

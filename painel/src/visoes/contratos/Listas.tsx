@@ -60,9 +60,9 @@ export function Resseguros({ abrir }: { abrir: Abrir }) {
   const fora = RESSEGUROS.filter((l) => l.p.perfil !== 'local');
   const teto = tetoDe(RESSEGUROS);
   return (
-    <Pagina titulo="No resseguro, o prêmio fica sem tributo e as compras viram crédito" guia="A alíquota é zero nos três tipos de resseguradora. A diferença está nas compras: só a local, com sede no Brasil, aparece aqui tomando crédito.">
+    <Pagina titulo="No resseguro, o prêmio fica sem tributo e as compras viram crédito" guia="A alíquota é zero em qualquer tipo de resseguradora. A diferença está nas compras: só a local, com sede no Brasil, aparece aqui tomando crédito.">
       <Bloco titulo="Resseguradora local" intro="PIS e Cofins acabam. O tributo que veio nas compras volta como crédito, por isso o valor novo é negativo."><Lista frente="resseguradora" itens={local} teto={teto} abrir={abrir} /></Bloco>
-      <Bloco titulo="Admitida ou eventual" intro="Quem opera do exterior não tem PIS, Cofins nem crédito nesta conta, porque não foi localizada orientação para eles. O prêmio segue com alíquota zero."><Lista frente="resseguradora" itens={fora} teto={teto} abrir={abrir} /></Bloco>
+      <Bloco titulo="Admitida ou eventual" intro="O prêmio também fica com alíquota zero, sem crédito das compras nesta conta. Hoje, a admitida que fecha contratos aqui paga PIS e Cofins como a local. Nas outras, quem paga é a cedente, na importação."><Lista frente="resseguradora" itens={fora} teto={teto} abrir={abrir} /></Bloco>
       <p className="apoio ao-fim">{AVISO}</p>
       <Seguir
         abrir={abrir}

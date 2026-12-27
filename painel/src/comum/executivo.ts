@@ -12,6 +12,8 @@ import { produtosDe, vidaDe } from './vidas';
 
 export interface Decisao {
   id: string;
+  /** Some da tela quando o cenário é de resseguradora sem crédito das compras. */
+  so_com_credito?: boolean;
   pergunta: string;
   por_que: string;
   /** Nome de um número em NumerosDaFrente, calculado com o cenário da tela. */
@@ -26,13 +28,18 @@ export interface Decisao {
 }
 export interface Risco {
   id: string;
+  so_com_credito?: boolean;
   risco: string;
   efeito: string;
   resposta: string;
   area: string;
   regras: string[];
 }
-export const EXECUTIVO = dados as unknown as Record<FrenteId, { decisoes: Decisao[]; riscos: Risco[]; perguntas: { area: string; pergunta: string }[] }>;
+export interface PerguntaAEquipe { area: string; so_com_credito?: boolean; pergunta: string }
+export const EXECUTIVO = dados as unknown as Record<FrenteId, { decisoes: Decisao[]; riscos: Risco[]; perguntas: PerguntaAEquipe[] }>;
+
+/** PIS e Cofins de importação, por real de prêmio cedido ao exterior. */
+export const IMPORTACAO_NO_RESSEGURO = ALIQUOTAS.regra_atual.pis_cofins_importacao * ALIQUOTAS.regra_atual.base_do_resseguro_no_exterior;
 
 const CONTAS = companhiaJson.contas;
 const cem = (x: number) => Math.round(x * 100);
@@ -90,10 +97,10 @@ export function resseguradoraCom(c: CenarioResseguradora) {
   return { premios_aceitos, retrocessao, sinistros, compras: c.compras * 1000, tipo: TIPOS[c.tipo][0], ...calcularResseguradora({ premios_aceitos, retrocessao, sinistros, compras_pagas: c.compras * 1000, fracao_regular: c.regulares / 100, tipo: TIPOS[c.tipo][0] }) };
 }
 
-/** Os contratos de resseguro de exemplo: o que pagavam e o crédito que passam a ter. */
+/** Os contratos de resseguro de exemplo: o que pagavam, a parte paga por quem cede e o crédito que passam a ter. */
 export const CONTRATOS_DE_RESSEGURO = produtosDe('resseguradora').map((p) => {
   const v = vidaDe('resseguradora', p);
-  return { id: p.id, nome: p.nome, quem: p.quem, hoje: v.hoje, credito: v.credito };
+  return { id: p.id, nome: p.nome, quem: p.quem, hoje: v.hoje, importacao: v.importacao, credito: v.credito };
 });
 
 // ---------- Corretora
@@ -121,7 +128,7 @@ export interface NumeroDaDecisao {
   valor: string;
   nome: string;
 }
-const compacto = (x: number) => (Math.abs(x) >= 1e6 ? `${reais(x / 1e6, 1)} mi` : Math.abs(x) >= 10_000 ? `${reais(x / 1000, 0)} mil` : reais(x, Math.abs(x) >= 100 ? 0 : 2));
+const compacto = (x: number) => (Math.abs(x) >= 1e6 ? `${reais(x / 1e6, 1)} mi` : Math.abs(x) >= 10_000 ? `${reais(x / 1000, 0)} mil` : reais(x, x && Math.abs(x) < 100 ? 2 : 0));
 
 export function numerosDaSeguradora(c: CenarioSeguradora, x: ResultadoSeguradora): Record<string, NumeroDaDecisao> {
   const [, , comCredito] = x.companhia.carteira.grupos;
@@ -140,7 +147,7 @@ export function numerosDaSeguradora(c: CenarioSeguradora, x: ResultadoSeguradora
 export function numerosDaResseguradora(c: CenarioResseguradora): Record<string, NumeroDaDecisao> {
   const x = resseguradoraCom(c);
   return {
-    tributo_do_mes_hoje: { valor: compacto(x.hoje), nome: 'de PIS e Cofins por mês, que acabam em março' },
+    tributo_do_mes_hoje: x.importacao_hoje ? { valor: compacto(x.importacao_hoje), nome: 'de PIS e Cofins de importação por mês, que quem cede deixa de pagar' } : { valor: compacto(x.hoje), nome: 'de PIS e Cofins por mês, que acabam em março' },
     credito_do_mes: { valor: compacto(x.saldo_credor), nome: 'de saldo a receber por mês' },
     credito_por_mil: { valor: reais(creditoDeCompras({ compras_pagas: 1000, fracao_regular: 1 }).total), nome: 'de crédito em cada R$ 1.000 de nota do regime regular' },
   };
@@ -164,6 +171,14 @@ export const CENARIOS = {
   resseguradora: [RESSEGURADORA, LIMITES_RESSEGURADORA],
   corretora: [CORRETORA, LIMITES_CORRETORA],
 } as unknown as Record<FrenteId, readonly [padrao: Valores, limites: Limites<Valores>]>;
+
+/** Decisões, riscos e perguntas que valem para o cenário escolhido. */
+export function pautaDe(frente: FrenteId, valores: Valores) {
+  const semCredito = frente === 'resseguradora' && !TIPOS_RESSEGURADORA[TIPOS[(valores as CenarioResseguradora).tipo][0]].credito_no_pais;
+  const vale = (x: { so_com_credito?: boolean }) => !(semCredito && x.so_com_credito);
+  const { decisoes, riscos, perguntas } = EXECUTIVO[frente];
+  return { decisoes: decisoes.filter(vale), riscos: riscos.filter(vale), perguntas: perguntas.filter(vale) };
+}
 
 export function numerosDe(frente: FrenteId, valores: Valores): Record<string, NumeroDaDecisao> {
   if (frente === 'corretora') return numerosDaCorretora(valores as CenarioCorretora);
@@ -210,17 +225,17 @@ export function folhaDe(frente: FrenteId, valores: Valores): Folha {
     const c = valores as CenarioResseguradora;
     const x = resseguradoraCom(c);
     return {
-      titulo: x.saldo_credor ? `As compras devolvem ${compacto(x.saldo_credor)} por mês` : 'O contrato segue sem tributo, e as compras não dão crédito',
+      titulo: x.saldo_credor ? `As compras devolvem ${compacto(x.saldo_credor)} por mês` : 'O contrato fica sem tributo, e as compras não dão crédito',
       numeros: [
-        ['Tributo do mês sobre o contrato', compacto(x.hoje), reais(0)],
-        ['Saldo de crédito a receber no mês', reais(0), compacto(x.saldo_credor)],
+        x.importacao_hoje ? ['PIS e Cofins de importação, pagos por quem cede', compacto(x.importacao_hoje), compacto(0)] : ['Tributo do mês sobre o contrato', compacto(x.hoje), compacto(0)],
+        ['Saldo de crédito a receber no mês', compacto(0), compacto(x.saldo_credor)],
       ],
       frases: [
         'Resseguro e retrocessão têm alíquota zero. PIS e Cofins acabam em março.',
-        'A companhia que cede deixa de reduzir a própria base com o prêmio cedido e tende a pedir desconto.',
-        'O crédito volta em dinheiro. O primeiro pedido pode levar até 180 dias.',
+        `A companhia que cede deixa de reduzir a própria base com o prêmio cedido e tende a pedir desconto.${x.importacao_hoje ? ' O que ela economiza na importação diminui esse pedido.' : ''}`,
+        x.saldo_credor ? 'O crédito volta em dinheiro. O primeiro pedido pode levar até 180 dias.' : 'A conta só dá crédito das compras à resseguradora local, porque não foi localizada orientação para as outras.',
       ],
-      hipoteses: [`Mês com ${compacto(x.premios_aceitos)} de prêmio aceito, ${c.retrocessao}% de retrocessão e sinistro de ${c.sinistro}% do prêmio retido.`, `Compras de ${compacto(x.compras)}, com ${c.regulares}% de fornecedores do regime regular.`],
+      hipoteses: [`Resseguradora ${TIPOS[c.tipo][1].replace(/^./, (l) => l.toLowerCase())}.`, `Mês com ${compacto(x.premios_aceitos)} de prêmio aceito, ${c.retrocessao}% de retrocessão e sinistro de ${c.sinistro}% do prêmio retido.`, `Compras de ${compacto(x.compras)}, com ${c.regulares}% de fornecedores do regime regular.`],
     };
   }
   const c = valores as CenarioCorretora;
@@ -234,8 +249,10 @@ export function folhaDe(frente: FrenteId, valores: Valores): Folha {
       ['O cliente empresa credita', reais(0, 0), reais(nova.credito_cliente, 0)],
     ],
     frases: [
-      'A corretagem paga 8,85% de IBS e CBS em 2027, porque ainda convive com o ISS.',
-      c.dentro ? 'Neste cenário, a companhia mantém o total pago, e o tributo sai da comissão.' : 'Neste cenário, a companhia soma o tributo à comissão.',
+      'Fora do DAS, a corretagem paga 8,85% de IBS e CBS em 2027, porque ainda convive com o ISS.',
+      regime === 'simples'
+        ? 'No Simples com tudo no DAS, a nota não leva tributo somado, e a companhia paga o mesmo total.'
+        : c.dentro ? 'Neste cenário, a companhia mantém o total pago, e o tributo sai da comissão.' : 'Neste cenário, a companhia soma o tributo à comissão.',
       'O crédito da comissão é do cliente empresa do regime regular, desde que ele apareça na nota.',
     ],
     hipoteses: [`Regime: ${NOMES_REGIME[regime]}. Comissão de ${reais(c.comissao, 0)} por mês.`, `ISS de ${pct(c.iss / 100)} fora do Simples. Compras com nota: ${reais(c.compras, 0)}.`],

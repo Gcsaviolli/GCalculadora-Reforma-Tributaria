@@ -1,6 +1,6 @@
 // Espelho de motor/vida.py. ferramentas/conferir_paridade.py confere os dois.
 import movimentosJson from '@regras/movimentos.json';
-import { creditoDeCompras, TIPOS_RESSEGURADORA, type TipoResseguradora } from './apuracao';
+import { creditoDeCompras, importacaoNoResseguro, TIPOS_RESSEGURADORA, type TipoResseguradora } from './apuracao';
 import { diario, lancamento, r2, tributo, type Lancamento, type Partida } from './base';
 import { calcularCorretor, type Modo, type Regime } from './corretor';
 import { ALIQUOTAS, aliquotaFinanceira } from './regras';
@@ -35,6 +35,8 @@ export interface MovimentoCalculado {
   base_hoje: number;
   pis_cofins: number;
   iof: number;
+  /** PIS e Cofins de importação, pagos por quem cede o risco ao exterior. */
+  importacao: number;
 }
 export interface EtapaCalculada {
   ano: number;
@@ -77,7 +79,10 @@ export interface EntradaVida {
   margem_estimada?: number | null;
 }
 
-/** Soma, etapa por etapa, o que o contrato paga pela regra de hoje e pela regra nova. */
+/**
+ * Soma, etapa por etapa, o que o contrato paga pela regra de hoje e pela regra nova.
+ * O tributo de hoje é o do contrato, seja quem for que pague: o IOF do cliente, o PIS e a Cofins de quem assume o risco e os de importação, da cedente.
+ */
 export function calcularVida({ frente, perfil, etapas, iof = 0, margem_estimada = null }: EntradaVida) {
   const regra = MOVIMENTOS[frente];
   if (!regra) throw new Error(`Frente desconhecida: ${frente}`);
@@ -99,11 +104,11 @@ export function calcularVida({ frente, perfil, etapas, iof = 0, margem_estimada 
       const base_hoje = r2(valor * m.hoje);
       entrada = r2(entrada + valor * m.entrada);
       lancs.push(lancamento(m.nome, credito ? 'O tributo da nota vira direito.' : '', [[m.debito, r2(valor - credito)], ['recuperar', credito]], [[m.credito, valor]]));
-      return { classe, valor: r2(valor), base, novo: comSinal(base, aliquota), credito, base_hoje, pis_cofins: comSinal(base_hoje, pisCofins), iof: comSinal(r2(valor * m.iof), iof) };
+      return { classe, valor: r2(valor), base, novo: comSinal(base, aliquota), credito, base_hoje, pis_cofins: comSinal(base_hoje, pisCofins), iof: comSinal(r2(valor * m.iof), iof), importacao: resseguro?.cedente_importa ? importacaoNoResseguro(r2(valor * m.entrada)) : 0 };
     });
     const novo = somar(movimentos, 'novo');
     const credito = somar(movimentos, 'credito');
-    const hoje = r2(somar(movimentos, 'pis_cofins') + somar(movimentos, 'iof'));
+    const hoje = r2(somar(movimentos, 'pis_cofins') + somar(movimentos, 'iof') + somar(movimentos, 'importacao'));
     const cobrado = margem_estimada === null ? novo : comSinal(r2(entrada * margem_estimada), aliquota);
     acumulado_novo = r2(acumulado_novo + novo - credito);
     acumulado_hoje = r2(acumulado_hoje + hoje);
@@ -118,6 +123,7 @@ export function calcularVida({ frente, perfil, etapas, iof = 0, margem_estimada 
     etapas: saida,
     iof: iofTotal,
     pis_cofins: somar(todos, 'pis_cofins'),
+    importacao: somar(todos, 'importacao'),
     hoje: acumulado_hoje,
     base: somar(saida, 'base'),
     novo,

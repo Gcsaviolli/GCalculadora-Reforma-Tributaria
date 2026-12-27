@@ -1,5 +1,5 @@
 import resseguroRegras from '@regras/verticais/resseguradoras.json';
-import { diario, lancamento, r2, type Lancamento } from './base';
+import { diario, lancamento, r2, tributo, type Lancamento } from './base';
 import { ALIQUOTAS, aliquotaFinanceira } from './regras';
 
 export const TIPOS_RESSEGURADORA = resseguroRegras.parametros.tipos;
@@ -122,6 +122,12 @@ export function calcularSeguradora(e: EntradaSeguradora) {
   return { ...a, rendimento_tributavel, sinistro_dedutivel, iof_hoje, pis_cofins_hoje, ...comparar(a, r2(iof_hoje + pis_cofins_hoje), premios), lancamentos };
 }
 
+/** Lei 10.865, art. 7º, § 1º: PIS e Cofins de importação sobre 15% do prêmio cedido ao exterior. Paga quem cede. */
+export function importacaoNoResseguro(premio: number): number {
+  const regra = ALIQUOTAS.regra_atual;
+  return tributo(r2(premio * regra.base_do_resseguro_no_exterior), regra.pis_cofins_importacao);
+}
+
 export interface EntradaResseguradora {
   premios_aceitos: number;
   retrocessao?: number;
@@ -132,7 +138,10 @@ export interface EntradaResseguradora {
   tipo?: TipoResseguradora;
 }
 
-/** Art. 223, § 4º: alíquota zero. Art. 52: o crédito das compras é mantido. */
+/**
+ * Art. 223, § 4º: alíquota zero. Art. 52: o crédito das compras é mantido.
+ * importacao_hoje é o PIS e a Cofins de importação. Sai do caixa da cedente e não entra no resultado da resseguradora.
+ */
 export function calcularResseguradora({ premios_aceitos, retrocessao = 0, sinistros = 0, comissoes = 0, compras_pagas = 0, fracao_regular = 0.8, tipo = 'local' }: EntradaResseguradora) {
   const cfg = TIPOS_RESSEGURADORA[tipo];
   const credito = cfg.credito_no_pais ? creditoDeCompras({ compras_pagas, fracao_regular }).total : 0;
@@ -153,6 +162,7 @@ export function calcularResseguradora({ premios_aceitos, retrocessao = 0, sinist
     credito_compras: credito,
     saldo_credor: credito,
     hoje,
+    importacao_hoje: cfg.cedente_importa ? importacaoNoResseguro(premios_aceitos) : 0,
     efeito_liquido: r2(-credito),
     diferenca: r2(-credito - hoje),
     lancamentos,

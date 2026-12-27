@@ -4,7 +4,7 @@ import { Tabela } from '../../componentes/dados';
 import { Bloco, BotaoCompartilhar, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal, Regras } from '../../componentes/Regras';
 import { areaDe } from '../../comum/colaborador';
-import { EXECUTIVO, numerosDe, type Decisao, type NumeroDaDecisao } from '../../comum/executivo';
+import { numerosDe, pautaDe, type Decisao, type NumeroDaDecisao } from '../../comum/executivo';
 import { plural } from '../../comum/formato';
 import type { Abrir, FrenteId } from '../../comum/rotas';
 import { useCenarioDaFrente } from './numeros';
@@ -46,8 +46,9 @@ function Item({ frente, d, numero, resposta, escolher, abrir }: { frente: Frente
 }
 
 export function Decisoes({ frente, troca, abrir }: { frente: FrenteId; troca: ReactNode; abrir: Abrir }) {
-  const { decisoes, riscos, perguntas } = EXECUTIVO[frente];
-  const numeros = numerosDe(frente, useCenarioDaFrente(frente, 'decisoes').valores);
+  const { valores } = useCenarioDaFrente(frente, 'decisoes');
+  const { decisoes, riscos, perguntas } = pautaDe(frente, valores);
+  const numeros = numerosDe(frente, valores);
   const { escolhas, escolher, limpar } = useEscolhas(`decisoes-${frente}`);
   const tomadas = decisoes.filter((d) => escolhas[d.id] !== undefined).length;
   return (

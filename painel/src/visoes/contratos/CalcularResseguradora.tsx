@@ -37,8 +37,8 @@ export function CalcularResseguradora({ exemplo, comecarPor, troca, abrir }: Pro
   const { valores, mudar, mudou, voltar } = useCenario<Valores>(`mes-da-resseguradora-${contrato?.id ?? ''}`, { visao: 'contratos', aba: 'calcular' }, paraTela(contrato ? mesDaResseguradora(contrato) : mesDaGcsResseguradora()), LIMITES);
   const e: Entrada = { ...valores, fracao_regular: valores.fracao_regular / 100, tipo: TIPOS[valores.tipo][0] };
   const x = calcularResseguradora(e);
-  const local = TIPOS_RESSEGURADORA[e.tipo].credito_no_pais;
-  const contas = contasDaResseguradora(e, x, local);
+  const { cedente_importa: importa, credito_no_pais: credita } = TIPOS_RESSEGURADORA[e.tipo];
+  const contas = contasDaResseguradora(e, x);
   const sobra = sobraDoMes(x.lancamentos, PLANO, x.credito_compras, x.hoje);
   const curto = (v: number) => reais(v, e.premios_aceitos >= 100_000 ? 0 : 2);
   const baixar = () => baixarCsv('mes-da-resseguradora', planilhaDoMes([['Tipo de resseguradora', TIPOS[valores.tipo][1]], ...[...PRINCIPAIS, ...OUTROS].map((c) => [c.unidade ? `${c.nome} (%)` : c.nome, valores[c.id]] as const)], contas, x.lancamentos, PLANO));
@@ -46,18 +46,20 @@ export function CalcularResseguradora({ exemplo, comecarPor, troca, abrir }: Pro
     <Pagina
       troca={troca}
       titulo={x.saldo_credor ? `Nada a recolher, e ${curto(x.saldo_credor)} de crédito no mês` : 'Nada a recolher, e nenhum crédito no mês'}
-      guia={`${contrato ? `Os campos abrem com a soma do contrato ${contrato.nome}, como se tudo tivesse ocorrido em um mês só.` : 'Os campos abrem com um mês da GCS Resseguradora, que é fictícia.'} Troque pelos valores do seu mês. O prêmio tem alíquota zero, e por isso o que muda o resultado são as compras.`}
+      guia={`${contrato ? `Os campos abrem com a soma do contrato ${contrato.nome}, como se tudo tivesse ocorrido em um mês só.` : 'Os campos abrem com um mês da GCS Resseguradora, que é fictícia.'} Troque pelos valores do seu mês. O prêmio tem alíquota zero${credita ? ', e por isso o que muda o resultado são as compras' : ''}.`}
       acoes={<><BotaoImprimir /><BotaoCompartilhar titulo="A apuração do mês na resseguradora" /></>}
     >
       <Numeros
         itens={[
-          { rotulo: 'A recolher no mês', antes: x.hoje, depois: 0, formato: curto, tom: tomDe(-x.hoje), diferenca: comSinal(-x.hoje, curto), nota: local ? 'PIS e Cofins hoje. Alíquota zero de IBS e CBS na regra nova.' : 'Esta página não calcula PIS e Cofins de quem opera do exterior.' },
-          { rotulo: 'Crédito das compras', antes: 0, depois: x.saldo_credor, formato: curto, tom: tomDe(x.saldo_credor, false), diferenca: 'Novo direito', nota: 'Pode ser pedido em dinheiro.' },
+          importa
+            ? { rotulo: 'Quem cede paga na importação', antes: x.importacao_hoje, depois: 0, formato: curto, tom: tomDe(-x.importacao_hoje), diferenca: comSinal(-x.importacao_hoje, curto), nota: 'PIS e Cofins de importação hoje. Alíquota zero de IBS e CBS na regra nova.' }
+            : { rotulo: 'A recolher no mês', antes: x.hoje, depois: 0, formato: curto, tom: tomDe(-x.hoje), diferenca: comSinal(-x.hoje, curto), nota: 'PIS e Cofins hoje. Alíquota zero de IBS e CBS na regra nova.' },
+          { rotulo: 'Crédito das compras', antes: 0, depois: x.saldo_credor, formato: curto, tom: tomDe(x.saldo_credor, false), diferenca: 'Novo direito', nota: credita ? 'Pode ser pedido em dinheiro.' : 'A conta só dá crédito das compras à resseguradora local.' },
           { rotulo: 'Sobra para a resseguradora', antes: sobra.hoje, depois: sobra.nova, formato: curto, tom: tomDe(sobra.nova - sobra.hoje, false), diferenca: comSinal(sobra.nova - sobra.hoje, curto), nota: 'Antes de pessoal, outras despesas e IR.' },
         ]}
       />
       <div className="mesa">
-        <Painel titulo="Os valores do mês" mudou={mudou} voltar={voltar} aoVivo={[['Hoje', curto(x.hoje)], ['Regra nova', curto(0)], ['Crédito', curto(x.saldo_credor)]]}>
+        <Painel titulo="Os valores do mês" mudou={mudou} voltar={voltar} aoVivo={[['Hoje', curto(x.hoje + x.importacao_hoje)], ['Regra nova', curto(0)], ['Crédito', curto(x.saldo_credor)]]}>
           <div className="campos">
             <Lista rotulo="Começar por" valor={contrato?.id ?? ''} mudar={(id) => comecarPor(id || undefined)} opcoes={[['', 'GCS Resseguradora, um mês'], ...CONTRATOS.map((p) => [p.id, p.nome] as const)]} />
             <Lista rotulo="Tipo de resseguradora" dica="Está no cadastro da SUSEP." valor={valores.tipo} mudar={(tipo) => mudar({ tipo })} opcoes={TIPOS.map(([, nome], i) => [i, nome] as const)} />
@@ -65,7 +67,7 @@ export function CalcularResseguradora({ exemplo, comecarPor, troca, abrir }: Pro
           <Campos lista={PRINCIPAIS} valores={valores} mudar={mudar} />
           <Dobra titulo="Mais campos" nota="Retrocessão, comissão e fornecedores"><Campos lista={OUTROS} valores={valores} mudar={mudar} /></Dobra>
         </Painel>
-        <Bloco titulo="A conta do mês" intro="A alíquota zero não é isenção. A diferença é que o crédito das compras continua valendo.">
+        <Bloco titulo="A conta do mês" intro={credita ? 'A alíquota zero não é isenção. A diferença é que o crédito das compras continua valendo.' : 'O prêmio fica com alíquota zero. O crédito das compras fica fora, porque não foi localizada orientação para este tipo.'}>
           <DuasContas contas={contas} tituloNovo="Pela regra nova" />
         </Bloco>
         <ParaConferir
@@ -74,7 +76,7 @@ export function CalcularResseguradora({ exemplo, comecarPor, troca, abrir }: Pro
           notaDosLancamentos="Com os códigos do elenco da SUSEP"
           plano={PLANO}
           baixar={baixar}
-          regras={['resseguro-aliquota-zero', 'resseguro-mantem-credito', 'resseguro-sem-credito-ao-comprador', 'tipos-de-resseguradora', 'pis-cofins-supervisionadas', 'intermediacao-hoje', 'comissao-a-cedente', 'aliquota-geral', 'quando-nasce-o-credito', 'saldo-credor-da-resseguradora', 'contas-da-cbs', 'leitura-das-contas', 'exemplos-ficticios']}
+          regras={['resseguro-aliquota-zero', 'resseguro-mantem-credito', 'resseguro-sem-credito-ao-comprador', 'tipos-de-resseguradora', 'pis-cofins-supervisionadas', 'admitida-paga-como-local', 'resseguro-ao-exterior-hoje', 'intermediacao-hoje', 'comissao-a-cedente', 'aliquota-geral', 'quando-nasce-o-credito', 'saldo-credor-da-resseguradora', 'contas-da-cbs', 'leitura-das-contas', 'exemplos-ficticios']}
         />
       </div>
       <Seguir

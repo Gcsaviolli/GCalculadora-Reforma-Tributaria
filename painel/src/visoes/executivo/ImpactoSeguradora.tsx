@@ -6,7 +6,7 @@ import { Aviso, Bloco, BotaoCompartilhar, Dobra, Ir, Pagina, Seguir } from '../.
 import { Regras } from '../../componentes/Regras';
 import { useCenario } from '../../comum/cenario';
 import { AVISO_COMPANHIA, LINHAS_ATIVO, LINHAS_DRE, LINHAS_PASSIVO, NOMES_GRUPO, PREMISSAS } from '../../comum/companhia';
-import { custoPor100, DIFERENCA_POR_PRODUTO, LIMITES_SEGURADORA, numerosDaSeguradora, SEGURADORA, seguradoraCom } from '../../comum/executivo';
+import { custoPor100, DIFERENCA_POR_PRODUTO, IMPORTACAO_NO_RESSEGURO, LIMITES_SEGURADORA, numerosDaSeguradora, SEGURADORA, seguradoraCom } from '../../comum/executivo';
 import { comSinal, milhares, pct, reais } from '../../comum/formato';
 import { baixarCsv } from '../../comum/levar';
 import { telaDoContrato, type Abrir } from '../../comum/rotas';
@@ -204,6 +204,8 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
 
         <Aviso titulo="O que esta conta deixa de fora">
           <p>O tributo da comissão. Se a companhia somar os 8,85% a todas as comissões, o gasto sobe até {comissoes} por ano, em parte compensado pela dedução. Também ficam de fora a adaptação de sistemas e as apólices antigas que atravessam março.</p>
+          <p>O PIS e a Cofins de importação. Hoje a companhia paga {pct(IMPORTACAO_NO_RESSEGURO, 2)} do prêmio que cede a resseguradora com sede no exterior, e isso acaba em março.</p>
+          <Regras regras={['resseguro-ao-exterior-hoje']} />
         </Aviso>
       </div>
       <Seguir

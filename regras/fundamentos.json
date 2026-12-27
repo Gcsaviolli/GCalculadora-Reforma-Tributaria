@@ -1041,6 +1041,63 @@
     ]
   },
   {
+    "id": "resseguro-ao-exterior-hoje",
+    "titulo": "PIS e Cofins de importação no resseguro",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lei-10865",
+      "cosit-91"
+    ],
+    "explicacao": "Quem cede prêmio à resseguradora eventual, ou à admitida cujo escritório só dá apoio, paga hoje PIS e Cofins de importação: 9,25% sobre 15% do prêmio, ou 1,39% dele. Vale também na retrocessão. A Receita confirmou esses tributos até 28 de fevereiro de 2027. As contas dos seguros e da companhia inteira não incluem esse valor.",
+    "fontes": [
+      {
+        "nome": "Lei 10.865, arts. 5º, II, 7º, § 1º, e 8º, II",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/L10.865compilado.htm"
+      },
+      {
+        "nome": "Receita, Cosit 91/2018, cópia do IBET",
+        "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-91-de-02-de-agosto-de-2018/"
+      },
+      {
+        "nome": "Receita, Cosit 667/2017, cópia do IBET",
+        "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-667-de-27-de-dezembro-de-2017/"
+      },
+      {
+        "nome": "Receita e Comitê Gestor, 24/12",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "admitida-paga-como-local",
+    "titulo": "Quem paga PIS e Cofins hoje no resseguro",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "cosit-91",
+      "lc-126"
+    ],
+    "explicacao": "Para a Receita, a admitida que atua por representante com plenos poderes paga hoje 4,65% de PIS e Cofins, como a local. A eventual e a admitida cujo escritório só faz atividade acessória não pagam. Ali, quem paga é a cedente, na importação.",
+    "fontes": [
+      {
+        "nome": "Receita, Cosit 91/2018, cópia do IBET",
+        "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-91-de-02-de-agosto-de-2018/"
+      },
+      {
+        "nome": "LC 126, art. 4º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp126.htm"
+      }
+    ]
+  },
+  {
     "id": "base-negativa",
     "titulo": "Base negativa",
     "grau": "norma",

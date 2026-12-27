@@ -392,6 +392,7 @@ A nota fiscal arredonda CBS e IBS em separado. A apuração arredonda a soma. Po
 
 - Não calcula IR nem contribuição social nos contratos e no mês. Na companhia inteira, os dois entram por uma alíquota efetiva.
 - Não soma multa, juros nem obrigação acessória.
+- Não soma, nos seguros e na companhia inteira, o PIS e a Cofins de importação que hoje incidem no prêmio cedido ao exterior, de 9,25% sobre 15% do valor. Eles aparecem nos contratos e no mês de resseguro, quando quem aceita o risco não paga aqui.
 - Não separa a parcela de apólice antiga recebida depois de março. Pela lei ela segue a data do recebimento, então basta digitar o que entrou no mês. O prêmio que já pagou PIS e Cofins fica fora.
 - Não substitui a calculadora oficial da Receita nem o parecer de um profissional.
 

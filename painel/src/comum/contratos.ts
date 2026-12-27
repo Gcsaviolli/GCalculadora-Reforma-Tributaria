@@ -12,7 +12,11 @@ export function sobraDe(frente: Frente, x: Vida) {
 
 /** A resposta do contrato em uma frase. */
 export function tituloDe(frente: Frente, nome: string, x: Vida): string {
-  if (frente === 'resseguradora') return x.credito > 0 ? `${nome}: sem tributo no prêmio e com ${reais(x.credito)} de crédito` : `${nome}: o prêmio não paga IBS nem CBS`;
+  if (frente === 'resseguradora') {
+    if (x.credito > 0) return `${nome}: sem tributo no prêmio e com ${reais(x.credito)} de crédito`;
+    if (x.importacao > 0) return `${nome}: quem cede deixa de pagar ${reais(x.importacao)} na importação`;
+    return x.hoje > 0 ? `${nome}: o tributo cai de ${reais(x.hoje)} para zero` : `${nome}: o prêmio não paga IBS nem CBS`;
+  }
   if (x.liquido < 0) return `${nome}: o contrato reduz em ${reais(-x.liquido)} o tributo dos outros`;
   if (Math.abs(x.diferenca) < 0.005) return `${nome}: o tributo fica em ${reais(x.liquido)}`;
   return `${nome}: o tributo ${x.diferenca < 0 ? 'cai' : 'sobe'} de ${reais(x.hoje)} para ${reais(x.liquido)}`;

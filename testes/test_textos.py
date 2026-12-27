@@ -122,6 +122,7 @@ def test_datas_do_ressarcimento() -> None:
 # ---------- A prosa. Um valor escrito fora dos casos só pode ser limite da lei, dado do exemplo ou conta do motor.
 
 PARAMETROS = carregar_autonomo()
+HOJE = carregar_aliquotas()["regra_atual"]
 IR, INSS, MINIMO = PARAMETROS["irpf"], PARAMETROS["inss"], PARAMETROS["salario_minimo"]
 MIL = {iss: calcular_nota(1000, "presumido", aliquota_iss=iss) for iss in (0.02, 0.05)}
 OITO = {modo: comparar_autonomo(8000, 2027, modo=modo, contador=300) for modo in ("fora", "dentro")}
@@ -148,6 +149,7 @@ CONTAS_DA_PROSA = {
     *(credito_de_compras(v, 1)["total"] for v in (1105, 22_100, 110_500)), credito_de_compras(22_100, 0.8)["total"], credito_de_compras(1105, 1)["cbs"], 100_000,
     6 * credito_de_compras(110_500, 1)["total"], 2 * credito_de_compras(110_500, 1)["total"],
     # resseguradora e corretora
+    1000 * HOJE["pis_cofins_importacao"] * HOJE["base_do_resseguro_no_exterior"],
     *caso("quota-parte", "hoje"), MIL[0.05]["total"], *(r2(x["cbs"] + x["ibs"]) for x in MIL.values()), calcular_nota(1000, "presumido", modo="dentro")["valor"],
     REGIME["simples"]["guia"], REGIME["presumido"]["destaque"], REGIME["presumido"]["liquido"], calcular_corretor(50_000, "presumido", 2026)["liquido"], calcular_corretor(50_000, "presumido", 2027, modo="dentro")["liquido"],
     r2(REGIME["simples"]["liquido"] - HIBRIDO_POR_DENTRO["liquido"]), r2(NOTA["cbs"] + NOTA["ibs"]), do_das(2080, 50_000),
@@ -186,6 +188,7 @@ def test_toda_porcentagem_da_prosa_tem_origem() -> None:
     da_regra |= {30, 7.35}  # LC 214, art. 127: 30% a menos sobre 10,5%
     da_regra |= {30, 40}  # queda do ISS em 2031 e 2032
     da_regra |= {150, 28, 2.5}  # média do ressarcimento, fator R do Simples e adicional de INSS da companhia
+    da_regra |= {r2(100 * HOJE["pis_cofins_importacao"] * HOJE["base_do_resseguro_no_exterior"])}  # 1,39% do resseguro cedido ao exterior
     contratos = {round(100 * v, 4) for p in VIDAS["seguradora"] for v in (p["iof"], p["margem_estimada"])}
     cedido = {round(100 * movimentos(p, "resseguro")[0] / movimentos(p, "premio")[0]) for p in ("garantia", "agricola")}
     sem_origem = {(onde, v) for onde, t in PROSA for v in em_porcentagem(t) if v not in da_regra | contratos | cedido}

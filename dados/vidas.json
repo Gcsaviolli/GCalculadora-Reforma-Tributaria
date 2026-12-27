@@ -1095,8 +1095,8 @@
       "nome": "Excesso de danos por risco",
       "familia": "Não proporcional",
       "quem": "A resseguradora paga o que passar de R$ 5 milhões no incêndio de uma fábrica",
-      "perfil": "admitida",
-      "licao": "A resseguradora admitida tem alíquota zero. A conta não lhe dá crédito de compras, porque não foi localizada orientação.",
+      "perfil": "admitida_apoio",
+      "licao": "O escritório no Brasil só dá apoio. Por isso quem cede paga hoje PIS e Cofins de importação, que acabam em março.",
       "etapas": [
         {
           "quando": "Março de 2027",
@@ -1154,7 +1154,7 @@
       "familia": "Não proporcional",
       "quem": "Um vendaval soma centenas de casas e passa do limite da cedente",
       "perfil": "eventual",
-      "licao": "O prêmio vai para o exterior e também tem alíquota zero.",
+      "licao": "O prêmio vai para o exterior com alíquota zero, e a cedente deixa de pagar PIS e Cofins de importação.",
       "etapas": [
         {
           "quando": "Março de 2027",
@@ -1264,7 +1264,7 @@
       "familia": "Caso a caso",
       "quem": "Um contrato só para a obra do galpão da GCS Construções",
       "perfil": "admitida",
-      "licao": "É a outra ponta do seguro de engenharia. O que a companhia cedeu chega aqui com alíquota zero.",
+      "licao": "É a outra ponta do seguro de engenharia. A admitida fecha contratos aqui e paga hoje PIS e Cofins como a local.",
       "liga": {
         "tela": "contratos/seguro/engenharia",
         "texto": "Ver a mesma obra na companhia"

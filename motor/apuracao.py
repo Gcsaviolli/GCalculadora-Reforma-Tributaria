@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from motor.base import diario, lancamento, r2
+from motor.base import diario, lancamento, r2, tributo
 from motor.regras import aliquota_financeira, carregar_aliquotas, carregar_regra_vertical
 
 
@@ -95,6 +95,12 @@ def calcular_seguradora(
     return {**a, "rendimento_tributavel": rendimento, "sinistro_dedutivel": sinistro_dedutivel, "iof_hoje": iof_hoje, "pis_cofins_hoje": pc_hoje, **_comparar(a, r2(iof_hoje + pc_hoje), premios), "lancamentos": lancs}
 
 
+def importacao_no_resseguro(premio: float) -> float:
+    """Lei 10.865, art. 7º, § 1º: PIS e Cofins de importação sobre 15% do prêmio cedido ao exterior. Paga quem cede."""
+    regra = carregar_aliquotas()["regra_atual"]
+    return tributo(r2(premio * regra["base_do_resseguro_no_exterior"]), regra["pis_cofins_importacao"])
+
+
 def calcular_resseguradora(
     premios_aceitos: float,
     retrocessao: float = 0.0,
@@ -104,7 +110,10 @@ def calcular_resseguradora(
     fracao_regular: float = 0.8,
     tipo: str = "local",
 ) -> dict[str, Any]:
-    """Art. 223, § 4º: alíquota zero. Art. 52: o crédito das compras é mantido."""
+    """Art. 223, § 4º: alíquota zero. Art. 52: o crédito das compras é mantido.
+
+    importacao_hoje é o PIS e a Cofins de importação. Sai do caixa da cedente e não entra no resultado da resseguradora.
+    """
     tipos = carregar_regra_vertical("resseguradoras")["parametros"]["tipos"]
     if tipo not in tipos:
         raise ValueError(f"Tipo de resseguradora desconhecido: {tipo}")
@@ -121,6 +130,7 @@ def calcular_resseguradora(
     ])
     return {
         "premio_retido": retido, "resultado_tecnico": r2(retido - sinistros - comissoes), "tributo": 0.0, "a_recolher": 0.0,
-        "credito_compras": credito, "saldo_credor": credito, "hoje": hoje, "efeito_liquido": r2(-credito), "diferenca": r2(-credito - hoje),
+        "credito_compras": credito, "saldo_credor": credito, "hoje": hoje, "importacao_hoje": importacao_no_resseguro(premios_aceitos) if cfg["cedente_importa"] else 0.0,
+        "efeito_liquido": r2(-credito), "diferenca": r2(-credito - hoje),
         "lancamentos": lancs,
     }

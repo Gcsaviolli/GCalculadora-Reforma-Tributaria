@@ -146,7 +146,7 @@
             "efeito": "A companhia perde a redução de hoje sem nada em troca."
           }
         ],
-        "leitura": "Leve a conta para a renovação do contrato. Ceder mais ou menos continua sendo decisão de risco, e não de imposto.",
+        "leitura": "Leve a conta para a renovação do contrato. Na cessão ao exterior, desconte dela o PIS e a Cofins de importação, que também acabam. Ceder mais ou menos continua sendo decisão de risco, e não de imposto.",
         "quando": null,
         "marco": "Na próxima renovação do contrato",
         "areas": [
@@ -156,7 +156,8 @@
         "regras": [
           "resseguro-cedido",
           "resseguro-aliquota-zero",
-          "pis-cofins-de-hoje"
+          "pis-cofins-de-hoje",
+          "resseguro-ao-exterior-hoje"
         ],
         "tela": "contratos/resseguro/quota-parte"
       },
@@ -357,6 +358,7 @@
       },
       {
         "id": "saldo-de-credito",
+        "so_com_credito": true,
         "pergunta": "Pedir o saldo de crédito todo mês ou acumular?",
         "por_que": "A venda tem alíquota zero, e as compras dão crédito. Todo mês sobra um saldo a receber.",
         "numero": "credito_do_mes",
@@ -387,6 +389,7 @@
       },
       {
         "id": "fornecedores",
+        "so_com_credito": true,
         "pergunta": "Rever os fornecedores que dão pouco crédito?",
         "por_que": "O fornecedor do regime regular dá crédito do tributo destacado, de 10,5% em 2027. O do Simples dá só a fatia que paga no DAS.",
         "numero": "credito_por_mil",
@@ -417,7 +420,7 @@
       {
         "id": "tipo-de-resseguradora",
         "pergunta": "Por qual resseguradora do grupo aceitar o risco?",
-        "por_que": "Local, admitida e eventual vendem com alíquota zero. Nesta conta, só a local credita as compras feitas no Brasil.",
+        "por_que": "Local, admitida e eventual vendem com alíquota zero. Nesta conta, só a local credita as compras feitas no Brasil. Em março acaba também a diferença de hoje, em que a cedente paga PIS e Cofins de importação quando o risco vai para fora.",
         "numero": null,
         "opcoes": [
           {
@@ -439,6 +442,8 @@
         "regras": [
           "tipos-de-resseguradora",
           "resseguro-aliquota-zero",
+          "admitida-paga-como-local",
+          "resseguro-ao-exterior-hoje",
           "iof-cambio-continua"
         ],
         "tela": "contratos/calcular/resseguradora"
@@ -447,6 +452,7 @@
     "riscos": [
       {
         "id": "prazo-do-dinheiro",
+        "so_com_credito": true,
         "risco": "O ressarcimento demora mais que o previsto",
         "efeito": "O primeiro pedido não tem média anterior e pode levar até 180 dias.",
         "resposta": "Projetar o caixa com 180 dias no primeiro pedido e 60 nos seguintes.",
@@ -458,12 +464,14 @@
       },
       {
         "id": "fornecedor",
+        "so_com_credito": true,
         "risco": "O fornecedor não paga o tributo da nota",
         "efeito": "O crédito só nasce quando o fornecedor paga. Nota sem pagamento não vira saldo.",
-        "resposta": "Acompanhar, no portal, o crédito confirmado de cada nota.",
+        "resposta": "Acompanhar no portal o crédito de cada nota, ou recolher o tributo no lugar do fornecedor.",
         "area": "fiscal",
         "regras": [
-          "quando-nasce-o-credito"
+          "quando-nasce-o-credito",
+          "recolhimento-pelo-comprador"
         ]
       },
       {
@@ -505,10 +513,12 @@
       },
       {
         "area": "fiscal",
+        "so_com_credito": true,
         "pergunta": "Quem faz o pedido de ressarcimento de março, e até que dia?"
       },
       {
         "area": "financeiro",
+        "so_com_credito": true,
         "pergunta": "Quanto das compras vem de fornecedor do Simples?"
       },
       {

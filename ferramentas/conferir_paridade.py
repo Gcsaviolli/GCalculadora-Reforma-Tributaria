@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from motor.base import r2  # noqa: E402
-from motor.regras import ANOS, SERVICOS  # noqa: E402
+from motor.regras import ANOS, SERVICOS, carregar_regra_vertical  # noqa: E402
 from motor.registro import FUNCOES  # noqa: E402
 from motor.corretor import REGIMES  # noqa: E402
 from motor.vida import carregar_movimentos  # noqa: E402
@@ -62,12 +62,13 @@ def montar_casos() -> list[dict[str, Any]]:
     for receita, ano in itertools.product((1, 180000, 180000.01, 600000, 2.5e6, 4.8e6, 4.8e6 + 1), (2026, 2027)):
         caso("simples_nacional", receita_anual=receita, ano=ano)
 
+    tipos = list(carregar_regra_vertical("resseguradoras")["parametros"]["tipos"])
     for _ in range(400):
         p, ano = reais(5e6), sorteio.choice(ANOS)
         compras = {"compras_pagas": reais(p * 0.1), "fracao_regular": round(sorteio.random(), 2)}
         caso("credito_de_compras", **compras)
         caso("calcular_seguradora", premios=p, sinistros_sem_credito=reais(p * 0.9), sinistros_com_credito=reais(p * 0.1), salvados=reais(p * 0.05), comissoes=reais(p * 0.3), restituicoes=reais(p * 0.05), cosseguro_cedido=reais(p * 0.05), resseguro_cedido=reais(p * 0.2), recuperacao_resseguro=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), fracao_sem_credito=round(sorteio.random(), 2), base_negativa_anterior=reais(p * 0.05), ano=ano, **compras)
-        caso("calcular_resseguradora", premios_aceitos=p, retrocessao=reais(p * 1.1), sinistros=reais(p), comissoes=reais(p * 0.3), tipo=sorteio.choice(["local", "admitida", "eventual"]), **compras)
+        caso("calcular_resseguradora", premios_aceitos=p, retrocessao=reais(p * 1.1), sinistros=reais(p), comissoes=reais(p * 0.3), tipo=sorteio.choice(tipos), **compras)
 
     # A companhia inteira e a carteira por cliente, com fatores sorteados e nos extremos.
     companhia = json.loads((RAIZ / "dados/companhia.json").read_text(encoding="utf-8"))
