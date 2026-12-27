@@ -5,13 +5,12 @@ import { Icone } from '../../componentes/Icone';
 import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
 import { Apoio, Progresso, Tarefas } from '../../componentes/Tarefas';
-import { agendaDoPerfil, CAMINHO_DO_PERFIL, CONTEUDO, perfilDe, type Perfil } from '../../comum/autonomo';
+import { agendaDoPerfil, CONTA_DO_PERFIL, CONTEUDO, DEPOIS_DO_PERFIL, perfilDe, type Perfil } from '../../comum/autonomo';
 import { porPrazo } from '../../comum/colaborador';
 import { baixarAgenda } from '../../comum/levar';
 import { useMemoria } from '../../comum/memoria';
 import { MES, type Mes } from '../../comum/mes';
 import type { Abrir } from '../../comum/rotas';
-import { CAMINHOS } from '../../motor/autonomo';
 
 const Afirmacoes = ({ titulo, itens }: { titulo: string; itens: Perfil['muda'] }) => (
   <div>
@@ -26,7 +25,7 @@ function UmCaso({ p, escolher, abrir }: { p: Perfil; escolher: (id?: string) => 
   const [mes, setMes] = useMemoria<Mes>('autonomo', MES);
   const tarefas = porPrazo(p.fazer);
   const fazerConta = () => {
-    setMes({ ...mes, como: CAMINHOS.indexOf(CAMINHO_DO_PERFIL[p.id]) });
+    setMes({ ...mes, ...CONTA_DO_PERFIL[p.id] });
     abrir({ visao: 'autonomo', aba: 'quanto' });
   };
   const trocar = (id?: string) => {
@@ -62,14 +61,7 @@ function UmCaso({ p, escolher, abrir }: { p: Perfil; escolher: (id?: string) => 
         <Progresso feitas={tarefas.filter((t) => marcados.includes(t.id)).length} total={tarefas.length} />
         <Tarefas itens={tarefas} feitas={marcados} marcar={marcar} abrir={abrir} />
       </Bloco>
-      <Seguir
-        abrir={abrir}
-        passos={[
-          { para: 'autonomo/regime', texto: 'A comissão em que abrir empresa passa a compensar.' },
-          { para: 'autonomo/nota', texto: 'O que escrever em cada campo da nota da comissão.' },
-          { para: 'autonomo/cliente', texto: 'Mensagens prontas para cliente e companhia.' },
-        ]}
-      />
+      <Seguir abrir={abrir} passos={DEPOIS_DO_PERFIL[p.id]} />
     </Pagina>
   );
 }

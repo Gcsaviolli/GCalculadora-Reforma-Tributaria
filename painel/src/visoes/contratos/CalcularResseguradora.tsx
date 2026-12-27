@@ -28,7 +28,7 @@ const OUTROS: CampoDoMes<keyof Entrada>[] = [
   { id: 'comissoes', nome: 'Comissão às cedentes', dica: 'Prevista no contrato.' },
   { id: 'fracao_regular', nome: 'Fornecedores do regime regular', dica: 'São os que dão crédito cheio.', onde: ['resseguradora', 'Fornecedores no regime regular'], unidade: '%' },
 ];
-const LIMITES = { ...Object.fromEntries([...PRINCIPAIS, ...OUTROS].map((c) => [c.id, [0, c.unidade ? 100 : 1e12]])), tipo: [0, TIPOS.length - 1] } as unknown as Limites<Valores>;
+const LIMITES = { ...Object.fromEntries([...PRINCIPAIS, ...OUTROS].map((c) => [c.id, [0, c.unidade ? 100 : 1e12]])), tipo: [0, TIPOS.length - 1, 1] } as unknown as Limites<Valores>;
 
 const paraTela = (e: Entrada): Valores => ({ ...e, fracao_regular: e.fracao_regular * 100, tipo: TIPOS.findIndex(([t]) => t === e.tipo) });
 

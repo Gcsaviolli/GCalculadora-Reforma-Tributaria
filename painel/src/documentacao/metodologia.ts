@@ -8,8 +8,8 @@ import { escrever, fimDosParenteses, passosDaResseguradora, passosDaSeguradora, 
 import { textoPuro } from '../comum/tipografia';
 import { escolher, mesDaResseguradora, mesDaSeguradora, produtosDe, vidaDe, type Produto } from '../comum/vidas';
 import { AUTONOMO, CAMINHOS } from '../motor/autonomo';
-import { calcularNota, type EntradaCorretor } from '../motor/corretor';
-import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, ANOS, fracaoIss, seis } from '../motor/regras';
+import { calcularNota, type MesDaCorretagem } from '../motor/corretor';
+import { ALIQUOTAS, aliquotaCorretagem, aliquotaDoServico, aliquotaFinanceira, ANOS, fracaoIss, seis } from '../motor/regras';
 import { MOVIMENTOS } from '../motor/vida';
 
 const pct = (x: number) => escrever(x, 'pct');
@@ -42,7 +42,7 @@ function vida(p: Produto): string {
   return [`### ${p.nome}, do início ao fim`, `${p.quem}. ${p.licao}`, tabela(['Quando', 'Movimento', 'Valor', 'Efeito hoje', 'Efeito na regra nova'], [...linhas, ['**Fim**', '**Vida inteira**', '', `**${escrever(x.hoje)}**`, `**${escrever(x.liquido)}**`]])].join('\n\n');
 }
 
-function corretagem(titulo: string, contexto: string, e: Partial<EntradaCorretor>): string {
+function corretagem(titulo: string, contexto: string, e: Partial<MesDaCorretagem>): string {
   return exemplo(titulo, contexto, passosDoCorretor({ comissao: 10_000, regime: 'presumido', ano: 2027, aliquota_iss: 0.05, modo: 'fora', credito_compras: 0, credito_pis_cofins: 0, estorno: 0, ...e }));
 }
 
@@ -80,6 +80,7 @@ function autonomo(): string {
     `- **Pessoa física.** INSS de ${pct(inss.pessoa)} até o teto de ${escrever(inss.teto)}. O IR segue a tabela do mês: desconta o maior entre INSS mais ISS e o desconto simplificado de ${escrever(irpf.desconto_simplificado)}, e depois aplica a redução que zera o imposto de quem recebe até ${escrever(irpf.reducao.ate)}.`,
     `- **Empresa.** INSS de ${pct(inss.pessoa)} e IR só sobre o pró-labore. No lucro presumido entram ${pct(inss.empresa)} de INSS da empresa, ${pct(p.irpj)} de IRPJ e ${pct(p.csll)} de CSLL sobre ${pct(p.presuncao)} da comissão.`,
     `- **Lucro retirado.** Até ${escrever(lucro.isento_ate)} por mês não paga IR. Acima disso, a conta retém ${pct(lucro.retencao)}.`,
+    `- **Outro serviço.** Vistoria, regulação e perícia usam a mesma conta com a alíquota geral de ${pct(aliquotaDoServico('comum', 2027)[0])}. Profissão com conselho paga ${pct(aliquotaDoServico('com_conselho', 2027)[0])}. A tela faz essa conta só para pessoa física, porque o anexo do Simples muda com o serviço.`,
     `- **Ponto de troca.** A tela procura, de real em real, a primeira comissão em que o Simples deixa mais que a pessoa física. Neste mês, é ${escrever(viradaDoMes(MES)!)}.`,
     fontesDe('conta-do-autonomo'),
   ].join('\n\n');

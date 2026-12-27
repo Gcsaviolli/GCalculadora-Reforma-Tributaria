@@ -10,6 +10,7 @@ import jsonschema
 
 RAIZ = Path(__file__).resolve().parent.parent
 ANOS = tuple(range(2027, 2034))
+SERVICOS = ("corretagem", "comum", "com_conselho")
 
 
 @lru_cache(maxsize=4)
@@ -40,6 +41,8 @@ def validar_aliquotas(dados: dict[str, Any]) -> None:
     geral = dados["aliquota_geral"]
     if abs(geral["cbs"] + geral["ibs"] - geral["total"]) > 1e-9:
         raise ValueError("CBS mais IBS não fecham com a alíquota geral")
+    if not 0 < dados["profissao_com_conselho"]["reducao"] < 1:
+        raise ValueError("Redução da profissão com conselho fora do intervalo de 0 a 1")
     if not all(0 <= f <= 1 for f in dados["iss_transicao"]["fracao"].values()):
         raise ValueError("Fração do ISS fora do intervalo de 0 a 1")
 
@@ -56,6 +59,21 @@ def aliquota_corretagem(ano: int) -> float:
     """Art. 233, § 10: a alíquota cai enquanto a corretagem também paga ISS."""
     a = aliquota_financeira(ano)
     return round(a["total"] - a["reducao_iss"], 6)
+
+
+def aliquota_do_servico(servico: str, ano: int) -> tuple[float, float | None]:
+    """Soma de IBS e CBS e, dentro dela, a parte do IBS.
+
+    A corretagem tem alíquota própria. Outro serviço paga a geral, com 30% a menos na profissão com conselho.
+    """
+    if servico not in SERVICOS:
+        raise ValueError(f"Serviço desconhecido: {servico}")
+    if servico == "corretagem":
+        return aliquota_corretagem(ano), aliquota_financeira(ano)["ibs"]
+    regras = carregar_aliquotas()
+    geral = regras["aliquota_geral"]
+    fator = 1 - regras["profissao_com_conselho"]["reducao"] if servico == "com_conselho" else 1
+    return round(geral["total"] * fator, 6), round(geral["ibs"] * fator, 6)
 
 
 def fracao_iss(ano: int) -> float:

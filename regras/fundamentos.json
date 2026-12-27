@@ -272,7 +272,7 @@
       "lc-214",
       "lc-116"
     ],
-    "explicacao": "O STF tirou o ISS da base de PIS e Cofins em outubro de 2026. A LC 214 exclui o ISS da base de IBS e CBS nos serviços financeiros.",
+    "explicacao": "O STF tirou o ISS da base de PIS e Cofins em outubro de 2026. A LC 214 exclui o ISS da base de IBS e CBS: na corretagem, pelo art. 233, e nos outros serviços, pelo art. 12, até o fim de 2032.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -282,6 +282,10 @@
       {
         "nome": "LC 214, art. 233, § 9º",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+      },
+      {
+        "nome": "LC 214, art. 12, § 2º, V",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art12"
       }
     ]
   },
@@ -485,7 +489,7 @@
     "normas": [
       "fenacor-faq"
     ],
-    "explicacao": "Por fora, a comissão combinada fica inteira e a companhia paga o tributo além dela. Por dentro, o total é dividido por 1 mais a alíquota efetiva.",
+    "explicacao": "Por fora, a comissão ou o preço combinado fica inteiro, e a companhia paga o tributo além dele. Por dentro, o total é dividido por 1 mais a alíquota efetiva.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1520,7 +1524,7 @@
   },
   {
     "id": "iss-do-municipio",
-    "titulo": "ISS é do município do corretor",
+    "titulo": "ISS é da cidade de quem presta o serviço",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
@@ -1529,7 +1533,7 @@
     "normas": [
       "lc-116"
     ],
-    "explicacao": "O imposto é devido onde fica o estabelecimento de quem presta o serviço ou, na falta dele, o domicílio. A lei municipal escolhe a alíquota, de no mínimo 2% e no máximo 5%.",
+    "explicacao": "Na corretagem, na vistoria e na perícia, o imposto é devido onde fica o estabelecimento de quem presta o serviço ou, na falta dele, o domicílio. A lei municipal escolhe a alíquota, de no mínimo 2% e no máximo 5%.",
     "codigo_oficial": "Corretagem de seguros é o subitem 10.01 da lista e o código 10.01.02 da nota nacional.",
     "fontes": [
       {
@@ -1913,7 +1917,7 @@
   },
   {
     "id": "sem-retencao-na-comissao",
-    "titulo": "A companhia não retém IBS nem CBS da comissão",
+    "titulo": "A companhia não retém IBS nem CBS",
     "grau": "interpretacao",
     "selo": "dourado",
     "verticais": [
@@ -1922,7 +1926,7 @@
     "normas": [
       "lc-214"
     ],
-    "explicacao": "A LC 214/2025, art. 27, lista as formas de quitar o tributo, e a retenção pela companhia não aparece nela. Por isso a comissão é paga com o IBS e a CBS da nota, e a corretora recolhe. O comprador pode escolher recolher no lugar do fornecedor, mas não é obrigado (art. 36). O ISS, o IR e o INSS seguem as próprias regras de retenção.",
+    "explicacao": "A LC 214/2025, art. 27, lista as formas de quitar o tributo, e a retenção pela companhia não aparece nela. Por isso a comissão ou o serviço é pago com o IBS e a CBS da nota, e quem emitiu recolhe. O comprador pode escolher recolher no lugar do fornecedor, mas não é obrigado (art. 36). O ISS, o IR e o INSS seguem as próprias regras de retenção.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -2927,7 +2931,7 @@
   },
   {
     "id": "inss-retido-do-autonomo",
-    "titulo": "INSS de 11% descontado pela companhia",
+    "titulo": "INSS de 11% descontado por quem paga",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
@@ -2937,7 +2941,7 @@
       "lei-8212",
       "portaria-inss-2026"
     ],
-    "explicacao": "A companhia desconta 11% da comissão da pessoa física, até o teto do INSS. Em 2026 o teto é de R$ 8.475,55, e o desconto máximo é de R$ 932,31. O teto de 2027 ainda não foi localizado, e a página usa o de 2026.",
+    "explicacao": "A empresa desconta 11% do que paga à pessoa física, até o teto do INSS. Quem recebe de outra pessoa física paga 20% por conta própria. Em 2026 o teto é de R$ 8.475,55, e o desconto máximo é de R$ 932,31. O teto de 2027 ainda não foi localizado, e a página usa o de 2026.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -3214,6 +3218,28 @@
     ]
   },
   {
+    "id": "codigo-da-vistoria",
+    "titulo": "Código da nota de vistoria e regulação",
+    "grau": "publicado",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras"
+    ],
+    "normas": [
+      "nfse-anexo8",
+      "lc-116"
+    ],
+    "explicacao": "Regulação de sinistro e avaliação de risco para seguro vão no item 18.01 da lista do ISS, com o NBS 1.0906.20.00 e a classificação 000001, da alíquota geral. Laudo e exame técnico em geral vão no item 17.09. Serviço de profissão com conselho usa a classificação 200052.",
+    "codigo_oficial": "Item 18.01, NBS 1.0906.20.00, código 000001, indicador 100301.",
+    "fontes": [
+      {
+        "nome": "Anexo VIII, versão 1.02",
+        "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file"
+      }
+    ]
+  },
+  {
     "id": "pericia-no-simples",
     "titulo": "Perícia e engenharia no Simples",
     "grau": "norma",
@@ -3245,7 +3271,7 @@
       "receita-irpf-2026",
       "portaria-inss-2026"
     ],
-    "explicacao": "A conta supõe comissão igual todo mês. ISS, contador e pró-labore são trocados por quem consulta. IR e INSS de 2027 usam os valores de 2026, porque a tabela nova não foi localizada. IBS e CBS destacados ficam fora da base de IR e INSS, na leitura desta página.",
+    "explicacao": "A conta supõe a mesma receita todo mês. ISS, contador e pró-labore são trocados por quem consulta. IR e INSS de 2027 usam os valores de 2026, porque a tabela nova não foi localizada. IBS e CBS destacados ficam fora da base de IR e INSS, na leitura desta página.",
     "codigo_oficial": null,
     "fontes": []
   }

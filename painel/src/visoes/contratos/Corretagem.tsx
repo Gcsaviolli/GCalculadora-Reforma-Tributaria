@@ -17,7 +17,7 @@ import { Etapas, OndeEstou } from './Etapas';
 
 const PRODUTOS = produtosDoCorretor();
 const INICIO = { regime: REGIMES.indexOf('simples'), mes: 50_000, iss: 5, dentro: 0 };
-const LIMITES: Limites<typeof INICIO> = { regime: [0, REGIMES.length - 1], mes: [1, 1e7], iss: [2, 5], dentro: [0, 1] };
+const LIMITES: Limites<typeof INICIO> = { regime: [0, REGIMES.length - 1, 1], mes: [1, 1e7], iss: [2, 5], dentro: [0, 1, 1] };
 
 /** O que muda em cada regime, e as regras que sustentam a frase. */
 const LEITURA: Record<Regime, readonly [texto: string, regras: string[]]> = {

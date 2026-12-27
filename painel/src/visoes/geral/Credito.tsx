@@ -68,7 +68,7 @@ function Lista({ resposta, item, abrir }: { resposta: Resposta; item?: string; a
 }
 
 const INICIO = { compra: 0, premio: EXEMPLO.premio, comissao: 20, pago: 1000, das: 0 };
-const LIMITES: Limites<typeof INICIO> = { compra: [0, 1], premio: [0, 1e9], comissao: [0, 100], pago: [0, 1e9], das: [0, 1] };
+const LIMITES: Limites<typeof INICIO> = { compra: [0, 1, 1], premio: [0, 1e9], comissao: [0, 100], pago: [0, 1e9], das: [0, 1, 1] };
 
 function QuantoVolta() {
   const { valores: v, mudar, mudou, voltar } = useCenario('credito', { visao: 'geral', aba: 'credito' }, INICIO, LIMITES);

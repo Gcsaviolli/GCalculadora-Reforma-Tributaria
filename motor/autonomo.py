@@ -1,4 +1,4 @@
-"""Quanto sobra no mês para quem vive de comissão: pessoa física, Simples, Simples híbrido e lucro presumido.
+"""Quanto sobra no mês para quem vive de comissão ou de serviço: pessoa física, Simples, Simples híbrido e lucro presumido.
 
 Põe IR, INSS e contador por cima de calcular_corretor, que já dá ISS, DAS, PIS, Cofins, IBS e CBS.
 """
@@ -39,10 +39,12 @@ def ir_do_mes(rendimento: float, inss: float = 0.0, despesas: float = 0.0) -> di
     return {"imposto": r2(cheio - reducao), "base": r2(base), "deducao": r2(deducao), "reducao": r2(reducao), "simplificado": deducao > reais}
 
 
-def _caminho(caminho: str, comissao: float, ano: int, aliquota_iss: float, modo: str, pro_labore: float, contador: float, credito_compras: float) -> dict[str, Any] | None:
+def _caminho(caminho: str, comissao: float, ano: int, aliquota_iss: float, modo: str, pro_labore: float, contador: float, credito_compras: float, servico: str = "corretagem") -> dict[str, Any] | None:
     if caminho == "hibrido" and ano < 2027:
         return None
-    x = calcular_corretor(comissao, caminho, ano, aliquota_iss, modo, credito_compras)
+    if servico != "corretagem" and caminho in ("simples", "hibrido"):
+        return None
+    x = calcular_corretor(comissao, caminho, ano, aliquota_iss, modo, credito_compras, servico=servico)
     if x is None:
         return None
     p = carregar_autonomo()
@@ -100,17 +102,18 @@ def _pro_labore(pro_labore: float | None, ano: int) -> float:
     return minimo["2026" if ano < 2027 else "2027"] if pro_labore is None else pro_labore
 
 
-def comparar_autonomo(comissao: float, ano: int = 2027, aliquota_iss: float = 0.05, modo: str = "fora", pro_labore: float | None = None, contador: float = 0.0, credito_compras: float = 0.0) -> dict[str, dict[str, Any] | None]:
+def comparar_autonomo(comissao: float, ano: int = 2027, aliquota_iss: float = 0.05, modo: str = "fora", pro_labore: float | None = None, contador: float = 0.0, credito_compras: float = 0.0, servico: str = "corretagem") -> dict[str, dict[str, Any] | None]:
     """Um mês comum nos quatro caminhos. Devolve None no caminho que não existe ou não cabe no Simples.
 
     ano=2026 é a regra de hoje. Sem pró-labore informado, usa um salário mínimo.
+    Fora da corretagem, o Simples fica de fora, porque o anexo depende do serviço e da folha.
     """
     if ano not in (2026, 2027):
         raise ValueError("A comparação só existe para a regra de hoje e para 2027")
     retirada = _pro_labore(pro_labore, ano)
     if retirada < 0 or contador < 0:
         raise ValueError("Pró-labore e contador não podem ser negativos")
-    return {c: _caminho(c, comissao, ano, aliquota_iss, modo, retirada, contador, credito_compras) for c in CAMINHOS}
+    return {c: _caminho(c, comissao, ano, aliquota_iss, modo, retirada, contador, credito_compras, servico) for c in CAMINHOS}
 
 
 def virada_autonomo(ano: int = 2027, aliquota_iss: float = 0.05, modo: str = "fora", pro_labore: float | None = None, contador: float = 0.0, de: str = "pf", para: str = "simples") -> int | None:

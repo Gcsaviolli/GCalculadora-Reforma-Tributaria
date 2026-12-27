@@ -49,7 +49,7 @@ export const SEGURADORA = {
 };
 export type CenarioSeguradora = typeof SEGURADORA;
 /** Os três tipos de cliente sempre têm algum prêmio, senão não há preço a mostrar. */
-export const LIMITES_SEGURADORA: Limites<CenarioSeguradora> = { repasse: [0, 100], pj: [5, 95], credita: [5, 95], ano: [2027, 2033], indenizacao: [50, 200], comissao: [50, 150] };
+export const LIMITES_SEGURADORA: Limites<CenarioSeguradora> = { repasse: [0, 100], pj: [5, 95], credita: [5, 95], ano: [2027, 2033, 1], indenizacao: [50, 200], comissao: [50, 150] };
 
 export const seguradoraCom = (c: CenarioSeguradora) =>
   repasseCom({ participacao_pj: c.pj / 100, pj_com_credito: c.credita / 100, indenizacao_pj: c.indenizacao / 100, comissao_pj: c.comissao / 100 }, c.repasse / 100, c.ano);
@@ -81,7 +81,7 @@ export const TIPOS = Object.entries(TIPOS_RESSEGURADORA).map(([id, t]) => [id as
 /** Um mês da GCS Resseguradora, em valores redondos escolhidos pela plataforma. Prêmio e compras em milhares de reais. */
 export const RESSEGURADORA = { premio: 10_000, retrocessao: 20, sinistro: 50, compras: 500, regulares: 80, tipo: 0 };
 export type CenarioResseguradora = typeof RESSEGURADORA;
-export const LIMITES_RESSEGURADORA: Limites<CenarioResseguradora> = { premio: [1000, 50_000], retrocessao: [0, 90], sinistro: [0, 150], compras: [0, 5000], regulares: [0, 100], tipo: [0, TIPOS.length - 1] };
+export const LIMITES_RESSEGURADORA: Limites<CenarioResseguradora> = { premio: [1000, 50_000], retrocessao: [0, 90], sinistro: [0, 150], compras: [0, 5000], regulares: [0, 100], tipo: [0, TIPOS.length - 1, 1] };
 
 export function resseguradoraCom(c: CenarioResseguradora) {
   const premios_aceitos = c.premio * 1000;
@@ -102,7 +102,7 @@ export const REGIMES_DA_CORRETORA = (['simples', 'hibrido', 'presumido', 'real']
 /** Um mês da GCS Corretora. "dentro" vale 1 quando a companhia mantém o total pago. */
 export const CORRETORA = { comissao: 50_000, regime: 0, iss: 5, dentro: 0, compras: 0 };
 export type CenarioCorretora = typeof CORRETORA;
-export const LIMITES_CORRETORA: Limites<CenarioCorretora> = { comissao: [5000, 400_000], regime: [0, 3], iss: [2, 5], dentro: [0, 1], compras: [0, 50_000] };
+export const LIMITES_CORRETORA: Limites<CenarioCorretora> = { comissao: [5000, 400_000], regime: [0, 3, 1], iss: [2, 5], dentro: [0, 1, 1], compras: [0, 50_000] };
 
 export const regimeDe = (c: CenarioCorretora): Regime => REGIMES_DA_CORRETORA[c.regime][0];
 const modoDe = (c: CenarioCorretora): Modo => (c.dentro ? 'dentro' : 'fora');

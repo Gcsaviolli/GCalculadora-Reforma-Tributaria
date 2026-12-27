@@ -2,7 +2,7 @@ import { ANTES_DE } from './comissao';
 import { reais } from './formato';
 import { calcularResseguradora, calcularSeguradora, TIPOS_RESSEGURADORA, type EntradaResseguradora, type EntradaSeguradora } from '../motor/apuracao';
 import { r2 } from '../motor/base';
-import { calcularCorretor, simplesNacional, type EntradaCorretor } from '../motor/corretor';
+import { calcularCorretor, simplesNacional, type MesDaCorretagem } from '../motor/corretor';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, fracaoIss } from '../motor/regras';
 
 /** Uma parcela da conta. A conta é lida da esquerda para a direita, sem precedência. */
@@ -181,7 +181,7 @@ export function passosDaResseguradora(e: Required<EntradaResseguradora>): Passo[
 }
 
 /** O mês do corretor, nos dois lados da virada. */
-export function passosDoCorretor(e: Required<EntradaCorretor>): Passo[] {
+export function passosDoCorretor(e: MesDaCorretagem): Passo[] {
   const lado = (ano: number): Passo[] => {
     const x = calcularCorretor({ ...e, ano });
     if (!x) return [];

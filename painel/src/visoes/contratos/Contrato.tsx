@@ -178,7 +178,7 @@ export function Contrato({ frente, original, voltarALista, trocar, abrir }: { fr
   const seguro = frente === 'seguradora';
   const controles = controlesDe(frente, original);
   const inicio: Record<string, number> = { ...Object.fromEntries(controles.map((c) => [c.id, c.inicial])), credita: original.perfil === 'com_credito' ? 1 : 0 };
-  const limites: Limites<typeof inicio> = Object.fromEntries(Object.keys(inicio).map((k) => [k, [0, k === 'credita' ? 1 : k === 'comissao' ? 100 : 1e9] as const]));
+  const limites: Limites<typeof inicio> = Object.fromEntries(Object.keys(inicio).map((k) => [k, k === 'credita' ? [0, 1, 1] : [0, k === 'comissao' ? 100 : 1e9]] as const));
   const { valores: v, mudar, mudou, voltar } = useCenario(`contrato-${original.id}`, { visao: 'contratos', aba: seguro ? 'seguro' : 'resseguro' }, inicio, limites);
   const troca = podeTrocarCliente(frente, original);
   const p = ajustar(frente, original, v, troca ? perfilDe(v.credita) : original.perfil);

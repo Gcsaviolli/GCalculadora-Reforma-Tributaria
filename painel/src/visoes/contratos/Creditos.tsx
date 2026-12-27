@@ -76,7 +76,7 @@ const VALORES = [
 ];
 
 export function Creditos({ abrir }: { abrir: Abrir }) {
-  const { valores: { segurado }, mudar } = useCenario('creditos', { visao: 'contratos', aba: 'creditos' }, { segurado: 0 }, { segurado: [0, SEGURADOS.length - 1] });
+  const { valores: { segurado }, mudar } = useCenario('creditos', { visao: 'contratos', aba: 'creditos' }, { segurado: 0 }, { segurado: [0, SEGURADOS.length - 1, 1] });
   return (
     <Pagina
       titulo="Cada gasto reduz a base, vira crédito ou não faz nada"

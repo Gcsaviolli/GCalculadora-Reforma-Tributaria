@@ -11,13 +11,13 @@ import { comSinal, reais, taxa } from '../../comum/formato';
 import { baixarCsv } from '../../comum/levar';
 import { passosDoCorretor } from '../../comum/passos';
 import { creditoDeCompras } from '../../motor/apuracao';
-import { calcularCorretor, REGIMES, type EntradaCorretor, type Regime } from '../../motor/corretor';
+import { calcularCorretor, REGIMES, type MesDaCorretagem, type Regime } from '../../motor/corretor';
 import { ANOS } from '../../motor/regras';
 import { DuasContas, OndeAchar, ParaConferir, type PropsDoMes } from './Mes';
 
 const PLANO = contas.corretor as Record<string, ContaDoPlano>;
 const INICIO = { regime: REGIMES.indexOf('simples'), comissao: 50_000, estorno: 0, iss: 5, dentro: 0, compras: 0, pis: 0, ano: 2027 };
-const LIMITES: Limites<typeof INICIO> = { regime: [0, REGIMES.length - 1], comissao: [1, 1e8], estorno: [0, 1e8], iss: [0, 5], dentro: [0, 1], compras: [0, 1e8], pis: [0, 1e8], ano: [ANOS[0], ANOS.at(-1)!] };
+const LIMITES: Limites<typeof INICIO> = { regime: [0, REGIMES.length - 1, 1], comissao: [1, 1e8], estorno: [0, 1e8], iss: [0, 5], dentro: [0, 1, 1], compras: [0, 1e8], pis: [0, 1e8], ano: [ANOS[0], ANOS.at(-1)!, 1] };
 
 const MUDA: Record<Regime, string> = {
   pf: 'Hoje a pessoa física não paga PIS nem Cofins. Desde março ela paga IBS e CBS, com qualquer receita, porque a corretagem não está na lista do MEI.',
@@ -45,7 +45,7 @@ export function CalcularCorretora({ exemplo, troca, abrir }: PropsDoMes) {
   const destaca = regime !== 'simples';
   const ano = noSimples(regime) ? 2027 : v.ano;
   const compras = tomaCredito(regime) ? v.compras : 0;
-  const entrada: Required<EntradaCorretor> = {
+  const entrada: MesDaCorretagem = {
     comissao: v.comissao,
     regime,
     ano,

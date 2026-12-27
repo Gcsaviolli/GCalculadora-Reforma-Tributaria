@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect } from 'react';
 import { useMemoria } from './memoria';
 import { escreverEndereco, lerEndereco, mesmaTela, type Endereco } from './rotas';
 
-export type Limites<T> = Record<keyof T, readonly [min: number, max: number]>;
+/** Menor valor, maior valor e, em quem só aceita alguns, o passo. Opção de lista e ano andam de um em um. */
+export type Limites<T> = Record<keyof T, readonly [min: number, max: number, passo?: number]>;
 
 /** Lê "?pj=40&ano=2030" do endereço, só com as chaves e os limites conhecidos. */
 export function lerCenario<T extends Record<string, number>>(hash: string, padrao: T, limites: Limites<T>): T {
@@ -11,7 +12,9 @@ export function lerCenario<T extends Record<string, number>>(hash: string, padra
   for (const k of Object.keys(padrao) as (keyof T & string)[]) {
     const texto = pares.get(k);
     const v = Number(texto);
-    if (texto !== null && texto !== '' && Number.isFinite(v)) lido[k] = Math.min(limites[k][1], Math.max(limites[k][0], v)) as T[typeof k];
+    if (texto === null || texto === '' || !Number.isFinite(v)) continue;
+    const [min, max, passo] = limites[k];
+    lido[k] = Math.min(max, Math.max(min, passo ? Math.round(v / passo) * passo : v)) as T[typeof k];
   }
   return lido;
 }

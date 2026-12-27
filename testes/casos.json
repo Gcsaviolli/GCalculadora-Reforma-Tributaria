@@ -795,6 +795,28 @@
       "conta": "Pessoa física: ISS de 5% = 400. INSS retido, 11% = 880. IR sobre 8.000 − 880 − 400 = 6.720, × 27,5% = 1.848 − 908,73 = 939,27. Sobram 5.780,73. A nota leva 8.000 − 400 = 7.600 × 8,85% = 672,60 a mais, pagos pela companhia. Simples: DAS de 6% = 480, INSS de 11% sobre o pró-labore de 1.743 = 191,73, contador de 300. Sobram 7.028,27. Híbrido: a fatia de IBS e CBS, 15,6% do DAS, sai da guia: 480 − 74,88 = 405,12. O tributo por fora é 8.000 × (1 − 2,01% de ISS do DAS) × 8,85% = 693,77. Sobram 7.103,15. Presumido: ISS de 400, IRPJ de 15% e CSLL de 9% sobre 32% da receita, 2.560, = 384 e 230,40. INSS de 191,73 mais 20% da empresa, 348,60. Contador de 300. Sobram 6.145,27."
     },
     {
+      "id": "vistoriador-3-mil-por-dentro",
+      "funcao": "comparar_autonomo",
+      "entrada": {
+        "comissao": 3000,
+        "ano": 2027,
+        "aliquota_iss": 0.05,
+        "modo": "dentro",
+        "servico": "comum"
+      },
+      "esperado": {
+        "pf.valor_da_nota": 2727.89,
+        "pf.ibs_cbs": 272.11,
+        "pf.pago_pela_companhia": 3000,
+        "pf.iss": 136.39,
+        "pf.inss": 300.07,
+        "pf.ir": 0,
+        "pf.sobra": 2291.43,
+        "simples": null
+      },
+      "conta": "Vistoria paga a alíquota geral. Fator de 10,5% x 95% = 9,975%. Preço sem tributo: 3.000 / 1,09975 = 2.727,89. IBS e CBS: 272,11. ISS de 5% = 136,39. INSS de 11% = 300,07. Base do IR de 2.727,89 menos 607,20 = 2.120,69, isenta. Sobram 3.000 - 272,11 - 136,39 - 300,07 = 2.291,43."
+    },
+    {
       "id": "virada-pf-para-simples",
       "funcao": "virada_autonomo",
       "entrada": {

@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from motor.base import diario, lancamento, r2, tributo
-from motor.regras import aliquota_corretagem, aliquota_financeira, carregar_aliquotas, fracao_iss
+from motor.regras import aliquota_corretagem, aliquota_do_servico, aliquota_financeira, carregar_aliquotas, fracao_iss
 
 REGIMES = ("pf", "simples", "hibrido", "presumido", "real")
 MODOS = ("fora", "dentro")
@@ -33,12 +33,11 @@ def simples_nacional(receita_anual: float, ano: int) -> dict[str, Any] | None:
     }
 
 
-def _separar(valor: float, ano: int) -> tuple[float | None, float | None]:
+def _separar(valor: float, total: float, do_ibs: float | None) -> tuple[float | None, float | None]:
     """Divide o tributo em CBS e IBS só quando a divisão está na norma."""
-    a = aliquota_financeira(ano)
-    if a["ibs"] is None:
+    if do_ibs is None:
         return None, None
-    ibs = r2(valor * a["ibs"] / aliquota_corretagem(ano))
+    ibs = r2(valor * do_ibs / total)
     return r2(valor - ibs), ibs
 
 
@@ -51,11 +50,14 @@ def calcular_corretor(
     credito_compras: float = 0.0,
     credito_pis_cofins: float = 0.0,
     estorno: float = 0.0,
+    servico: str = "corretagem",
 ) -> dict[str, Any] | None:
     """Um mês de comissão. ano=2026 representa a regra atual, que vale até fevereiro de 2027.
 
     modo "fora": a companhia soma o tributo à comissão. modo "dentro": o total pago não muda.
     estorno é a parte da comissão que voltou para a companhia no mês. A conta usa o que ficou.
+    servico troca a alíquota de quem não vive de corretagem, como vistoriador e perito. O anexo do Simples muda com
+    o serviço, e a alíquota geral só está fixada para 2027. Por isso ele só vale fora do Simples e até esse ano.
     Devolve None quando a receita não cabe no Simples.
     """
     if regime not in REGIMES:
@@ -69,8 +71,10 @@ def calcular_corretor(
     comissao = r2(comissao - estorno)
     regras = carregar_aliquotas()
     atual = ano < 2027
-    aliq = 0.0 if atual else aliquota_corretagem(ano)
     no_simples = regime in ("simples", "hibrido")
+    if servico != "corretagem" and (no_simples or ano > 2027):
+        raise ValueError("Fora da corretagem, a conta só existe fora do Simples e até 2027")
+    aliq, do_ibs = aliquota_do_servico(servico, max(ano, 2027))
     receita = 12 * comissao
 
     faixa: int | None = None
@@ -123,7 +127,7 @@ def calcular_corretor(
     # O crédito das compras já foi pago ao fornecedor. Usá-lo devolve esse dinheiro ao corretor.
     liquido = r2(valor - iss - guia_valor + usado)
     credito_cliente = destaque if destaca else r2(valor * credito_das)
-    cbs, ibs = _separar(destaque, ano) if destaca else (0.0, 0.0)
+    cbs, ibs = _separar(destaque, aliq, do_ibs) if destaca else (0.0, 0.0)
 
     saida = {
         "regime": regime,

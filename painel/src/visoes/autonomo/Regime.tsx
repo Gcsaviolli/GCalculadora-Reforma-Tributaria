@@ -3,10 +3,11 @@ import { Numeros, Tabela, tomDe } from '../../componentes/dados';
 import { Aviso, Bloco, BotaoCompartilhar, Dobra, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal, Regras } from '../../componentes/Regras';
 import { CONTEUDO } from '../../comum/autonomo';
-import { compararMes, ESTIMADO_EM_2027, hojeDe, NOMES_CAMINHO, viradaDoMes } from '../../comum/mes';
+import { altaDoInss, compararMes, ESTIMADO_EM_2027, hojeDe, NOMES_CAMINHO, viradaDoMes } from '../../comum/mes';
 import { num, reais } from '../../comum/formato';
 import type { Abrir } from '../../comum/rotas';
 import { CAMINHOS, type Caminho } from '../../motor/autonomo';
+import { r2 } from '../../motor/base';
 import { Hipoteses, hipotesesEmTexto, inteiro, useMes } from './Hipoteses';
 
 const REGUA = Array.from({ length: 19 }, (_, i) => 2000 + i * 1000);
@@ -14,7 +15,8 @@ const COMISSOES = [2000, 3000, 5000, 8000, 12_000, 20_000, 40_000];
 
 export function Regime({ abrir }: { abrir: Abrir }) {
   const cenario = useMes('regime');
-  const m = cenario.valores;
+  // O anexo do Simples muda com o serviço. A comparação com a empresa é só da corretagem.
+  const m = { ...cenario.valores, servico: 0 };
   const virada = viradaDoMes(m);
   const caminhos = compararMes(m);
   const melhorDe = (r: Record<Caminho, { sobra: number } | null>) => CAMINHOS.reduce((a, b) => (r[b]!.sobra > r[a]!.sobra ? b : a));
@@ -23,17 +25,18 @@ export function Regime({ abrir }: { abrir: Abrir }) {
   const curva = REGUA.map((comissao) => compararMes({ ...m, comissao }));
   const sobraDe100 = (c: Caminho) => curva.map((r) => (r[c]!.sobra / r[c]!.comissao) * 100);
   const { pf, simples } = caminhos;
+  const mudaNoSimples = r2(simples!.sobra - hojeDe(m, 'simples').sobra);
 
   return (
     <Pagina
       titulo={virada ? `Empresa compensa a partir de ${inteiro(virada)} por mês` : 'Nesta conta, a pessoa física deixa mais'}
-      guia={`Abaixo disso, a pessoa física deixa mais dinheiro. Acima, o Simples. Conta com ${hipotesesEmTexto(m, true)}, e com a companhia ${m.dentro ? 'mantendo o total que paga hoje' : 'somando o tributo'}.`}
+      guia={`Abaixo disso, a pessoa física deixa mais dinheiro. Acima, o Simples. Conta com ${hipotesesEmTexto(m, true, true)}, e com a companhia ${m.dentro ? 'mantendo o total que paga hoje' : 'somando o tributo'}.`}
       acoes={<BotaoCompartilhar titulo="Pessoa física ou empresa: a conta do corretor" />}
     >
       <Numeros
         itens={[
           { rotulo: 'Sobra como pessoa física', antes: hojeDe(m, 'pf').sobra, depois: pf!.sobra, formato: inteiro, tom: tomDe(pf!.sobra - hojeDe(m, 'pf').sobra, false), nota: `Com comissão de ${inteiro(m.comissao)}.` },
-          { rotulo: 'Sobra no Simples', antes: hojeDe(m, 'simples').sobra, depois: simples!.sobra, formato: inteiro, tom: tomDe(simples!.sobra - hojeDe(m, 'simples').sobra, false), nota: 'Já pagos o DAS, o INSS e o contador.' },
+          { rotulo: 'Sobra no Simples', antes: hojeDe(m, 'simples').sobra, depois: simples!.sobra, formato: inteiro, tom: tomDe(mudaNoSimples, false), nota: `Já pagos o DAS, o INSS e o contador.${mudaNoSimples && mudaNoSimples === -altaDoInss(m, 'simples') ? ' A diferença é do INSS, que sobe com o salário mínimo, e não da reforma.' : ''}` },
         ]}
       />
       <div className="mesa">
@@ -73,7 +76,7 @@ export function Regime({ abrir }: { abrir: Abrir }) {
           ))}
         </Bloco>
         <Aviso titulo="O que esta conta não mede">
-          <p>A aposentadoria: a pessoa física contribui sobre a comissão, até o teto, e a empresa só sobre o pró-labore. E o trabalho: a empresa precisa de registro de corretora, contador e obrigações todo mês. {ESTIMADO_EM_2027}</p>
+          <p>A aposentadoria: a pessoa física contribui sobre a comissão, até o teto, e a empresa só sobre o pró-labore. E o trabalho: a empresa precisa de registro de corretora, contador e obrigações todo mês. A comparação vale para corretagem: vistoria, regulação e perícia seguem outra tabela do Simples. {ESTIMADO_EM_2027}</p>
         </Aviso>
       </div>
       <Seguir

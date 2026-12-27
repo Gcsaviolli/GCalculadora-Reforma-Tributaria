@@ -176,7 +176,7 @@ Comissão de R$ 10.000,00, com ISS de 5%. A companhia soma o tributo.
 
    R$ 10.000,00 (comissão) × 5% (alíquota do município) = **R$ 500,00**
 
-   <sub>Julgado: [STF, Tema 118](https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins), [LC 214, art. 233, § 9º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233)</sub>
+   <sub>Julgado: [STF, Tema 118](https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins), [LC 214, art. 233, § 9º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233), [LC 214, art. 12, § 2º, V](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art12)</sub>
 
 3. **Veja quanto fica com você.** O IBS e a CBS somados à nota só passam pela conta do corretor. É o que sobra antes de IR, contribuição social e custos.
 
@@ -196,7 +196,7 @@ Comissão de R$ 10.000,00, com ISS de 5%. A companhia soma o tributo.
 
    R$ 10.000,00 (comissão) × 5% (alíquota do município) = **R$ 500,00**
 
-   <sub>Julgado: [STF, Tema 118](https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins), [LC 214, art. 233, § 9º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233)</sub>
+   <sub>Julgado: [STF, Tema 118](https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins), [LC 214, art. 233, § 9º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233), [LC 214, art. 12, § 2º, V](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art12)</sub>
 
 3. **Veja quanto fica com você.** É o que sobra antes de IR, contribuição social e custos.
 
@@ -226,7 +226,7 @@ A companhia continua pagando R$ 10.000,00 no total.
 
    R$ 9.224,45 (comissão) × 5% (alíquota do município) = **R$ 461,22**
 
-   <sub>Julgado: [STF, Tema 118](https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins), [LC 214, art. 233, § 9º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233)</sub>
+   <sub>Julgado: [STF, Tema 118](https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins), [LC 214, art. 233, § 9º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233), [LC 214, art. 12, § 2º, V](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art12)</sub>
 
 4. **Veja quanto fica com você.** O IBS e a CBS já saíram do total no começo da conta. É o que sobra antes de IR, contribuição social e custos.
 
@@ -246,7 +246,7 @@ A companhia continua pagando R$ 10.000,00 no total.
 
    R$ 10.000,00 (comissão) × 5% (alíquota do município) = **R$ 500,00**
 
-   <sub>Julgado: [STF, Tema 118](https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins), [LC 214, art. 233, § 9º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233)</sub>
+   <sub>Julgado: [STF, Tema 118](https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins), [LC 214, art. 233, § 9º](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233), [LC 214, art. 12, § 2º, V](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art12)</sub>
 
 3. **Veja quanto fica com você.** É o que sobra antes de IR, contribuição social e custos.
 
@@ -332,6 +332,8 @@ Comissão de R$ 8.000,00 no mês, ISS de 5%, contador de R$ 300,00 e pró-labore
 - **Empresa.** INSS de 11% e IR só sobre o pró-labore. No lucro presumido entram 20% de INSS da empresa, 15% de IRPJ e 9% de CSLL sobre 32% da comissão.
 
 - **Lucro retirado.** Até R$ 50.000,00 por mês não paga IR. Acima disso, a conta retém 10%.
+
+- **Outro serviço.** Vistoria, regulação e perícia usam a mesma conta com a alíquota geral de 10,5%. Profissão com conselho paga 7,35%. A tela faz essa conta só para pessoa física, porque o anexo do Simples muda com o serviço.
 
 - **Ponto de troca.** A tela procura, de real em real, a primeira comissão em que o Simples deixa mais que a pessoa física. Neste mês, é R$ 4.918,00.
 

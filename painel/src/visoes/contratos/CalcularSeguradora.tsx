@@ -39,7 +39,7 @@ const OUTROS: CampoDoMes<Campo>[] = [
   { id: 'base_negativa_anterior', nome: 'Base negativa anterior', dica: 'O que sobrou de deduções de meses passados.', onde: ['apuracao', 'Base negativa de meses anteriores'] },
   { id: 'fracao_regular', nome: 'Fornecedores do regime regular', dica: 'São os que dão crédito cheio.', onde: ['apuracao', 'Fornecedores no regime regular'], unidade: '%' },
 ];
-const LIMITES = { ...Object.fromEntries([...PRINCIPAIS, ...OUTROS].map((c) => [c.id, [0, c.unidade ? 100 : 1e12]])), ano: [ANOS[0], ANOS.at(-1)] } as unknown as Limites<Entrada>;
+const LIMITES = { ...Object.fromEntries([...PRINCIPAIS, ...OUTROS].map((c) => [c.id, [0, c.unidade ? 100 : 1e12]])), ano: [ANOS[0], ANOS.at(-1), 1] } as unknown as Limites<Entrada>;
 
 const converter = (e: Entrada, fator: number): Entrada => ({ ...e, ...Object.fromEntries(PARTES.map((k) => [k, Math.round(e[k] * fator * 1e6) / 1e6])) });
 

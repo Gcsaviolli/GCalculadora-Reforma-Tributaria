@@ -4,14 +4,14 @@ import { calcularResseguradora, calcularSeguradora } from '../motor/apuracao';
 import { CAMINHOS } from '../motor/autonomo';
 import { r2 } from '../motor/base';
 import { calcularCorretor, type Regime } from '../motor/corretor';
-import { agendaDoPerfil, CONTEUDO } from './autonomo';
+import { agendaDoPerfil, CONTA_DO_PERFIL, CONTEUDO, DEPOIS_DO_PERFIL } from './autonomo';
 import { contasDaResseguradora, contasDaSeguradora, linhasDoCorretor, mesDaCompanhia, mesDaGcsResseguradora, planilhaDoMes, sobraDoMes } from './calculo';
 import { agendaDe, COLABORADOR, porPrazo, tarefasDe } from './colaborador';
 import { CLIENTES_INICIAIS, companhiaCom } from './companhia';
 import { listaDe, sobraDe, tituloDe, vendasPorTipo } from './contratos';
 import { demonstrar, planoDe } from './contabil';
 import { CENARIOS, CONTRATOS_DE_RESSEGURO, custoPor100, DIFERENCA_POR_PRODUTO, EXECUTIVO, folhaDe, numerosDe, SEGURADORA, seguradoraCom } from './executivo';
-import { compararMes, hojeDe, linhasDoMes, MES, viradaDoMes } from './mes';
+import { altaDoInss, compararMes, hojeDe, linhasDoMes, MES, servicoDe, viradaDoMes } from './mes';
 import { DUVIDAS, filtrar, GERAIS } from './perguntas';
 import { FRENTES_DO_MERCADO } from './rotas';
 import { arrumar, semQuebra, textoPuro } from './tipografia';
@@ -182,6 +182,25 @@ describe('Autônomo', () => {
       expect(antes.simples!.sobra).toBeLessThanOrEqual(antes.pf!.sobra);
       expect(depois.simples!.sobra).toBeGreaterThan(depois.pf!.sobra);
     }
+  });
+  it('quem não vive de corretagem paga a alíquota do próprio serviço, e só na conta de pessoa física', () => {
+    const [corretagem, comum, conselho] = [0, 1, 2].map((servico) => compararMes({ ...MES, servico }).pf!);
+    expect([corretagem, comum, conselho].map((r) => r.ibs_cbs)).toEqual([672.6, 798, 558.6]);
+    // Somado, o tributo só passa pela conta. O que sobra é o mesmo nos três.
+    expect(new Set([corretagem, comum, conselho].map((r) => r.sobra)).size).toBe(1);
+    for (const [como] of CAMINHOS.entries()) expect(servicoDe({ ...MES, como, servico: 1 })).toBe(como ? 'corretagem' : 'comum');
+    for (const p of CONTEUDO.perfis) {
+      expect(DEPOIS_DO_PERFIL[p.id].length, p.id).toBeGreaterThan(1);
+      expect(servicoDe({ ...MES, ...CONTA_DO_PERFIL[p.id] }), p.id).toBe(p.id === 'prestador' ? 'comum' : 'corretagem');
+    }
+  });
+  it('a queda do Simples em 2027 é o INSS do salário mínimo, e não a reforma', () => {
+    for (const comissao of [3000, 8000, 40_000]) {
+      const m = { ...MES, comissao, como: 1 };
+      expect(r2(hojeDe(m, 'simples').sobra - compararMes(m).simples!.sobra)).toBe(altaDoInss(m, 'simples'));
+    }
+    expect(altaDoInss({ ...MES, retirada: 5000 }, 'simples')).toBe(0);
+    expect(altaDoInss(MES, 'pf')).toBe(0);
   });
   it('a agenda do perfil leva todo prazo com data', () => {
     for (const p of CONTEUDO.perfis) expect(agendaDoPerfil(p).map((c) => c.data)).toEqual(p.fazer.flatMap((t) => t.quando ?? []));

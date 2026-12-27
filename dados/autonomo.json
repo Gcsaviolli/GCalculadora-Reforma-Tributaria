@@ -280,6 +280,12 @@
           "regras": [
             "comissao-so-ao-corretor"
           ]
+        },
+        {
+          "texto": "O INSS não muda. A corretora desconta 11%. De corretor pessoa física, o preposto recebe sem desconto e paga 20% por conta própria. A conta do mês usa 11%.",
+          "regras": [
+            "inss-retido-do-autonomo"
+          ]
         }
       ],
       "fazer": [
@@ -329,7 +335,7 @@
             "regime-regular-credita",
             "simples-nao-credita"
           ],
-          "tela": "autonomo/cliente"
+          "tela": "autonomo/cliente/corretor"
         }
       ]
     },
@@ -358,6 +364,12 @@
           "texto": "Engenheiro, arquiteto, contador, técnico industrial e outras profissões da lista pagam 7,35%.",
           "regras": [
             "profissoes-com-reducao"
+          ]
+        },
+        {
+          "texto": "A nota de vistoria ou regulação usa o item 18.01, o NBS 1.0906.20.00 e a classificação 000001. A de profissão com conselho usa a 200052.",
+          "regras": [
+            "codigo-da-vistoria"
           ]
         }
       ],
@@ -414,7 +426,7 @@
         {
           "id": "pres-preco",
           "fazer": "Refazer com a companhia o preço de cada serviço",
-          "como": "Perguntar se os 10,5% entram além do preço. A companhia recupera o imposto que o prestador destaca na nota, e esse é o argumento para somar. De prestador com tudo no DAS, ela recupera só a fatia do DAS.",
+          "como": "Perguntar se os 10,5% entram além do preço. Em R$ 1.000 com ISS de 5%, são R$ 99,75. A companhia recupera o imposto que o prestador destaca na nota, e esse é o argumento para somar. De prestador com tudo no DAS, ela recupera só a fatia do DAS.",
           "quando": "2027-02-28",
           "marco": "antes da primeira nota de março",
           "regras": [
@@ -422,7 +434,7 @@
             "regime-regular-credita",
             "aliquota-geral"
           ],
-          "tela": "geral/credito/pf-contribuinte"
+          "tela": "autonomo/cliente/companhia"
         },
         {
           "id": "pres-anexo",
@@ -461,7 +473,7 @@
     },
     {
       "se": "Pessoa física, e a companhia não soma o imposto à comissão",
-      "entao": "A empresa no Simples passa a compensar antes, entre R$ 3.000 e R$ 5.000 por mês.",
+      "entao": "A empresa no Simples passa a compensar bem antes: a partir de R$ 2.978 por mês, com ISS de 5% e contador de R$ 300.",
       "por_que": "Por dentro, o imposto sai da comissão: R$ 232,66 em R$ 3.000. No Simples com tudo no DAS, a nota não separa imposto e a comissão fica inteira.",
       "regras": [
         "somado-ou-contido",
@@ -654,6 +666,18 @@
       ]
     },
     {
+      "id": "cia-prestador",
+      "para": "companhia",
+      "situacao": "Vistoriador, perito ou regulador: imposto além do preço",
+      "texto": "Olá, [nome]. A partir de 1º de março, minha nota de serviço terá CBS e IBS destacados, com alíquota de [alíquota] sobre o preço sem o ISS. A companhia recupera esse valor quando usa o serviço na própria atividade. Por isso peço que ele entre além do preço combinado, de [valor]. Pode confirmar por escrito e me dizer o dia limite para a nota?",
+      "regras": [
+        "aliquota-geral",
+        "profissoes-com-reducao",
+        "vistoria-regulacao-e-pericia",
+        "somado-ou-contido"
+      ]
+    },
+    {
       "id": "cia-extrato",
       "para": "companhia",
       "situacao": "O extrato de comissões não mostra o segurado",
@@ -670,6 +694,17 @@
       "texto": "Olá, [nome]. A comissão de [valor] da apólice [número] foi estornada, e a nota já estava emitida. Preciso do aviso de estorno com data, segurado e valor, para acertar a nota e o imposto. Se a companhia somou CBS e IBS nessa comissão, o estorno inclui essa parte?",
       "regras": [
         "estorno-de-comissao"
+      ]
+    },
+    {
+      "id": "cor-preposto",
+      "para": "corretor",
+      "situacao": "Preposto por conta própria combina o imposto da sua parte",
+      "texto": "Olá, [nome]. A partir de 1º de março, vou emitir nota de serviço da minha parte da comissão, com CBS e IBS destacados. Precisamos deixar por escrito se esse valor entra além da minha parte ou sai de dentro dela. Quem paga CBS e IBS fora do DAS recupera o que vier destacado na minha nota.",
+      "regras": [
+        "preposto-recebe-do-corretor",
+        "somado-ou-contido",
+        "regime-regular-credita"
       ]
     }
   ],

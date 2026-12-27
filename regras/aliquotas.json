@@ -101,6 +101,17 @@
     ],
     "nota": "Vale para compras comuns em 2027. O uso do mesmo número nos anos seguintes é estimativa, com selo dourado."
   },
+  "profissao_com_conselho": {
+    "reducao": 0.3,
+    "selo": "contorno",
+    "fontes": [
+      {
+        "nome": "LC 214, art. 127",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art127"
+      }
+    ],
+    "nota": "Corta 30% da alíquota geral em 18 profissões fiscalizadas por conselho. O serviço precisa ser o da profissão."
+  },
   "iss_transicao": {
     "selo": "contorno",
     "fontes": [

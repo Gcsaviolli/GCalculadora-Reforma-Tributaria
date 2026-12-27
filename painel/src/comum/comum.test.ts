@@ -320,7 +320,7 @@ describe('conta passo a passo', () => {
 
 describe('cenário no endereço', () => {
   const padrao = { pj: 35, ano: 2027 };
-  const limites = { pj: [0, 100], ano: [2027, 2033] } as const;
+  const limites = { pj: [0, 100], ano: [2027, 2033, 1] } as const;
   it('escreve só o que mudou e lê de volta', () => {
     expect(escreverCenario(padrao, padrao)).toBe('');
     const novo = { pj: 40, ano: 2027 };
@@ -329,6 +329,9 @@ describe('cenário no endereço', () => {
   });
   it('ignora chave estranha, texto e valor fora do limite', () => {
     expect(lerCenario('#x?pj=900&ano=abc&outro=1', padrao, limites)).toEqual({ pj: 100, ano: 2027 });
+    // Ano e opção de lista só existem inteiros. O resto aceita centavos.
+    expect(lerCenario('#x?pj=40.5&ano=2029.6', padrao, limites)).toEqual({ pj: 40.5, ano: 2030 });
+    expect(lerCenario('#x?ano=2033.9', padrao, limites).ano).toBe(2033);
   });
 });
 

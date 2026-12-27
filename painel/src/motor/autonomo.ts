@@ -2,6 +2,7 @@
 import dados from '@regras/autonomo.json';
 import { r2 } from './base';
 import { calcularCorretor, type Modo } from './corretor';
+import type { Servico } from './regras';
 
 export const AUTONOMO = dados;
 export const CAMINHOS = ['pf', 'simples', 'hibrido', 'presumido'] as const;
@@ -62,11 +63,13 @@ export interface EntradaAutonomo {
   pro_labore?: number | null;
   contador?: number;
   credito_compras?: number;
+  servico?: Servico;
 }
 
-function umCaminho(caminho: Caminho, comissao: number, ano: number, aliquota_iss: number, modo: Modo, proLabore: number, contador: number, credito_compras: number): ResultadoAutonomo | null {
+function umCaminho(caminho: Caminho, comissao: number, ano: number, aliquota_iss: number, modo: Modo, proLabore: number, contador: number, credito_compras: number, servico: Servico = 'corretagem'): ResultadoAutonomo | null {
   if (caminho === 'hibrido' && ano < 2027) return null;
-  const x = calcularCorretor({ comissao, regime: caminho, ano, aliquota_iss, modo, credito_compras });
+  if (servico !== 'corretagem' && (caminho === 'simples' || caminho === 'hibrido')) return null;
+  const x = calcularCorretor({ comissao, regime: caminho, ano, aliquota_iss, modo, credito_compras, servico });
   if (!x) return null;
   const { inss } = dados;
   const { valor, destaque } = x;
@@ -122,12 +125,15 @@ function umCaminho(caminho: Caminho, comissao: number, ano: number, aliquota_iss
 
 export const salarioMinimo = (ano: number) => dados.salario_minimo[ano < 2027 ? '2026' : '2027'];
 
-/** Um mês comum nos quatro caminhos. ano=2026 é a regra de hoje. Sem pró-labore informado, usa um salário mínimo. */
-export function compararAutonomo({ comissao, ano = 2027, aliquota_iss = 0.05, modo = 'fora', pro_labore = null, contador = 0, credito_compras = 0 }: EntradaAutonomo): Record<Caminho, ResultadoAutonomo | null> {
+/**
+ * Um mês comum nos quatro caminhos. ano=2026 é a regra de hoje. Sem pró-labore informado, usa um salário mínimo.
+ * Fora da corretagem, o Simples fica de fora, porque o anexo depende do serviço e da folha.
+ */
+export function compararAutonomo({ comissao, ano = 2027, aliquota_iss = 0.05, modo = 'fora', pro_labore = null, contador = 0, credito_compras = 0, servico = 'corretagem' }: EntradaAutonomo): Record<Caminho, ResultadoAutonomo | null> {
   if (ano !== 2026 && ano !== 2027) throw new Error('A comparação só existe para a regra de hoje e para 2027');
   const retirada = pro_labore ?? salarioMinimo(ano);
   if (retirada < 0 || contador < 0) throw new Error('Pró-labore e contador não podem ser negativos');
-  const um = (c: Caminho) => umCaminho(c, comissao, ano, aliquota_iss, modo, retirada, contador, credito_compras);
+  const um = (c: Caminho) => umCaminho(c, comissao, ano, aliquota_iss, modo, retirada, contador, credito_compras, servico);
   return { pf: um('pf'), simples: um('simples'), hibrido: um('hibrido'), presumido: um('presumido') };
 }
 

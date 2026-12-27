@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from motor.base import desequilibrados, r2, totais, tributo
-from motor.regras import ANOS, aliquota_corretagem, aliquota_financeira
+from motor.regras import ANOS, aliquota_corretagem, aliquota_do_servico, aliquota_financeira
 from motor.autonomo import CAMINHOS
 from motor.registro import (
     FUNCOES, calcular_carteira, calcular_companhia, calcular_corretor, calcular_repasse, calcular_seguradora, calcular_vida, calcular_vida_corretor, comparar_autonomo, ir_do_mes, simples_nacional,
@@ -101,6 +101,22 @@ def test_a_comissao_do_autonomo_se_divide_sem_sobrar_nem_faltar(ano: int, modo: 
                 assert x["pago_pela_companhia"] == comissao, x["caminho"]
 
 
+def test_servico_fora_da_corretagem_paga_a_aliquota_geral() -> None:
+    """Vistoria e perícia pagam 10,5%, e profissão com conselho, 30% a menos. O ISS sai da base nos dois casos."""
+    for servico, aliquota in (("comum", 0.105), ("com_conselho", 0.0735)):
+        assert aliquota_do_servico(servico, 2027)[0] == aliquota
+        for modo, iss in itertools.product(("fora", "dentro"), (0.02, 0.05)):
+            caminhos = comparar_autonomo(3000, 2027, iss, modo, servico=servico)
+            assert caminhos["simples"] is None and caminhos["hibrido"] is None
+            x = caminhos["pf"]
+            assert r2(sum(x[k] for k in ("iss", "da_nota", "ir", "inss", "contador", "sobra"))) == 3000
+            assert x["ibs_cbs"] == pytest.approx(x["valor_da_nota"] * (1 - iss) * aliquota, abs=0.01)
+        nota = calcular_corretor(1000, "pf", servico=servico)
+        assert r2(nota["cbs"] + nota["ibs"]) == nota["destaque"] == r2(950 * aliquota)
+    # Até fevereiro nada muda, seja qual for o serviço.
+    assert comparar_autonomo(3000, 2026, servico="comum")["pf"] == comparar_autonomo(3000, 2026)["pf"]
+
+
 def test_ir_do_mes_segue_a_tabela_e_a_reducao() -> None:
     assert [ir_do_mes(x)["imposto"] for x in (1621, 3036, 5000)] == [0, 0, 0]
     # Acima de R$ 7.350 não há redução. A curva não tem degrau nem cai quando a renda sobe.
@@ -117,7 +133,7 @@ def test_virada_e_a_primeira_comissao_em_que_o_outro_caminho_ganha() -> None:
     assert virada_autonomo(2026, de="pf", para="hibrido") is None
 
 
-@pytest.mark.parametrize("entrada", [{"ano": 2028}, {"pro_labore": -1}, {"contador": -1}, {"modo": "meio"}])
+@pytest.mark.parametrize("entrada", [{"ano": 2028}, {"pro_labore": -1}, {"contador": -1}, {"modo": "meio"}, {"servico": "outro"}])
 def test_comparacao_do_autonomo_recusa_entrada_invalida(entrada: dict) -> None:
     with pytest.raises(ValueError):
         comparar_autonomo(5000, **entrada)
@@ -129,7 +145,7 @@ def test_simples_respeita_o_teto_e_separa_ibs_e_cbs() -> None:
     assert simples_nacional(600_000, 2027)["aliquota_ibs_cbs"] > 0
 
 
-@pytest.mark.parametrize("entrada", [{"comissao": 0}, {"comissao": 100, "aliquota_iss": 0.06}, {"comissao": 100, "regime": "mei"}, {"comissao": 100, "modo": "meio"}, {"comissao": 100, "estorno": 100}, {"comissao": 100, "estorno": -1}])
+@pytest.mark.parametrize("entrada", [{"comissao": 0}, {"comissao": 100, "aliquota_iss": 0.06}, {"comissao": 100, "regime": "mei"}, {"comissao": 100, "modo": "meio"}, {"comissao": 100, "estorno": 100}, {"comissao": 100, "estorno": -1}, {"comissao": 100, "servico": "comum"}, {"comissao": 100, "regime": "pf", "ano": 2028, "servico": "comum"}])
 def test_corretor_recusa_entrada_invalida(entrada: dict) -> None:
     with pytest.raises(ValueError):
         calcular_corretor(**entrada)

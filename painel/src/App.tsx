@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type L
 import { Balao } from './componentes/Balao';
 import { Icone, Marca } from './componentes/Icone';
 import { Ir } from './componentes/pagina';
+import { Protecao } from './componentes/Protecao';
 import { Recado } from './componentes/Recado';
 import { guardado, guardar } from './comum/guardar';
 import { diasAte } from './comum/formato';
@@ -157,9 +158,11 @@ export default function App() {
             const Tela = TELAS[e.visao];
             return (
               <div key={k} id={`tela-${k.replace('/', '-')}`} className="tela" hidden={k !== chave}>
-                <Suspense fallback={<p className="carregando" role="status">Carregando.</p>}>
-                  <Tela aba={e.aba} item={(a) => itens[`${e.visao}/${a}`]} escolher={(a, novo) => escolher(e.visao, a, novo)} abrir={abrir} />
-                </Suspense>
+                <Protecao>
+                  <Suspense fallback={<p className="carregando" role="status">Carregando.</p>}>
+                    <Tela aba={e.aba} item={(a) => itens[`${e.visao}/${a}`]} escolher={(a, novo) => escolher(e.visao, a, novo)} abrir={abrir} />
+                  </Suspense>
+                </Protecao>
               </div>
             );
           })}

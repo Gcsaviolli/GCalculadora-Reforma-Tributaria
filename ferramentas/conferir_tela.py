@@ -4,8 +4,8 @@
 Começa pelas abas do menu e segue todo link interno que encontra, até não sobrar endereço novo. Em cada tela confere:
 erro de console, pedido a servidor de fora, estouro de largura, tela vazia, "NaN" ou "undefined" no texto, letra miúda,
 id repetido e campo ou botão sem nome. Em cada aba, e no primeiro item dela, também mexe em tudo: opções, listas,
-réguas nos dois extremos, campos com zero e com valor enorme, blocos abertos, balão de explicação, arquivos que baixam
-e a folha impressa. O axe-core confere as regras de acessibilidade WCAG 2.2 A e AA.
+réguas nos dois extremos, campos com zero e com valor enorme, blocos abertos, balão de explicação, arquivos que baixam,
+a folha impressa e um endereço com valores que não existem. O axe-core confere as regras de acessibilidade WCAG 2.2 A e AA.
 
 Preparo: pip install -e ".[browser]"  e  python -m playwright install chromium
 Uso: npm --prefix painel run build  e depois  python ferramentas/conferir_tela.py [--capturas PASTA]
@@ -34,6 +34,8 @@ TELAS = {
 FOLHA_A4 = {"width": 718, "height": 1000}
 ABERTA = ".tela:not([hidden])"
 ENORME = "99999999999"
+#: Valores que nenhuma tela conhece. O endereço pode chegar cortado ou mexido.
+ESTRANHO = "como=1.5&servico=0.5&dentro=0.5&regime=1.5&tipo=1.2&segurado=1.5&credita=0.5&compra=0.7&das=0.4&ano=2027.5&iss=abc&pj=NaN&comissao=-5&premio=1e99&premios=&repasse=%"
 
 EXAME = r"""(menorLetra) => {
   const achados = [];
@@ -44,6 +46,7 @@ EXAME = r"""(menorLetra) => {
   const rola = (e) => { for (; e; e = e.parentElement) if (['auto', 'scroll'].includes(getComputedStyle(e).overflowX)) return true; return false; };
   const tela = document.querySelector('.tela:not([hidden])');
   if (!tela || tela.innerText.trim().length < 80) return ['tela vazia'];
+  if (tela.innerText.includes('Esta tela não abriu')) achados.push('a tela quebrou');
   if (tela.querySelectorAll('h1').length !== 1) achados.push(`${tela.querySelectorAll('h1').length} títulos principais`);
   const dentro = [...tela.querySelectorAll('*')].filter(visivel);
   // O body corta o que passa da borda, então a conta olha cada elemento e não só a rolagem.
@@ -152,6 +155,14 @@ class Percurso:
         self.vistos.append(endereco)
         self.examinar()
         self.links |= set(self.pagina.evaluate(LINKS))
+
+    def estranhar(self, endereco: str) -> None:
+        """Endereço com valor que não existe abre assim mesmo, com o valor válido mais perto ou o de começo."""
+        self.onde = endereco
+        self.pagina.goto("about:blank")
+        self.pagina.goto(f"{self.base}{endereco}?{ESTRANHO}")
+        self.pagina.wait_for_selector(f"{ABERTA} h1")
+        self.examinar("com valor estranho no endereço")
 
     def visiveis(self, seletor: str) -> list[Any]:
         achados = self.pagina.locator(f"{ABERTA} {seletor}")
@@ -268,6 +279,9 @@ def percorrer(navegador: Any, base: str, capturas: Path | None, tela: str, abas:
         for endereco in filter(None, (aba, primeiro)):
             p.comecar(endereco)
             p.mexer(endereco)
+    if tela == "computador-claro":
+        for aba in abas:
+            p.estranhar(aba)
     if abas[0].startswith("#newsletter"):
         p.comecar(abas[0])
         p.procurar()

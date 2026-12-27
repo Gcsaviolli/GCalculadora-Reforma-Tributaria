@@ -16,12 +16,19 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from motor.base import r2  # noqa: E402
-from motor.regras import ANOS  # noqa: E402
+from motor.regras import ANOS, SERVICOS  # noqa: E402
 from motor.registro import FUNCOES  # noqa: E402
 from motor.corretor import REGIMES  # noqa: E402
 from motor.vida import carregar_movimentos  # noqa: E402
 
 TOLERANCIA = 1e-9
+#: Entradas que os dois motores precisam recusar.
+INVALIDAS: list[tuple[str, dict[str, Any]]] = [
+    *(("calcular_corretor", {"comissao": 100, **x}) for x in ({"comissao": 0}, {"aliquota_iss": 0.06}, {"aliquota_iss": -0.01}, {"estorno": 100}, {"estorno": -1}, {"ano": 2034}, {"servico": "comum"}, {"regime": "pf", "ano": 2028, "servico": "comum"})),
+    *(("comparar_autonomo", {"comissao": 5000, **x}) for x in ({"comissao": 0}, {"ano": 2028}, {"pro_labore": -1}, {"contador": -1})),
+    ("calcular_nota", {"comissao": 100, "regime": "pf", "ano": 2029}),
+    *(("calcular_carteira", {"premios": 100, "sinistros": 50, "comissoes": 10, **x}) for x in ({"participacao_pj": 1.1}, {"pj_com_credito": -0.1}, {"indenizacao_pj": 0}, {"comissao_pj": 0})),
+]
 
 
 def montar_casos() -> list[dict[str, Any]]:
@@ -47,6 +54,8 @@ def montar_casos() -> list[dict[str, Any]]:
     comissoes = (0.01, 1000, 3374.99, 3375, 4583.33, 4583.34, 15000, 15000.01, 50000, 150000, 300000, 399999.99, 400000, 400000.01)
     for regime, ano, modo, c, iss in itertools.product(REGIMES, (2026, *ANOS), ("fora", "dentro"), comissoes, (0, 0.02, 0.05)):
         caso("calcular_corretor", comissao=c, regime=regime, ano=ano, aliquota_iss=iss, modo=modo, credito_compras=reais(c * 0.1), credito_pis_cofins=reais(c * 0.02), estorno=reais(c * 0.5) if c >= 1 and sorteio.random() < 0.5 else 0)
+    for servico, regime, ano, modo in itertools.product(SERVICOS, ("pf", "presumido", "real"), (2026, 2027), ("fora", "dentro")):
+        caso("calcular_corretor", comissao=max(0.01, reais(20_000)), regime=regime, ano=ano, aliquota_iss=sorteio.choice([0, 0.02, 0.05]), modo=modo, credito_compras=reais(200), servico=servico)
     for regime, modo, destaca in itertools.product(REGIMES, ("fora", "dentro"), (True, False)):
         for _ in range(10):
             caso("calcular_nota", comissao=max(0.01, reais(3000)), regime=regime, modo=modo, destaca=destaca, ano=sorteio.choice([2027, 2028]))
@@ -83,7 +92,7 @@ def montar_casos() -> list[dict[str, Any]]:
     for _ in range(300):
         c = max(0.01, reais(sorteio.choice([8000, 60000, 420000])))
         caso("ir_do_mes", rendimento=c, inss=reais(932), despesas=reais(c * 0.1))
-        caso("comparar_autonomo", comissao=c, ano=sorteio.choice([2026, 2027]), aliquota_iss=sorteio.choice([0, 0.02, 0.05]), modo=sorteio.choice(["fora", "dentro"]), pro_labore=sorteio.choice([None, 0, reais(9000)]), contador=reais(900), credito_compras=reais(c * 0.02))
+        caso("comparar_autonomo", comissao=c, ano=sorteio.choice([2026, 2027]), aliquota_iss=sorteio.choice([0, 0.02, 0.05]), modo=sorteio.choice(["fora", "dentro"]), pro_labore=sorteio.choice([None, 0, reais(9000)]), contador=reais(900), credito_compras=reais(c * 0.02), servico=sorteio.choice(SERVICOS))
     for ano, modo, iss, contador in itertools.product((2026, 2027), ("fora", "dentro"), (0.02, 0.05), (0, 300, 500)):
         caso("virada_autonomo", ano=ano, modo=modo, aliquota_iss=iss, contador=contador)
     caso("virada_autonomo", de="simples", para="presumido", contador=300)
@@ -124,8 +133,18 @@ def diferencas(py: Any, ts: Any, caminho: str = "", nomes: tuple[str, str] = ("P
     return [f"{caminho}: {nomes[0]}={py!r} e {nomes[1]}={ts!r}"]
 
 
+def responder(funcao: str, entrada: dict[str, Any]) -> Any:
+    """Entrada recusada também é resposta: os dois motores precisam recusar a mesma."""
+    try:
+        return FUNCOES[funcao](**entrada)
+    except ValueError:
+        return {"recusado": True}
+
+
 def main() -> int:
     casos = montar_casos()
+    validos = len(casos)
+    casos += [{"funcao": f, "entrada": e} for f, e in INVALIDAS]
     # No Windows o npx é um .cmd, e a saída precisa ser lida em UTF-8.
     npx = shutil.which("npx") or "npx"
     proc = subprocess.run([npx, "tsx", "src/motor/cli.ts"], cwd=RAIZ / "painel", input=json.dumps(casos), capture_output=True, text=True, encoding="utf-8")
@@ -136,13 +155,19 @@ def main() -> int:
     if len(resultados) != len(casos):
         print(f"ERRO: {len(casos)} casos enviados e {len(resultados)} devolvidos")
         return 1
-    erros = [f"{c['funcao']}({json.dumps(c['entrada'])}){d}" for c, ts in zip(casos, resultados) for d in diferencas(FUNCOES[c["funcao"]](**c["entrada"]), ts)]
+    respostas = [responder(**c) for c in casos]
+    erros = [f"{c['funcao']}({json.dumps(c['entrada'])}){d}" for c, py, ts in zip(casos, respostas, resultados) for d in diferencas(py, ts)]
+    erros += [f"{c['funcao']}({json.dumps(c['entrada'])}): deveria ser recusado" for c, py in zip(casos[validos:], respostas[validos:]) if py != {"recusado": True}]
+    # Recusa em caso sorteado só acontece em companhia sem margem. Mais que isso é conta quebrada nos dois lados.
+    recusados = sum(py == {"recusado": True} for py in respostas[:validos])
+    if recusados > validos / 1000:
+        erros.append(f"{recusados} casos válidos recusados pelos dois motores")
     faltam = FUNCOES.keys() - {c["funcao"] for c in casos}
     if erros or faltam:
         print(f"ERRO DE PARIDADE: {len(erros)} diferenças. Funções sem caso: {sorted(faltam)}")
         print("\n".join(f" - {e}" for e in erros[:20]))
         return 1
-    print(f"OK: Python e TypeScript iguais em {len(casos)} casos e {len(FUNCOES)} funções.")
+    print(f"OK: Python e TypeScript iguais em {validos} casos e {len(FUNCOES)} funções. Os dois recusam as mesmas {len(INVALIDAS)} entradas inválidas.")
     for nome, n in sorted(Counter(c["funcao"] for c in casos).items()):
         print(f"  {nome}: {n}")
     return 0
