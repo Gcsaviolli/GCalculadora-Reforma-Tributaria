@@ -68,7 +68,7 @@ const financeira = aliquotaFinanceira(2027).total;
 const geral = ALIQUOTAS.aliquota_geral.total;
 /** As contas por trás dos valores a cada R$ 100. */
 const VALORES = [
-  { nome: 'Deduzir, com o preço acompanhando', valor: r2(100 * financeira), nota: `${pct(financeira, 2)} de R$ 100` },
+  { nome: 'Deduzir, com o preço acompanhando', valor: r2(100 * financeira), nota: `${pct(financeira, 2)} de R$\u00a0100` },
   { nome: 'Deduzir, com o total do cliente já fechado', valor: r2((100 * financeira) / (1 + financeira)), nota: `o tributo está dentro do total, e a conta divide por ${num(1 + financeira, 4)}` },
   { nome: 'Creditar a compra de um fornecedor do regime regular', valor: creditoDaCompra(100, 'regular'), nota: `alíquota geral de ${pct(geral)}, dentro do valor pago. ICMS e ISS no preço diminuem o crédito` },
   { nome: 'Crédito da comissão, corretor fora do DAS', valor: creditoDaCorretagem(100, 'regular', 'dentro'), nota: `${pct(aliquotaCorretagem(2027), 2)} sobre a comissão sem o ISS de 5%` },

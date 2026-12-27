@@ -78,8 +78,8 @@ export function ImpactoResseguradora({ troca, abrir }: { troca: ReactNode; abrir
 
         <Bloco titulo="A companhia que cede vai pedir desconto" intro={`${importa ? 'A cedente perde uma redução e também deixa de pagar um tributo.' : 'O que a resseguradora deixa de pagar é o que a cedente deixa de reduzir.'} Quem chegar à renovação com a conta pronta negocia melhor.`}>
           <ul className="contas-lado">
-            <li><b className="numero">{reais(perda)}</b><span>é o que a cedente perde a cada R$ 100 cedidos, se recuperar {reais(recuperado, 0)} em sinistro. Hoje o prêmio cedido reduz a base de PIS e Cofins dela.</span></li>
-            {importa && <li><b className="numero">{reais(100 * IMPORTACAO_NO_RESSEGURO)}</b><span>é o que ela deixa de pagar de PIS e Cofins de importação nos mesmos R$ 100. Diminui o desconto que ela pode pedir.</span></li>}
+            <li><b className="numero">{reais(perda)}</b><span>é o que a cedente perde a cada R$&nbsp;100 cedidos, se recuperar {reais(recuperado, 0)} em sinistro. Hoje o prêmio cedido reduz a base de PIS e Cofins dela.</span></li>
+            {importa && <li><b className="numero">{reais(100 * IMPORTACAO_NO_RESSEGURO)}</b><span>é o que ela deixa de pagar de PIS e Cofins de importação nos mesmos R$&nbsp;100. Diminui o desconto que ela pode pedir.</span></li>}
             <li><b className="numero">{reais(0)}</b><span>de crédito para a cedente na regra nova. Operação com alíquota zero não dá crédito a quem compra.</span></li>
           </ul>
           <Regras regras={['resseguro-sem-credito-ao-comprador', 'resseguro-cedido', 'pis-cofins-de-hoje', ...(importa ? ['resseguro-ao-exterior-hoje'] : [])]} />

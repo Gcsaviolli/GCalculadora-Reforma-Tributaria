@@ -84,7 +84,7 @@ export function Quanto({ abrir }: { abrir: Abrir }) {
           <Bloco titulo={corretagem ? 'Quando a comissão cair na conta' : 'Quando o pagamento cair na conta'} intro={`O tributo entra junto com ${corretagem ? 'a comissão' : 'o preço'} e só vence no mês seguinte. Separar na hora evita gastar o que não é de quem recebeu.`}>
             <ul className="contas-lado">
               <li><b className="numero">{reais(naConta)}</b><span>É o que cai na conta em março{caminho === 'pf' ? ', já sem o INSS e o IR que a companhia desconta' : ''}.</span></li>
-              <li><b className="numero">{reais(nova.ibs_cbs)}</b><span>É de CBS e IBS. Separar {reais((nova.ibs_cbs / naConta) * 100)} de cada R$ 100 que entrarem. O de março, pago de uma vez, vence em 30/04/2027.</span></li>
+              <li><b className="numero">{reais(nova.ibs_cbs)}</b><span>É de CBS e IBS. Separar {reais((nova.ibs_cbs / naConta) * 100)} de cada R$&nbsp;100 que entrarem. O de março, pago de uma vez, vence em 30/04/2027.</span></li>
               {nova.iss > 0 && <li><b className="numero">{reais(nova.iss)}</b><span>É de ISS, pago no prazo da prefeitura. Em algumas cidades a companhia já desconta.</span></li>}
               {nova.ir_que_volta > 0 && <li><b className="numero">{reais(nova.ir_que_volta)}</b><span>É o IR que pode voltar na declaração do ano. A companhia desconta sem tirar o ISS, e o livro-caixa corrige isso. Não está na conta acima.</span></li>}
             </ul>

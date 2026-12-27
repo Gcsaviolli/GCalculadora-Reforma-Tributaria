@@ -43,7 +43,7 @@ export function Regime({ abrir }: { abrir: Abrir }) {
         <Hipoteses cenario={cenario} aoVivo={[['Pessoa física', inteiro(pf!.sobra)], ['Simples', inteiro(simples!.sobra)], ['Virada', virada ? inteiro(virada) : 'não há']]} escolheCaminho={false} sempreEmpresa abrir={abrir} />
         <Bloco titulo="Onde as duas linhas se cruzam">
           <Curva
-            titulo="Quanto sobra de cada R$ 100 de comissão, conforme a comissão do mês"
+            titulo={'Quanto sobra de cada R$\u00a0100 de comissão, conforme a comissão do mês'}
             xs={REGUA}
             series={[{ nome: 'Pessoa física', cor: 'texto', valores: sobraDe100('pf'), lado: 'baixo' }, { nome: 'Simples', cor: 'nova', valores: sobraDe100('simples'), lado: 'cima' }]}
             marca={virada ? { x: virada, nome: inteiro(virada) } : null}

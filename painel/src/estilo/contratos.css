@@ -74,7 +74,9 @@
   .lista-de-contratos a {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 176px;
   }
+  /* Sempre na última coluna: sem barra (valores negativos), os números não saem do lugar. */
   .lista-de-contratos .vai {
+    grid-column: -2 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     text-align: right;

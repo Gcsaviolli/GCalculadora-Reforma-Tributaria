@@ -26,6 +26,7 @@
 
 /* Extrato e nota */
 .extrato {
+  container-type: inline-size;
   border-top: 1px solid var(--linha);
 }
 .extrato > li {
@@ -43,6 +44,7 @@
   border: 1px solid var(--borda);
   border-radius: var(--canto);
   background: var(--fundo);
+  text-overflow: ellipsis;
 }
 .extrato > li > input {
   grid-column: 1 / 3;
@@ -76,9 +78,10 @@
   color: var(--texto);
   text-decoration: none;
 }
-@media (min-width: 620px) {
+/* Pela largura da lista, e não da tela: com o painel ao lado, ela também fica estreita. */
+@container (min-width: 620px) {
   .extrato > li {
-    grid-template-columns: minmax(0, 1fr) 140px 110px 88px 44px;
+    grid-template-columns: minmax(0, 1fr) 120px 104px 84px 44px;
   }
   .extrato > li > * {
     grid-row: 1 !important;

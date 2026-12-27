@@ -14,7 +14,7 @@ const juntar = (nomes: string[]) => (nomes.length > 1 ? `${nomes.slice(0, -1).jo
 function Lista({ frente, itens, teto, abrir }: { frente: Frente; itens: NaLista[]; teto: number; abrir: Abrir }) {
   return (
     <>
-      <p className="regua-da-lista"><span aria-hidden="true">Contrato</span><span>Tributo por R$ 100 de prêmio, hoje e na regra nova</span></p>
+      <p className="regua-da-lista"><span aria-hidden="true">Contrato</span><span>Tributo por R$&nbsp;100 de prêmio, hoje e na regra nova</span></p>
       <ul className="lista-de-contratos">
         {itens.map(({ p, hoje, nova }) => (
           <li key={p.id}>
@@ -40,9 +40,9 @@ export function Seguros({ abrir }: { abrir: Abrir }) {
   const teto = tetoDe(SEGUROS);
   return (
     <Pagina titulo={`Em ${cai.length} de ${SEGUROS.length} seguros, o contrato paga menos tributo`} guia="Cada contrato vai da proposta ao último pagamento, pela regra de hoje e pela nova. Abra um deles para ver etapa por etapa, com os lançamentos, e troque os valores pelos seus.">
-      <Bloco titulo={`O tributo cai em ${cai.length}`} intro="Acaba o IOF de 7,38%, ou a indenização foi maior que o prêmio."><Lista frente="seguradora" itens={cai} teto={teto} abrir={abrir} /></Bloco>
+      <Bloco titulo={`O tributo cai em ${cai.length}`} intro="Acaba o IOF de 7,38%, ou a indenização foi maior que o prêmio. Nesse último caso, o valor fica negativo e reduz o tributo dos outros contratos."><Lista frente="seguradora" itens={cai} teto={teto} abrir={abrir} /></Bloco>
       <Bloco titulo={`O tributo sobe em ${sobe.length}`} intro={`Hoje o IOF é baixo ou zero, ou o resseguro leva o risco e deixa de reduzir a base. Em ${juntar(recuperam)}, a empresa segurada recupera o tributo como crédito.`}><Lista frente="seguradora" itens={sobe} teto={teto} abrir={abrir} /></Bloco>
-      <p className="apoio ao-fim">{AVISO} O sinal de menos quer dizer que o contrato reduz o tributo de outros.</p>
+      <p className="apoio ao-fim">{AVISO}</p>
       <Seguir
         abrir={abrir}
         passos={[

@@ -60,7 +60,7 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
         itens={[
           { rotulo: 'Tributo do ano', antes: a.hoje, depois: a.a_recolher, formato: emMi, tom: tomDe(a.a_recolher - a.hoje), nota: 'IOF, PIS e Cofins hoje. IBS e CBS na regra nova.' },
           { rotulo: 'Lucro do ano', antes: hoje.lucro, depois: nova.lucro, formato: emMi, tom: tomDe(nova.lucro - hoje.lucro, false), nota: 'Depois do imposto de renda.' },
-          { rotulo: 'Preço para quem não credita', antes: preco.hoje, depois: preco.novo, formato: reais, tom: tomDe(preco.novo - preco.hoje), nota: 'Pessoa física, por R$ 100 de prêmio de hoje, com o tributo.' },
+          { rotulo: 'Preço para quem não credita', antes: preco.hoje, depois: preco.novo, formato: reais, tom: tomDe(preco.novo - preco.hoje), nota: 'Pessoa física, por R$\u00a0100 de prêmio de hoje, com o tributo.' },
           { rotulo: 'Caixa gerado no ano', antes: x.hoje.caixa_do_ano, depois: x.nova.caixa_do_ano, formato: emMi, tom: tomDe(x.nova.caixa_do_ano - x.hoje.caixa_do_ano, false), nota: 'Tudo o que entra menos tudo o que sai.' },
         ]}
       />
