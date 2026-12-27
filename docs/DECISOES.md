@@ -21,6 +21,10 @@ A tela de impacto abre com o mesmo prêmio de hoje e mostra até quanto ele pode
 
 A dispensa de IBS e CBS para quem recebe pouco depende de a ocupação estar na lista do MEI, e a corretagem não está. O guia da Receita diz que receber pouco não basta, sem citar o corretor pelo nome. A Fenacor publicou leitura contrária: abaixo de R$ 55 mil por ano, o corretor pessoa física não seria contribuinte. A página segue a lei e o guia, conta que a outra leitura existe e usa o selo dourado.
 
+## O IR do autônomo é o que a companhia desconta (27/12/2026)
+
+O manual da Receita sobre o IR na fonte deixa a companhia tirar da comissão o INSS, os dependentes e a pensão, ou o desconto simplificado. O ISS e as despesas do trabalho só entram na declaração do ano. Por isso "Quanto sobra no mês" usa o IR descontado e mostra à parte o que pode voltar. Dependentes, pensão e despesas ficam fora, porque mudam de pessoa para pessoa.
+
 ## Comissão devolvida entra na conta do corretor (27/12/2026)
 
 Cancelamento é rotina na corretagem. A conta do mês passou a descontar a comissão devolvida, com o tributo dela, nos dois motores. Falta um modelo oficial de nota para o ajuste, e a tela diz isso.

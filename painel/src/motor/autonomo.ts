@@ -46,6 +46,8 @@ export interface ResultadoAutonomo {
   sobra: number;
   base_do_inss: number;
   ir_da_pessoa: number;
+  /** O que o ISS no livro-caixa devolve na declaração do ano. */
+  ir_que_volta: number;
   irpj: number;
   csll: number;
   ir_do_lucro: number;
@@ -84,7 +86,9 @@ function umCaminho(caminho: Caminho, comissao: number, ano: number, aliquota_iss
   const pf = caminho === 'pf';
   const baseDoInss = Math.min(pf ? valor : proLabore, inss.teto);
   const doDono = r2(inss.pessoa * baseDoInss);
-  const ir = pf ? irDoMes({ rendimento: valor, inss: doDono, despesas: x.iss }) : irDoMes({ rendimento: proLabore, inss: doDono });
+  const ir = irDoMes({ rendimento: pf ? valor : proLabore, inss: doDono });
+  // A companhia não tira o ISS antes de descontar o IR. Ele entra na declaração do ano, pelo livro-caixa.
+  const queVolta = pf ? r2(ir.imposto - irDoMes({ rendimento: valor, inss: doDono, despesas: x.iss }).imposto) : 0;
   if (!pf) {
     custo = r2(contador);
     if (caminho === 'presumido') {
@@ -113,6 +117,7 @@ function umCaminho(caminho: Caminho, comissao: number, ano: number, aliquota_iss
     sobra: r2(comissao - x.iss - daNota - irTotal - inssTotal - custo),
     base_do_inss: r2(baseDoInss),
     ir_da_pessoa: ir.imposto,
+    ir_que_volta: queVolta,
     irpj,
     csll,
     ir_do_lucro: doLucro,

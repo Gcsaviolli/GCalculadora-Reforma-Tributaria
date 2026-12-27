@@ -33,6 +33,7 @@ Lido em 26 e 27/12/2026. Quando o original não abriu, a tabela diz qual cópia 
 | Pagamento pelo comprador e nascimento do crédito | LC 214, arts. 27, 36 e 47, e Decreto 12.955, arts. 33 e 47 |
 | DeRE | Manual 1.4.0, nos itens citados em cada regra, e quatro respostas da Receita para o setor financeiro |
 | IR e INSS de quem recebe comissão | Leis 8.212, 9.249 e 9.250, tabela do IR e tabela do INSS de 2026, Decreto 13.219/2026, sobre o salário mínimo, e a página da Receita sobre contribuições previdenciárias |
+| O IR que a companhia desconta da comissão | Receita, manual do IR na fonte (Mafon 2025), código 0588, e perguntas do IRPF 2026, 427 a 429 e 441. A Solução de Consulta Cosit 27/2017, sobre o ISS no livro-caixa, só foi vista em notícia |
 | Simples em 2027 | LC 123, Resoluções CGSN 190 e 196 no Diário Oficial, e Resolução CGSN 199 em cópia do STJ |
 | Comissão devolvida | Lei 4.594, arts. 7º, 12 e 13. A Resolução CNSP 493 foi conhecida pela notícia da SUSEP e por análise do escritório Lefosse. O texto dela não foi lido |
 | Contratos em vigor na virada | Decreto 6.306, art. 18, LC 214, art. 223, I, e a manifestação complementar da SUSEP |

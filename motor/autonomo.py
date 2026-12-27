@@ -51,11 +51,13 @@ def _caminho(caminho: str, comissao: float, ano: int, aliquota_iss: float, modo:
     inss, valor, destaque = p["inss"], x["valor"], x["destaque"]
     # Somado, o tributo entra e sai. Por dentro, ele já saiu do valor da nota.
     da_nota = r2(x["guia"] + (destaque if modo == "dentro" else 0.0) - x["credito_usado"])
-    irpj = csll = da_empresa = do_lucro = lucro = 0.0
+    irpj = csll = da_empresa = do_lucro = lucro = que_volta = 0.0
     if caminho == "pf":
         base_do_inss = min(valor, inss["teto"])
         do_dono = r2(inss["pessoa"] * base_do_inss)
-        ir = ir_do_mes(valor, do_dono, x["iss"])
+        ir = ir_do_mes(valor, do_dono)
+        # A companhia não tira o ISS antes de descontar o IR. Ele entra na declaração do ano, pelo livro-caixa.
+        que_volta = r2(ir["imposto"] - ir_do_mes(valor, do_dono, x["iss"])["imposto"])
         custo = 0.0
     else:
         base_do_inss = min(pro_labore, inss["teto"])
@@ -87,6 +89,7 @@ def _caminho(caminho: str, comissao: float, ano: int, aliquota_iss: float, modo:
         "sobra": r2(comissao - x["iss"] - da_nota - ir_total - inss_total - custo),
         "base_do_inss": r2(base_do_inss),
         "ir_da_pessoa": ir["imposto"],
+        "ir_que_volta": que_volta,
         "irpj": irpj,
         "csll": csll,
         "ir_do_lucro": do_lucro,

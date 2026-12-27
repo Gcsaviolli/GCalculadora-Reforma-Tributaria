@@ -76,7 +76,11 @@ export function Regime({ abrir }: { abrir: Abrir }) {
           ))}
         </Bloco>
         <Aviso titulo="O que esta conta não mede">
-          <p>A aposentadoria: a pessoa física contribui sobre a comissão, até o teto, e a empresa só sobre o pró-labore. E o trabalho: a empresa precisa de registro de corretora, contador e obrigações todo mês. A comparação vale para corretagem: vistoria, regulação e perícia seguem outra tabela do Simples. {ESTIMADO_EM_2027}</p>
+          <p><b>Aposentadoria.</b> A pessoa física contribui sobre a comissão, até o teto. A empresa, só sobre o pró-labore.</p>
+          <p><b>Declaração do ano.</b> Nela, o ISS e as despesas do trabalho podem devolver parte do IR da pessoa física. <BaseLegal regras={['ir-retido-da-comissao']} /></p>
+          <p><b>Trabalho.</b> A empresa precisa de registro de corretora, contador e obrigações todo mês.</p>
+          <p><b>Outro serviço.</b> Vistoria, regulação e perícia seguem outra tabela do Simples.</p>
+          <p>{ESTIMADO_EM_2027}</p>
         </Aviso>
       </div>
       <Seguir

@@ -54,7 +54,6 @@ export function Areas({ frente, abrir }: { frente: FrenteId; abrir: Abrir }) {
         <Progresso feitas={tarefas.filter((t) => marcados.includes(t.id)).length} total={tarefas.length} />
         {comData.length ? (
           <Tabela
-            empilha="texto"
             linhas={visiveis}
             chave={(t) => t.id}
             colunas={[

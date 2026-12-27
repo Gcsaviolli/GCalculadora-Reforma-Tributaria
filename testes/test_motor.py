@@ -117,6 +117,15 @@ def test_servico_fora_da_corretagem_paga_a_aliquota_geral() -> None:
     assert comparar_autonomo(3000, 2026, servico="comum")["pf"] == comparar_autonomo(3000, 2026)["pf"]
 
 
+@pytest.mark.parametrize("comissao", [1000, 5000, 5400, 6000, 7400, 12_000, 40_000])
+def test_a_companhia_desconta_o_ir_sem_tirar_o_iss(comissao: float) -> None:
+    com, sem = (comparar_autonomo(comissao, 2027, iss) for iss in (0.05, 0.0))
+    assert com["pf"]["ir"] == sem["pf"]["ir"]
+    assert sem["pf"]["ir_que_volta"] == 0
+    assert 0 <= com["pf"]["ir_que_volta"] <= com["pf"]["ir"]
+    assert all(com[c]["ir_que_volta"] == 0 for c in ("simples", "hibrido", "presumido"))
+
+
 def test_ir_do_mes_segue_a_tabela_e_a_reducao() -> None:
     assert [ir_do_mes(x)["imposto"] for x in (1621, 3036, 5000)] == [0, 0, 0]
     # Acima de R$ 7.350 não há redução. A curva não tem degrau nem cai quando a renda sobe.

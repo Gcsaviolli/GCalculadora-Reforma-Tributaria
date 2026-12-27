@@ -322,12 +322,12 @@ Comissão de R$ 8.000,00 no mês, ISS de 5%, contador de R$ 300,00 e pró-labore
 
 | Caminho | ISS | DAS | INSS | IR e contribuição social | Contador | Sobra em março | Sobra hoje |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pessoa física | − R$ 400,00 | R$ 0,00 | − R$ 880,00 | − R$ 939,27 | R$ 0,00 | **R$ 5.780,73** | R$ 5.780,73 |
+| Pessoa física | − R$ 400,00 | R$ 0,00 | − R$ 880,00 | − R$ 1.049,27 | R$ 0,00 | **R$ 5.670,73** | R$ 5.670,73 |
 | Simples | R$ 0,00 | − R$ 480,00 | − R$ 191,73 | R$ 0,00 | − R$ 300,00 | **R$ 7.028,27** | R$ 7.041,69 |
 | Simples híbrido | R$ 0,00 | − R$ 405,12 | − R$ 191,73 | R$ 0,00 | − R$ 300,00 | **R$ 7.103,15** | R$ 7.041,69 |
 | Lucro presumido | − R$ 400,00 | R$ 0,00 | − R$ 540,33 | − R$ 614,40 | − R$ 300,00 | **R$ 6.145,27** | R$ 5.905,69 |
 
-- **Pessoa física.** INSS de 11% até o teto de R$ 8.475,55. O IR segue a tabela do mês: desconta o maior entre INSS mais ISS e o desconto simplificado de R$ 607,20, e depois aplica a redução que zera o imposto de quem recebe até R$ 5.000,00.
+- **Pessoa física.** INSS de 11% até o teto de R$ 8.475,55. O IR é o que a companhia desconta no mês: ela tira da comissão o INSS ou o desconto simplificado de R$ 607,20, o que for maior, e depois aplica a redução que zera o imposto de quem recebe até R$ 5.000,00. O ISS só entra na declaração do ano, pelo livro-caixa. Neste mês, ele faria voltar R$ 110,00, que ficam fora da comparação.
 
 - **Empresa.** INSS de 11% e IR só sobre o pró-labore. No lucro presumido entram 20% de INSS da empresa, 15% de IRPJ e 9% de CSLL sobre 32% da comissão.
 

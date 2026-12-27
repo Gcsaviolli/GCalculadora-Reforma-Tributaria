@@ -455,7 +455,7 @@
     {
       "se": "Pessoa física, até uns R$ 5.000 de comissão por mês, e a companhia soma o imposto",
       "entao": "Continuar como pessoa física tende a deixar mais dinheiro no mês.",
-      "por_que": "Até R$ 5.000 não há IR, e a empresa paga contador. Com ISS de 5%, a virada é em R$ 4.918 com contador de R$ 300 e em R$ 5.557 com contador de R$ 500.",
+      "por_que": "Até R$ 5.000 não há IR, e a empresa paga contador. Com ISS de 5%, a virada é em R$ 4.918 com contador de R$ 300 e em R$ 5.405 com contador de R$ 500.",
       "regras": [
         "conta-do-autonomo",
         "ir-mensal-2026"
@@ -464,7 +464,7 @@
     {
       "se": "Pessoa física, acima de uns R$ 6.000 de comissão por mês",
       "entao": "Abrir empresa no Simples tende a deixar mais, mesmo pagando contador.",
-      "por_que": "Em R$ 8.000, sobram R$ 7.028,27 no Simples e R$ 5.780,73 na pessoa física. A pessoa física paga R$ 939,27 de IR, e o lucro da empresa não paga.",
+      "por_que": "Em R$ 8.000, sobram R$ 7.028,27 no Simples e R$ 5.670,73 na pessoa física. A companhia desconta R$ 1.049,27 de IR da pessoa física, e o lucro da empresa não paga.",
       "regras": [
         "conta-do-autonomo",
         "lucro-sem-ir",
@@ -737,7 +737,7 @@
     },
     {
       "engano": "O corretor vai perder 8,85% da comissão.",
-      "verdade": "Só perde se a companhia mantiver o total pago. Somado, R$ 8.000 de comissão continuam inteiros. Por dentro, a pessoa física fica com R$ 377,85 a menos no mês.",
+      "verdade": "Só perde se a companhia mantiver o total pago. Somado, R$ 8.000 de comissão continuam inteiros. Por dentro, a pessoa física fica com R$ 369,32 a menos no mês.",
       "regras": [
         "somado-ou-contido",
         "conta-do-autonomo"

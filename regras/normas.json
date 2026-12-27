@@ -440,6 +440,14 @@
     "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
   },
   {
+    "id": "receita-ir-na-fonte",
+    "nome": "Receita, manual do IR na fonte",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Lista o que quem paga pode tirar da comissão antes de descontar o IR.",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/irrf/mafon-2025.pdf"
+  },
+  {
     "id": "stj-sumula-458",
     "nome": "STJ, Súmula 458",
     "tipo": "hoje",

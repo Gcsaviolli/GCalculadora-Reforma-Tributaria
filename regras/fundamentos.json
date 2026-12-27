@@ -3066,6 +3066,35 @@
     ]
   },
   {
+    "id": "ir-retido-da-comissao",
+    "titulo": "O IR que a companhia desconta",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "receita-ir-na-fonte",
+      "receita-irpf-2026"
+    ],
+    "explicacao": "Antes de aplicar a tabela, a companhia tira da comissão o INSS, os dependentes e a pensão, ou o desconto simplificado de R$ 607,20. O ISS e as despesas do trabalho não estão na lista. Quem escritura o livro-caixa abate os dois na declaração do ano, e a diferença volta.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Receita, Mafon 2025, código 0588",
+        "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/irrf/mafon-2025.pdf"
+      },
+      {
+        "nome": "Receita, perguntas do IRPF 2026, 427 e 441",
+        "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf"
+      },
+      {
+        "nome": "Cosit 27/2017, em notícia do Guia Tributário",
+        "url": "https://guiatributario.net/2017/01/25/irpf-pagamento-de-iss-pode-ser-deduzido-no-livro-caixa/"
+      }
+    ]
+  },
+  {
     "id": "salario-minimo-2027",
     "titulo": "Salário mínimo de R$ 1.743 em 2027",
     "grau": "norma",
