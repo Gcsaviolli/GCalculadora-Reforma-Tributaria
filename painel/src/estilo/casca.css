@@ -214,6 +214,8 @@ main {
   max-width: none;
   margin: 72px auto auto;
   padding: 0;
+  /* Só a lista rola. */
+  overflow: hidden;
   border: 1px solid var(--borda);
   border-radius: 8px;
   background: var(--fundo);

@@ -32,14 +32,19 @@ function Corpo({ x, abrir }: { x: Explicacao; abrir: Abrir }) {
   );
 }
 
-/** Um balão só para a página inteira. Esc ou um toque fora fecham. */
+/** Um balão só para a página inteira. Esc, um toque fora ou o botão de voltar fecham. */
 export function Balao({ abrir }: { abrir: Abrir }) {
   const [x, setX] = useState<Explicacao & { onde: DOMRect }>();
   const caixa = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const mostrar = (e: Event) => setX((e as CustomEvent).detail);
+    const aoVoltar = () => caixa.current?.matches(':popover-open') && caixa.current.hidePopover();
     addEventListener(EVENTO, mostrar);
-    return () => removeEventListener(EVENTO, mostrar);
+    addEventListener('popstate', aoVoltar);
+    return () => {
+      removeEventListener(EVENTO, mostrar);
+      removeEventListener('popstate', aoVoltar);
+    };
   }, []);
   useEffect(() => {
     const el = caixa.current;

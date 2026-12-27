@@ -5,8 +5,8 @@ Começa pelas abas do menu e segue todo link interno que encontra, até não sob
 erro de console, pedido a servidor de fora, estouro de largura, tela vazia, "NaN" ou "undefined" no texto, letra miúda,
 id repetido e campo ou botão sem nome. Em cada aba, e no primeiro item dela, também mexe em tudo: opções, listas,
 réguas nos dois extremos, campos com zero e com valor enorme, blocos abertos, balão de explicação, arquivos que baixam,
-a folha impressa, as larguras de tablet e de notebook pequeno e um endereço com valores que não existem. O axe-core
-confere as regras de acessibilidade WCAG 2.2 A e AA.
+a folha impressa, as larguras de tablet e de notebook pequeno e um endereço com valores que não existem. No fim, usa a
+busca e o botão de voltar. O axe-core confere as regras de acessibilidade WCAG 2.2 A e AA.
 
 Preparo: pip install -e ".[browser]"  e  python -m playwright install chromium
 Uso: npm --prefix painel run build  e depois  python ferramentas/conferir_tela.py [--capturas PASTA]
@@ -268,6 +268,22 @@ class Percurso:
         if self.pagina.evaluate("location.hash") != "#contratos/seguro/automovel":
             self.anotar("a busca por automovel não levou ao contrato")
 
+    def voltar(self) -> None:
+        """O botão de voltar do navegador fecha a busca e o balão, que cobririam a tela anterior."""
+        for camada in (".balao", ".busca"):
+            self.abrir("#newsletter/normas")
+            self.abrir("#newsletter/calendario")
+            self.onde = f"botão de voltar com {camada}"
+            if camada == ".balao":
+                self.visiveis(".selo")[0].click()
+            else:
+                self.pagina.keyboard.press("/")
+            self.pagina.wait_for_selector(camada, state="visible")
+            self.pagina.go_back()
+            self.pagina.wait_for_selector("#tela-newsletter-normas:not([hidden]) h1")
+            if self.pagina.locator(camada).is_visible():
+                self.anotar("continuou aberta por cima da tela anterior")
+
     def fechar(self) -> None:
         self.pagina.context.close()
 
@@ -309,6 +325,7 @@ def percorrer(navegador: Any, base: str, capturas: Path | None, tela: str, abas:
     if abas[0].startswith("#newsletter"):
         p.comecar(abas[0])
         p.procurar()
+        p.voltar()
     p.fechar()
     return p
 

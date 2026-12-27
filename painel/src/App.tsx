@@ -56,6 +56,7 @@ export default function App() {
       const e = lerEndereco(location.hash);
       if (!e.item) setItens(({ [chaveDe(e)]: _, ...resto }) => resto);
       setEndereco(e);
+      setBuscando(false);
     };
     const aoTeclar = (e: KeyboardEvent) => {
       if ((e.key === '/' && !digitando(e)) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) {
