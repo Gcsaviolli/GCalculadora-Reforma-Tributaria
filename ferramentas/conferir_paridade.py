@@ -104,7 +104,7 @@ def montar_casos() -> list[dict[str, Any]]:
     for regime, receita in itertools.product(REGIMES, (3000, 50000, 400000, 400000.01)):
         for _ in range(12):
             etapas = [{"ano": ano, "movimentos": [round(sorteio.uniform(-500, 3000), 2) for _ in range(sorteio.randint(0, 3))]} for ano in ANOS]
-            caso("calcular_vida_corretor", etapas=etapas, regime=regime, receita_mensal=receita, aliquota_iss=sorteio.choice([0, 0.02, 0.05]))
+            caso("calcular_vida_corretor", etapas=etapas, regime=regime, receita_mensal=receita, aliquota_iss=sorteio.choice([0, 0.02, 0.05]), modo=sorteio.choice(["fora", "dentro"]))
     return casos
 
 

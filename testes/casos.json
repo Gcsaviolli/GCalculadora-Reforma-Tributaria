@@ -503,6 +503,33 @@
       "conta": "Hoje: ISS de 5%, 32,00, mais 3,65% sobre 95% da comissão, 22,19. Sobram 585,81. Em 2027 o IBS e a CBS de 640 × 95% × 8,85% = 53,81 são somados à nota e recolhidos. Só o ISS de 32,00 sai do corretor, e sobram 608,00."
     },
     {
+      "id": "vida-corretor-total-mantido",
+      "funcao": "calcular_vida_corretor",
+      "entrada": {
+        "regime": "presumido",
+        "receita_mensal": 50000,
+        "aliquota_iss": 0.05,
+        "modo": "dentro",
+        "etapas": [
+          {
+            "ano": 2027,
+            "movimentos": [
+              640
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "comissao": 640,
+        "pago": 640,
+        "destaque": 49.63,
+        "novo": 79.15,
+        "fica_hoje": 585.81,
+        "fica_novo": 560.85
+      },
+      "conta": "A companhia paga os mesmos 640. No mês, 50.000 ÷ (1 + 95% × 8,85%) = 46.122,27 de comissão, 3.877,73 de IBS e CBS e 2.306,11 de ISS. O contrato é 1,28% do mês: 49,63 de IBS e CBS e 79,15 de tributos. Sobram 560,85."
+    },
+    {
       "id": "carteira-tres-clientes",
       "funcao": "calcular_carteira",
       "entrada": {

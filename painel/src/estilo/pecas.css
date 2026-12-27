@@ -84,6 +84,9 @@
     grid-row: 1 / span 20;
     position: sticky;
     top: calc(var(--barra) + 20px);
+    max-height: calc(100dvh - var(--barra) - 40px);
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
   .mesa > :not(.painel) {
     grid-column: 1;
@@ -120,6 +123,16 @@
   .duas {
     grid-template-columns: 1fr 1fr;
   }
+}
+.duas > div > h3 {
+  margin-bottom: 6px;
+}
+.pilha {
+  display: grid;
+  gap: var(--e5);
+}
+.pilha h3 {
+  margin-bottom: 6px;
 }
 
 /* Botões */
@@ -488,6 +501,9 @@ button.selo:hover {
 .conta .total > * {
   font-weight: 750;
 }
+.conta .total small {
+  font-weight: 400;
+}
 /* O número da tela dentro de uma frase */
 .frase-do-topo {
   max-width: 62ch;
@@ -683,6 +699,20 @@ button.selo:hover {
 .controle > small {
   grid-column: 1 / -1;
 }
+.controle.de-digitar {
+  grid-template-columns: minmax(0, 1fr) 136px;
+  align-items: center;
+}
+.controle .com-unidade input {
+  width: 100%;
+  min-height: var(--alvo);
+  padding-block: 6px;
+  border: 1px solid var(--borda);
+  border-radius: var(--canto);
+  background: var(--fundo);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 .trilha-controle {
   position: relative;
 }
@@ -808,6 +838,13 @@ input[type="range"]:focus-visible {
   outline-offset: -5px;
   box-shadow: inset 0 0 0 2px var(--fundo);
 }
+.escolher.de-dois .segmento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.escolher.de-um .segmento {
+  display: grid;
+}
 .escolher.anos .segmento {
   flex-wrap: nowrap;
 }
@@ -839,6 +876,16 @@ input[type="range"]:focus-visible {
   background: var(--fundo);
 }
 
+.campos {
+  display: grid;
+  gap: var(--e4);
+}
+@media (min-width: 560px) and (max-width: 1039px) {
+  .campos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* R$ ou % dentro do campo */
 .com-unidade {
   position: relative;
@@ -861,13 +908,6 @@ input[type="range"]:focus-visible {
 }
 .com-unidade.no-fim input {
   padding-inline: 12px 34px !important;
-}
-input[type="number"] {
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-input[type="number"]::-webkit-inner-spin-button {
-  display: none;
 }
 
 /* Seguradora, resseguradora ou corretora */
@@ -959,6 +999,121 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 .dobra > .dentro > * + * {
   margin-top: var(--e3);
+}
+
+/* Detalhe dentro de um item, sem fio em volta */
+.dobra.leve {
+  border: 0;
+}
+.dobra.leve > summary {
+  grid-template-columns: auto 20px;
+  justify-content: start;
+  min-height: var(--alvo);
+  padding: 4px 0;
+  font-size: 0.94rem;
+  color: var(--acao);
+}
+.dobra.leve > summary small {
+  margin: 0;
+}
+
+/* Livro diário: débito primeiro, crédito recuado */
+.diario > li {
+  padding: 12px 0;
+  border-top: 1px solid var(--linha);
+}
+.diario p small {
+  display: block;
+}
+.diario ul {
+  margin-top: 6px;
+}
+.diario ul > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 0;
+  font-size: 0.94rem;
+}
+.diario .creditos {
+  padding-left: 22px;
+}
+.diario ul small {
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.diario ul b {
+  font-variant-numeric: tabular-nums;
+}
+.lado-da-conta {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--hoje-suave);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+/* A conta aberta, um passo por vez */
+.passo-a-passo ol {
+  counter-reset: passo;
+}
+.passo-a-passo li {
+  counter-increment: passo;
+  position: relative;
+  padding: 12px 0 14px 32px;
+  border-top: 1px solid var(--linha);
+}
+.passo-a-passo li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 12px;
+  font-weight: 800;
+  font-stretch: 78%;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--apoio);
+}
+.passo-a-passo p {
+  font-size: 0.94rem;
+  color: var(--apoio);
+}
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  border-radius: var(--canto);
+  background: var(--suave);
+}
+.formula span {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 0 6px;
+}
+.formula i {
+  font-style: normal;
+  color: var(--apoio);
+}
+.formula b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.formula small {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.formula .igual {
+  flex-basis: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--linha);
 }
 
 /* Fim de tela: para onde ir */

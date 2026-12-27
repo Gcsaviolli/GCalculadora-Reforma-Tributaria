@@ -23,9 +23,9 @@
       },
       {
         "titulo": "Comissão por mês",
-        "o_que_e": "É o total de comissões que você recebe em um mês comum. A página multiplica por 12 para achar a faixa do Simples e o limite da pessoa física.",
+        "o_que_e": "É o total de comissões que você recebe em um mês comum. A página multiplica por 12 para achar a faixa do Simples.",
         "como_decidir": "No extrato de comissões das companhias, na coluna bruta. Se o mês varia muito, use a média dos últimos 12.",
-        "valor_inicial": "R$ 50 mil para empresas, R$ 3 mil para pessoa física e R$ 400 mil no lucro real. São valores inventados da GCS Corretora.",
+        "valor_inicial": "R$ 50 mil. É um valor inventado da GCS Corretora.",
         "graus": [
           "exemplo"
         ],
@@ -79,9 +79,9 @@
         ]
       },
       {
-        "titulo": "Crédito das compras em 2027",
-        "o_que_e": "É o tributo que já veio nas suas compras: sistema, publicidade, contador, aluguel pago a empresa. Quem apura pela regra geral desconta esse valor. Salário, pró-labore e compra de pessoa física não entram.",
-        "como_decidir": "Nas notas de fornecedores, campos IBS e CBS. Para uma ideia: R$ 1.000 em compras com a alíquota geral de 10,5% trazem R$ 95,02 de crédito.",
+        "titulo": "Compras com nota",
+        "o_que_e": "É o total pago no mês em sistema, publicidade, contador e aluguel de empresa, já com o tributo dentro. Quem apura pela regra geral desconta o tributo que veio nessas notas. Salário, pró-labore e compra de pessoa física não entram.",
+        "como_decidir": "No contas a pagar do mês. Só conte notas com IBS e CBS destacados. R$ 1.000 em compras com a alíquota geral de 10,5% trazem R$ 95,02 de crédito.",
         "valor_inicial": "Zero, a hipótese mais prudente. Sem as suas notas, qualquer outro número seria arbitrário.",
         "graus": [
           "estimativa"

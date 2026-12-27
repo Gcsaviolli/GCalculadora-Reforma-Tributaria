@@ -1,4 +1,5 @@
-import { useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { useId, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react';
+import { escreverNumero, lerNumero } from '../comum/formato';
 import { guardado, guardar } from '../comum/guardar';
 import { useMemoria } from '../comum/memoria';
 
@@ -19,20 +20,56 @@ export function Controle({ rotulo, dica, valor, mudar, min = 0, max, passo = 1, 
   );
 }
 
-/** Valor digitado, para quem tem o número certo na mão. Aceita ficar vazio enquanto a pessoa escreve, e vazio vale zero. */
-export function Digitar({ rotulo, dica, valor, mudar, max = 1e12, unidade = 'R$' }: { rotulo: string; dica?: ReactNode; valor: number; mudar: (v: number) => void; max?: number; unidade?: 'R$' | '%' }) {
+type Unidade = 'R$' | '%';
+interface PropsValor {
+  valor: number;
+  mudar: (v: number) => void;
+  max?: number;
+  unidade?: Unidade;
+}
+/** Campo de valor. Aceita "1.234,56" e vazio, que vale zero. Fica o que a pessoa escreve até ela sair do campo. */
+export function Valor({ valor, mudar, max = 1e12, unidade = 'R$', ...atributos }: PropsValor & Pick<InputHTMLAttributes<HTMLInputElement>, 'id' | 'aria-label' | 'aria-describedby'>) {
+  const [texto, setTexto] = useState<string>();
+  return (
+    <span className={unidade === '%' ? 'com-unidade no-fim' : 'com-unidade'}>
+      <span aria-hidden="true">{unidade}</span>
+      <input
+        {...atributos}
+        type="text"
+        inputMode="decimal"
+        autoComplete="off"
+        value={texto ?? escreverNumero(valor)}
+        onFocus={(e) => { setTexto(e.target.value); e.target.select(); }}
+        onBlur={() => setTexto(undefined)}
+        onChange={(e) => { setTexto(e.target.value); mudar(Math.min(max, lerNumero(e.target.value))); }}
+      />
+    </span>
+  );
+}
+
+/** Valor digitado, para quem tem o número certo na mão. */
+export function Digitar({ rotulo, dica, ...campo }: PropsValor & { rotulo: string; dica?: ReactNode }) {
   const id = useId();
-  const [texto, setTexto] = useState(String(valor));
-  const lido = (t: string) => Math.min(max, Math.max(0, Number(t) || 0));
-  // O valor mudou por fora: outro exemplo, voltar ao começo ou o link de alguém.
-  if (lido(texto) !== valor) setTexto(String(valor));
   return (
     <div className="campo">
       <label htmlFor={id}>{rotulo}</label>
-      <span className={unidade === '%' ? 'com-unidade no-fim' : 'com-unidade'}>
-        <span aria-hidden="true">{unidade}</span>
-        <input id={id} type="number" inputMode="decimal" min={0} max={max} step="0.01" value={texto} aria-describedby={dica ? `${id}-d` : undefined} onFocus={(e) => e.target.select()} onBlur={() => setTexto(String(valor))} onChange={(e) => { setTexto(e.target.value); mudar(lido(e.target.value)); }} />
-      </span>
+      <Valor id={id} {...campo} aria-describedby={dica ? `${id}-d` : undefined} />
+      {dica && <small id={`${id}-d`}>{dica}</small>}
+    </div>
+  );
+}
+
+/** Valor que se arrasta para explorar ou se digita para acertar. A régua para no fim, e o campo aceita mais. */
+export function Ajustar({ rotulo, dica, regua, passo, ...campo }: PropsValor & { rotulo: string; dica?: ReactNode; regua: number; passo: number }) {
+  const id = useId();
+  const { valor, mudar, unidade } = campo;
+  return (
+    <div className="controle de-digitar">
+      <label htmlFor={id}>{rotulo}</label>
+      <Valor id={id} {...campo} aria-describedby={dica ? `${id}-d` : undefined} />
+      <div className="trilha-controle" style={{ '--p': `${Math.min(1, valor / regua) * 100}%` } as CSSProperties}>
+        <input type="range" min={0} max={regua} step={passo} value={Math.min(regua, valor)} aria-label={`${rotulo}, arrastar`} aria-valuetext={`${escreverNumero(valor)} ${unidade === '%' ? 'por cento' : 'reais'}`} onChange={(e) => mudar(Number(e.target.value))} />
+      </div>
       {dica && <small id={`${id}-d`}>{dica}</small>}
     </div>
   );
@@ -53,6 +90,20 @@ export function Escolher<T extends string | number>({ titulo, valor, opcoes, mud
         ))}
       </div>
     </fieldset>
+  );
+}
+
+/** Uma escolha entre muitas, em lista. */
+export function Lista<T extends string | number>({ rotulo, dica, valor, opcoes, mudar }: { rotulo: string; dica?: ReactNode; valor: T; opcoes: readonly (readonly [T, string])[]; mudar: (v: T) => void }) {
+  const id = useId();
+  return (
+    <div className="campo">
+      <label htmlFor={id}>{rotulo}</label>
+      <select id={id} value={valor} aria-describedby={dica ? `${id}-d` : undefined} onChange={(e) => mudar(opcoes[e.target.selectedIndex][0])}>
+        {opcoes.map(([v, nome]) => <option key={v} value={v}>{nome}</option>)}
+      </select>
+      {dica && <small id={`${id}-d`}>{dica}</small>}
+    </div>
   );
 }
 

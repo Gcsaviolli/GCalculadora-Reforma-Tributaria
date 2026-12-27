@@ -1,7 +1,7 @@
 import vidasJson from '@dados/vidas.json';
 import type { EntradaResseguradora, EntradaSeguradora, TipoResseguradora } from '../motor/apuracao';
 import { r2 } from '../motor/base';
-import type { Regime } from '../motor/corretor';
+import type { Modo, Regime } from '../motor/corretor';
 import { calcularVida, calcularVidaCorretor, type EntradaEtapa, type Frente } from '../motor/vida';
 
 export interface EtapaDeVida extends EntradaEtapa {
@@ -18,6 +18,8 @@ export interface Produto {
   quem: string;
   perfil: string;
   licao: string;
+  /** O que o contrato ensina a quem o vendeu. */
+  para_o_corretor?: string;
   iof?: number;
   margem_estimada?: number;
   /** O mesmo contrato, visto de outra frente. */
@@ -37,11 +39,12 @@ const COMISSAO: Record<string, number> = { comissao: 1, estorno_comissao: -1 };
 export const etapasDoCorretor = (p: Produto) => p.etapas.filter((e) => e.corretor);
 /** Os contratos vendidos por corretor. */
 export const produtosDoCorretor = () => VIDAS.seguradora;
-export const vidaDoCorretor = (p: Produto, regime: Regime, receita_mensal: number, aliquota_iss = 0.05) =>
+export const vidaDoCorretor = (p: Produto, regime: Regime, receita_mensal: number, aliquota_iss = 0.05, modo: Modo = 'fora') =>
   calcularVidaCorretor({
     regime,
     receita_mensal,
     aliquota_iss,
+    modo,
     etapas: etapasDoCorretor(p).map((e) => ({ ano: e.ano, movimentos: e.movimentos.flatMap(([c, v]) => (COMISSAO[c] ? [COMISSAO[c] * v] : [])) })),
   });
 

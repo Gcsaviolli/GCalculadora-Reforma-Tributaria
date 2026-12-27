@@ -101,9 +101,10 @@ def calcular_vida(frente: str, perfil: str, etapas: list[Etapa], iof: float = 0.
     }
 
 
-def calcular_vida_corretor(etapas: list[Etapa], regime: str = "simples", receita_mensal: float = 50000.0, aliquota_iss: float = 0.05) -> dict[str, Any] | None:
+def calcular_vida_corretor(etapas: list[Etapa], regime: str = "simples", receita_mensal: float = 50000.0, aliquota_iss: float = 0.05, modo: str = "fora") -> dict[str, Any] | None:
     """A comissão de um contrato, da venda ao encerramento. As alíquotas saem do mês inteiro do corretor.
 
+    Em "fora" a companhia soma o tributo à comissão. Em "dentro" ela paga o mesmo total, e o tributo sai da comissão.
     Devolve None quando a receita não cabe no Simples.
     """
     atual = calcular_corretor(receita_mensal, regime, 2026, aliquota_iss)
@@ -112,16 +113,17 @@ def calcular_vida_corretor(etapas: list[Etapa], regime: str = "simples", receita
     saida: list[dict[str, Any]] = []
     acumulado_hoje = acumulado_novo = 0.0
     for etapa in etapas:
-        mes = calcular_corretor(receita_mensal, regime, etapa["ano"], aliquota_iss)
+        mes = calcular_corretor(receita_mensal, regime, etapa["ano"], aliquota_iss, modo)
         if mes is None:
             return None
         comissao = r2(sum(etapa["movimentos"]))
         parte = comissao / receita_mensal
         hoje, novo, destaque = r2(parte * atual["carga"]), r2(parte * mes["carga"]), r2(parte * mes["destaque"])
-        fica_hoje, fica_novo = r2(comissao - hoje), r2(comissao + destaque - novo)
+        pago = comissao if modo == "dentro" else r2(comissao + destaque)
+        fica_hoje, fica_novo = r2(comissao - hoje), r2(pago - novo)
         acumulado_hoje, acumulado_novo = r2(acumulado_hoje + fica_hoje), r2(acumulado_novo + fica_novo)
-        saida.append({"ano": etapa["ano"], "comissao": comissao, "hoje": hoje, "novo": novo, "destaque": destaque, "fica_hoje": fica_hoje, "fica_novo": fica_novo, "acumulado_hoje": acumulado_hoje, "acumulado_novo": acumulado_novo, "credito_cliente": r2(parte * mes["credito_cliente"])})
+        saida.append({"ano": etapa["ano"], "comissao": comissao, "hoje": hoje, "novo": novo, "destaque": destaque, "pago": pago, "fica_hoje": fica_hoje, "fica_novo": fica_novo, "acumulado_hoje": acumulado_hoje, "acumulado_novo": acumulado_novo, "credito_cliente": r2(parte * mes["credito_cliente"])})
     return {
-        "etapas": saida, **{k: _somar(saida, k) for k in ("comissao", "hoje", "novo", "destaque", "credito_cliente")},
+        "etapas": saida, **{k: _somar(saida, k) for k in ("comissao", "hoje", "novo", "destaque", "pago", "credito_cliente")},
         "fica_hoje": acumulado_hoje, "fica_novo": acumulado_novo, "diferenca": r2(acumulado_novo - acumulado_hoje),
     }

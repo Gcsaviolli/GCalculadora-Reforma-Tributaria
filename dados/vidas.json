@@ -9,6 +9,7 @@
       "quem": "Uma motorista segura o carro de passeio por um ano",
       "perfil": "sem_credito",
       "licao": "O IOF de 7,38% desaparece, e a batida passa a reduzir a base de IBS e CBS.",
+      "para_o_corretor": "Uma venda, uma nota. A batida não mexe na comissão.",
       "iof": 0.0738,
       "margem_estimada": 0.26,
       "etapas": [
@@ -95,6 +96,7 @@
       "quem": "Uma família segura o apartamento contra incêndio e roubo",
       "perfil": "sem_credito",
       "licao": "Sem sinistro para deduzir, a base fica maior. Mesmo assim o tributo cai, porque o IOF acaba.",
+      "para_o_corretor": "A comissão entra uma vez só, e o contrato acaba sem devolução.",
       "iof": 0.0738,
       "margem_estimada": 0.46,
       "etapas": [
@@ -152,6 +154,7 @@
       "quem": "A GCS Têxtil segura 200 empregados",
       "perfil": "sem_credito",
       "licao": "O IOF de hoje é de só 0,38%. Como há pouco imposto para sair, a conta nova tende a subir.",
+      "para_o_corretor": "Dois empregados saem da empresa, e uma parte da comissão volta.",
       "iof": 0.0038,
       "margem_estimada": 0.36,
       "etapas": [
@@ -239,6 +242,7 @@
       "quem": "Um cliente segura o empréstimo de 24 meses",
       "perfil": "sem_credito",
       "licao": "O empréstimo é quitado antes da hora. O cancelamento devolve prêmio e comissão, e desfaz parte do tributo.",
+      "para_o_corretor": "O cliente quita a dívida antes, e mais da metade da comissão volta.",
       "iof": 0.0038,
       "margem_estimada": 0.5,
       "etapas": [
@@ -305,6 +309,7 @@
       "quem": "Um casal viaja quinze dias ao exterior",
       "perfil": "sem_credito",
       "licao": "A vida inteira cabe em um mês. Prêmio, comissão e despesa médica entram na mesma apuração.",
+      "para_o_corretor": "Venda, nota e fim do contrato no mesmo mês.",
       "iof": 0.0038,
       "margem_estimada": 0.25,
       "etapas": [
@@ -363,6 +368,7 @@
       "quem": "Uma família financia a casa pelo SFH e paga o seguro todo mês",
       "perfil": "sem_credito",
       "licao": "Hoje não há IOF. A conta nova parte de um valor maior e ainda sobe com a alíquota, até 2033.",
+      "para_o_corretor": "A comissão chega todo mês até 2033. No caminho, a alíquota sobe e o ISS acaba.",
       "iof": 0,
       "margem_estimada": 0.58,
       "etapas": [
@@ -494,6 +500,7 @@
       "quem": "Um produtor segura cem hectares de soja contra a seca",
       "perfil": "sem_credito",
       "licao": "A seca faz a indenização passar do prêmio. A base negativa abate a de outros contratos, e o resseguro não entra na conta nova.",
+      "para_o_corretor": "Uma safra, uma comissão. A seca não muda a nota.",
       "iof": 0,
       "margem_estimada": 0.38,
       "liga": {
@@ -572,6 +579,7 @@
       "quem": "A GCS Móveis segura a loja contra incêndio e roubo",
       "perfil": "com_credito",
       "licao": "A empresa recupera todo o tributo do prêmio. Em troca, o sinistro não reduz a base da companhia.",
+      "para_o_corretor": "Com a loja identificada na nota, ela credita o tributo da corretagem.",
       "iof": 0.0738,
       "margem_estimada": 0.74,
       "etapas": [
@@ -634,6 +642,7 @@
       "quem": "A GCS Construções segura a obra de um galpão por dois anos",
       "perfil": "com_credito",
       "licao": "A obra atrasa e o contrato é prorrogado. Quase todo o risco vai para o resseguro, que deixa de reduzir a base.",
+      "para_o_corretor": "A obra atrasa, e o endosso pede outra nota.",
       "iof": 0.0738,
       "margem_estimada": 0.86,
       "liga": {
@@ -720,6 +729,7 @@
       "quem": "Uma clínica do Simples se protege contra erro de procedimento",
       "perfil": "sem_credito",
       "licao": "O prêmio é tributado em 2027 e a reclamação só chega em 2029. A dedução vale a alíquota do ano em que o dinheiro sai.",
+      "para_o_corretor": "A indenização só sai em 2029. Para o corretor, o contrato já tinha acabado.",
       "iof": 0.0738,
       "margem_estimada": 0.55,
       "etapas": [
@@ -789,6 +799,7 @@
       "quem": "A GCS Construções garante ao município a entrega de uma escola",
       "perfil": "sem_credito",
       "licao": "Hoje não há IOF e o resseguro reduz PIS e Cofins. Na regra nova, a base passa a ser quase todo o prêmio.",
+      "para_o_corretor": "Quem paga é a construtora. O segurado, que vai na nota, é o município.",
       "iof": 0,
       "margem_estimada": 0.82,
       "etapas": [
@@ -858,6 +869,7 @@
       "quem": "A GCS Eletrônicos segura as entregas por rodovia",
       "perfil": "com_credito",
       "licao": "O prêmio acompanha as viagens. No fechamento, a companhia devolve o que cobrou a mais, e o crédito da empresa diminui.",
+      "para_o_corretor": "Houve menos viagens que o previsto, e uma parte da comissão volta.",
       "iof": 0.0738,
       "margem_estimada": 0.8,
       "etapas": [
@@ -944,7 +956,7 @@
           "quando": "Julho de 2027",
           "ano": 2027,
           "titulo": "Contrato anual",
-          "texto": "A cedente repassa 60% dos prêmios de cem produtores. Entre eles está o da visão Seguradora.",
+          "texto": "A cedente repassa 60% dos prêmios de cem produtores. Um deles é o do contrato agrícola desta página.",
           "movimentos": [
             [
               "premio_aceito",

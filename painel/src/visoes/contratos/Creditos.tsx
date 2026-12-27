@@ -1,96 +1,122 @@
 import creditos from '@regras/creditos.json';
-import { useState } from 'react';
-import { DeOndeVem, Fontes, Secao, Segmento, Selos } from '../../componentes/ui';
+import { Escolher } from '../../componentes/controles';
+import { Conta, Tabela, type Coluna } from '../../componentes/dados';
+import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Pagina, Seguir } from '../../componentes/pagina';
+import { BaseLegal, Regras } from '../../componentes/Regras';
+import { Fontes, Selos } from '../../componentes/ui';
 import type { Fonte, Grau } from '../../comum/catalogos';
+import { useCenario } from '../../comum/cenario';
+import { creditoDaCompra, creditoDaCorretagem } from '../../comum/credito';
+import { num, pct, reais } from '../../comum/formato';
+import type { Abrir } from '../../comum/rotas';
+import { r2 } from '../../motor/base';
+import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira } from '../../motor/regras';
 
+type Tipo = 'deduz' | 'credita' | 'em_aberto' | 'sem_efeito';
 interface Destino {
-  tipo: string;
+  tipo: Tipo;
   texto: string;
+  /** Quanto vale a cada R$ 100 pagos. */
+  vale?: string;
   detalhe?: string;
 }
-
-function Celula({ destino, coluna }: { destino: Destino; coluna: string }) {
-  return (
-    <td data-c={coluna}>
-      <span className={`destino ${destino.tipo}`}>{destino.texto}</span>
-      {destino.detalhe && <small>{destino.detalhe}</small>}
-    </td>
-  );
-}
-
-interface LinhaTabela {
+interface Linha {
   situacao: string;
   detalhe?: string;
   destinos: Destino[];
   regra?: string;
-  graus?: string[];
+  graus?: Grau[];
   fontes?: Fonte[];
 }
+const MATRIZ = creditos.matriz as { colunas: string[]; linhas: Linha[] };
+const TABELAS = creditos.tabelas as { id: string; titulo: string; introducao: string; colunas: string[]; linhas: Linha[] }[];
 
-function Tabela({ colunas, linhas, classe }: { colunas: string[]; linhas: LinhaTabela[]; classe: string }) {
+const SEGURADOS = [[0, 'Não toma crédito'], [1, 'Toma crédito'], [2, 'Toma, mas não dá para identificar']] as const;
+const EFEITOS: Record<Tipo, readonly [sinal: string, titulo: string, texto: string]> = {
+  deduz: ['−', 'Reduz a base', 'O gasto sai da margem antes da alíquota.'],
+  credita: ['+', 'Vira crédito', 'O tributo da nota abate o que a companhia deve.'],
+  em_aberto: ['?', 'Em discussão', 'A norma não responde. A companhia precisa de um critério escrito.'],
+  sem_efeito: ['0', 'Não faz nada', 'Não reduz a base e não dá crédito.'],
+};
+
+const Efeito = ({ d }: { d: Destino }) => (
+  <span className={`efeito ${d.tipo}`}><i aria-hidden="true">{EFEITOS[d.tipo][0]}</i><span>{d.texto}{d.vale && `, ${d.vale}`}{d.detalhe && <small>{d.detalhe}</small>}</span></span>
+);
+
+/** Os gastos que têm o mesmo efeito para o segurado escolhido. */
+function Grupo({ tipo, segurado }: { tipo: Tipo; segurado: number }) {
+  const [sinal, titulo, texto] = EFEITOS[tipo];
+  const linhas = MATRIZ.linhas.filter((l) => l.destinos[segurado].tipo === tipo);
+  if (!linhas.length) return null;
   return (
-    <table className={classe}>
-      <thead><tr>{colunas.map((c) => <th scope="col" key={c}>{c}</th>)}</tr></thead>
-      <tbody>
-        {linhas.map((l) => (
-          <tr key={l.situacao + (l.detalhe ?? '')}>
-            <th scope="row">{l.situacao}{l.detalhe && <small className="apoio">{l.detalhe}</small>}</th>
-            {l.destinos.map((d, i) => <Celula key={i} destino={d} coluna={colunas[i + 1]} />)}
-            {l.regra && (
-              <td className="regra">
-                {l.regra}
-                <small><Selos graus={(l.graus ?? []) as Grau[]} /><Fontes fontes={l.fontes ?? []} /></small>
-              </td>
-            )}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div>
+      <h3 className={`efeito ${tipo}`}><i aria-hidden="true">{sinal}</i>{titulo}</h3>
+      <p className="apoio">{texto}</p>
+      <Conta linhas={linhas.map((l) => ({ nome: l.situacao, valor: l.destinos[segurado].vale ?? '', nota: l.destinos[segurado].detalhe }))} />
+    </div>
   );
 }
 
-const [, ...CLIENTES] = creditos.matriz.colunas;
-const FILTRO = [['', 'Comparar os três'], ...CLIENTES.map((c, i) => [String(i), c] as const)] as const;
+const colunasDe = ([primeira, ...resto]: string[], comRegra: boolean): Coluna<Linha>[] => [
+  { nome: primeira, valor: (l) => <>{l.situacao}{l.detalhe && <small>{l.detalhe}</small>}</> },
+  ...(comRegra ? resto.slice(0, -1) : resto).map((nome, i): Coluna<Linha> => ({ nome, valor: (l) => <Efeito d={l.destinos[i]} /> })),
+  ...(comRegra ? [{ nome: resto.at(-1)!, valor: (l: Linha) => <>{l.regra}<small className="de-onde"><Selos graus={l.graus ?? []} /><Fontes fontes={l.fontes ?? []} /></small></> }] : []),
+];
+const chave = (l: Linha) => l.situacao + (l.detalhe ?? '');
 
-export function Creditos() {
-  const [cliente, setCliente] = useState('');
-  const { colunas, linhas } = creditos.matriz as { colunas: string[]; linhas: LinhaTabela[] };
-  const uma = cliente === '' ? null : Number(cliente);
+const financeira = aliquotaFinanceira(2027).total;
+const geral = ALIQUOTAS.aliquota_geral.total;
+/** As contas por trás dos valores a cada R$ 100. */
+const VALORES = [
+  { nome: 'Deduzir, com o preço acompanhando', valor: r2(100 * financeira), nota: `${pct(financeira, 2)} de R$ 100` },
+  { nome: 'Deduzir, com o total do cliente já fechado', valor: r2((100 * financeira) / (1 + financeira)), nota: `o tributo está dentro do total, e a conta divide por ${num(1 + financeira, 4)}` },
+  { nome: 'Creditar a compra de um fornecedor do regime regular', valor: creditoDaCompra(100, 'regular'), nota: `alíquota geral de ${pct(geral)}, dentro do valor pago. ICMS e ISS no preço diminuem o crédito` },
+  { nome: 'Crédito da comissão, corretor fora do DAS', valor: creditoDaCorretagem(100, 'regular', 'dentro'), nota: `${pct(aliquotaCorretagem(2027), 2)} sobre a comissão sem o ISS de 5%` },
+  { nome: 'Crédito da comissão, corretor no DAS', valor: creditoDaCorretagem(100, 'simples'), nota: `só a parte de IBS e CBS da guia, em corretora de ${reais(ALIQUOTAS.estimativas.receita_anual_corretora_simples / 1000, 0)} mil por ano` },
+];
+
+export function Creditos({ abrir }: { abrir: Abrir }) {
+  const { valores: { segurado }, mudar } = useCenario('creditos', { visao: 'contratos', aba: 'creditos' }, { segurado: 0 }, { segurado: [0, SEGURADOS.length - 1] });
   return (
-    <>
-      <h2>O que reduz a base, o que gera crédito e o que não faz nada</h2>
-      <p>Cada gasto da companhia tem um de três destinos: reduz a base, vira crédito ou não tem efeito. O mesmo valor nunca deduz e credita. O tipo de segurado decide quase tudo.</p>
-      <div className="controles"><Segmento titulo="Quem é o segurado" dica="Identificada quer dizer que o corretor pôs a empresa na nota." quebra valor={cliente} mudar={setCliente} opcoes={FILTRO} /></div>
-      <Tabela
-        classe="quadro matriz"
-        colunas={uma === null ? colunas : [colunas[0], colunas[uma + 1]]}
-        linhas={uma === null ? linhas : linhas.map((l) => ({ ...l, destinos: [l.destinos[uma]] }))}
-      />
-      <p className="apoio">
-        <Selos graus={['norma', 'estimativa']} />
-        Valores de 2027 e 2028. Deduzir R$ 100 reduz o tributo em R$ 10,85 quando o preço acompanha a redução. Se o total cobrado do cliente já está fechado, a fórmula do regulamento devolve R$ 9,79. O crédito supõe ISS de 5% no corretor, fornecedor no regime regular e, no Simples, corretora de R$ 600 mil por ano.
-      </p>
-      <Secao titulo="O detalhe, caso a caso" intro="Abra só o que interessa.">
-        {creditos.tabelas.map((t) => (
-          <details className="de-onde-vem" key={t.id}>
-            <summary>{t.titulo}</summary>
-            <p>{t.introducao}</p>
-            <Tabela classe={t.colunas.length === 3 ? 'quadro tres-colunas' : 'quadro'} colunas={t.colunas} linhas={t.linhas} />
-          </details>
+    <Pagina
+      titulo="Cada gasto reduz a base, vira crédito ou não faz nada"
+      guia="O mesmo gasto nunca faz as duas coisas. O que decide é a natureza dele e quem é o segurado. Os valores são de 2027, a cada R$ 100 pagos pela companhia."
+      acoes={<><BotaoImprimir /><BotaoCompartilhar titulo="O que reduz a base e o que vira crédito na companhia" /></>}
+    >
+      <Bloco titulo="O que acontece com cada gasto" intro="Escolha o segurado. A lista muda na comissão, no sinistro e no reparo.">
+        <Escolher titulo="O segurado" className="segurado" valor={segurado} mudar={(s) => mudar({ segurado: s })} opcoes={SEGURADOS} />
+        <div className="duas efeitos" aria-live="polite">
+          <Grupo tipo="deduz" segurado={segurado} />
+          <div className="pilha">{(['credita', 'em_aberto', 'sem_efeito'] as const).map((tipo) => <Grupo key={tipo} tipo={tipo} segurado={segurado} />)}</div>
+        </div>
+        <Dobra titulo="Comparar os três segurados" nota="A mesma lista, lado a lado"><Tabela empilha="texto" linhas={MATRIZ.linhas} chave={chave} colunas={colunasDe(MATRIZ.colunas, false)} /></Dobra>
+      </Bloco>
+      <Bloco titulo="De onde saem os valores" intro="Deduzir e creditar valem quase o mesmo. A diferença está na alíquota e em o tributo já estar ou não dentro do valor.">
+        <Conta linhas={VALORES.map((v) => ({ nome: v.nome, nota: v.nota, valor: reais(v.valor) }))} />
+        <Regras regras={['quanto-vale-deduzir', 'aliquota-do-seguro', 'aliquota-geral', 'credito-de-quem-paga-comissao']} />
+      </Bloco>
+      <Bloco titulo="Caso a caso" intro="Para classificar um pagamento, ache a linha dele. Cada uma traz a regra e o artigo.">
+        {TABELAS.map((t) => (
+          <Dobra key={t.id} titulo={t.titulo} nota={`${t.linhas.length} situações`}>
+            {t.introducao && <p>{t.introducao}</p>}
+            <Tabela empilha="texto" linhas={t.linhas} chave={chave} colunas={colunasDe(t.colunas, true)} />
+          </Dobra>
         ))}
-        <details className="de-onde-vem">
-          <summary>Outras particularidades do seguro</summary>
-          <div className="colunas">
-            {creditos.particularidades.map((p) => (
-              <div key={p.titulo}>
-                <h4>{p.titulo}</h4>
-                <p>{p.texto}<small><Selos graus={p.graus as Grau[]} /><Fontes fontes={p.fontes} /></small></p>
-              </div>
-            ))}
-          </div>
-        </details>
-      </Secao>
-      <DeOndeVem ids={['deduzir-ou-creditar', 'sinistro-conforme-segurado', 'comissao-de-quem-credita', 'credito-sobre-corretagem', 'estipulante', 'reparo-contratado', 'uso-pessoal', 'garantia-e-coletivo', 'salvados', 'resseguro-cedido', 'base-negativa', 'quando-nasce-o-credito', 'quanto-vale-deduzir', 'aliquota-geral', 'exportacao-e-carga', 'seguro-do-exterior', 'entregas-da-dere', 'aliquota-do-seguro']} />
-    </>
+        <Dobra titulo="Outras particularidades do seguro" nota={`${creditos.particularidades.length} pontos`}>
+          <dl className="em-linhas">
+            {creditos.particularidades.map((p) => <div key={p.titulo}><dt>{p.titulo}</dt><dd>{p.texto}<small className="de-onde"><Selos graus={p.graus as Grau[]} /><Fontes fontes={p.fontes} /></small></dd></div>)}
+          </dl>
+        </Dobra>
+        <div className="leva-a"><BaseLegal regras={['deduzir-ou-creditar', 'sinistro-conforme-segurado', 'comissao-deduzida-com-tributo', 'comissao-de-quem-credita', 'credito-sobre-corretagem', 'corretor-pf-e-contribuinte', 'estipulante', 'reparo-contratado', 'uso-pessoal', 'garantia-e-coletivo', 'salvados', 'resseguro-cedido', 'base-negativa', 'quando-nasce-o-credito', 'exportacao-e-carga', 'seguro-do-exterior', 'dere-relacao-de-deducoes', 'entregas-da-dere']} /></div>
+      </Bloco>
+      <Seguir
+        abrir={abrir}
+        passos={[
+          { para: 'contratos/calcular/seguradora', nome: 'Calcular um mês', texto: 'Some as deduções e os créditos do mês com os seus números.' },
+          { para: 'geral/credito', texto: 'Do lado do segurado: quem recupera o tributo do seguro.' },
+          { para: 'colaborador/seguradora', nome: 'O que cada área precisa fazer', texto: 'Compras, sinistros e comercial, com as tarefas e os prazos.' },
+        ]}
+      />
+    </Pagina>
   );
 }

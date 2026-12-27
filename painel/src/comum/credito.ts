@@ -1,7 +1,7 @@
 import quemCreditaJson from '@regras/quem_credita.json';
 import { calcularSeguradora, creditoDeCompras } from '../motor/apuracao';
 import { r2 } from '../motor/base';
-import { calcularCorretor, simplesNacional } from '../motor/corretor';
+import { calcularCorretor, simplesNacional, type Modo } from '../motor/corretor';
 import { ALIQUOTAS } from '../motor/regras';
 
 export type Resposta = 'sim' | 'nao' | 'depende';
@@ -31,9 +31,9 @@ export type Fornecedor = 'regular' | 'simples';
 /** Parte de IBS e CBS no DAS de um prestador do Anexo III, com a receita estimada em regras/aliquotas.json. */
 export const FATIA_DO_DAS = simplesNacional({ receita_anual: ALIQUOTAS.estimativas.receita_anual_corretora_simples, ano: 2027 })!.aliquota_ibs_cbs;
 
-/** Tributo que o corretor paga sobre a comissão, e que o segurado do regime regular credita. */
-export const creditoDaCorretagem = (comissao: number, corretor: Fornecedor, aliquota_iss = 0.05) =>
-  comissao <= 0 ? 0 : corretor === 'simples' ? r2(comissao * FATIA_DO_DAS) : calcularCorretor({ comissao, regime: 'presumido', aliquota_iss })!.credito_cliente;
+/** Tributo que o corretor paga sobre a comissão, e que o segurado do regime regular credita. Em "dentro", a comissão já é o total da nota. */
+export const creditoDaCorretagem = (comissao: number, corretor: Fornecedor, modo: Modo = 'fora') =>
+  comissao <= 0 ? 0 : corretor === 'simples' ? r2(comissao * FATIA_DO_DAS) : calcularCorretor({ comissao, regime: 'presumido', modo })!.credito_cliente;
 
 /** Crédito de quem compra um serviço ou produto comum. O valor pago já inclui o tributo. */
 export const creditoDaCompra = (pago: number, fornecedor: Fornecedor) => (fornecedor === 'simples' ? r2(pago * FATIA_DO_DAS) : creditoDeCompras({ compras_pagas: pago, fracao_regular: 1 }).total);

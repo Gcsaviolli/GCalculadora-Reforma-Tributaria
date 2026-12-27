@@ -16,17 +16,6 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-.duas > div > h3 {
-  margin-bottom: 6px;
-}
-.escolher.de-dois .segmento {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.escolher.de-um .segmento {
-  display: grid;
-  grid-template-columns: 1fr;
-}
 
 .curva + p {
   margin-top: var(--e4);

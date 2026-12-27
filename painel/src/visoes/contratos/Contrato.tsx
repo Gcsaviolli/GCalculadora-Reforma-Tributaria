@@ -1,0 +1,289 @@
+import { Texto } from '../../componentes/Balao';
+import { Ajustar, Escolher } from '../../componentes/controles';
+import { Cascata, Conta, Numeros, Tabela, tomDe, type Medida } from '../../componentes/dados';
+import { Lancamentos } from '../../componentes/Lancamentos';
+import { Normas } from '../../componentes/Normas';
+import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Pagina, Seguir } from '../../componentes/pagina';
+import { Painel } from '../../componentes/Painel';
+import { BaseLegal, Regras } from '../../componentes/Regras';
+import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente } from '../../comum/ajustes';
+import { normasDe } from '../../comum/catalogos';
+import { useCenario, type Limites } from '../../comum/cenario';
+import { planoDe } from '../../comum/contabil';
+import { sobraDe, tituloDe } from '../../comum/contratos';
+import { creditoDaCorretagem } from '../../comum/credito';
+import { comSinal, pct, plural, reais } from '../../comum/formato';
+import { telaDoContrato, type Abrir } from '../../comum/rotas';
+import { produtosDe, somar, vidaDe, type Produto } from '../../comum/vidas';
+import { r2 } from '../../motor/base';
+import { calcularCorretor } from '../../motor/corretor';
+import { MOVIMENTOS, type EtapaCalculada, type Frente, type Vida } from '../../motor/vida';
+import { Etapas, OndeEstou } from './Etapas';
+
+const CLIENTES = [[0, 'Não toma crédito'], [1, 'Toma crédito']] as const;
+const perfilDe = (credita: number) => (credita ? 'com_credito' : 'sem_credito');
+const efeito = (v: number) => (v ? comSinal(v) : 'nada');
+
+/** O que cada movimento da etapa faz na conta de hoje e na nova, com o motivo. */
+function Movimentos({ frente, perfil, etapa }: { frente: Frente; perfil: string; etapa: EtapaCalculada }) {
+  const { movimentos } = MOVIMENTOS[frente];
+  const porque = (classe: string) => {
+    const { porque: p } = movimentos[classe];
+    return typeof p === 'string' ? p : p[perfil];
+  };
+  return (
+    <Tabela
+      linhas={etapa.movimentos}
+      chave={(m) => m.classe}
+      colunas={[
+        { nome: 'O que aconteceu', valor: (m) => <>{movimentos[m.classe].nome}<small>{porque(m.classe)}.<BaseLegal regras={[movimentos[m.classe].regra]} /></small></> },
+        { nome: 'Valor', numero: true, valor: (m) => reais(m.valor) },
+        { nome: 'No tributo de hoje', numero: true, valor: (m) => <span className="de-hoje">{efeito(r2(m.pis_cofins + m.iof))}</span> },
+        { nome: 'Na regra nova', numero: true, valor: (m) => <b>{efeito(r2(m.novo - m.credito))}</b> },
+      ]}
+    />
+  );
+}
+
+function numeros(frente: Frente, x: Vida): Medida[] {
+  const sobra = sobraDe(frente, x);
+  const daCompanhia: Medida = {
+    rotulo: frente === 'seguradora' ? 'Sobra para a companhia' : 'Sobra para a resseguradora',
+    antes: sobra.hoje,
+    depois: sobra.nova,
+    formato: reais,
+    tom: tomDe(sobra.nova - sobra.hoje, false),
+    diferenca: comSinal(r2(sobra.nova - sobra.hoje)),
+    nota: 'Antes de pessoal, outras despesas e IR.',
+  };
+  if (frente === 'resseguradora')
+    return [
+      { rotulo: 'Tributo sobre o contrato', antes: x.hoje, depois: x.novo, formato: reais, tom: tomDe(x.novo - x.hoje), diferenca: comSinal(r2(x.novo - x.hoje)), nota: 'PIS e Cofins hoje. IBS e CBS com alíquota zero na regra nova.' },
+      ...(x.credito ? [{ rotulo: 'Crédito das compras', antes: 0, depois: x.credito, formato: reais, tom: 'bom' as const, diferenca: comSinal(x.credito), nota: 'O tributo da nota do fornecedor, que volta.' }] : []),
+      daCompanhia,
+    ];
+  const cliente = r2(x.cliente_novo - x.credito_do_cliente);
+  return [
+    { rotulo: 'Tributo do contrato', antes: x.hoje, depois: x.liquido, formato: reais, tom: tomDe(x.diferenca), diferenca: comSinal(x.diferenca), nota: 'IOF, PIS e Cofins hoje. IBS e CBS, menos o crédito das compras, na regra nova.' },
+    { rotulo: 'O cliente paga', antes: x.cliente_hoje, depois: cliente, formato: reais, tom: tomDe(cliente - x.cliente_hoje), diferenca: comSinal(r2(cliente - x.cliente_hoje)), nota: x.credito_do_cliente ? `São ${reais(x.cliente_novo)}, e a empresa recupera ${reais(x.credito_do_cliente)}.` : 'O prêmio com o tributo, já sem o que foi devolvido.' },
+    daCompanhia,
+  ];
+}
+
+const REGRAS_FIXAS: Record<Frente, string[]> = {
+  seguradora: ['credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'estimar-e-aferir', 'prazo-de-pagamento', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
+  resseguradora: ['resseguro-aliquota-zero', 'tipos-de-resseguradora', 'contas-da-cbs', 'entregas-da-resseguradora-e-da-corretora', 'leitura-das-contas', 'exemplos-ficticios'],
+};
+const regrasDe = (frente: Frente, p: Produto) => {
+  const usadas = p.etapas.flatMap((e) => e.movimentos.map(([c]) => MOVIMENTOS[frente].movimentos[c]));
+  return [...new Set([...usadas.flatMap((m) => [m.regra, m.regra_hoje ?? m.regra]), ...REGRAS_FIXAS[frente]])];
+};
+
+/** Quem é o segurado, quanto paga de IOF e quanto tempo o contrato dura. */
+function Ficha({ frente, p }: { frente: Frente; p: Produto }) {
+  const anos = [...new Set(p.etapas.map((e) => e.ano))];
+  return (
+    <dl className="em-linhas do-contrato">
+      <div><dt>{frente === 'seguradora' ? 'Segurado' : 'Resseguradora'}</dt><dd>{MOVIMENTOS[frente].perfis[p.perfil]}</dd></div>
+      {frente === 'seguradora' && <div><dt>IOF de hoje</dt><dd>{p.iof ? pct(p.iof, 2) : 'Zero'}</dd></div>}
+      <div><dt>Duração</dt><dd>{plural(p.etapas.length, 'etapa', 'etapas')}, {anos.length > 1 ? `de ${anos[0]} a ${anos.at(-1)}` : `em ${anos[0]}`}</dd></div>
+    </dl>
+  );
+}
+
+function PorQueMuda({ frente, perfil, x }: { frente: Frente; perfil: string; x: Vida }) {
+  const { motivos, semEfeito } = motivosDaMudanca(frente, perfil, x);
+  if (!motivos.length) return null;
+  return (
+    <Bloco titulo="Por que o valor muda" intro="Do tributo de hoje ao da regra nova, parcela por parcela, na vida inteira do contrato.">
+      <Cascata
+        titulo="Degraus entre o tributo de hoje e o da regra nova"
+        formato={reais}
+        degraus={[
+          { nome: 'Tributo de hoje', valor: x.hoje, tipo: 'total' },
+          ...motivos.map((m) => ({ nome: m.nome, nota: m.porque, valor: m.valor, tom: m.valor > 0 ? ('ruim' as const) : ('bom' as const) })),
+          { nome: x.liquido < 0 ? 'Na regra nova, a favor' : 'Tributo na regra nova', valor: x.liquido, tipo: 'total' },
+        ]}
+      />
+      {semEfeito.length > 0 && <p className="apoio">Passam pelo contrato sem mudar a conta nova: {semEfeito.map((s) => s.toLowerCase()).join(', ')}.</p>}
+    </Bloco>
+  );
+}
+
+const negativo = (frente: Frente) => (frente === 'resseguradora' ? 'O total negativo é crédito a favor da resseguradora.' : 'O total negativo reduz a base de outros contratos da companhia, no mês ou nos cinco anos seguintes.');
+
+/** A vida inteira nas duas regras, lado a lado. */
+function Fechamento({ frente, p, x }: { frente: Frente; p: Produto; x: Vida }) {
+  const resseguro = frente === 'resseguradora';
+  return (
+    <>
+      <div className="duas">
+        <div>
+          <h3>Pela regra de hoje</h3>
+          <Conta
+            linhas={[
+              !resseguro && { nome: 'IOF', valor: reais(x.iof), nota: `${pct(p.iof ?? 0, 2)} do prêmio, pago pelo cliente` },
+              { nome: 'PIS e Cofins', valor: reais(x.pis_cofins), nota: resseguro && p.perfil !== 'local' ? 'esta página não calcula para quem opera do exterior' : '4,65%, dentro do preço' },
+              { nome: 'Tributo do contrato', valor: reais(x.hoje), total: true },
+            ]}
+          />
+        </div>
+        <div>
+          <h3>Pela regra nova</h3>
+          <Conta
+            linhas={[
+              { nome: 'IBS e CBS', valor: reais(x.novo), nota: resseguro ? 'alíquota zero' : `sobre a base de ${reais(x.base)}` },
+              x.credito > 0 && { nome: 'Crédito das compras', valor: reais(-x.credito), nota: 'tributo que veio na nota do fornecedor' },
+              { nome: 'Tributo do contrato', valor: reais(x.liquido), total: true },
+            ]}
+          />
+        </div>
+      </div>
+      {(x.hoje < 0 || x.liquido < 0) && <p className="apoio">{negativo(frente)}</p>}
+    </>
+  );
+}
+
+/** O cliente paga antes de a companhia saber o tributo final. */
+function Cobranca({ p, x }: { p: Produto; x: Vida }) {
+  const ajuste = x.ajuste_da_estimativa;
+  return (
+    <Bloco titulo="O que a companhia cobra antes de saber o fim" intro={`Na contratação ninguém sabe se haverá sinistro. A companhia estima que ${pct(p.margem_estimada ?? 0, 0)} do prêmio vai virar base e cobra o tributo junto com ele.`}>
+      <Conta
+        linhas={[
+          { nome: 'Cobrado do cliente, por estimativa', valor: reais(x.cobrado) },
+          { nome: 'IBS e CBS do contrato, no fim', valor: reais(x.novo) },
+          ajuste !== 0 && { nome: ajuste > 0 ? 'Sobra' : 'Falta', valor: reais(Math.abs(ajuste)), nota: `fica na conta 211672 e ${ajuste > 0 ? 'reduz' : 'aumenta'} as estimativas seguintes, sem passar pelo resultado`, total: true },
+        ]}
+      />
+      <Regras regras={['estimar-e-aferir']} />
+    </Bloco>
+  );
+}
+
+/** Para a empresa do regime regular, o seguro devolve dois tributos: o do prêmio e o da corretagem. */
+function CreditoDoCliente({ comissao, x }: { comissao: number; x: Vida }) {
+  const corretagem = creditoDaCorretagem(comissao, 'regular', 'dentro');
+  return (
+    <Bloco titulo="O que a empresa segurada recupera" intro="São dois créditos. O do prêmio vem da apólice. O da corretagem depende de o corretor pôr a empresa como segurada na nota.">
+      <Conta
+        linhas={[
+          { nome: 'Tributo do prêmio', valor: reais(x.credito_do_cliente), nota: 'o que a companhia cobrou' },
+          { nome: 'Tributo da corretagem', valor: reais(corretagem), nota: `contido na comissão de ${reais(comissao)}, com corretor fora do DAS e ISS de 5%` },
+          { nome: 'Volta para a empresa', valor: reais(r2(x.credito_do_cliente + corretagem)), total: true },
+        ]}
+      />
+      <Regras regras={['credito-do-segurado', 'credito-sobre-corretagem']} />
+    </Bloco>
+  );
+}
+
+function Suposicoes({ frente, p, comissao }: { frente: Frente; p: Produto; comissao: number }) {
+  const somado = comissao > 0 ? calcularCorretor({ comissao, regime: 'presumido' })!.destaque : 0;
+  return (
+    <Dobra titulo="O que este exemplo supõe" nota="Hipóteses da plataforma, e não regra">
+      <ul className="pontos">
+        {frente === 'seguradora' ? (
+          <>
+            <li>O prêmio sem tributo é igual nas duas regras. Se a companhia mudar o preço, a conta muda. <BaseLegal regras={['exemplos-ficticios']} /></li>
+            <li>O corretor recebe o mesmo total de hoje, com o tributo dentro. Se a companhia somar o tributo, paga até {reais(somado)} a mais e também reduz a base com esse valor. <BaseLegal regras={['comissao-deduzida-com-tributo', 'somado-ou-contido']} /></li>
+          </>
+        ) : (
+          <>
+            <li>O prêmio cedido é igual nas duas regras. A cedente deixa de reduzir a base dela com esse prêmio e pode pedir desconto. <BaseLegal regras={['resseguro-cedido']} /></li>
+            <li>PIS e Cofins de hoje não são reduzidos pela comissão paga à cedente. <BaseLegal regras={['intermediacao-hoje', 'comissao-a-cedente']} /></li>
+            {p.perfil !== 'local' && <li>Para quem opera do exterior, PIS, Cofins e crédito de compras ficam em zero, porque não foi localizada orientação. <BaseLegal regras={['tipos-de-resseguradora']} /></li>}
+          </>
+        )}
+        <li>As compras vêm todas de fornecedores do regime regular. Compra de quem está no Simples dá menos crédito. <BaseLegal regras={['aliquota-geral', 'simples-nao-credita']} /></li>
+        <li>Pessoas, empresas e valores são fictícios. As regras são reais.</li>
+      </ul>
+    </Dobra>
+  );
+}
+
+/** Um contrato do início ao fim, pelas duas regras, com os valores que a pessoa pode trocar. */
+export function Contrato({ frente, original, voltarALista, trocar, abrir }: { frente: Frente; original: Produto; voltarALista: () => void; trocar: (id: string) => void; abrir: Abrir }) {
+  const seguro = frente === 'seguradora';
+  const controles = controlesDe(frente, original);
+  const inicio: Record<string, number> = { ...Object.fromEntries(controles.map((c) => [c.id, c.inicial])), credita: original.perfil === 'com_credito' ? 1 : 0 };
+  const limites: Limites<typeof inicio> = Object.fromEntries(Object.keys(inicio).map((k) => [k, [0, k === 'credita' ? 1 : k === 'comissao' ? 100 : 1e9] as const]));
+  const { valores: v, mudar, mudou, voltar } = useCenario(`contrato-${original.id}`, { visao: 'contratos', aba: seguro ? 'seguro' : 'resseguro' }, inicio, limites);
+  const troca = podeTrocarCliente(frente, original);
+  const p = ajustar(frente, original, v, troca ? perfilDe(v.credita) : original.perfil);
+  const x = vidaDe(frente, p);
+  const plano = planoDe(frente);
+  const regras = regrasDe(frente, p);
+  const produtos = produtosDe(frente);
+  const seguinte = produtos[(produtos.indexOf(original) + 1) % produtos.length];
+  const comissao = r2(somar(p)('comissao') - somar(p)('estorno_comissao'));
+  const compartilhado = tituloDe(frente, p.nome, x);
+
+  return (
+    <Pagina
+      troca={<OndeEstou todos={seguro ? 'Todos os seguros' : 'Todos os contratos de resseguro'} voltar={voltarALista} atual={original.id} opcoes={produtos} mudar={trocar} />}
+      titulo={compartilhado}
+      guia={mudou ? `${p.quem}. Os valores agora são os seus, e o texto das etapas continua contando o exemplo.` : `${p.quem}. ${p.licao}`}
+      acoes={<><BotaoImprimir /><BotaoCompartilhar titulo={compartilhado} /></>}
+    >
+      <Numeros className="do-topo" itens={numeros(frente, x)} />
+      <div className="mesa">
+        <Painel titulo="Este contrato" mudou={mudou} voltar={voltar} aoVivo={[['Hoje', reais(x.hoje)], ['Regra nova', reais(x.liquido)]]}>
+          <Ficha frente={frente} p={p} />
+          {troca && <div><Escolher titulo="Troque o segurado" valor={v.credita} mudar={(credita) => mudar({ credita })} opcoes={CLIENTES} /></div>}
+          {controles.map((c) => (
+            <div key={c.id}>
+              <Ajustar rotulo={c.rotulo} dica={c.dica} valor={v[c.id]} mudar={(valor) => mudar({ [c.id]: valor })} regua={c.max} max={c.id === 'comissao' ? 100 : 1e9} passo={c.passo} unidade={c.id === 'comissao' ? '%' : 'R$'} />
+            </div>
+          ))}
+        </Painel>
+        <PorQueMuda frente={frente} perfil={p.perfil} x={x} />
+        <Bloco titulo="O contrato, etapa por etapa" intro="A lei apura o mês pelo dinheiro que entra e sai. Por isso cada etapa mostra o efeito no tributo na data em que aconteceu.">
+          <Etapas
+            medida="Tributo"
+            menorEMelhor
+            paradas={p.etapas.map((e, i) => {
+              const etapa = x.etapas[i];
+              return {
+                quando: e.quando,
+                titulo: e.titulo,
+                hoje: etapa.acumulado_hoje,
+                nova: etapa.acumulado_novo,
+                children: (
+                  <>
+                    <p><Texto>{e.texto}</Texto></p>
+                    {etapa.movimentos.length > 0 && <Movimentos frente={frente} perfil={p.perfil} etapa={etapa} />}
+                    {etapa.lancamentos.length > 0 && (
+                      <Dobra className="leve" titulo={<>Lançamentos na regra nova<span className="so-leitor">, {e.titulo}</span></>} nota={seguro ? `Alíquota de ${pct(etapa.aliquota, 2)} nesta etapa` : undefined}>
+                        <Lancamentos itens={etapa.lancamentos} plano={plano} />
+                      </Dobra>
+                    )}
+                  </>
+                ),
+              };
+            })}
+          />
+        </Bloco>
+        <Bloco titulo="A vida inteira do contrato">
+          <Fechamento frente={frente} p={p} x={x} />
+        </Bloco>
+        {seguro && x.credito_do_cliente > 0 && <CreditoDoCliente comissao={comissao} x={x} />}
+        {seguro && <Cobranca p={p} x={x} />}
+        <Bloco titulo="De onde vem">
+          <Suposicoes frente={frente} p={p} comissao={comissao} />
+          <div className="leva-a"><BaseLegal regras={regras} /></div>
+          <p className="apoio normas-do-contrato">Normas por trás deste contrato: <Normas ids={normasDe(regras).map((n) => n.id)} abrir={abrir} /></p>
+        </Bloco>
+      </div>
+      <Seguir
+        abrir={abrir}
+        passos={[
+          ...(p.liga ? [{ para: p.liga.tela, nome: 'O outro lado do contrato', texto: `${p.liga.texto}.` }] : []),
+          ...(seguro ? [{ para: telaDoContrato('corretor', p.id), nome: 'O lado do corretor', texto: `Quanto fica da comissão de ${reais(comissao)}, nota por nota.` }] : []),
+          { para: `contratos/calcular/${frente}.${p.id}`, nome: 'Calcular um mês', texto: 'Os campos abrem com os valores deste contrato.' },
+          { para: telaDoContrato(frente, seguinte.id), nome: seguinte.nome, texto: `${seguinte.quem}.` },
+        ]}
+      />
+    </Pagina>
+  );
+}

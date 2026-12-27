@@ -17,14 +17,14 @@ type Molde = Pick<Controle, 'rotulo' | 'dica' | 'segue'> & { id: string; sobre?:
 
 const MOLDES: Record<Frente, Molde[]> = {
   seguradora: [
-    { id: 'premio', rotulo: 'Prêmio (R$)', dica: 'Resseguro, rendimento e devolução acompanham.', segue: ['restituicao', 'rendimento', 'resseguro'] },
-    { id: 'comissao', rotulo: 'Comissão (% do prêmio)', dica: 'Antes de alguma devolução.', segue: ['estorno_comissao'], sobre: 'premio' },
-    { id: 'sinistro', rotulo: 'Indenizações (R$)', dica: 'Zero mostra o contrato sem sinistro.', segue: ['salvados', 'recuperacao'] },
+    { id: 'premio', rotulo: 'Prêmio', dica: 'Resseguro, rendimento e devolução acompanham.', segue: ['restituicao', 'rendimento', 'resseguro'] },
+    { id: 'comissao', rotulo: 'Comissão', dica: 'Parte do prêmio, antes de alguma devolução.', segue: ['estorno_comissao'], sobre: 'premio' },
+    { id: 'sinistro', rotulo: 'Indenizações', dica: 'Zero mostra o contrato sem sinistro.', segue: ['salvados', 'recuperacao'] },
   ],
   resseguradora: [
-    { id: 'premio_aceito', rotulo: 'Prêmio aceito (R$)', dica: 'Comissão e retrocessão acompanham.', segue: ['retrocessao', 'comissao'] },
-    { id: 'sinistro', rotulo: 'Indenizações (R$)', dica: 'Pagas à cedente.', segue: [] },
-    { id: 'compra', rotulo: 'Compras com nota (R$)', dica: 'Fornecedores, já com o tributo.', segue: [] },
+    { id: 'premio_aceito', rotulo: 'Prêmio aceito', dica: 'Comissão e retrocessão acompanham.', segue: ['retrocessao', 'comissao'] },
+    { id: 'sinistro', rotulo: 'Indenizações', dica: 'Pagas à cedente.', segue: [] },
+    { id: 'compra', rotulo: 'Compras com nota', dica: 'Fornecedores, já com o tributo.', segue: [] },
   ],
 };
 /** Seguros em que tanto uma pessoa quanto uma empresa que credita podem ser o segurado. */

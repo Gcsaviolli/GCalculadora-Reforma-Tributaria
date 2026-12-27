@@ -1,117 +1,122 @@
-import { Barras, LegendaPontos, LinhaPontos } from '../../componentes/graficos';
-import { PassoAPasso } from '../../componentes/PassoAPasso';
-import { DeOndeVem, Destaques, Linha, Secao } from '../../componentes/ui';
-import { REGIMES, simplesNacional, type Regime, type ResultadoCorretor } from '../../motor/corretor';
-import { ALIQUOTAS, ANOS } from '../../motor/regras';
-import { calcularMes, FAIXAS, noSimples, NOMES_REGIME, type Cenario } from '../../comum/comissao';
-import type { Grau } from '../../comum/catalogos';
+import contas from '@regras/contas.json';
+import { Digitar, Escolher, Lista } from '../../componentes/controles';
+import { Numeros, tomDe } from '../../componentes/dados';
+import { Aviso, Bloco, BotaoCompartilhar, BotaoImprimir, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Painel } from '../../componentes/Painel';
+import { linhasDoCorretor, planilhaDoMes, type Contas } from '../../comum/calculo';
+import { useCenario, type Limites } from '../../comum/cenario';
+import { noSimples, NOMES_REGIME, tomaCredito } from '../../comum/comissao';
+import type { ContaDoPlano } from '../../comum/contabil';
+import { comSinal, reais, taxa } from '../../comum/formato';
+import { baixarCsv } from '../../comum/levar';
 import { passosDoCorretor } from '../../comum/passos';
-import { comSinal, mais, menos, pct, reais } from '../../comum/formato';
+import { creditoDeCompras } from '../../motor/apuracao';
+import { calcularCorretor, REGIMES, type EntradaCorretor, type Regime } from '../../motor/corretor';
+import { ANOS } from '../../motor/regras';
+import { DuasContas, OndeAchar, ParaConferir, type PropsDoMes } from './Mes';
 
-function manchete({ regime }: Cenario): [titulo: string, texto: string] {
-  if (regime === 'pf')
-    return ['Você passa a pagar IBS e CBS', 'Hoje a pessoa física não paga PIS nem Cofins. A dispensa por receita baixa não vale para o corretor, porque a corretagem não está na lista do MEI.'];
-  return {
-    simples: ['Sua guia continua do mesmo tamanho', 'IBS e CBS ocupam o lugar de PIS e Cofins dentro do DAS. O que muda é o crédito informado na nota.'],
-    hibrido: ['Você paga IBS e CBS fora do DAS', 'É o chamado Simples híbrido. O cliente empresa ganha crédito cheio. O resultado depende de quem arca com o tributo. A próxima opção abre em março, com efeito em julho.'],
-    presumido: ['Sua alíquota sobre a comissão mais que dobra', 'Saem 3,65% de PIS e Cofins e entram 8,85%. O que decide é se a companhia soma o tributo à comissão.'],
-    real: ['Sua alíquota sobre a comissão cai um pouco', 'Saem 9,25% de PIS e Cofins e entram 8,85%. A comparação muda com os créditos de cada lado.'],
-  }[regime] as [string, string];
-}
+const PLANO = contas.corretor as Record<string, ContaDoPlano>;
+const INICIO = { regime: REGIMES.indexOf('simples'), comissao: 50_000, iss: 5, dentro: 0, compras: 0, pis: 0, ano: 2027 };
+const LIMITES: Limites<typeof INICIO> = { regime: [0, REGIMES.length - 1], comissao: [1, 1e8], iss: [0, 5], dentro: [0, 1], compras: [0, 1e8], pis: [0, 1e8], ano: [ANOS[0], ANOS.at(-1)!] };
 
-const PIS_COFINS: Partial<Record<Regime, [grau: Grau, nota: string]>> = {
-  pf: ['interpretacao', ''],
-  presumido: ['jurisprudencia', '3,65% da comissão sem o ISS'],
-  real: ['orientacao', '9,25% da comissão sem o ISS, menos créditos'],
+const MUDA: Record<Regime, string> = {
+  pf: 'Hoje a pessoa física não paga PIS nem Cofins. Desde março ela paga IBS e CBS, com qualquer receita, porque a corretagem não está na lista do MEI.',
+  simples: 'IBS e CBS ocupam o lugar de PIS e Cofins dentro do DAS. A guia não muda, e a nota passa a informar um crédito pequeno.',
+  hibrido: 'IBS e CBS saem do DAS e vão destacados na nota. A próxima opção abre em março, com efeito em julho.',
+  presumido: 'Saem 3,65% de PIS e Cofins e entram 8,85% de IBS e CBS. O que decide é se a companhia soma o tributo à comissão.',
+  real: 'Saem 9,25% de PIS e Cofins e entram 8,85% de IBS e CBS. A comparação muda com os créditos de cada lado.',
 };
+const REGRAS: Record<Regime, string[]> = {
+  pf: ['corretor-pf-e-contribuinte', 'pessoa-fisica-hoje', 'cnpj-da-pessoa-fisica'],
+  simples: ['simples-aliquota', 'simples-iss-retido', 'simples-nao-credita'],
+  hibrido: ['simples-aliquota', 'janelas-do-hibrido', 'creditos-das-compras', 'simples-iss-retido'],
+  presumido: ['pis-cofins-presumido', 'presumido-sem-credito-hoje', 'creditos-das-compras'],
+  real: ['pis-cofins-real', 'creditos-das-compras'],
+};
+const REGRAS_DE_TODOS = ['corretor-nao-e-mei', 'inicio-em-marco', 'credito-de-quem-paga-comissao', 'prazo-de-pagamento'];
+const REGRAS_DO_DESTAQUE = ['aliquota-da-corretagem', 'iss-fora-da-base', 'iss-diminui', 'somado-ou-contido', 'divisao-ate-2028'];
 
-function Coluna({ titulo, c, x }: { titulo: string; c: Cenario; x: ResultadoCorretor }) {
-  const regraNova = x.ano >= 2027;
-  const simples = noSimples(c.regime);
-  const destaca = x.destaque > 0;
-  const nomeGuia = !regraNova ? 'DAS' : c.regime === 'hibrido' ? 'DAS sem IBS e CBS' : x.faixa === 6 ? 'DAS mais o IBS pago fora dele' : 'DAS';
-  const pis = PIS_COFINS[c.regime];
-  return (
-    <div>
-      <h3>{titulo}</h3>
-      <dl>
-        <Linha nome={destaca && c.modo === 'dentro' ? 'Comissão sem o tributo' : 'Comissão'} valor={reais(x.valor)} />
-        {destaca && <Linha nome="IBS e CBS destacados, 8,85%" valor={mais(x.destaque)} graus={['norma']} nota="sobre a comissão sem o ISS" />}
-        {destaca && <Linha nome="Companhia paga ao todo" valor={reais(x.total_pago)} total />}
-        {x.iss > 0 && <Linha nome={`ISS, ${pct(c.iss, 2)}`} valor={menos(x.iss)} nota="alíquota que você informou acima" />}
-        {simples && <Linha nome={nomeGuia} valor={menos(x.guia)} graus={['norma']} nota={`faixa ${x.faixa}, ${FAIXAS[x.faixa! - 1]}, alíquota efetiva de ${pct(x.aliquota_efetiva, 2)}`} />}
-        {!simples && !regraNova && pis && <Linha nome="PIS e Cofins" valor={x.guia ? menos(x.guia) : 'não paga'} graus={[pis[0]]} nota={pis[1]} />}
-        {destaca && <Linha nome="IBS e CBS a recolher" valor={menos(x.recolhe)} nota={x.credito_usado ? `destacado menos ${reais(x.credito_usado)} de créditos` : 'todo o destacado, sem créditos'} />}
-        <Linha nome="Fica com você" valor={reais(x.liquido)} nota={`antes de despesas${simples ? '' : ', IR e INSS'}`} total />
-        {regraNova && <Linha nome="Crédito de quem paga" valor={reais(x.credito_cliente)} graus={['norma']} nota="se for contribuinte no regime regular" />}
-      </dl>
-    </div>
+export function CalcularCorretora({ exemplo, troca, abrir }: PropsDoMes) {
+  // "iss-2.5" chega da lista de municípios. Fora do Simples a alíquota da cidade entra na conta.
+  const daCidade = exemplo?.startsWith('iss-') ? Number(exemplo.slice(4)) : NaN;
+  const inicio = Number.isFinite(daCidade) ? { ...INICIO, iss: Math.min(5, Math.max(0, daCidade)), regime: REGIMES.indexOf('presumido') } : INICIO;
+  const { valores: v, mudar, mudou, voltar } = useCenario(`mes-da-corretora-${exemplo ?? ''}`, { visao: 'contratos', aba: 'calcular' }, inicio, LIMITES);
+  const regime = REGIMES[v.regime];
+  const destaca = regime !== 'simples';
+  const ano = noSimples(regime) ? 2027 : v.ano;
+  const compras = tomaCredito(regime) ? v.compras : 0;
+  const entrada: Required<EntradaCorretor> = {
+    comissao: v.comissao,
+    regime,
+    ano,
+    aliquota_iss: v.iss / 100,
+    modo: v.dentro ? 'dentro' : 'fora',
+    credito_compras: creditoDeCompras({ compras_pagas: compras, fracao_regular: 1 }).total,
+    credito_pis_cofins: regime === 'real' ? v.pis : 0,
+  };
+  const hoje = calcularCorretor({ ...entrada, ano: 2026 });
+  const nova = calcularCorretor(entrada);
+  const curto = (x: number) => reais(x, v.comissao >= 100_000 ? 0 : 2);
+  const painel = (
+    <Painel titulo="Os valores do mês" mudou={mudou} voltar={voltar} aoVivo={hoje && nova ? [['Hoje', curto(hoje.liquido)], ['Regra nova', curto(nova.liquido)]] : []}>
+      <div><Escolher titulo="Regime" className="de-um" valor={v.regime} opcoes={REGIMES.map((r, i) => [i, NOMES_REGIME[r]] as const)} mudar={(r) => mudar({ regime: r })} /></div>
+      <div className="campos">
+        <Digitar rotulo="Comissão do mês" dica={<>O total bruto do extrato. <OndeAchar de={['corretor', 'Comissão por mês']} /></>} valor={v.comissao} max={1e8} mudar={(comissao) => mudar({ comissao: Math.max(1, comissao) })} />
+        {!noSimples(regime) && <Digitar rotulo="ISS da cidade" dica={<>De 2% a 5%. <Ir para="geral/iss" abrir={abrir} className="elo">Procurar a cidade</Ir></>} unidade="%" valor={v.iss} max={5} mudar={(iss) => mudar({ iss })} />}
+        {tomaCredito(regime) && <Digitar rotulo="Compras com nota" dica={<>Sistema, contador, aluguel de empresa. <OndeAchar de={['corretor', 'Compras com nota']} /></>} valor={v.compras} max={1e8} mudar={(c) => mudar({ compras: c })} />}
+        {regime === 'real' && <Digitar rotulo="Crédito de PIS e Cofins hoje" dica={<>O que a empresa já desconta. <OndeAchar de={['corretor', 'Crédito de PIS e Cofins hoje']} /></>} valor={v.pis} max={1e8} mudar={(pis) => mudar({ pis })} />}
+        {!noSimples(regime) && <Lista rotulo="Ano da regra nova" valor={v.ano} mudar={(a) => mudar({ ano: a })} opcoes={ANOS.map((a) => [a, a === 2027 ? '2027, de março em diante' : String(a)] as const)} />}
+      </div>
+      {destaca && <div><Escolher titulo="A companhia" valor={v.dentro} opcoes={[[0, 'Soma o tributo'], [1, 'Mantém o total']]} mudar={(dentro) => mudar({ dentro })} /></div>}
+    </Painel>
   );
-}
-
-const FUNDAMENTOS_REGIME: Record<Regime, string[]> = {
-  pf: ['pessoa-fisica-hoje', 'nanoempreendedor', 'aliquota-da-corretagem', 'iss-fora-da-base', 'somado-ou-contido'],
-  simples: ['simples-aliquota', 'simples-iss-retido', 'credito-de-quem-paga-comissao'],
-  hibrido: ['simples-aliquota', 'aliquota-da-corretagem', 'iss-fora-da-base', 'somado-ou-contido', 'credito-de-quem-paga-comissao', 'creditos-das-compras', 'simples-iss-retido', 'prazo-de-pagamento'],
-  presumido: ['pis-cofins-presumido', 'iss-fora-da-base', 'aliquota-da-corretagem', 'somado-ou-contido', 'creditos-das-compras', 'credito-de-quem-paga-comissao', 'prazo-de-pagamento'],
-  real: ['pis-cofins-real', 'iss-fora-da-base', 'aliquota-da-corretagem', 'somado-ou-contido', 'creditos-das-compras', 'credito-de-quem-paga-comissao', 'prazo-de-pagamento'],
-};
-
-const PISO = 70;
-const naRegua = (porCem: number) => Math.max(0, ((porCem - PISO) / (100 - PISO)) * 100);
-
-export function SeuRegime({ c }: { c: Cenario }) {
-  const { hoje, novo, outroModo } = c;
-  const [titulo, texto] = manchete(c);
-  const diferenca = novo.liquido - hoje.liquido;
-  const destaca = novo.destaque > 0;
-  const somado = c.modo === 'fora';
+  if (!hoje || !nova)
+    return (
+      <Pagina troca={troca} titulo="Essa receita não cabe no Simples" guia="O teto é de R$ 4,8 milhões por ano. Diminua a comissão ou escolha outro regime.">
+        <div className="mesa">{painel}</div>
+      </Pagina>
+    );
+  const muda = nova.liquido - hoje.liquido;
+  const duas: Contas = [linhasDoCorretor(hoje, entrada.aliquota_iss), linhasDoCorretor(nova, entrada.aliquota_iss)];
+  const campos: [string, number | string][] = [['Regime', NOMES_REGIME[regime]], ['Comissão do mês', v.comissao], ...(noSimples(regime) ? [] : [['ISS (%)', v.iss] as [string, number]]), ...(tomaCredito(regime) ? [['Compras com nota', v.compras] as [string, number]] : []), ...(destaca ? [['A companhia', v.dentro ? 'Mantém o total' : 'Soma o tributo'] as [string, string]] : []), ['Ano da regra nova', ano]];
   return (
-    <>
-      <h2>{titulo}</h2>
-      <p>{texto}</p>
-      <Destaques
+    <Pagina
+      troca={troca}
+      titulo={`Ficam ${curto(nova.liquido)} no mês${Math.abs(muda) < 0.005 ? ', o mesmo de hoje' : `, ${curto(Math.abs(muda))} a ${muda > 0 ? 'mais' : 'menos'}`}`}
+      guia={`${Number.isFinite(daCidade) && !mudou ? `A conta abre com o ISS de ${taxa(v.iss / 100)} da cidade escolhida e lucro presumido. ` : ''}${MUDA[regime]}`}
+      acoes={<><BotaoImprimir /><BotaoCompartilhar titulo="A apuração do mês na corretora" /></>}
+    >
+      <Numeros
+        className="do-topo"
         itens={[
-          { valor: `${reais(hoje.liquido)} para ${reais(novo.liquido)}`, texto: 'ficam com você por mês, hoje e em março de 2027' },
-          { valor: Math.abs(diferenca) < 0.005 ? 'Sem mudança' : comSinal(diferenca), texto: `por mês${destaca ? (somado ? ', com o tributo somado à comissão' : ', com o tributo dentro da comissão') : ''}` },
-          destaca && { valor: comSinal(outroModo.liquido - hoje.liquido), texto: `por mês, se o tributo ${somado ? 'ficar dentro da comissão atual' : 'for somado à comissão'}` },
+          { rotulo: regime === 'pf' ? 'Fica com o corretor' : 'Fica na corretora', antes: hoje.liquido, depois: nova.liquido, formato: curto, tom: tomDe(muda, false), diferenca: comSinal(muda, curto), nota: duas[1].at(-1)!.nota!.replace(/^a/, 'A') + '.' },
+          { rotulo: 'A companhia paga', antes: hoje.total_pago, depois: nova.total_pago, formato: curto, tom: tomDe(nova.total_pago - hoje.total_pago), diferenca: comSinal(nova.total_pago - hoje.total_pago, curto), nota: destaca ? (v.dentro ? 'O mesmo total, com o tributo dentro.' : 'A comissão e o tributo somado.') : 'O total das notas.' },
+          { rotulo: 'O cliente empresa credita', antes: 0, depois: nova.credito_cliente, formato: curto, tom: tomDe(nova.credito_cliente, false), diferenca: 'Novo argumento', nota: 'Só quem está no regime regular e aparece na nota.' },
         ]}
       />
-      <div className="lado">
-        <Coluna titulo="Até fevereiro de 2027" c={c} x={hoje} />
-        <Coluna titulo="De março em diante" c={c} x={novo} />
+      <div className="mesa">
+        {painel}
+        <Bloco titulo="A conta do mês" intro={noSimples(regime) ? 'O DAS já inclui IR, contribuição social e INSS da empresa. Não compare o valor final com o de outro regime.' : 'IBS e CBS da nota entram e saem. O que muda o valor final é quem paga por eles.'}>
+          <DuasContas contas={duas} tituloNovo={`Pela regra nova, ${ano === 2027 ? 'desde março de 2027' : `em ${ano}`}`} />
+        </Bloco>
+        <ParaConferir
+          passos={passosDoCorretor(entrada)}
+          lancamentos={nova.lancamentos}
+          notaDosLancamentos="Com 2% da comissão estornada, como exemplo"
+          plano={PLANO}
+          baixar={() => baixarCsv('mes-da-corretora', planilhaDoMes(campos, duas, nova.lancamentos, PLANO))}
+          regras={[...REGRAS[regime], ...(destaca ? REGRAS_DO_DESTAQUE : []), ...REGRAS_DE_TODOS]}
+        />
+        <Aviso titulo="Corretor de seguros não pode ser MEI"><p>A atividade não está na lista de ocupações permitidas. Quem começa escolhe entre a pessoa física e a empresa no Simples. Veja <Ir para="autonomo/regime" abrir={abrir}>qual delas deixa mais</Ir>.</p></Aviso>
       </div>
-      <PassoAPasso passos={passosDoCorretor({ comissao: c.comissao, regime: c.regime, ano: 2027, aliquota_iss: c.iss, modo: c.modo, credito_compras: c.creditoCompras, credito_pis_cofins: c.creditoPisCofins })} />
-      {noSimples(c.regime) ? (
-        <Secao titulo="A alíquota efetiva sobe com a receita" intro="Alíquota no topo de cada faixa em 2027. A sua faixa está destacada.">
-          <Barras
-            maximo={0.2}
-            formato={(x) => pct(x, 2)}
-            itens={ALIQUOTAS.simples_anexo_iii.faixas.map((f, i) => ({ nome: `Faixa ${i + 1}, ${FAIXAS[i]}`, valor: simplesNacional({ receita_anual: f.teto, ano: 2027 })!.aliquota_efetiva, destaque: i + 1 === novo.faixa }))}
-          />
-        </Secao>
-      ) : (
-        <Secao titulo="Tributos sobre a comissão, ano a ano" intro="ISS mais PIS e Cofins em 2026. Depois, ISS mais IBS e CBS a recolher. O ISS cai a partir de 2029 e acaba em 2033. Em 2027, os dois primeiros meses ainda seguem a regra atual.">
-          <Barras formato={reais} itens={[2026, ...ANOS].map((ano) => ({ nome: String(ano), valor: calcularMes(c, ano)!.carga, destaque: ano > 2026 }))} />
-        </Secao>
-      )}
-      <Secao titulo="A mesma comissão nos cinco regimes" intro="O que sobra depois dos tributos, por R$ 100 de comissão. Compare cada linha só com ela mesma: o DAS do Simples já inclui IR, CSLL e INSS da empresa, e os outros regimes não.">
-        <LegendaPontos antes="Hoje" melhor="2027, você fica com mais ou igual" pior="2027, você fica com menos" />
-        {REGIMES.map((r) => {
-          const limpo = { ...c, creditoCompras: 0, creditoPisCofins: 0 };
-          const a = calcularMes(limpo, 2026, c.modo, r);
-          const b = calcularMes(limpo, 2027, c.modo, r);
-          if (!a || !b) return null;
-          const [x, y] = [(a.liquido / c.comissao) * 100, (b.liquido / c.comissao) * 100];
-          return <LinhaPontos key={r} nome={NOMES_REGIME[r]} nota={r === c.regime ? 'seu regime' : undefined} antes={naRegua(x)} depois={naRegua(y)} valor={reais(y)} melhora={y - x > -0.005} />;
-        })}
-        <p className="apoio">A escala começa em R$ 70. Tributo novo {somado ? 'somado à' : 'dentro da'} comissão, sem créditos de compras.</p>
-      </Secao>
-      <p className="aviso" style={{ marginTop: 36 }}>
-        <b>Corretor de seguros não pode ser MEI.</b> A atividade não está na{' '}
-        <a href="http://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=54995">lista de ocupações permitidas</a>. Quem começa escolhe entre a pessoa física, que fica fora de IBS e CBS se receber pouco, e a empresa no Simples.
-      </p>
-      <DeOndeVem ids={[...FUNDAMENTOS_REGIME[c.regime], 'corretor-nao-e-mei', 'inicio-em-marco', 'divisao-ate-2028']} />
-    </>
+      <Seguir
+        abrir={abrir}
+        passos={[
+          { para: 'executivo/impacto/corretora', nome: 'Os regimes e os anos', texto: 'O mesmo mês em cada regime, e ano a ano até 2033.' },
+          { para: 'autonomo/quanto', texto: 'Com INSS, IR e contador: o que sobra de verdade.' },
+          { para: 'colaborador/corretora', nome: 'O que cada área precisa fazer', texto: 'Notas, financeiro, comercial e contador.' },
+        ]}
+      />
+    </Pagina>
   );
 }

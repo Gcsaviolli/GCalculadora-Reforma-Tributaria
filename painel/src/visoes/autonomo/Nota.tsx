@@ -1,5 +1,5 @@
 import corretores from '@regras/verticais/corretores.json';
-import { Controle, Escolher } from '../../componentes/controles';
+import { Controle, Escolher, Valor } from '../../componentes/controles';
 import { Icone } from '../../componentes/Icone';
 import { Aviso, Bloco, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { Painel } from '../../componentes/Painel';
@@ -20,11 +20,11 @@ import { inteiro, useMes } from './Hipoteses';
 interface Linha {
   id: number;
   nome: string;
-  comissao: string;
+  comissao: number;
 }
 const doContrato = (id: string) => {
   const p = contratoDe(produtosDe('seguradora'), id);
-  return { nome: p.nome, comissao: String(p.etapas.flatMap((e) => e.movimentos).find(([c]) => c === 'comissao')![1]) };
+  return { nome: p.nome, comissao: p.etapas.flatMap((e) => e.movimentos).find(([c]) => c === 'comissao')![1] };
 };
 const INICIAIS: Linha[] = ['automovel', 'residencial', 'responsabilidade', 'viagem'].map((id, i) => ({ id: i, ...doContrato(id) }));
 const { nota_fiscal: CODIGOS } = corretores.parametros;
@@ -39,7 +39,7 @@ export function Nota({ abrir }: { abrir: Abrir }) {
   // A receita do mês define a faixa do Simples: a fatia do ISS que sai da base e o crédito que a nota informa.
   const mes = calcularCorretor({ comissao: m.comissao, regime: caminho, ano: 2027, aliquota_iss: m.iss / 100 })!;
   const notaDe = (comissao: number) => calcularNota({ comissao, regime: caminho, modo: m.dentro ? 'dentro' : 'fora', iss_da_base: mes.iss_da_base, destaca: !noDas });
-  const notas = linhas.map((l) => ({ ...l, digitado: Math.max(0, Number(l.comissao) || 0), nota: notaDe(Math.max(0, Number(l.comissao) || 0)) }));
+  const notas = linhas.map((l) => ({ ...l, nota: notaDe(l.comissao) }));
   const atual = notas.find((n) => n.id === aberta) ?? notas[0];
   const soma = (k: (typeof COLUNAS)[number][0]) => r2(notas.reduce((s, n) => s + n.nota[k], 0));
   const ibs = aliquotaFinanceira(2027).ibs!;
@@ -60,15 +60,15 @@ export function Nota({ abrir }: { abrir: Abrir }) {
   const editar = (id: number, parte: Partial<Linha>) => setLinhas(linhas.map((l) => (l.id === id ? { ...l, ...parte } : l)));
   const incluir = () => {
     const id = Math.max(-1, ...linhas.map((l) => l.id)) + 1;
-    setLinhas([...linhas, { id, nome: `Negócio ${linhas.length + 1}`, comissao: '' }]);
+    setLinhas([...linhas, { id, nome: `Negócio ${linhas.length + 1}`, comissao: 0 }]);
   };
   const tirar = (id: number) => setLinhas(linhas.filter((l) => l.id !== id));
-  const planilha = () => baixarCsv('notas-da-comissao', [['Negócio', 'Comissão digitada', 'Valor do serviço', ...COLUNAS.map(([, nome]) => nome)], ...notas.map((n) => [n.nome, n.digitado, n.nota.valor, ...COLUNAS.map(([k]) => n.nota[k])]), ['Soma', r2(notas.reduce((s, n) => s + n.digitado, 0)), r2(notas.reduce((s, n) => s + n.nota.valor, 0)), ...COLUNAS.map(([k]) => soma(k))]]);
+  const planilha = () => baixarCsv('notas-da-comissao', [['Negócio', 'Comissão digitada', 'Valor do serviço', ...COLUNAS.map(([, nome]) => nome)], ...notas.map((n) => [n.nome, n.comissao, n.nota.valor, ...COLUNAS.map(([k]) => n.nota[k])]), ['Soma', r2(notas.reduce((s, n) => s + n.comissao, 0)), r2(notas.reduce((s, n) => s + n.nota.valor, 0)), ...COLUNAS.map(([k]) => soma(k))]]);
 
   return (
     <Pagina titulo="A nota da comissão, campo por campo" guia="Cada negócio pede uma nota. A companhia compra o serviço e entra em Tomador. O segurado entra em Destinatário, porque pode ser ele quem recupera o tributo.">
       <div className="mesa da-nota">
-        <Painel mudou={mudou} voltar={voltar} aoVivo={[['Comissão', reais(atual.digitado)], ['Total da nota', reais(atual.nota.total)]]}>
+        <Painel mudou={mudou} voltar={voltar} aoVivo={[['Comissão', reais(atual.comissao)], ['Total da nota', reais(atual.nota.total)]]}>
           <div><Escolher className="de-dois" titulo="Como recebe" valor={m.como} opcoes={CAMINHOS.map((c, i) => [i, NOMES_CAMINHO[c]] as const)} mudar={(como) => mudar({ como })} /></div>
           {!noDas && <div><Escolher titulo="A companhia" valor={m.dentro} opcoes={[[0, 'Soma o tributo'], [1, 'Mantém o total']]} mudar={(dentro) => mudar({ dentro })} /></div>}
           {(caminho === 'pf' || caminho === 'presumido') && <div><Controle rotulo="ISS da cidade" valor={m.iss} min={2} max={5} passo={0.5} formato={(v) => pct(v / 100, 1)} mudar={(iss) => mudar({ iss })} dica={<Ir para="geral/iss" abrir={abrir}>Procurar a alíquota da cidade</Ir>} /></div>}
@@ -79,7 +79,7 @@ export function Nota({ abrir }: { abrir: Abrir }) {
             {notas.map((n) => (
               <li key={n.id} className={n.id === atual.id ? 'aberta' : undefined}>
                 <input aria-label="Negócio" value={n.nome} onChange={(e) => editar(n.id, { nome: e.target.value })} />
-                <span className="com-unidade"><span aria-hidden="true">R$</span><input type="number" inputMode="decimal" min={0} step="0.01" aria-label={`Comissão de ${n.nome}, em reais`} value={n.comissao} onChange={(e) => editar(n.id, { comissao: e.target.value })} /></span>
+                <Valor aria-label={`Comissão de ${n.nome}, em reais`} valor={n.comissao} mudar={(comissao) => editar(n.id, { comissao })} />
                 <span className="total"><small>Total da nota</small>{num(n.nota.total, 2)}</span>
                 <button type="button" className="elo" aria-pressed={n.id === atual.id} onClick={() => setAberta(n.id)}>Ver a nota</button>
                 {notas.length > 1 && <button type="button" className="icone" aria-label={`Tirar ${n.nome}`} onClick={() => tirar(n.id)}><Icone nome="fechar" /></button>}

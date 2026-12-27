@@ -2,7 +2,7 @@
 import movimentosJson from '@regras/movimentos.json';
 import { creditoDeCompras, TIPOS_RESSEGURADORA, type TipoResseguradora } from './apuracao';
 import { diario, lancamento, r2, tributo, type Lancamento, type Partida } from './base';
-import { calcularCorretor, type Regime } from './corretor';
+import { calcularCorretor, type Modo, type Regime } from './corretor';
 import { ALIQUOTAS, aliquotaFinanceira } from './regras';
 
 export type Frente = 'seguradora' | 'resseguradora';
@@ -139,11 +139,15 @@ export interface EntradaVidaCorretor {
   regime?: Regime;
   receita_mensal?: number;
   aliquota_iss?: number;
+  modo?: Modo;
 }
 
-/** A comissão de um contrato, da venda ao encerramento. As alíquotas saem do mês inteiro do corretor. */
-export function calcularVidaCorretor({ etapas, regime = 'simples', receita_mensal = 50000, aliquota_iss = 0.05 }: EntradaVidaCorretor) {
-  const doMes = (ano: number) => calcularCorretor({ comissao: receita_mensal, regime, ano, aliquota_iss });
+/**
+ * A comissão de um contrato, da venda ao encerramento. As alíquotas saem do mês inteiro do corretor.
+ * Em "fora" a companhia soma o tributo à comissão. Em "dentro" ela paga o mesmo total, e o tributo sai da comissão.
+ */
+export function calcularVidaCorretor({ etapas, regime = 'simples', receita_mensal = 50000, aliquota_iss = 0.05, modo = 'fora' }: EntradaVidaCorretor) {
+  const doMes = (ano: number) => calcularCorretor({ comissao: receita_mensal, regime, ano, aliquota_iss, modo });
   const atual = doMes(2026);
   if (!atual) return null;
   let acumulado_hoje = 0;
@@ -157,11 +161,12 @@ export function calcularVidaCorretor({ etapas, regime = 'simples', receita_mensa
     const hoje = r2(parte * atual.carga);
     const novo = r2(parte * mes.carga);
     const destaque = r2(parte * mes.destaque);
+    const pago = modo === 'dentro' ? comissao : r2(comissao + destaque);
     const fica_hoje = r2(comissao - hoje);
-    const fica_novo = r2(comissao + destaque - novo);
+    const fica_novo = r2(pago - novo);
     acumulado_hoje = r2(acumulado_hoje + fica_hoje);
     acumulado_novo = r2(acumulado_novo + fica_novo);
-    saida.push({ ano: etapa.ano, comissao, hoje, novo, destaque, fica_hoje, fica_novo, acumulado_hoje, acumulado_novo, credito_cliente: r2(parte * mes.credito_cliente) });
+    saida.push({ ano: etapa.ano, comissao, hoje, novo, destaque, pago, fica_hoje, fica_novo, acumulado_hoje, acumulado_novo, credito_cliente: r2(parte * mes.credito_cliente) });
   }
   return {
     etapas: saida,
@@ -169,6 +174,7 @@ export function calcularVidaCorretor({ etapas, regime = 'simples', receita_mensa
     hoje: somar(saida, 'hoje'),
     novo: somar(saida, 'novo'),
     destaque: somar(saida, 'destaque'),
+    pago: somar(saida, 'pago'),
     credito_cliente: somar(saida, 'credito_cliente'),
     fica_hoje: acumulado_hoje,
     fica_novo: acumulado_novo,

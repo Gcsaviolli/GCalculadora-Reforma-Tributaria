@@ -27,10 +27,6 @@
   max-width: 420px;
   margin-bottom: var(--e4);
 }
-.pilha {
-  display: grid;
-  gap: 8px;
-}
 .painel h2 {
   font-size: 1.13rem;
 }

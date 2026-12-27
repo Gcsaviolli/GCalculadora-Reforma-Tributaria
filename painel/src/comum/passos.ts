@@ -118,11 +118,14 @@ function passosDaMargem(x: Margem, o: { ano: number; receitas: Termo[]; deducoes
 
 const PIS_COFINS = ALIQUOTAS.regra_atual.pis_cofins_companhia;
 
+const sinistroRetidoDe = (e: Required<EntradaSeguradora>) => r2(Math.max(0, e.sinistros_sem_credito + e.sinistros_com_credito - e.salvados - e.recuperacao_resseguro));
+/** Base de PIS e Cofins da companhia: o prêmio que ficou, menos o sinistro que ela pagou por conta própria. */
+export const baseDeHoje = (e: Required<EntradaSeguradora>) => Math.max(0, r2(e.premios - e.restituicoes - e.cosseguro_cedido - e.resseguro_cedido - sinistroRetidoDe(e)));
+
 export function passosDaSeguradora(e: Required<EntradaSeguradora>): Passo[] {
   const x = calcularSeguradora(e);
-  const sinistros = r2(e.sinistros_sem_credito + e.sinistros_com_credito);
-  const sinistroRetido = r2(Math.max(0, sinistros - e.salvados - e.recuperacao_resseguro));
-  const baseHoje = Math.max(0, r2(e.premios - e.restituicoes - e.cosseguro_cedido - e.resseguro_cedido - sinistroRetido));
+  const sinistroRetido = sinistroRetidoDe(e);
+  const baseHoje = baseDeHoje(e);
   return [
     ...passosDaMargem(x, {
       ano: e.ano,
