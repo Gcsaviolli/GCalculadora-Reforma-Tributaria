@@ -1,0 +1,82 @@
+/* Papel: só o conteúdo da tela aberta, em preto sobre branco. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+  :root,
+  :root[data-theme] {
+    color-scheme: only light;
+    font-size: 10.5pt;
+  }
+  .casca {
+    display: block;
+  }
+  .trilho,
+  .topo,
+  .secoes,
+  .rodape,
+  .recado,
+  .busca,
+  .balao,
+  .pular,
+  .seguir,
+  .acoes,
+  .troca,
+  .nao-imprime,
+  input[type="range"] {
+    display: none !important;
+  }
+  .so-papel {
+    display: block;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .abre {
+    padding-top: 0;
+  }
+  h1 {
+    font-size: 20pt;
+    max-width: none;
+  }
+  h2 {
+    font-size: 13pt;
+  }
+  .bloco {
+    margin-top: 7mm;
+  }
+  .bloco > header {
+    break-after: avoid;
+    margin-bottom: 3mm;
+  }
+  li,
+  tr,
+  .numeros > div,
+  .aviso {
+    break-inside: avoid;
+  }
+  .mesa {
+    display: block;
+  }
+  .numeros {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 6mm;
+  }
+  .numeros .numero {
+    font-size: 16pt;
+  }
+  .palavra {
+    text-decoration: none;
+  }
+  .selo {
+    min-height: 0;
+    padding: 0 4px;
+    font-size: 8pt;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

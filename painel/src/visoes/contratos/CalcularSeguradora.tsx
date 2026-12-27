@@ -6,7 +6,7 @@ import { passosDaSeguradora } from '../../comum/passos';
 import { escolher, mesDaSeguradora, produtosDe } from '../../comum/vidas';
 import { calcularSeguradora } from '../../motor/apuracao';
 import { ANOS } from '../../motor/regras';
-import { Calcular, type PropsCalcular } from './comum';
+import { Calcular, type PropsCalcular } from './Calcular';
 
 const LISTA_ANOS = opcoesDeAno(ANOS);
 const IOF = [['0.0738', 'Geral, 7,38%'], ['0.0038', 'Vida e acidentes, 0,38%'], ['0', 'Rural, garantia e SFH, zero']] as const;

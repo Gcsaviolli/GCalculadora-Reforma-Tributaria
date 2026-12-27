@@ -8,7 +8,7 @@ import { CampoNumero, DeOndeVem, Destaques, Segmento, useNumero } from '../../co
 import { noSimples } from '../../comum/comissao';
 import { normasDe } from '../../comum/catalogos';
 import { comSinal, pct, reais } from '../../comum/formato';
-import type { Abrir } from '../../comum/rotas';
+import { telaDoContrato, type Abrir } from '../../comum/rotas';
 import { AVISO, escolher, etapasDoCorretor, produtosDoCorretor, vidaDoCorretor, type Produto } from '../../comum/vidas';
 import type { Regime } from '../../motor/corretor';
 import { aliquotaCorretagem } from '../../motor/regras';
@@ -108,8 +108,8 @@ export function VidaDoCorretor({ item, mudar, abrir }: { item?: string; mudar: (
           }
         />
         <p className="portas">
-          <button type="button" className="elo" onClick={() => abrir({ visao: 'seguradora', aba: 'vida', item: p.id })}>Ver o lado da companhia neste contrato</button>
-          <button type="button" className="elo" onClick={() => abrir({ visao: 'corretor', aba: 'nota' })}>Ver a nota preenchida</button>
+          <button type="button" className="elo" onClick={() => abrir(telaDoContrato('seguradora', p.id))}>Ver o lado da companhia neste contrato</button>
+          <button type="button" className="elo" onClick={() => abrir({ visao: 'autonomo', aba: 'nota' })}>Ver a nota preenchida</button>
         </p>
         <p className="apoio">Sustentam esta história: <Normas ids={normasDe(regras).map((n) => n.id)} abrir={abrir} /></p>
         <DeOndeVem ids={[...regras, 'exemplos-ficticios']} />

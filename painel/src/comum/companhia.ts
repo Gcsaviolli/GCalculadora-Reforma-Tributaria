@@ -1,10 +1,13 @@
 import dados from '@dados/companhia.json';
-import { calcularCompanhia, type FatoresDeCliente, type GrupoId } from '../motor/companhia';
+import { calcularCompanhia, calcularRepasse, type FatoresDeCliente, type GrupoId } from '../motor/companhia';
 
 export const { aviso: AVISO_COMPANHIA, clientes: CLIENTES_INICIAIS, premissas: PREMISSAS } = dados;
 
 /** A GCS Seguradora inteira, com os fatores de cliente escolhidos na tela. */
 export const companhiaCom = (fatores: Required<FatoresDeCliente>, ano = 2027) => calcularCompanhia({ contas: dados.contas, ...PREMISSAS, ...fatores, ano });
+
+/** A mesma companhia, com parte do ganho no preço. repasse vai de 0 a 1. */
+export const repasseCom = (fatores: Required<FatoresDeCliente>, repasse: number, ano = 2027) => calcularRepasse({ contas: dados.contas, ...PREMISSAS, ...fatores, ano, repasse });
 
 export const NOMES_GRUPO: Record<GrupoId, [nome: string, nota: string]> = {
   pf: ['Pessoa física', 'Não toma crédito. A indenização reduz a base.'],

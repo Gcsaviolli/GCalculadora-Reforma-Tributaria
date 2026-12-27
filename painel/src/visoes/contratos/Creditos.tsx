@@ -1,7 +1,7 @@
 import creditos from '@regras/creditos.json';
 import { useState } from 'react';
-import { DeOndeVem, Fontes, Secao, Segmento, Selos } from '../componentes/ui';
-import type { Fonte, Grau } from '../comum/catalogos';
+import { DeOndeVem, Fontes, Secao, Segmento, Selos } from '../../componentes/ui';
+import type { Fonte, Grau } from '../../comum/catalogos';
 
 interface Destino {
   tipo: string;

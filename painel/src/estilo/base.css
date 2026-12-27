@@ -1,0 +1,218 @@
+/* Variáveis e elementos. Cada cor tem um trabalho só. */
+:root {
+  color-scheme: light dark;
+
+  /* Superfícies */
+  --fundo: light-dark(#fff, #0e0a18);
+  --suave: light-dark(#f7f4fc, #181226);
+  --topo: light-dark(#ebe4f7, #1b1130);
+  --topo-suave: light-dark(#ddd2f0, #2a1d47);
+  --topo-fio: light-dark(#cbbfe0, #43365f);
+
+  /* Tinta */
+  --texto: light-dark(#150f22, #f3f0fa);
+  --apoio: light-dark(#5d5670, #aaa2bf);
+  --topo-apoio: light-dark(#51496a, #c3b9da);
+
+  /* Fio separa, borda delimita controle */
+  --linha: light-dark(#dcd7e6, #2d2640);
+  --borda: light-dark(#7d7196, #8a7ea6);
+
+  /* Ação: o que se toca */
+  --acao: light-dark(#4c1d95, #b79dff);
+  --acao-texto: light-dark(#fff, #150f22);
+  --acao-suave: light-dark(#efe8fc, #2a1d47);
+  --foco: light-dark(#6d28d9, #d9ccff);
+
+  /* Hoje é cinza. Regra nova é roxo. Vermelho é o que piora para quem lê. */
+  --hoje: light-dark(#857a9c, #8579a0);
+  --hoje-suave: light-dark(#ded7ea, #352b4d);
+  --nova: light-dark(#6d28d9, #9b7bf7);
+  --nova-suave: light-dark(#b79df0, #5b3fb0);
+  --piora: light-dark(#b23a1e, #f0805f);
+  --piora-suave: light-dark(#fbece7, #2f1712);
+
+  /* Dourado é o que é nosso: leitura, estimativa, exemplo */
+  --dourado: #e2bb4a;
+  --dourado-suave: light-dark(#fbf5e3, #241c0d);
+  --dourado-texto: light-dark(#6b4c00, #e2bb4a);
+
+  /* Espaço, de 4 em 4 */
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 24px;
+  --e6: 32px;
+  --e7: 48px;
+  --e8: 64px;
+
+  --canto: 6px;
+  --alvo: 44px;
+  --trilho: 244px;
+  --barra: 56px;
+}
+/* "only" impede que o navegador escureça a página de quem escolheu o tema claro. */
+:root[data-theme="light"] {
+  color-scheme: only light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--barra) + 24px);
+}
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1rem/1.5 "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset,
+blockquote,
+table {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+fieldset {
+  border: 0;
+}
+h1,
+h2,
+.numero {
+  font-stretch: 78%;
+  font-weight: 800;
+  letter-spacing: -0.006em;
+}
+h1 {
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 2.9rem);
+  line-height: 1.04;
+  max-width: 21ch;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.81rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 1.12rem;
+  font-stretch: 90%;
+  font-weight: 750;
+  line-height: 1.25;
+}
+h4 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+b,
+strong {
+  font-weight: 700;
+}
+small,
+.apoio {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--apoio);
+}
+.numero {
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+caption {
+  text-align: left;
+}
+td,
+time,
+dd {
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+h1:focus,
+main:focus {
+  outline: 0;
+}
+[hidden] {
+  display: none !important;
+}
+svg.i {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.so-papel {
+  display: none;
+}
+.nao-quebra {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -91,7 +91,7 @@
       "ed0-cfc-ot3"
     ],
     "exemplo": null,
-    "tela": "seguradora/vida/automovel",
+    "tela": "contratos/seguro/automovel",
     "chamada": "Ver os lançamentos do automóvel",
     "publicos": [
       "seguradora"

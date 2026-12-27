@@ -11,6 +11,9 @@ import { diasAte } from './formato';
 import { ehCapital, issPorAno, MUNICIPIOS, municipioDe, procurar } from './iss';
 import { HISTORIA, NOTICIAS } from './noticias';
 import { marcarTermos, PUBLICOS, publicoDe, TERMOS } from './publicos';
+import { buscar } from './busca';
+import { escreverCenario, lerCenario } from './cenario';
+import { textoCsv } from './levar';
 import { avaliar, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, type Passo } from './passos';
 import { abasDe, escreverEndereco, lerEndereco, LINKS, VISOES } from './rotas';
 import { escolher, etapasDoCorretor, FRENTES, mesDaResseguradora, mesDaSeguradora, produtosDe, produtosDoCorretor, vidaDe, vidaDoCorretor } from './vidas';
@@ -245,7 +248,25 @@ describe('endereços', () => {
   it('abre a primeira aba quando o endereço não existe', () => {
     expect(lerEndereco('')).toEqual({ visao: 'newsletter', aba: 'edicao' });
     expect(lerEndereco('#nada/nota')).toEqual({ visao: 'newsletter', aba: 'edicao' });
-    expect(lerEndereco('#seguradora/xyz/automovel')).toEqual({ visao: 'seguradora', aba: 'vida' });
+    expect(lerEndereco('#contratos/xyz/automovel')).toEqual({ visao: 'contratos', aba: 'seguro' });
+  });
+  it('link da versão anterior leva à tela que ficou no lugar', () => {
+    const casos: Record<string, string> = {
+      '#seguradora': '#contratos/seguro',
+      '#seguradora/vida/automovel': '#contratos/seguro/automovel',
+      '#seguradora/companhia': '#executivo/impacto/seguradora',
+      '#seguradora/calcular/automovel': '#contratos/calcular/seguradora.automovel',
+      '#resseguradora/vida/quota-parte': '#contratos/resseguro/quota-parte',
+      '#corretor/vida': '#contratos/corretagem',
+      '#corretor/nota': '#autonomo/nota',
+      '#corretor/calcular/iss-2.5': '#contratos/calcular/corretora.iss-2.5',
+      '#newsletter/normas/lc-214': '#newsletter/normas/lc-214',
+      '#geral/iss/3550308': '#geral/iss/3550308',
+    };
+    for (const [antigo, novo] of Object.entries(casos)) expect(escreverEndereco(lerEndereco(antigo)), antigo).toBe(novo);
+  });
+  it('o cenário no fim do link não atrapalha a leitura da tela', () => {
+    expect(lerEndereco('#executivo/impacto/seguradora?pj=40&ano=2030')).toEqual({ visao: 'executivo', aba: 'impacto', item: 'seguradora' });
   });
   it('ida e volta sem perda, com e sem item', () => {
     for (const { id } of VISOES) {
@@ -255,8 +276,8 @@ describe('endereços', () => {
     }
   });
   it('o apontamento leva a tela de onde partiu', () => {
-    const url = new URL(LINKS.apontar({ visao: 'seguradora', aba: 'vida', item: 'automovel' }));
-    expect(url.searchParams.get('onde')).toBe('seguradora/vida/automovel');
+    const url = new URL(LINKS.apontar({ visao: 'contratos', aba: 'seguro', item: 'automovel' }));
+    expect(url.searchParams.get('onde')).toBe('contratos/seguro/automovel');
   });
 });
 
@@ -305,5 +326,37 @@ describe('conta passo a passo', () => {
               expect(ultimo(passos, 'hoje'), onde).toBe(calcularCorretor({ ...e, ano: 2026 })!.liquido);
             }
           }
+  });
+});
+
+describe('cenário no endereço', () => {
+  const padrao = { pj: 35, ano: 2027 };
+  const limites = { pj: [0, 100], ano: [2027, 2033] } as const;
+  it('escreve só o que mudou e lê de volta', () => {
+    expect(escreverCenario(padrao, padrao)).toBe('');
+    const novo = { pj: 40, ano: 2027 };
+    expect(escreverCenario(novo, padrao)).toBe('?pj=40');
+    expect(lerCenario('#executivo/impacto?pj=40', padrao, limites)).toEqual(novo);
+  });
+  it('ignora chave estranha, texto e valor fora do limite', () => {
+    expect(lerCenario('#x?pj=900&ano=abc&outro=1', padrao, limites)).toEqual({ pj: 100, ano: 2027 });
+  });
+});
+
+describe('planilha', () => {
+  it('usa vírgula decimal, separa por ponto e vírgula e protege texto que parece fórmula', () => {
+    expect(textoCsv([['Conta', 'Valor'], ['=SOMA(A1)', 10.5], ['a;b', -3]])).toBe('\uFEFFConta;Valor\r\n\'=SOMA(A1);10,5\r\n"a;b";-3');
+  });
+});
+
+describe('busca', () => {
+  it('acha tela, contrato, norma e palavra, sem acento e em qualquer ordem', () => {
+    expect(buscar('automovel')[0].tela).toEqual({ visao: 'contratos', aba: 'seguro', item: 'automovel' });
+    expect(buscar('credito toma').some((a) => a.titulo === 'Quem toma crédito')).toBe(true);
+    expect(buscar('lc 214').some((a) => a.tipo === 'Norma')).toBe(true);
+    expect(buscar('xyzw')).toEqual([]);
+  });
+  it('todo achado leva a uma tela que existe', () => {
+    for (const { tela, titulo } of buscar('e', 9999)) expect(lerEndereco(escreverEndereco(tela)), titulo).toEqual(tela);
   });
 });

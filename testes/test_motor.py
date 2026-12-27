@@ -10,7 +10,7 @@ import pytest
 
 from motor.base import desequilibrados, r2, totais, tributo
 from motor.regras import ANOS, aliquota_corretagem, aliquota_financeira
-from motor.registro import FUNCOES, calcular_carteira, calcular_companhia, calcular_corretor, calcular_seguradora, calcular_vida, calcular_vida_corretor, simples_nacional
+from motor.registro import FUNCOES, calcular_carteira, calcular_companhia, calcular_corretor, calcular_repasse, calcular_seguradora, calcular_vida, calcular_vida_corretor, simples_nacional
 from motor.corretor import REGIMES
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -166,6 +166,30 @@ def test_quanto_mais_cliente_credita_maior_o_tributo_e_o_credito_concedido() -> 
     assert x[0]["carteira"]["credito_concedido"] == 0
     assert x[0]["apuracao"]["tributo"] < x[1]["apuracao"]["tributo"] < x[2]["apuracao"]["tributo"]
     assert x[1]["carteira"]["credito_concedido"] < x[2]["carteira"]["credito_concedido"]
+
+
+@pytest.mark.parametrize(("ano", "credita"), itertools.product((2027, 2033), (0, 0.6, 1)))
+def test_repasse_vai_do_premio_cheio_ate_o_lucro_de_hoje(ano: int, credita: float) -> None:
+    outros = {**COMPANHIA["premissas"], **COMPANHIA["clientes"], "pj_com_credito": credita, "ano": ano}
+    x = [calcular_repasse(COMPANHIA["contas"], r, **outros) for r in (0, 0.5, 1)]
+    cheio = calcular_companhia(COMPANHIA["contas"], **outros)
+    assert x[0]["companhia"] == cheio
+    assert 0 < x[0]["reducao_limite"] < 0.1
+    assert x[2]["companhia"]["nova"]["dre"]["lucro"] == pytest.approx(cheio["hoje"]["dre"]["lucro"], abs=1)
+    for r in x:
+        c = r["companhia"]
+        # O lado de hoje não depende do preço novo, e o balanço fecha nos dois.
+        assert c["hoje"] == cheio["hoje"] and c["inicio"] == cheio["inicio"]
+        assert c["nova"]["diferenca_do_balanco"] == 0
+    # Mais repasse, mais ganho para o cliente e menos para a companhia.
+    assert x[0]["ganho_dos_clientes"] < x[1]["ganho_dos_clientes"] < x[2]["ganho_dos_clientes"]
+    assert x[0]["ganho_da_companhia"] > x[1]["ganho_da_companhia"] > x[2]["ganho_da_companhia"]
+
+
+def test_repasse_recusa_valor_fora_do_intervalo() -> None:
+    for r in (-0.1, 1.1):
+        with pytest.raises(ValueError):
+            calcular_repasse(COMPANHIA["contas"], r)
 
 
 @pytest.mark.parametrize("entrada", [{"participacao_pj": 1.1}, {"pj_com_credito": -0.1}, {"indenizacao_pj": 0}, {"comissao_pj": 0}])

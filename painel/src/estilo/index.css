@@ -1,0 +1,13 @@
+/* A ordem importa: o que vem depois ganha. Cada visão tem o seu arquivo e só mexe nas próprias classes. */
+@layer anterior;
+@import "./anterior.css" layer(anterior);
+@import "./base.css";
+@import "./casca.css";
+@import "./pecas.css";
+@import "./newsletter.css";
+@import "./geral.css";
+@import "./executivo.css";
+@import "./colaborador.css";
+@import "./autonomo.css";
+@import "./contratos.css";
+@import "./impressao.css";

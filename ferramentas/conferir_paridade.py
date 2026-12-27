@@ -71,7 +71,9 @@ def montar_casos() -> list[dict[str, Any]]:
         p = reais(5e6)
         caso("calcular_carteira", premios=p, sinistros=reais(p * 1.2), comissoes=reais(p * 0.4), salvados=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), **fatores)
         contas = companhia["contas"] if i % 2 else {k: r2(v * sorteio.uniform(0.3, 1.7)) for k, v in companhia["contas"].items()}
-        caso("calcular_companhia", contas=contas, fracao_regular=round(sorteio.random(), 2), fracao_do_rendimento=round(sorteio.random(), 2), ir_efetivo=0.35, **fatores)
+        premissas = {"fracao_regular": round(sorteio.random(), 2), "fracao_do_rendimento": round(sorteio.random(), 2), "ir_efetivo": 0.35}
+        caso("calcular_companhia", contas=contas, reducao_do_premio=sorteio.choice([0, 0.05, -0.03]), **premissas, **fatores)
+        caso("calcular_repasse", contas=contas, repasse=sorteio.choice([0, 0.25, 1]), **premissas, **fatores)
 
     # A vida: todos os contratos da página e contratos sorteados com qualquer movimento de cada frente.
     vidas = json.loads((RAIZ / "dados/vidas.json").read_text(encoding="utf-8"))

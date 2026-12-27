@@ -27,49 +27,49 @@
         "area": "Cadastro",
         "acao": "Guardar o regime tributário de cada segurado, para saber quem toma crédito.",
         "regra": "sinistro-conforme-segurado",
-        "tela": "seguradora/creditos"
+        "tela": "contratos/creditos"
       },
       {
         "area": "Comissões",
         "acao": "Conferir se toda comissão paga tem nota com o segurado identificado.",
         "regra": "comissao-de-quem-credita",
-        "tela": "corretor/nota"
+        "tela": "autonomo/nota"
       },
       {
         "area": "Sinistros",
         "acao": "Separar o que é pago ao segurado do que a companhia compra, como oficina e peças.",
         "regra": "deduzir-ou-creditar",
-        "tela": "seguradora/creditos"
+        "tela": "contratos/creditos"
       },
       {
         "area": "Produtos",
         "acao": "Refazer a conta dos ramos que hoje têm IOF zero ou de 0,38%, porque há pouco imposto para sair.",
         "regra": "iof-de-hoje",
-        "tela": "seguradora/vida/vida-em-grupo"
+        "tela": "contratos/seguro/vida-em-grupo"
       },
       {
         "area": "Contabilidade",
         "acao": "Abrir as contas 114461, 211671 e 211672 e definir como a estimativa será aferida.",
         "regra": "estimar-e-aferir",
-        "tela": "seguradora/vida/automovel"
+        "tela": "contratos/seguro/automovel"
       }
     ],
     "perguntas": [
       {
         "pergunta": "Meu produto vai pagar mais ou menos?",
-        "tela": "seguradora/vida"
+        "tela": "contratos/seguro"
       },
       {
         "pergunta": "Quanto crédito a companhia toma e quanto concede?",
-        "tela": "seguradora/companhia"
+        "tela": "executivo/impacto/seguradora"
       },
       {
         "pergunta": "Este gasto reduz a base ou gera crédito?",
-        "tela": "seguradora/creditos"
+        "tela": "contratos/creditos"
       },
       {
         "pergunta": "Quanto dá a apuração do meu mês?",
-        "tela": "seguradora/calcular"
+        "tela": "contratos/calcular/seguradora"
       }
     ]
   },
@@ -97,25 +97,25 @@
         "area": "Compras",
         "acao": "Reunir as notas de fornecedores com IBS e CBS destacados.",
         "regra": "resseguro-mantem-credito",
-        "tela": "resseguradora/vida/quota-parte"
+        "tela": "contratos/resseguro/quota-parte"
       },
       {
         "area": "Contratos",
         "acao": "Conversar com a cedente sobre o preço, porque o prêmio cedido deixa de reduzir a base dela.",
         "regra": "resseguro-sem-credito-ao-comprador",
-        "tela": "seguradora/vida/garantia"
+        "tela": "contratos/seguro/garantia"
       },
       {
         "area": "Cadastro",
         "acao": "Confirmar na SUSEP se cada empresa do contrato é local, admitida ou eventual.",
         "regra": "tipos-de-resseguradora",
-        "tela": "resseguradora/calcular"
+        "tela": "contratos/calcular/resseguradora"
       },
       {
         "area": "Caixa",
         "acao": "Planejar o caixa sem contar com prazo de devolução do saldo credor. A plataforma não supõe nenhum.",
         "regra": "resseguro-mantem-credito",
-        "tela": "resseguradora/calcular"
+        "tela": "contratos/calcular/resseguradora"
       },
       {
         "area": "Contabilidade",
@@ -126,15 +126,15 @@
     "perguntas": [
       {
         "pergunta": "O que muda em cada tipo de contrato?",
-        "tela": "resseguradora/vida"
+        "tela": "contratos/resseguro"
       },
       {
         "pergunta": "Quanto crédito sobra no meu mês?",
-        "tela": "resseguradora/calcular"
+        "tela": "contratos/calcular/resseguradora"
       },
       {
         "pergunta": "O que a cedente perde ao ceder?",
-        "tela": "seguradora/vida/garantia"
+        "tela": "contratos/seguro/garantia"
       }
     ]
   },
@@ -162,45 +162,45 @@
         "area": "Contrato",
         "acao": "Combinar com cada companhia se o tributo será somado à comissão ou ficará dentro dela.",
         "regra": "somado-ou-contido",
-        "tela": "corretor/calcular"
+        "tela": "contratos/calcular/corretora"
       },
       {
         "area": "Nota",
         "acao": "Ajustar o sistema para emitir uma nota por negócio, com o segurado identificado.",
         "regra": "uma-nota-por-negocio",
-        "tela": "corretor/nota"
+        "tela": "autonomo/nota"
       },
       {
         "area": "Código",
         "acao": "Conferir o código da corretagem no sistema, porque duas fontes oficiais discordam.",
         "regra": "codigo-da-corretagem",
-        "tela": "corretor/nota"
+        "tela": "autonomo/nota"
       },
       {
         "area": "Regime",
         "acao": "Comparar os regimes antes de decidir sobre o Simples híbrido.",
         "regra": "simples-aliquota",
-        "tela": "corretor/calcular"
+        "tela": "contratos/calcular/corretora"
       },
       {
         "area": "Estorno",
         "acao": "Combinar como tratar a comissão devolvida, porque ainda falta documento próprio.",
         "regra": "estorno-de-comissao",
-        "tela": "corretor/vida/prestamista"
+        "tela": "contratos/corretagem/prestamista"
       }
     ],
     "perguntas": [
       {
         "pergunta": "Quanto fica comigo por mês?",
-        "tela": "corretor/calcular"
+        "tela": "contratos/calcular/corretora"
       },
       {
         "pergunta": "Como preencho a nota?",
-        "tela": "corretor/nota"
+        "tela": "autonomo/nota"
       },
       {
         "pergunta": "Quanto fica em cada contrato?",
-        "tela": "corretor/vida"
+        "tela": "contratos/corretagem"
       }
     ]
   }

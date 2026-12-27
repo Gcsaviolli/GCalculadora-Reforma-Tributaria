@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Texto } from '../componentes/Balao';
-import { AntesDepois } from '../componentes/graficos';
-import { CampoDeslizante, CampoLista, DeOndeVem, Destaques, Linha, Secao, Selo, useNumero } from '../componentes/ui';
-import { AVISO_COMPANHIA, CLIENTES_INICIAIS, companhiaCom, LINHAS_ATIVO, LINHAS_DRE, LINHAS_PASSIVO, NOMES_GRUPO, PREMISSAS } from '../comum/companhia';
-import { comSinal, milhares, num, opcoesDeAno, pct, reais } from '../comum/formato';
-import type { Abrir } from '../comum/rotas';
-import { aliquotaFinanceira, ANOS } from '../motor/regras';
+import { Texto } from '../../componentes/Balao';
+import { AntesDepois } from '../../componentes/graficos';
+import { CampoDeslizante, CampoLista, DeOndeVem, Destaques, Linha, Secao, Selo, useNumero } from '../../componentes/ui';
+import { AVISO_COMPANHIA, CLIENTES_INICIAIS, companhiaCom, LINHAS_ATIVO, LINHAS_DRE, LINHAS_PASSIVO, NOMES_GRUPO, PREMISSAS } from '../../comum/companhia';
+import { comSinal, milhares, num, opcoesDeAno, pct, reais } from '../../comum/formato';
+import type { Abrir } from '../../comum/rotas';
+import { aliquotaFinanceira, ANOS } from '../../motor/regras';
 
 const LISTA_ANOS = opcoesDeAno(ANOS);
 const milhoes = (x: number) => `${reais(x / 1e6, 1)} milhões`;

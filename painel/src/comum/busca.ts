@@ -1,0 +1,77 @@
+import { FUNDAMENTOS, NORMAS } from './catalogos';
+import { NOTICIAS } from './noticias';
+import { semAcento, TERMOS } from './publicos';
+import { VISOES, type Endereco, type VisaoId } from './rotas';
+import { produtosDe } from './vidas';
+
+export interface Achado {
+  titulo: string;
+  tipo: string;
+  /** Texto que ajuda a achar e aparece embaixo do título. */
+  texto: string;
+  tela: Endereco;
+  /** Palavras a mais que levam a este item. */
+  outras?: string;
+}
+
+const tela = (visao: VisaoId, aba: string, item?: string): Endereco => ({ visao, aba, ...(item && { item }) });
+
+const DESCRICAO: Record<string, string> = {
+  'newsletter/edicao': 'O que foi publicado e o que muda aqui',
+  'newsletter/normas': 'As leis e orientações que sustentam a página',
+  'newsletter/calendario': 'Alíquotas e prazos, ano a ano',
+  'geral/resumo': 'O caminho do dinheiro e os sete passos',
+  'geral/credito': 'Treze perfis de pessoa física e empresa',
+  'geral/iss': 'Alíquota da corretagem em cada cidade',
+  'geral/perguntas': 'Respostas curtas, com a fonte',
+  'executivo/impacto': 'Tributo, lucro, caixa e preço de uma companhia',
+  'executivo/decisoes': 'O que decidir, quem decide e até quando',
+  'executivo/resumo': 'Uma folha para levar à reunião',
+  'colaborador/seguradora': 'O que muda em cada área e o que fazer',
+  'colaborador/resseguradora': 'O que muda em cada área e o que fazer',
+  'colaborador/corretora': 'O que muda em cada área e o que fazer',
+  'autonomo/quanto': 'Comissão do mês, hoje e na regra nova',
+  'autonomo/regime': 'Pessoa física, Simples, híbrido ou presumido',
+  'autonomo/nota': 'Os campos da nota da comissão',
+  'autonomo/cliente': 'Mensagens prontas para copiar',
+  'contratos/seguro': 'Doze seguros, do início ao fim',
+  'contratos/resseguro': 'Sete contratos, do início ao fim',
+  'contratos/corretagem': 'A comissão em cada contrato',
+  'contratos/creditos': 'O que abate a base e o que gera crédito',
+  'contratos/calcular': 'A conta do mês com os seus valores',
+};
+
+/** Outras fontes de busca, como as áreas e as perguntas, entram por aqui. */
+export type Fornecedor = () => Achado[];
+const FORNECEDORES: Fornecedor[] = [];
+export const incluirNaBusca = (f: Fornecedor) => FORNECEDORES.push(f);
+
+let indice: { achado: Achado; titulo: string; tudo: string }[] | undefined;
+function montar() {
+  const achados: Achado[] = [
+    ...VISOES.flatMap((v) => v.abas.map(([aba, nome]) => ({ titulo: nome, tipo: v.nome, texto: DESCRICAO[`${v.id}/${aba}`] ?? '', tela: tela(v.id, aba) }))),
+    ...FORNECEDORES.flatMap((f) => f()),
+    ...produtosDe('seguradora').map((p) => ({ titulo: p.nome, tipo: 'Seguro', texto: `${p.quem}.`, outras: p.familia, tela: tela('contratos', 'seguro', p.id) })),
+    ...produtosDe('resseguradora').map((p) => ({ titulo: p.nome, tipo: 'Resseguro', texto: `${p.quem}.`, outras: p.familia, tela: tela('contratos', 'resseguro', p.id) })),
+    ...TERMOS.map((t) => ({ titulo: t.nome, tipo: 'Palavra', texto: t.texto, outras: t.formas.join(' '), tela: tela('newsletter', 'normas', t.normas[0]) })),
+    ...NORMAS.map((n) => ({ titulo: n.nome, tipo: 'Norma', texto: n.define, tela: tela('newsletter', 'normas', n.id) })),
+    ...FUNDAMENTOS.filter((f) => f.normas.length).map((f) => ({ titulo: f.titulo, tipo: 'Regra', texto: f.explicacao, tela: tela('newsletter', 'normas', f.normas[0]) })),
+    ...NOTICIAS.itens.map((n) => ({ titulo: n.titulo, tipo: 'Publicação', texto: n.resumo, tela: tela('newsletter', 'edicao') })),
+  ];
+  return achados.map((achado) => ({ achado, titulo: semAcento(achado.titulo), tudo: semAcento(`${achado.titulo} ${achado.texto} ${achado.outras ?? ''} ${achado.tipo}`) }));
+}
+
+/** Todas as palavras precisam aparecer. Título que começa com a busca vem primeiro. */
+export function buscar(texto: string, limite = 24): Achado[] {
+  indice ??= montar();
+  const palavras = semAcento(texto).split(/\s+/).filter(Boolean);
+  if (!palavras.length) return indice.slice(0, VISOES.reduce((s, v) => s + v.abas.length, 0)).map((x) => x.achado);
+  const inteiro = palavras.join(' ');
+  const nota = (x: { titulo: string }) => (x.titulo.startsWith(inteiro) ? 0 : palavras.every((p) => x.titulo.includes(p)) ? 1 : palavras.some((p) => x.titulo.includes(p)) ? 2 : 3);
+  return indice
+    .filter((x) => palavras.every((p) => x.tudo.includes(p)))
+    .map((x, i) => ({ x, i, n: nota(x) }))
+    .sort((a, b) => a.n - b.n || a.i - b.i)
+    .slice(0, limite)
+    .map(({ x }) => x.achado);
+}

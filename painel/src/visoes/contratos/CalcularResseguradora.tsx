@@ -5,7 +5,7 @@ import { menos, reais } from '../../comum/formato';
 import { passosDaResseguradora } from '../../comum/passos';
 import { escolher, mesDaResseguradora, produtosDe } from '../../comum/vidas';
 import { calcularResseguradora, TIPOS_RESSEGURADORA, type TipoResseguradora } from '../../motor/apuracao';
-import { Calcular, type PropsCalcular } from './comum';
+import { Calcular, type PropsCalcular } from './Calcular';
 
 const TIPOS = Object.entries(TIPOS_RESSEGURADORA).map(([k, t]) => [k as TipoResseguradora, t.nome] as const);
 

@@ -6,7 +6,7 @@ import type { Grau } from '../../comum/catalogos';
 import { plural, reais } from '../../comum/formato';
 import { HISTORIA, NOTICIAS, type Noticia } from '../../comum/noticias';
 import { publicoDe } from '../../comum/publicos';
-import { lerEndereco, visaoDe, type Abrir } from '../../comum/rotas';
+import { lerEndereco, telaDoContrato, visaoDe, type Abrir } from '../../comum/rotas';
 import { escolher, produtosDe, produtosDoCorretor, vidaDe, vidaDoCorretor } from '../../comum/vidas';
 import { OndeTrabalha, SuaArea } from './Area';
 
@@ -47,7 +47,7 @@ function CapituloDaHistoria({ c, abrir }: { c: Capitulo; abrir: Abrir }) {
               <p className="apoio">{n.texto}.</p>
             </>
           )}
-          <button type="button" onClick={() => abrir(c.exemplo ? { visao: c.exemplo[0], aba: 'vida', item: c.exemplo[1] } : lerEndereco(c.tela!))}>{c.chamada ?? 'Acompanhar do início ao fim'}</button>
+          <button type="button" onClick={() => abrir(c.exemplo ? telaDoContrato(...c.exemplo) : lerEndereco(c.tela!))}>{c.chamada ?? 'Acompanhar do início ao fim'}</button>
         </div>
       </div>
     </li>

@@ -67,6 +67,8 @@ const CONTAS = [
   'contas_a_pagar', 'outros_debitos', 'outros_creditos', 'receitas_financeiras', 'despesas_financeiras', 'caixa', 'aplicacoes', 'participacoes', 'dividendos',
 ] as const;
 export type Contas = Record<(typeof CONTAS)[number], number>;
+/** Contas que acompanham o preço. A comissão é uma porcentagem do prêmio. */
+const SEGUEM_O_PREMIO = ['premios_emitidos', 'aumento_ppng', 'aumento_premios_a_receber', 'comissoes', 'aumento_comissao_diferida'] as const;
 
 /** Resultado do ano. Despesa aparece com sinal negativo. */
 function demonstrar(c: Contas, tributos: number, compras: number, irEfetivo: number) {
@@ -122,37 +124,54 @@ export interface EntradaCompanhia extends FatoresDeCliente {
   fracao_do_rendimento?: number;
   fracao_regular?: number;
   ano?: number;
+  /** Muda só a regra nova: 0,05 baixa em 5% o prêmio sem tributo e o que acompanha o prêmio, como a comissão. */
+  reducao_do_premio?: number;
 }
 
 /** Doze meses com as mesmas operações, pela regra de hoje e pela regra nova. Um doze avos do tributo fica a recolher no fim. */
-export function calcularCompanhia({ contas: c, participacao_pj = 0.35, pj_com_credito = 0.6, indenizacao_pj = 1, comissao_pj = 1, iof = 0.0738, ir_efetivo = 0.35, fracao_do_rendimento = 0.7, fracao_regular = 0.8, ano = 2027 }: EntradaCompanhia) {
-  const recebido = r2(c.premios_emitidos - c.aumento_premios_a_receber);
+export function calcularCompanhia({ contas: c, participacao_pj = 0.35, pj_com_credito = 0.6, indenizacao_pj = 1, comissao_pj = 1, iof = 0.0738, ir_efetivo = 0.35, fracao_do_rendimento = 0.7, fracao_regular = 0.8, ano = 2027, reducao_do_premio = 0 }: EntradaCompanhia) {
+  if (!(reducao_do_premio > -1 && reducao_do_premio < 1)) throw new Error('A redução do prêmio precisa ficar entre -100% e 100%');
+  const nova: Contas = reducao_do_premio ? { ...c, ...Object.fromEntries(SEGUEM_O_PREMIO.map((k) => [k, r2(c[k] * (1 - reducao_do_premio))])) } : c;
   const pago = r2(c.indenizacoes + c.assistencia_e_despesas - c.aumento_sinistros_a_pagar);
   const compras = r2(c.servicos_de_terceiros + c.instalacoes + c.publicidade);
-  const carteira = calcularCarteira({ premios: recebido, sinistros: pago, comissoes: c.comissoes, salvados: c.salvados_e_ressarcimentos, rendimento_reservas: r2(c.receitas_financeiras * fracao_do_rendimento), participacao_pj, pj_com_credito, indenizacao_pj, comissao_pj, iof, ano });
-  const [pf, pjSem, com] = carteira.grupos;
-  const { lancamentos: _, ...apuracao } = calcularSeguradora({
-    premios: recebido,
-    sinistros_sem_credito: r2(pf.sinistro + pjSem.sinistro),
-    sinistros_com_credito: com.sinistro,
-    salvados: r2(pf.salvados + pjSem.salvados),
-    comissoes: c.comissoes,
-    resseguro_cedido: c.resseguro_cedido,
-    // Salvado de quem toma crédito só pesa na conta de hoje, onde reduz o sinistro como a recuperação do resseguro.
-    recuperacao_resseguro: r2(c.recuperacao_resseguro + com.salvados),
-    rendimento_reservas: r2(pf.rendimento + pjSem.rendimento),
-    fracao_sem_credito: 1,
-    compras_pagas: compras,
-    fracao_regular,
-    iof,
-    ano,
-  });
+  const apurar = (x: Contas) => {
+    const recebido = r2(x.premios_emitidos - x.aumento_premios_a_receber);
+    const carteira = calcularCarteira({ premios: recebido, sinistros: pago, comissoes: x.comissoes, salvados: c.salvados_e_ressarcimentos, rendimento_reservas: r2(c.receitas_financeiras * fracao_do_rendimento), participacao_pj, pj_com_credito, indenizacao_pj, comissao_pj, iof, ano });
+    const [pf, pjSem, com] = carteira.grupos;
+    const { lancamentos: _, ...apuracao } = calcularSeguradora({
+      premios: recebido,
+      sinistros_sem_credito: r2(pf.sinistro + pjSem.sinistro),
+      sinistros_com_credito: com.sinistro,
+      salvados: r2(pf.salvados + pjSem.salvados),
+      comissoes: x.comissoes,
+      resseguro_cedido: c.resseguro_cedido,
+      // Salvado de quem toma crédito só pesa na conta de hoje, onde reduz o sinistro como a recuperação do resseguro.
+      recuperacao_resseguro: r2(c.recuperacao_resseguro + com.salvados),
+      rendimento_reservas: r2(pf.rendimento + pjSem.rendimento),
+      fracao_sem_credito: 1,
+      compras_pagas: compras,
+      fracao_regular,
+      iof,
+      ano,
+    });
+    return { recebido, carteira, apuracao };
+  };
+  const { recebido, carteira, apuracao } = apurar(nova);
+  let recebidoHoje = recebido;
+  if (nova !== c) {
+    // O lado de hoje continua com o prêmio cheio.
+    const h = apurar(c);
+    recebidoHoje = h.recebido;
+    carteira.grupos.forEach((g, i) => (g.custo_hoje = h.carteira.grupos[i].custo_hoje));
+    const { iof_hoje, pis_cofins_hoje, hoje } = h.apuracao;
+    Object.assign(apuracao, { iof_hoje, pis_cofins_hoje, hoje, diferenca: r2(apuracao.efeito_liquido - hoje) });
+  }
 
   const inicio = balancoDe(c, 0, r2(apuracao.hoje / 12));
   const patrimonio = r2(soma(Object.values(inicio.ativo)) - soma(Object.values(inicio.passivo)));
   inicio.passivo.patrimonio = patrimonio;
 
-  const cenario = (naDespesa: number, comprasLiquidas: number, cobrado: number, devido: number, saldoCredor: number) => {
+  const cenario = (c: Contas, recebido: number, naDespesa: number, comprasLiquidas: number, cobrado: number, devido: number, saldoCredor: number) => {
     const dre = demonstrar(c, naDespesa, comprasLiquidas, ir_efetivo);
     const aRecolher = r2(devido / 12);
     const entradas = recebido + cobrado + c.salvados_e_ressarcimentos + c.recuperacao_resseguro + c.receitas_financeiras;
@@ -168,8 +187,31 @@ export function calcularCompanhia({ contas: c, participacao_pj = 0.35, pj_com_cr
     carteira,
     apuracao,
     inicio,
-    hoje: cenario(apuracao.pis_cofins_hoje, compras, apuracao.iof_hoje, apuracao.hoje, 0),
-    nova: cenario(0, r2(compras - apuracao.credito_compras), apuracao.tributo, apuracao.a_recolher, apuracao.saldo_credor),
+    hoje: cenario(c, recebidoHoje, apuracao.pis_cofins_hoje, compras, apuracao.iof_hoje, apuracao.hoje, 0),
+    nova: cenario(nova, recebido, 0, r2(compras - apuracao.credito_compras), apuracao.tributo, apuracao.a_recolher, apuracao.saldo_credor),
   };
 }
 export type Companhia = ReturnType<typeof calcularCompanhia>;
+
+/**
+ * Quanto do ganho da companhia vira preço menor. repasse 0 mantém o prêmio sem tributo. repasse 1 baixa o prêmio até o lucro voltar ao de hoje.
+ * O lucro cai em linha reta com o prêmio, então dois pontos bastam para achar esse limite.
+ */
+export function calcularRepasse({ repasse = 0, ...outros }: Omit<EntradaCompanhia, 'reducao_do_premio'> & { repasse?: number }) {
+  if (!(repasse >= 0 && repasse <= 1)) throw new Error('O repasse precisa ficar entre 0 e 1');
+  const cheio = calcularCompanhia(outros);
+  const queda = cheio.nova.dre.lucro - calcularCompanhia({ ...outros, reducao_do_premio: 0.01 }).nova.dre.lucro;
+  const limite = queda > 0 ? (0.01 * (cheio.nova.dre.lucro - cheio.hoje.dre.lucro)) / queda : 0;
+  const x = calcularCompanhia({ ...outros, reducao_do_premio: limite * repasse });
+  const [hoje, nova] = [x.hoje.dre, x.nova.dre];
+  return {
+    reducao_limite: limite,
+    reducao_do_premio: limite * repasse,
+    ganho_dos_clientes: r2(soma(x.carteira.grupos.map((g) => g.custo_hoje - g.custo_novo))),
+    ganho_da_companhia: r2(nova.lucro - hoje.lucro),
+    aumento_do_ir: r2(hoje.ir - nova.ir),
+    queda_da_comissao: r2(nova.comissoes - hoje.comissoes),
+    companhia: x,
+  };
+}
+export type Repasse = ReturnType<typeof calcularRepasse>;

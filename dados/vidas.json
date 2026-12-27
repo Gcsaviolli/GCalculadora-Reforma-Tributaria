@@ -497,7 +497,7 @@
       "iof": 0,
       "margem_estimada": 0.38,
       "liga": {
-        "tela": "resseguradora/vida/quota-parte",
+        "tela": "contratos/resseguro/quota-parte",
         "texto": "Ver o mesmo risco na resseguradora"
       },
       "etapas": [
@@ -637,7 +637,7 @@
       "iof": 0.0738,
       "margem_estimada": 0.86,
       "liga": {
-        "tela": "resseguradora/vida/facultativo",
+        "tela": "contratos/resseguro/facultativo",
         "texto": "Ver a mesma obra na resseguradora"
       },
       "etapas": [
@@ -936,7 +936,7 @@
       "perfil": "local",
       "licao": "O prêmio aceito não paga nada. O crédito das compras vira direito a receber.",
       "liga": {
-        "tela": "seguradora/vida/agricola",
+        "tela": "contratos/seguro/agricola",
         "texto": "Ver o contrato do produtor"
       },
       "etapas": [
@@ -1254,7 +1254,7 @@
       "perfil": "admitida",
       "licao": "É a outra ponta do seguro de engenharia. O que a companhia cedeu chega aqui com alíquota zero.",
       "liga": {
-        "tela": "seguradora/vida/engenharia",
+        "tela": "contratos/seguro/engenharia",
         "texto": "Ver a mesma obra na companhia"
       },
       "etapas": [

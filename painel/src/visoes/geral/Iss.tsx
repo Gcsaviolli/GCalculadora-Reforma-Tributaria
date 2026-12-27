@@ -35,7 +35,7 @@ function Escolhido({ m, fechar, abrir }: { m: Municipio; fechar: () => void; abr
         <p className="taxa">{taxa(m)}</p>
         <p>de ISS na corretagem de seguros.</p>
         <p className="apoio"><Fonte m={m} /></p>
-        <button type="button" onClick={() => abrir({ visao: 'corretor', aba: 'calcular', item: `iss-${m.aliquota}` })}>Usar na conta da corretora</button>{' '}
+        <button type="button" onClick={() => abrir({ visao: 'contratos', aba: 'calcular', item: `corretora.iss-${m.aliquota}` })}>Usar na conta da corretora</button>{' '}
         <button type="button" className="fechar" onClick={fechar}>Fechar</button>
       </div>
       <div>

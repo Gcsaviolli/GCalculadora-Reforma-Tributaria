@@ -247,7 +247,7 @@
         "resseguro-cedido",
         "credito-do-segurado"
       ],
-      "tela": "seguradora/creditos"
+      "tela": "contratos/creditos"
     },
     {
       "id": "resseguradora",
@@ -268,7 +268,7 @@
         "resseguro-sem-credito-ao-comprador",
         "tipos-de-resseguradora"
       ],
-      "tela": "resseguradora/vida"
+      "tela": "contratos/resseguro"
     },
     {
       "id": "corretora",
@@ -290,7 +290,7 @@
         "creditos-das-compras",
         "comissao-de-quem-credita"
       ],
-      "tela": "corretor/calcular"
+      "tela": "contratos/calcular/corretora"
     }
   ]
 }

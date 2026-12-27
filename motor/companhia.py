@@ -9,6 +9,8 @@ from motor.regras import aliquota_financeira
 from motor.vida import _com_sinal
 
 GRUPOS = (("pf", False), ("pj_sem_credito", False), ("pj_com_credito", True))
+# Contas que acompanham o preço. A comissão é uma porcentagem do prêmio.
+SEGUEM_O_PREMIO = ("premios_emitidos", "aumento_ppng", "aumento_premios_a_receber", "comissoes", "aumento_comissao_diferida")
 
 
 def _repartir(total: float, pesos: list[float]) -> list[float]:
@@ -118,34 +120,50 @@ def calcular_companhia(
     fracao_do_rendimento: float = 0.7,
     fracao_regular: float = 0.8,
     ano: int = 2027,
+    reducao_do_premio: float = 0.0,
 ) -> dict[str, Any]:
     """Doze meses com as mesmas operações, pela regra de hoje e pela regra nova.
 
     Um doze avos do tributo do ano fica a recolher no fim. O balanço fecha pelas contas, e a diferença é devolvida para conferência.
+    reducao_do_premio muda só a regra nova: 0,05 baixa em 5% o prêmio sem tributo e o que acompanha o prêmio, como a comissão.
     """
+    if not -1 < reducao_do_premio < 1:
+        raise ValueError("A redução do prêmio precisa ficar entre -100% e 100%")
     c = contas
-    recebido = r2(c["premios_emitidos"] - c["aumento_premios_a_receber"])
+    nova = {**c, **{k: r2(c[k] * (1 - reducao_do_premio)) for k in SEGUEM_O_PREMIO}} if reducao_do_premio else c
     pago = r2(c["indenizacoes"] + c["assistencia_e_despesas"] - c["aumento_sinistros_a_pagar"])
     rendimento = r2(c["receitas_financeiras"] * fracao_do_rendimento)
     compras = r2(c["servicos_de_terceiros"] + c["instalacoes"] + c["publicidade"])
-    carteira = calcular_carteira(recebido, pago, c["comissoes"], c["salvados_e_ressarcimentos"], rendimento, participacao_pj, pj_com_credito, indenizacao_pj, comissao_pj, iof, ano)
-    sem = [g for g in carteira["grupos"] if g["grupo"] != "pj_com_credito"]
-    com = carteira["grupos"][2]
-    a = calcular_seguradora(
-        premios=recebido, sinistros_sem_credito=r2(sum(g["sinistro"] for g in sem)), sinistros_com_credito=com["sinistro"],
-        salvados=r2(sum(g["salvados"] for g in sem)), comissoes=c["comissoes"], resseguro_cedido=c["resseguro_cedido"],
-        # Salvado de quem toma crédito só pesa na conta de hoje, onde reduz o sinistro como a recuperação do resseguro.
-        recuperacao_resseguro=r2(c["recuperacao_resseguro"] + com["salvados"]),
-        rendimento_reservas=r2(sum(g["rendimento"] for g in sem)), fracao_sem_credito=1.0,
-        compras_pagas=compras, fracao_regular=fracao_regular, iof=iof, ano=ano,
-    )
-    apuracao = {k: v for k, v in a.items() if k != "lancamentos"}
+
+    def apurar(x: dict[str, float]) -> tuple[float, dict[str, Any], dict[str, Any]]:
+        recebido = r2(x["premios_emitidos"] - x["aumento_premios_a_receber"])
+        carteira = calcular_carteira(recebido, pago, x["comissoes"], c["salvados_e_ressarcimentos"], rendimento, participacao_pj, pj_com_credito, indenizacao_pj, comissao_pj, iof, ano)
+        sem = [g for g in carteira["grupos"] if g["grupo"] != "pj_com_credito"]
+        com = carteira["grupos"][2]
+        a = calcular_seguradora(
+            premios=recebido, sinistros_sem_credito=r2(sum(g["sinistro"] for g in sem)), sinistros_com_credito=com["sinistro"],
+            salvados=r2(sum(g["salvados"] for g in sem)), comissoes=x["comissoes"], resseguro_cedido=c["resseguro_cedido"],
+            # Salvado de quem toma crédito só pesa na conta de hoje, onde reduz o sinistro como a recuperação do resseguro.
+            recuperacao_resseguro=r2(c["recuperacao_resseguro"] + com["salvados"]),
+            rendimento_reservas=r2(sum(g["rendimento"] for g in sem)), fracao_sem_credito=1.0,
+            compras_pagas=compras, fracao_regular=fracao_regular, iof=iof, ano=ano,
+        )
+        return recebido, carteira, {k: v for k, v in a.items() if k != "lancamentos"}
+
+    recebido, carteira, a = apurar(nova)
+    recebido_hoje = recebido
+    if nova is not c:
+        # O lado de hoje continua com o prêmio cheio.
+        recebido_hoje, de_hoje, h = apurar(c)
+        for g, x in zip(carteira["grupos"], de_hoje["grupos"]):
+            g["custo_hoje"] = x["custo_hoje"]
+        a = {**a, **{k: h[k] for k in ("iof_hoje", "pis_cofins_hoje", "hoje")}, "diferenca": r2(a["efeito_liquido"] - h["hoje"])}
 
     inicio = _balanco(c, None, r2(a["hoje"] / 12))
     patrimonio = r2(sum(inicio["ativo"].values()) - sum(inicio["passivo"].values()))
     inicio["passivo"]["patrimonio"] = patrimonio
 
-    def cenario(na_despesa: float, compras_liquidas: float, cobrado: float, devido: float, saldo_credor: float) -> dict[str, Any]:
+    def cenario(c: dict[str, float], recebido: float, na_despesa: float, compras_liquidas: float, cobrado: float, devido: float, saldo_credor: float) -> dict[str, Any]:
         dre = _demonstrar(c, na_despesa, compras_liquidas, ir_efetivo)
         a_recolher = r2(devido / 12)
         entradas = recebido + cobrado + c["salvados_e_ressarcimentos"] + c["recuperacao_resseguro"] + c["receitas_financeiras"]
@@ -159,7 +177,29 @@ def calcular_companhia(
         return {"dre": dre, "balanco": b, "caixa_do_ano": r2(entradas - saidas), "diferenca_do_balanco": r2(sum(b["ativo"].values()) - sum(b["passivo"].values()))}
 
     return {
-        "carteira": carteira, "apuracao": apuracao, "inicio": inicio,
-        "hoje": cenario(a["pis_cofins_hoje"], compras, a["iof_hoje"], a["hoje"], 0.0),
-        "nova": cenario(0.0, r2(compras - a["credito_compras"]), a["tributo"], a["a_recolher"], a["saldo_credor"]),
+        "carteira": carteira, "apuracao": a, "inicio": inicio,
+        "hoje": cenario(c, recebido_hoje, a["pis_cofins_hoje"], compras, a["iof_hoje"], a["hoje"], 0.0),
+        "nova": cenario(nova, recebido, 0.0, r2(compras - a["credito_compras"]), a["tributo"], a["a_recolher"], a["saldo_credor"]),
+    }
+
+
+def calcular_repasse(contas: dict[str, float], repasse: float = 0.0, **outros: Any) -> dict[str, Any]:
+    """Quanto do ganho da companhia vira preço menor.
+
+    repasse 0 mantém o prêmio sem tributo. repasse 1 baixa o prêmio até o lucro voltar ao de hoje. O lucro cai em linha reta com o prêmio,
+    então dois pontos bastam para achar esse limite.
+    """
+    if not 0 <= repasse <= 1:
+        raise ValueError("O repasse precisa ficar entre 0 e 1")
+    cheio = calcular_companhia(contas, **outros)
+    lucro_hoje, lucro_cheio = cheio["hoje"]["dre"]["lucro"], cheio["nova"]["dre"]["lucro"]
+    queda = lucro_cheio - calcular_companhia(contas, **outros, reducao_do_premio=0.01)["nova"]["dre"]["lucro"]
+    limite = 0.01 * (lucro_cheio - lucro_hoje) / queda if queda > 0 else 0.0
+    x = calcular_companhia(contas, **outros, reducao_do_premio=limite * repasse)
+    clientes = r2(sum(g["custo_hoje"] - g["custo_novo"] for g in x["carteira"]["grupos"]))
+    hoje, nova = x["hoje"]["dre"], x["nova"]["dre"]
+    return {
+        "reducao_limite": limite, "reducao_do_premio": limite * repasse,
+        "ganho_dos_clientes": clientes, "ganho_da_companhia": r2(nova["lucro"] - hoje["lucro"]), "aumento_do_ir": r2(hoje["ir"] - nova["ir"]),
+        "queda_da_comissao": r2(nova["comissoes"] - hoje["comissoes"]), "companhia": x,
     }

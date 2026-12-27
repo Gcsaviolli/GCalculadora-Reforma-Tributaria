@@ -6,7 +6,7 @@ import { Campo, ItensFundamento, Segmento, Selo } from '../../componentes/ui';
 import { FUNDAMENTOS, fundamento, NORMAS, type Norma, type TipoNorma, type Vertical } from '../../comum/catalogos';
 import { NOTICIAS } from '../../comum/noticias';
 import { PUBLICOS, semAcento, TERMOS } from '../../comum/publicos';
-import { visaoDe, type Abrir } from '../../comum/rotas';
+import { nomeDaTela, telaDoContrato, type Abrir } from '../../comum/rotas';
 import { FRENTES, produtosDe } from '../../comum/vidas';
 import { MOVIMENTOS } from '../../motor/vida';
 
@@ -52,8 +52,8 @@ function Detalhe({ n, abrir }: { n: Norma; abrir: Abrir }) {
           <h4>Contratos em que ela aparece</h4>
           {onde.map(({ frente, produtos }) => (
             <p className="onde" key={frente}>
-              <b>{visaoDe(frente)!.nome}.</b>{' '}
-              {produtos.map((p) => <button key={p.id} type="button" className="elo" onClick={() => abrir({ visao: frente, aba: 'vida', item: p.id })}>{p.nome}</button>)}
+              <b>{nomeDaTela(telaDoContrato(frente, ''))}.</b>{' '}
+              {produtos.map((p) => <button key={p.id} type="button" className="elo" onClick={() => abrir(telaDoContrato(frente, p.id))}>{p.nome}</button>)}
             </p>
           ))}
         </>

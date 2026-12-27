@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { Texto } from '../componentes/Balao';
-import { Percurso } from '../componentes/Percurso';
-import { PorQueMuda } from '../componentes/PorQueMuda';
-import { AntesDepois, Diario } from '../componentes/graficos';
-import { Escolha } from '../componentes/Escolha';
-import { Normas } from '../componentes/Normas';
-import { CampoDeslizante, DeOndeVem, Linha, Segmento, Selo, useNumero, type Numerico } from '../componentes/ui';
-import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente, type Controle } from '../comum/ajustes';
-import { fundamento, normasDe } from '../comum/catalogos';
-import { comSinal, num, pct, reais } from '../comum/formato';
-import { planoDe } from '../comum/contabil';
-import { lerEndereco, type Abrir } from '../comum/rotas';
-import { AVISO, escolher, FRENTES, produtosDe, vidaDe, type EtapaDeVida, type Produto } from '../comum/vidas';
-import { r2 } from '../motor/base';
-import { MOVIMENTOS, type EtapaCalculada, type Frente, type Vida as VidaCalculada } from '../motor/vida';
+import { Texto } from '../../componentes/Balao';
+import { Percurso } from '../../componentes/Percurso';
+import { PorQueMuda } from '../../componentes/PorQueMuda';
+import { AntesDepois, Diario } from '../../componentes/graficos';
+import { Escolha } from '../../componentes/Escolha';
+import { Normas } from '../../componentes/Normas';
+import { CampoDeslizante, DeOndeVem, Linha, Segmento, Selo, useNumero, type Numerico } from '../../componentes/ui';
+import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente, type Controle } from '../../comum/ajustes';
+import { fundamento, normasDe } from '../../comum/catalogos';
+import { comSinal, num, pct, reais } from '../../comum/formato';
+import { planoDe } from '../../comum/contabil';
+import { lerEndereco, telaDoContrato, type Abrir } from '../../comum/rotas';
+import { AVISO, escolher, FRENTES, produtosDe, vidaDe, type EtapaDeVida, type Produto } from '../../comum/vidas';
+import { r2 } from '../../motor/base';
+import { MOVIMENTOS, type EtapaCalculada, type Frente, type Vida as VidaCalculada } from '../../motor/vida';
 
 const efeito = (v: number) => (v ? comSinal(v) : 'sem efeito');
 const VIDAS = Object.fromEntries(FRENTES.map((f) => [f, new Map(produtosDe(f).map((p) => [p.id, vidaDe(f, p)]))])) as Record<Frente, Map<string, VidaCalculada>>;
@@ -154,8 +154,8 @@ function Historia({ frente, original, abrir }: { frente: Frente; original: Produ
       />
       <p className="portas">
         {p.liga && <button type="button" className="elo" onClick={() => abrir(lerEndereco(p.liga!.tela))}>{p.liga.texto}</button>}
-        {frente !== 'resseguradora' && <button type="button" className="elo" onClick={() => abrir({ visao: 'corretor', aba: 'vida', item: p.id })}>Ver o lado do corretor neste contrato</button>}
-        <button type="button" className="elo" onClick={() => abrir({ visao: frente, aba: 'calcular', item: p.id })}>Calcular um mês inteiro</button>
+        {frente !== 'resseguradora' && <button type="button" className="elo" onClick={() => abrir(telaDoContrato('corretor', p.id))}>Ver o lado do corretor neste contrato</button>}
+        <button type="button" className="elo" onClick={() => abrir({ visao: 'contratos', aba: 'calcular', item: `${frente}.${p.id}` })}>Calcular um mês inteiro</button>
       </p>
       <p className="apoio">Sustentam esta história: <Normas ids={normasDe(regras).map((n) => n.id)} abrir={abrir} /></p>
       <DeOndeVem ids={[...regras, ...EXTRAS[frente]]} />
