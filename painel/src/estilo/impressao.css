@@ -75,6 +75,50 @@
   .palavra {
     text-decoration: none;
   }
+  /* A folha da reunião já tem título e rodapé, e cabe em uma página só. */
+  .tela:has(.papel) .abre,
+  .casca:has(.tela:not([hidden]) .papel) .so-papel {
+    display: none;
+  }
+  .papel {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 8.8pt;
+    line-height: 1.38;
+  }
+  .papel > header {
+    gap: 1mm;
+    padding-bottom: 2.5mm;
+  }
+  .papel h3 {
+    margin: 4mm 0 1mm;
+    font-size: 10.5pt;
+  }
+  .papel :is(small, dt, footer, .de-quem, .numeros-do-papel span) {
+    font-size: 8pt;
+  }
+  .papel .numeros-do-papel {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 5mm;
+  }
+  .numeros-do-papel > div {
+    padding: 2mm 0;
+  }
+  .numeros-do-papel .numero {
+    font-size: 14pt;
+  }
+  .papel .pontos {
+    gap: 1mm;
+  }
+  .papel :is(.datas-do-papel, .decisoes-do-papel) li {
+    padding: 1.2mm 0;
+  }
+  .papel footer {
+    gap: 1mm;
+    margin-top: 4mm;
+  }
   .selo {
     min-height: 0;
     padding: 0 4px;

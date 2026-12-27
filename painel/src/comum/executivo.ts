@@ -48,7 +48,8 @@ export const SEGURADORA = {
   comissao: cem(CLIENTES_INICIAIS.comissao_pj),
 };
 export type CenarioSeguradora = typeof SEGURADORA;
-export const LIMITES_SEGURADORA: Limites<CenarioSeguradora> = { repasse: [0, 100], pj: [0, 100], credita: [0, 100], ano: [2027, 2033], indenizacao: [50, 200], comissao: [50, 150] };
+/** Os três tipos de cliente sempre têm algum prêmio, senão não há preço a mostrar. */
+export const LIMITES_SEGURADORA: Limites<CenarioSeguradora> = { repasse: [0, 100], pj: [5, 95], credita: [5, 95], ano: [2027, 2033], indenizacao: [50, 200], comissao: [50, 150] };
 
 export const seguradoraCom = (c: CenarioSeguradora) =>
   repasseCom({ participacao_pj: c.pj / 100, pj_com_credito: c.credita / 100, indenizacao_pj: c.indenizacao / 100, comissao_pj: c.comissao / 100 }, c.repasse / 100, c.ano);
@@ -57,7 +58,7 @@ export type ResultadoSeguradora = ReturnType<typeof seguradoraCom>;
 /** Quanto o cliente paga por R$ 100 de prêmio de hoje, já com tributo e já sem o crédito que recupera. */
 export function custoPor100(g: { custo_hoje: number; custo_novo: number }) {
   const premio = g.custo_hoje / (1 + PREMISSAS.iof);
-  return premio > 0 ? { hoje: (g.custo_hoje / premio) * 100, novo: (g.custo_novo / premio) * 100 } : { hoje: 0, novo: 0 };
+  return { hoje: (g.custo_hoje / premio) * 100, novo: (g.custo_novo / premio) * 100 };
 }
 
 /** Diferença do preço final por R$ 100 de prêmio em cada contrato de exemplo, do que mais desce ao que mais sobe. */

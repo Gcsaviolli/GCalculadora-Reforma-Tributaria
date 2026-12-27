@@ -75,8 +75,8 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
           </div>
           <div><Escolher className="anos" titulo="Ano" valor={c.ano} opcoes={ANOS.map((ano) => [ano, String(ano)] as const)} mudar={(ano) => mudar({ ano })} /></div>
           <div>
-            <Controle rotulo="Prêmio que vem de empresas" valor={c.pj} max={100} passo={5} formato={porcento} mudar={(pj) => mudar({ pj })} />
-            <Controle rotulo="Empresas que creditam" valor={c.credita} max={100} passo={5} formato={porcento} mudar={(credita) => mudar({ credita })} dica="Lucro real, presumido e Simples híbrido." />
+            <Controle rotulo="Prêmio que vem de empresas" valor={c.pj} min={5} max={95} passo={5} formato={porcento} mudar={(pj) => mudar({ pj })} />
+            <Controle rotulo="Empresas que creditam" valor={c.credita} min={5} max={95} passo={5} formato={porcento} mudar={(credita) => mudar({ credita })} dica="Lucro real, presumido e Simples híbrido." />
           </div>
           <Dobra titulo="Mais duas hipóteses">
             <Controle rotulo="Indenização da empresa" valor={c.indenizacao} min={50} max={200} passo={5} formato={porcento} mudar={(indenizacao) => mudar({ indenizacao })} dica="Comparada com a da pessoa física, por real de prêmio." />

@@ -84,7 +84,7 @@ export function Cascata({ degraus, formato, titulo }: { degraus: Degrau[]; forma
       {linhas.map((l) => (
         <li key={l.nome} className={l.tipo === 'total' ? 'total' : (l.tom ?? (l.valor < 0 ? 'ruim' : 'bom'))}>
           <span className="nome">{l.nome}{l.nota && <small>{l.nota}</small>}</span>
-          <span className="pista" aria-hidden="true"><i style={estilo({ left: `${onde(l.inicio)}%`, width: `${Math.max(0.4, onde(l.fim) - onde(l.inicio))}%` })} /></span>
+          <span className="pista" aria-hidden="true"><i style={estilo({ left: `${Math.min(99.6, onde(l.inicio))}%`, width: `${Math.max(0.4, onde(l.fim) - onde(l.inicio))}%` })} /></span>
           <b>{l.tipo === 'total' ? formato(l.valor) : comSinal(l.valor, formato)}</b>
         </li>
       ))}

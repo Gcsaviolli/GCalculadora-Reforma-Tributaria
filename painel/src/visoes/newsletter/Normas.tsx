@@ -50,19 +50,19 @@ function Detalhe({ n, abrir }: { n: Norma; abrir: Abrir }) {
       <p><a className="botao leve" href={n.url} target="_blank" rel="noreferrer">Abrir a fonte</a></p>
       {regras.length > 0 && (
         <>
-          <h4>{plural(regras.length, 'regra desta plataforma sai', 'regras desta plataforma saem')} daqui</h4>
+          <h3>{plural(regras.length, 'regra desta plataforma sai', 'regras desta plataforma saem')} daqui</h3>
           <ul className="regras-da-norma">{regras.map((f) => <li key={f.id}><p><b>{f.titulo}.</b> {f.explicacao}</p><p className="ficha"><span><Selo grau={f.grau} /></span><span><Fontes fontes={f.fontes} /></span></p></li>)}</ul>
         </>
       )}
       {onde.length > 0 && (
         <>
-          <h4>Contratos em que ela aparece</h4>
+          <h3>Contratos em que ela aparece</h3>
           <p className="links-simples">{onde.map((p) => <Ir key={p.id} para={p.tela} abrir={abrir}>{p.nome}</Ir>)}</p>
         </>
       )}
       {publicacoes.length > 0 && (
         <>
-          <h4>Na newsletter</h4>
+          <h3>Na newsletter</h3>
           <p className="links-simples">{publicacoes.map((x) => <Ir key={x.id} para={`newsletter/edicao/${x.id}`} abrir={abrir}>{x.titulo}</Ir>)}</p>
         </>
       )}

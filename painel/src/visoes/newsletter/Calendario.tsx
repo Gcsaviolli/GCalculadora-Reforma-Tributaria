@@ -46,7 +46,7 @@ export function Calendario({ abrir }: { abrir: Abrir }) {
           <Curva
             titulo="Soma de IBS e CBS, em %"
             xs={[...ANOS]}
-            series={[{ nome: 'Seguro', cor: 'nova', valores: LINHAS.map((l) => emPontos(l.seguro)) }, { nome: 'Corretagem', cor: 'texto', valores: LINHAS.map((l) => emPontos(l.corretagem)) }]}
+            series={[{ nome: 'Seguro', cor: 'nova', valores: LINHAS.map((l) => emPontos(l.seguro)) }, { nome: 'Corretagem', cor: 'texto', lado: 'baixo', valores: LINHAS.map((l) => emPontos(l.corretagem)) }]}
             nomesNo="comeco"
             pontos
             formatoX={String}

@@ -864,6 +864,11 @@ input[type="range"]:focus-visible {
   display: grid;
   gap: 6px;
 }
+:is(.controle, .campo) > small > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
 .campo > label {
   font-weight: 650;
   line-height: 1.25;
@@ -1355,6 +1360,7 @@ input[type="range"]:focus-visible {
 }
 .curva .quadro {
   display: grid;
+  padding-right: 5px;
   grid-template-columns: 46px minmax(0, 1fr);
   grid-template-rows: 250px 24px;
 }

@@ -185,6 +185,9 @@
   flex-wrap: wrap;
   gap: 2px 12px;
 }
+.normas-citadas .elo {
+  min-height: 24px;
+}
 .saiu + .dobra,
 .mostrar-mais + .dobra {
   margin-top: var(--e5);
@@ -253,7 +256,7 @@
 .norma {
   scroll-margin-top: calc(var(--barra) + 12px);
 }
-.norma h4,
+.norma h3,
 .em-aberto h3 {
   margin: var(--e4) 0 6px;
 }

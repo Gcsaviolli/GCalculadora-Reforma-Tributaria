@@ -46,8 +46,8 @@ export function Busca({ fechar, abrir }: { fechar: () => void; abrir: Abrir }) {
       </form>
       <ul id="achados" role="listbox" aria-label="Resultados">
         {achados.map((a, i) => (
-          <li key={`${a.tipo}-${a.titulo}-${i}`} id={`achado-${i}`} role="option" aria-selected={i === marcado}>
-            <a href={escreverEndereco(a.tela)} tabIndex={-1} onClick={(e) => { e.preventDefault(); ir(a); }}>
+          <li key={`${a.tipo}-${a.titulo}-${i}`} role="presentation">
+            <a id={`achado-${i}`} role="option" aria-selected={i === marcado} href={escreverEndereco(a.tela)} tabIndex={-1} onClick={(e) => { e.preventDefault(); ir(a); }}>
               <span><b>{a.titulo}</b><small>{encurtar(a.texto)}</small></span>
               <small className="tipo">{a.tipo}</small>
             </a>
