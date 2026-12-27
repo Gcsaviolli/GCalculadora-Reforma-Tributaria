@@ -2,6 +2,12 @@
 .escolha-lista.areas {
   margin-top: var(--e5);
 }
+/* Quatro áreas ficam duas a duas, sem casa vazia. */
+@media (min-width: 620px) {
+  .areas:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .areas b {
   color: var(--acao);
   font-size: 1.06rem;
@@ -42,7 +48,9 @@
 .na-area {
   margin-top: var(--e5);
 }
+/* O painel vem depois dos blocos no código. Aqui os dois começam na mesma altura. */
 @media (min-width: 1240px) {
+  .na-area > .bloco:first-child,
   .na-area > .painel {
     margin-top: var(--e5);
   }

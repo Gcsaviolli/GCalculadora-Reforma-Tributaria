@@ -79,9 +79,10 @@
   text-decoration: none;
 }
 /* Pela largura da lista, e não da tela: com o painel ao lado, ela também fica estreita. */
-@container (min-width: 620px) {
+@container (min-width: 560px) {
   .extrato > li {
-    grid-template-columns: minmax(0, 1fr) 120px 104px 84px 44px;
+    grid-template-columns: minmax(0, 1fr) 112px 96px 80px 44px;
+    column-gap: 10px;
   }
   .extrato > li > * {
     grid-row: 1 !important;

@@ -91,7 +91,7 @@ export function Creditos({ abrir }: { abrir: Abrir }) {
         </div>
         <Dobra titulo="Comparar os três segurados" nota="A mesma lista, lado a lado"><Tabela empilha="texto" linhas={MATRIZ.linhas} chave={chave} colunas={colunasDe(MATRIZ.colunas, false)} /></Dobra>
       </Bloco>
-      <Bloco titulo="De onde saem os valores" intro="Deduzir e creditar valem quase o mesmo. A diferença está na alíquota e em o tributo já estar ou não dentro do valor.">
+      <Bloco titulo="De onde saem os valores" intro="Deduzir e creditar valem quase o mesmo. O que muda é a alíquota e se o tributo já está dentro do valor.">
         <Conta linhas={VALORES.map((v) => ({ nome: v.nome, nota: v.nota, valor: reais(v.valor) }))} />
         <Regras regras={['quanto-vale-deduzir', 'aliquota-do-seguro', 'aliquota-geral', 'credito-de-quem-paga-comissao']} />
       </Bloco>

@@ -81,6 +81,12 @@ export interface Passo {
   nome?: string;
   texto: string;
 }
+/** A seta anda junto com a última palavra e nunca fica sozinha na linha de baixo. */
+function ComSeta({ texto }: { texto: string }) {
+  const corte = texto.lastIndexOf(' ') + 1;
+  return <>{texto.slice(0, corte)}<span className="com-seta">{texto.slice(corte)}<Icone nome="seta" /></span></>;
+}
+
 /** Fim de toda tela: para onde ir em seguida. Nenhuma tela termina em beco. */
 export function Seguir({ passos, abrir }: { passos: readonly Passo[]; abrir: Abrir }) {
   return (
@@ -91,7 +97,7 @@ export function Seguir({ passos, abrir }: { passos: readonly Passo[]; abrir: Abr
           const destino = typeof p.para === 'string' ? lerEndereco(p.para) : p.para;
           return (
             <li key={p.texto}>
-              <Ir para={destino} abrir={abrir} className="rumo"><b>{p.nome ?? nomeDaTela(destino)}<Icone nome="seta" /></b><span>{p.texto}</span></Ir>
+              <Ir para={destino} abrir={abrir} className="rumo"><b><ComSeta texto={p.nome ?? nomeDaTela(destino)} /></b><span>{p.texto}</span></Ir>
             </li>
           );
         })}
