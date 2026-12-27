@@ -3,11 +3,11 @@ import { useMarcados } from '../../componentes/controles';
 import { Tabela } from '../../componentes/dados';
 import { Icone } from '../../componentes/Icone';
 import { Duvidas } from '../../componentes/Duvidas';
-import { Bloco, BotaoCompartilhar, BotaoImprimir, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Bloco, BotaoAgenda, BotaoCompartilhar, BotaoImprimir, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
 import { Progresso, Tarefas } from '../../componentes/Tarefas';
 import { agendaDe, areaDe, COLABORADOR, planilhaDe, porPrazo, type Area as AreaDaFrente } from '../../comum/colaborador';
-import { baixarAgenda, baixarCsv } from '../../comum/levar';
+import { baixarCsv } from '../../comum/levar';
 import { FRENTES_DO_MERCADO, type Abrir, type FrenteId } from '../../comum/rotas';
 
 /** A tela de quem trabalha: rotina, tarefas, um caso, o erro mais comum, dúvidas e com quem falar. */
@@ -55,7 +55,7 @@ export function Area({ frente, area, todas, abrir }: { frente: FrenteId; area: A
         <aside className="painel" aria-label="O seu plano">
           <div><Progresso feitas={tarefas.filter((t) => marcados.includes(t.id)).length} total={tarefas.length} /></div>
           <div className="pilha">
-            {tarefas.some((t) => t.quando) && <button type="button" className="botao leve" onClick={() => baixarAgenda(`prazos-${area.id}`, agendaDe(frente, comArea))}><Icone nome="calendario" />Pôr os prazos na agenda</button>}
+            <BotaoAgenda arquivo={`prazos-${area.id}`} prazos={agendaDe(frente, comArea)} />
             <button type="button" className="botao leve" onClick={() => baixarCsv(`plano-${area.id}`, planilhaDe(comArea, marcados))}><Icone nome="baixar" />Baixar as tarefas</button>
           </div>
           <div>

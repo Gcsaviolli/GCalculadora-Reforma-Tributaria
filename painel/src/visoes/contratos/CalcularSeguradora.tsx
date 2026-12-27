@@ -79,7 +79,7 @@ export function CalcularSeguradora({ exemplo, comecarPor, troca, abrir }: PropsD
           <Campos lista={PRINCIPAIS} valores={valores} mudar={mudar} />
           <Dobra titulo="Mais campos" nota="Resseguro, salvados, rendimento e saldo anterior"><Campos lista={OUTROS} valores={valores} mudar={mudar} /></Dobra>
         </Painel>
-        <Bloco titulo="A conta do mês" intro="Hoje o tributo incide sobre o prêmio e sobre o prêmio retido. Na regra nova, incide sobre a margem.">
+        <Bloco titulo="A conta do mês" intro="Hoje o IOF incide sobre o prêmio, e PIS e Cofins, sobre o que fica retido. Na regra nova, IBS e CBS incidem sobre a margem.">
           <DuasContas contas={contas} tituloNovo={`Pela regra nova, em ${e.ano}`} />
         </Bloco>
         <ParaConferir

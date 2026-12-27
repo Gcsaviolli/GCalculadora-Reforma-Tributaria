@@ -29,7 +29,7 @@ export interface Passo {
 
 export const REGRAS = [
   ['nova', 'Pela regra nova'],
-  ['hoje', 'Pela regra atual'],
+  ['hoje', 'Pela regra de hoje'],
 ] as const;
 
 /** Reais com centavos, percentual com até quatro casas ou número puro, no formato brasileiro. */

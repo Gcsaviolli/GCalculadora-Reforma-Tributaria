@@ -22,6 +22,9 @@
   gap: var(--e2);
   align-items: center;
 }
+.acoes:empty {
+  display: none;
+}
 .bloco {
   margin-top: var(--e7);
   scroll-margin-top: calc(var(--barra) + 20px);

@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useMarcados } from '../../componentes/controles';
 import { Tabela } from '../../componentes/dados';
 import { Icone } from '../../componentes/Icone';
-import { Bloco, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Bloco, BotaoAgenda, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { Progresso } from '../../componentes/Tarefas';
 import { agendaDe, COLABORADOR, planilhaDe, tarefasDe } from '../../comum/colaborador';
 import { diasAte } from '../../comum/formato';
-import { baixarAgenda, baixarCsv } from '../../comum/levar';
+import { baixarCsv } from '../../comum/levar';
 import type { Abrir, FrenteId } from '../../comum/rotas';
 
 const POUCAS = 10;
@@ -18,7 +18,9 @@ export function Areas({ frente, abrir }: { frente: FrenteId; abrir: Abrir }) {
   const tarefas = tarefasDe(frente);
   const { marcados } = useMarcados(`tarefas-${frente}`);
   const [todos, setTodos] = useState(false);
-  const comData = tarefas.filter((t) => t.quando && diasAte(t.quando) >= 0);
+  // A tarefa vencida só sai da lista quando a pessoa marca que fez.
+  const comData = tarefas.filter((t) => t.quando && (diasAte(t.quando) >= 0 || !marcados.includes(t.id)));
+  const situacao = (t: (typeof tarefas)[number]) => (marcados.includes(t.id) ? 'Feita' : diasAte(t.quando!) < 0 ? 'A data passou' : null);
   const visiveis = todos ? comData : comData.slice(0, POUCAS);
   return (
     <Pagina
@@ -44,22 +46,26 @@ export function Areas({ frente, abrir }: { frente: FrenteId; abrir: Abrir }) {
         intro="Só entram aqui as tarefas com data em norma ou comunicado oficial, da mais próxima à mais distante."
         acoes={
           <>
-            <button type="button" className="botao leve" onClick={() => baixarAgenda(`prazos-${frente}`, agendaDe(frente, comData))}><Icone nome="calendario" />Pôr na agenda</button>
+            <BotaoAgenda arquivo={`prazos-${frente}`} prazos={agendaDe(frente, comData)} nome="Pôr na agenda" />
             <button type="button" className="botao leve" onClick={() => baixarCsv(`plano-${frente}`, planilhaDe(tarefas, marcados))}><Icone nome="baixar" />Baixar o plano</button>
           </>
         }
       >
         <Progresso feitas={tarefas.filter((t) => marcados.includes(t.id)).length} total={tarefas.length} />
-        <Tabela
-          empilha="texto"
-          linhas={visiveis}
-          chave={(t) => t.id}
-          colunas={[
-            { nome: 'O que fazer', valor: (t) => <Ir para={`colaborador/${frente}/${t.area.id}`} abrir={abrir}>{t.fazer}</Ir> },
-            { nome: 'Área', valor: (t) => t.area.nome },
-            { nome: 'Prazo', valor: (t) => <span className="nao-quebra">{data(t.quando!)}</span> },
-          ]}
-        />
+        {comData.length ? (
+          <Tabela
+            empilha="texto"
+            linhas={visiveis}
+            chave={(t) => t.id}
+            colunas={[
+              { nome: 'O que fazer', valor: (t) => <Ir para={`colaborador/${frente}/${t.area.id}`} abrir={abrir}>{t.fazer}</Ir> },
+              { nome: 'Área', valor: (t) => t.area.nome },
+              { nome: 'Prazo', valor: (t) => <><span className="nao-quebra">{data(t.quando!)}</span>{situacao(t) && <small className="situacao">{situacao(t)}</small>}</> },
+            ]}
+          />
+        ) : (
+          <p>As datas já passaram, e todas essas tarefas estão marcadas como feitas.</p>
+        )}
         {!todos && comData.length > POUCAS && <p className="mostrar-mais"><button type="button" className="botao leve" onClick={() => setTodos(true)}>Mostrar os outros {comData.length - POUCAS} prazos</button></p>}
       </Bloco>
       <Seguir

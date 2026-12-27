@@ -187,7 +187,7 @@ function Suposicoes({ frente, p, comissao }: { frente: Frente; p: Produto; comis
             <QuemPagaHoje p={p} />
           </>
         )}
-        <li>As compras vêm todas de fornecedores do regime regular. Compra de quem está no Simples dá menos crédito. <BaseLegal regras={['aliquota-geral', 'simples-nao-credita']} /></li>
+        {somar(p)('compra') > 0 && <li>As compras vêm todas de fornecedores do regime regular. Compra de quem está no Simples dá menos crédito. <BaseLegal regras={['aliquota-geral', 'simples-nao-credita']} /></li>}
         <li>Pessoas, empresas e valores são fictícios. As regras são reais.</li>
       </ul>
     </Dobra>

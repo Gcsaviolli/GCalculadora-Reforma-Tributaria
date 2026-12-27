@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
-import { compartilhar } from '../comum/levar';
+import { diasAte } from '../comum/formato';
+import { baixarAgenda, compartilhar, type Compromisso } from '../comum/levar';
 import { escreverEndereco, FRENTES_DO_MERCADO, lerEndereco, nomeDaTela, type Abrir, type Endereco, type FrenteId } from '../comum/rotas';
 import { Texto } from './Balao';
 import { Icone } from './Icone';
@@ -67,6 +68,12 @@ export const BotaoCompartilhar = ({ titulo, texto }: { titulo: string; texto?: s
 export const BotaoImprimir = ({ nome = 'Imprimir' }: { nome?: string }) => (
   <button type="button" className="botao leve" onClick={() => print()}><Icone nome="imprimir" />{nome}</button>
 );
+
+/** Leva para a agenda só o que ainda vai chegar. Some quando não resta prazo. */
+export function BotaoAgenda({ arquivo, prazos, nome = 'Pôr os prazos na agenda', leve = true }: { arquivo: string; prazos: readonly Compromisso[]; nome?: string; leve?: boolean }) {
+  const adiante = prazos.filter((p) => diasAte(p.data) >= 0);
+  return adiante.length > 0 && <button type="button" className={leve ? 'botao leve' : 'botao'} onClick={() => baixarAgenda(arquivo, adiante)}><Icone nome="calendario" />{nome}</button>;
+}
 
 export interface Passo {
   para: string | Endereco;

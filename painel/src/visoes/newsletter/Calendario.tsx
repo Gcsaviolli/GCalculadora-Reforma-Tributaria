@@ -1,15 +1,13 @@
 import tempo from '@regras/linha_do_tempo.json';
 import { Curva } from '../../componentes/Curva';
 import { Tabela } from '../../componentes/dados';
-import { Icone } from '../../componentes/Icone';
-import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Pagina, Seguir } from '../../componentes/pagina';
+import { Bloco, BotaoAgenda, BotaoCompartilhar, BotaoImprimir, Dobra, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
 import { Fontes, Selo } from '../../componentes/Selos';
 import type { Grau } from '../../comum/catalogos';
 import { num, pct } from '../../comum/formato';
-import { baixarAgenda } from '../../comum/levar';
-import { proximasDatas } from '../../comum/noticias';
-import { LINKS, type Abrir } from '../../comum/rotas';
+import { agendaDasDatas } from '../../comum/noticias';
+import type { Abrir } from '../../comum/rotas';
 import { aliquotaCorretagem, aliquotaFinanceira, ANOS, fracaoIss } from '../../motor/regras';
 
 type Evento = (typeof tempo.eventos)[number];
@@ -34,12 +32,11 @@ const Eventos = ({ itens }: { itens: Evento[] }) => (
 
 /** O caminho até 2033: as alíquotas que a lei já fixou e o que acontece em cada ano. */
 export function Calendario({ abrir }: { abrir: Abrir }) {
-  const prazos = proximasDatas().flatMap((d) => (d.data ? [{ id: `prazo-${d.data}-${d.titulo.length}`, data: d.data, titulo: d.titulo, texto: `${d.rotulo}.\n${d.url}\n${LINKS.pagina}` }] : []));
   return (
     <Pagina
       titulo="O caminho até 2033 já está escrito"
       guia="A lei fixou a soma de IBS e CBS do seguro em cada ano. Ela sobe devagar. Na corretagem sobe mais, porque ocupa o lugar do ISS, que vai acabando."
-      acoes={<><button type="button" className="botao" onClick={() => baixarAgenda('reforma-no-seguro', prazos)}><Icone nome="calendario" />Pôr os prazos na agenda</button><BotaoImprimir /><BotaoCompartilhar titulo="Reforma no seguro, ano a ano até 2033" /></>}
+      acoes={<><BotaoAgenda arquivo="reforma-no-seguro" prazos={agendaDasDatas()} leve={false} /><BotaoImprimir /><BotaoCompartilhar titulo="Reforma no seguro, ano a ano até 2033" /></>}
     >
       <Bloco titulo="A alíquota de cada ano">
         <div className="duas curva-e-tabela">

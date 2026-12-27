@@ -2,6 +2,37 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## Três públicos no lugar de três tipos de empresa (27/12/2026)
+
+Pedido de Gabriel Saviolli: refazer o projeto inteiro em nível profissional, útil para colaboradores, executivos e autônomos.
+
+- **Quem lê vem primeiro.** Depois da newsletter e da visão geral, o menu separa executivo, colaborador e autônomo. Seguradora, resseguradora e corretora viraram uma escolha dentro de cada visão. Os contratos ganharam uma visão própria, para quem quer ver a conta.
+- **Cada público leva algo pronto.** O executivo leva uma folha de uma página para a reunião. O colaborador leva as tarefas com prazo e um caso resolvido da área dele. O autônomo leva quanto sobra, a nota preenchida e a mensagem para o cliente.
+- **A resposta no título.** A tela abre com o resultado, e não com o nome do assunto. O detalhe vem depois, ou fica fechado até alguém pedir.
+- **O cenário vai no link.** O que a pessoa muda na tela entra no endereço, e quem recebe o link vê a mesma conta. Nada disso passa por servidor.
+- **Endereço antigo continua.** Os links já divulgados levam à tela que ficou no lugar.
+- **Valor em texto virou conta.** Com cem tarefas e dezenas de respostas, conferir valor escrito à mão não funciona. Um teste refaz cada um pelo motor.
+
+## O ganho da companhia pode virar preço (27/12/2026)
+
+A tela de impacto abre com o mesmo prêmio de hoje e mostra até quanto ele pode baixar sem o lucro cair abaixo do atual. O resto é hipótese de quem consulta. A página não prevê o que o mercado vai fazer, e por isso o repasse começa em zero.
+
+## Corretor pessoa física paga com qualquer receita (27/12/2026)
+
+A dispensa de IBS e CBS para quem recebe pouco depende de a ocupação estar na lista do MEI, e a corretagem não está. O guia da Receita diz que receber pouco não basta, sem citar o corretor pelo nome. A Fenacor publicou leitura contrária: abaixo de R$ 55 mil por ano, o corretor pessoa física não seria contribuinte. A página segue a lei e o guia, conta que a outra leitura existe e usa o selo dourado.
+
+## Comissão devolvida entra na conta do corretor (27/12/2026)
+
+Cancelamento é rotina na corretagem. A conta do mês passou a descontar a comissão devolvida, com o tributo dela, nos dois motores. Falta um modelo oficial de nota para o ajuste, e a tela diz isso.
+
+## Vistoriador, perito e regulador não são corretores (27/12/2026)
+
+Eles também vivem do seguro por conta própria, mas a alíquota é outra. A tela pergunta o serviço e usa a alíquota geral, com 30% a menos para as profissões do art. 127 da LC 214. A conta da corretagem não serve para eles.
+
+## Quatro tipos de resseguradora na conta de hoje (27/12/2026)
+
+A lei fala em local, admitida e eventual. A Solução de Consulta Cosit 91/2018 divide a admitida em duas. A que fecha contratos por representante paga PIS e Cofins como a local. Quando o escritório só dá apoio, ela não paga, como a eventual, e quem cede paga na importação. A regra nova tem alíquota zero nos quatro casos. A diferença aparece só na coluna de hoje, e sem ela o ganho de quem cede ao exterior ficaria escondido.
+
 ## Uma seguradora inteira, com clientes PF e PJ (26/12/2026)
 
 Pedido de Gabriel Saviolli: dados completos de uma seguradora, tirados de um exemplo real e alterados por fator, com clientes PF e PJ para mostrar o crédito tomado e o concedido.

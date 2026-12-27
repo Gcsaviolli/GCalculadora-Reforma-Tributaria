@@ -73,11 +73,11 @@
   "pontos_interpretacao": [
     {
       "id": "res-ressarcimento",
-      "titulo": "Devolução do saldo credor",
+      "titulo": "Prazo para receber o saldo credor",
       "selo": "dourado",
-      "leitura_adotada": "O saldo aparece como direito da resseguradora local. A conta não supõe prazo de devolução.",
-      "risco": "A lei mantém o crédito. Não foi localizada regra própria do resseguro para o prazo.",
-      "referencia": "LC 214, arts. 39 e 52"
+      "leitura_adotada": "O saldo da resseguradora local pode ser pedido em dinheiro. A página conta com 180 dias no primeiro pedido e 60 nos seguintes.",
+      "risco": "O prazo de 60 dias depende da média dos meses anteriores. Não foi localizada regra para o primeiro pedido, que ainda não tem média.",
+      "referencia": "LC 214, arts. 39 e 40, e Decreto 12.955, art. 40"
     },
     {
       "id": "res-exterior",

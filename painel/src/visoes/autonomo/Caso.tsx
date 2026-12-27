@@ -1,13 +1,11 @@
 import { useId } from 'react';
 import { useMarcados } from '../../componentes/controles';
 import { Duvidas } from '../../componentes/Duvidas';
-import { Icone } from '../../componentes/Icone';
-import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Bloco, BotaoAgenda, BotaoCompartilhar, BotaoImprimir, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
 import { Apoio, Progresso, Tarefas } from '../../componentes/Tarefas';
 import { agendaDoPerfil, CONTA_DO_PERFIL, CONTEUDO, DEPOIS_DO_PERFIL, perfilDe, type Perfil } from '../../comum/autonomo';
 import { porPrazo } from '../../comum/colaborador';
-import { baixarAgenda } from '../../comum/levar';
 import { useMemoria } from '../../comum/memoria';
 import { MES, type Mes } from '../../comum/mes';
 import type { Abrir } from '../../comum/rotas';
@@ -56,7 +54,7 @@ function UmCaso({ p, escolher, abrir }: { p: Perfil; escolher: (id?: string) => 
       <Bloco
         titulo="O que fazer"
         intro="Marque o que já está pronto. A marca fica só neste aparelho."
-        acoes={p.fazer.some((t) => t.quando) && <button type="button" className="botao leve" onClick={() => baixarAgenda(`prazos-${p.id}`, agendaDoPerfil(p))}><Icone nome="calendario" />Pôr os prazos na agenda</button>}
+        acoes={<BotaoAgenda arquivo={`prazos-${p.id}`} prazos={agendaDoPerfil(p)} />}
       >
         <Progresso feitas={tarefas.filter((t) => marcados.includes(t.id)).length} total={tarefas.length} />
         <Tarefas itens={tarefas} feitas={marcados} marcar={marcar} abrir={abrir} />

@@ -86,7 +86,7 @@ As telas de cálculo apuram um mês. Aqui, a soma do contrato entra inteira em 2
 
    <sub>Lei: [Decreto 12.955, art. 47, § 1º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm)</sub>
 
-**Pela regra atual**
+**Pela regra de hoje**
 
 1. **Calcule o IOF.** O IOF incide sobre o prêmio inteiro, sem dedução. Em 1º de março ele acaba para seguros.
 
@@ -130,7 +130,7 @@ A GCS Seguradora repassa 60% de toda a carteira agrícola. Soma do contrato.
 
    <sub>Lei: [LC 214, art. 52](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art52), [LC 214, art. 51](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art51)</sub>
 
-**Pela regra atual**
+**Pela regra de hoje**
 
 1. **Ache o que ficou com a resseguradora.** É o prêmio aceito menos o que foi repassado em retrocessão.
 
@@ -184,7 +184,7 @@ Comissão de R$ 10.000,00, com ISS de 5%. A companhia soma o tributo.
 
    <sub>Interpretação nossa: [Fenacor, perguntas e respostas](https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria)</sub>
 
-**Pela regra atual**
+**Pela regra de hoje**
 
 1. **Calcule PIS e Cofins.** O STF tirou o ISS da base em outubro de 2026.
 
@@ -234,7 +234,7 @@ A companhia continua pagando R$ 10.000,00 no total.
 
    <sub>Interpretação nossa: [Fenacor, perguntas e respostas](https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria)</sub>
 
-**Pela regra atual**
+**Pela regra de hoje**
 
 1. **Calcule PIS e Cofins.** O STF tirou o ISS da base em outubro de 2026.
 
@@ -290,7 +290,7 @@ Comissão de R$ 52.000,00. As companhias descontaram R$ 2.000,00 de apólices ca
 
    <sub>Lei: [LC 123](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm), [Resolução CGSN 196](https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719)</sub>
 
-**Pela regra atual**
+**Pela regra de hoje**
 
 1. **Tire a comissão devolvida.** O tributo acompanha a comissão que ficou.
 

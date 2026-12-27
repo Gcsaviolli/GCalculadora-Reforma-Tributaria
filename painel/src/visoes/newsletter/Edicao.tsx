@@ -3,17 +3,17 @@ import { Texto } from '../../componentes/Balao';
 import { Escolher } from '../../componentes/controles';
 import { Icone } from '../../componentes/Icone';
 import { Normas } from '../../componentes/Normas';
-import { Bloco, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Bloco, BotaoAgenda, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
 import { Fontes, Selo } from '../../componentes/Selos';
 import { GRAUS, norma, type Grau } from '../../comum/catalogos';
 import { CLIENTES_INICIAIS, companhiaCom } from '../../comum/companhia';
 import { nomeDoDestino } from '../../comum/destino';
 import { diasAte, reais } from '../../comum/formato';
-import { baixarAgenda, compartilhar } from '../../comum/levar';
+import { compartilhar } from '../../comum/levar';
 import { compararMes, MES } from '../../comum/mes';
-import { NOTICIAS, proximasDatas, VERTICAL, type Noticia } from '../../comum/noticias';
-import { FRENTES_DO_MERCADO, LINKS, type Abrir, type FrenteId } from '../../comum/rotas';
+import { agendaDasDatas, nomesDasFrentes, NOTICIAS, proximasDatas, VERTICAL, type Noticia } from '../../comum/noticias';
+import { FRENTES_DO_MERCADO, type Abrir, type FrenteId } from '../../comum/rotas';
 import { ALIQUOTAS } from '../../motor/regras';
 
 /** No mesmo dia, a publicação com data certa vem antes da que só tem o mês. */
@@ -37,26 +37,20 @@ const PORTAS = [
 const MUDA = [
   { quem: 'Seguro', hoje: 'IOF de até 7,38% sobre o prêmio, mais 4,65% de PIS e Cofins.', nova: '10,85% sobre a margem, que é o prêmio menos a comissão e, para quem não toma crédito, menos a indenização.', regras: ['iof-de-hoje', 'pis-cofins-de-hoje', 'aliquota-do-seguro', 'base-e-a-margem', 'sinistro-conforme-segurado'] },
   { quem: 'Corretagem', hoje: 'ISS, mais PIS e Cofins conforme o regime. No Simples, uma guia só.', nova: '8,85% sobre a comissão, mais o ISS, que acaba em 2033. No Simples, a guia continua do mesmo tamanho.', regras: ['pis-cofins-presumido', 'aliquota-da-corretagem', 'simples-aliquota', 'iss-diminui'] },
-  { quem: 'Resseguro', hoje: '4,65% de PIS e Cofins na resseguradora local.', nova: 'Alíquota zero, e a resseguradora local recebe de volta o tributo das compras.', regras: ['pis-cofins-supervisionadas', 'resseguro-aliquota-zero', 'resseguro-mantem-credito'] },
+  { quem: 'Resseguro', hoje: '4,65% de PIS e Cofins na resseguradora. No risco que vai para fora, quem cede paga na importação.', nova: 'Alíquota zero, e a resseguradora local recebe de volta o tributo das compras.', regras: ['pis-cofins-supervisionadas', 'resseguro-ao-exterior-hoje', 'resseguro-aliquota-zero', 'resseguro-mantem-credito'] },
 ];
-
-const frentesDe = (verticais: readonly string[]) => {
-  const nomes = FRENTES_DO_MERCADO.filter(([f]) => verticais.includes(VERTICAL[f])).map(([, nome]) => nome);
-  return nomes.length === FRENTES_DO_MERCADO.length ? 'Todos' : nomes.join(' e ');
-};
 
 function Datas({ abrir }: { abrir: Abrir }) {
   const datas = proximasDatas();
   const visiveis = [...datas.filter((d) => d.data).slice(0, PRIMEIRAS_DATAS), ...datas.filter((d) => !d.data)];
-  const comDia = datas.flatMap((d) => (d.data ? [{ id: `prazo-${d.data}-${d.titulo.length}`, data: d.data, titulo: d.titulo, texto: `${d.rotulo}. ${frentesDe(d.verticais)}.\n${d.url}\n${LINKS.pagina}` }] : []));
   return (
-    <Bloco titulo="Próximas datas" acoes={<button type="button" className="botao leve" onClick={() => baixarAgenda('reforma-no-seguro', comDia)}><Icone nome="calendario" />Pôr na agenda</button>}>
+    <Bloco titulo="Próximas datas" acoes={<BotaoAgenda arquivo="reforma-no-seguro" prazos={agendaDasDatas()} nome="Pôr na agenda" />}>
       <ol className="datas">
         {visiveis.map((d) => (
           <li key={d.titulo}>
             <b>{d.rotulo}</b>
             <p>{d.titulo}</p>
-            <small>{frentesDe(d.verticais)}. <a href={d.url} target="_blank" rel="noreferrer">Fonte<span className="so-leitor"> de {d.rotulo}</span></a></small>
+            <small>{nomesDasFrentes(d.verticais)}. <a href={d.url} target="_blank" rel="noreferrer">Fonte<span className="so-leitor"> de {d.rotulo}</span></a></small>
           </li>
         ))}
       </ol>
