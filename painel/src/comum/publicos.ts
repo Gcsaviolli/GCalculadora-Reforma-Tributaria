@@ -1,6 +1,7 @@
 import publicosJson from '@dados/publicos.json';
 import termosJson from '@regras/termos.json';
 import type { Vertical } from './catalogos';
+import { textoPuro } from './tipografia';
 
 export type PublicoId = 'seguradora' | 'resseguradora' | 'corretor';
 /** Quem usa a plataforma: o que muda para essa pessoa, o que preparar e por onde começar. */
@@ -50,4 +51,4 @@ export function marcarTermos(texto: string): (string | { termo: Termo; escrito: 
 }
 
 /** Compara sem acento e sem maiúscula, como quem digita com pressa. */
-export const semAcento = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const semAcento = (s: string) => textoPuro(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();

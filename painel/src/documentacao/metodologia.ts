@@ -6,12 +6,13 @@ import { NOMES_REGIME } from '../comum/comissao';
 import { escrever, passosDaResseguradora, passosDaSeguradora, passosDoCorretor, REGRAS, type Passo } from '../comum/passos';
 import { escolher, mesDaResseguradora, mesDaSeguradora, produtosDe, vidaDe, type Produto } from '../comum/vidas';
 import type { Regime } from '../motor/corretor';
+import { textoPuro } from '../comum/tipografia';
 import { MOVIMENTOS } from '../motor/vida';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, ANOS, fracaoIss, seis } from '../motor/regras';
 
 const pct = (x: number) => escrever(x, 'pct');
 /** Espaço comum no lugar do espaço fixo, para o texto quebrar bem no GitHub. */
-const limpar = (t: string) => t.replace(/\u00a0/g, ' ');
+const limpar = textoPuro;
 
 function emTexto(p: Passo, i: number): string {
   const conta = p.termos.map((t, j) => `${j > 0 || t.sinal === '−' ? `${t.sinal} ` : ''}${escrever(t.valor, t.formato)} (${t.nome})`).join(' ');

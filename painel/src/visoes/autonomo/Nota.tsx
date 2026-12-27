@@ -1,95 +1,122 @@
 import corretores from '@regras/verticais/corretores.json';
-import { useState } from 'react';
-import { DeOndeVem, Linha } from '../../componentes/ui';
-import { r2, tributo } from '../../motor/base';
-import { calcularNota } from '../../motor/corretor';
+import { Controle, Escolher } from '../../componentes/controles';
+import { Icone } from '../../componentes/Icone';
+import { Aviso, Bloco, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Painel } from '../../componentes/Painel';
+import { BaseLegal, Regras } from '../../componentes/Regras';
+import { caminhoDe, CONTEUDO, NOMES_CAMINHO } from '../../comum/autonomo';
+import { num, pct, plural, reais } from '../../comum/formato';
+import { baixarCsv, copiar } from '../../comum/levar';
+import { useMemoria } from '../../comum/memoria';
+import type { Abrir } from '../../comum/rotas';
+import { escolher as contratoDe, produtosDe } from '../../comum/vidas';
+import { CAMINHOS } from '../../motor/autonomo';
+import { r2 } from '../../motor/base';
+import { calcularCorretor, calcularNota } from '../../motor/corretor';
 import { aliquotaCorretagem, aliquotaFinanceira, seis } from '../../motor/regras';
-import type { Cenario } from '../../comum/comissao';
-import { num, pct, reais } from '../../comum/formato';
-import { produtosDe, somar } from '../../comum/vidas';
+import { inteiro, useMes } from './Hipoteses';
 
-/** Uma nota por contrato: a primeira comissão de cada seguro da visão Seguradora. */
-const INICIAIS = produtosDe('seguradora').map((p) => ({ id: p.id, nome: p.nome, quem: p.quem, comissao: String(p.id === 'habitacional' ? r2(somar(p)('comissao') / 82) : p.etapas.flatMap((e) => e.movimentos).find(([c]) => c === 'comissao')![1]) }));
-const COLUNAS = ['iss', 'base', 'cbs', 'ibs', 'total'] as const;
-const { nota_fiscal: CAMPOS } = corretores.parametros;
-const IBS = aliquotaFinanceira(2027).ibs!;
-const ALIQUOTA = aliquotaCorretagem(2027);
-
-function Resumo({ c, notas, digitado }: { c: Cenario; notas: ReturnType<typeof calcularNota>[]; digitado: number }) {
-  if (c.novo.destaque && c.modo === 'dentro') return <p>O valor digitado já contém o tributo. A página separa a comissão e o que é IBS e CBS.</p>;
-  if (c.novo.destaque) {
-    const soma = r2(notas.reduce((s, n) => s + n.cbs + n.ibs, 0));
-    const base = r2(notas.reduce((s, n) => s + n.base, 0));
-    const unica = r2(tributo(base, seis(ALIQUOTA - IBS)) + tributo(base, IBS));
-    const centavos = Math.abs(Math.round((soma - unica) * 100));
-    return (
-      <p>
-        As {notas.length} notas somam {reais(soma)} de tributo. Uma conta única sobre o total daria {reais(unica)}
-        {centavos ? `, ${centavos} centavo${centavos > 1 ? 's' : ''} de diferença. Vale a soma das notas, que é a regra do código oficial.` : '. Aqui os dois batem, e em carteiras maiores podem diferir por centavos.'}
-      </p>
-    );
-  }
-  if (c.regime === 'simples') {
-    const fracao = c.novo.credito_cliente / c.novo.valor;
-    return <p>No Simples a nota não soma tributo ao preço. Ela informa o crédito do cliente: {pct(fracao, 2)} da comissão, ou {reais(digitado * fracao)} nestas {notas.length}.</p>;
-  }
-  return <p>Abaixo do limite, a pessoa física não destaca IBS nem CBS. A dispensa de CNPJ e nota já vale para a CBS, mas para o IBS só começa em 2029.</p>;
+interface Linha {
+  id: number;
+  nome: string;
+  comissao: string;
 }
+const doContrato = (id: string) => {
+  const p = contratoDe(produtosDe('seguradora'), id);
+  return { nome: p.nome, comissao: String(p.etapas.flatMap((e) => e.movimentos).find(([c]) => c === 'comissao')![1]) };
+};
+const INICIAIS: Linha[] = ['automovel', 'residencial', 'responsabilidade', 'viagem'].map((id, i) => ({ id: i, ...doContrato(id) }));
+const { nota_fiscal: CODIGOS } = corretores.parametros;
+const COLUNAS = [['iss', 'ISS'], ['base', 'Base'], ['cbs', 'CBS'], ['ibs', 'IBS'], ['total', 'Total da nota']] as const;
 
-export function Nota({ c }: { c: Cenario }) {
-  const [linhas, setLinhas] = useState(INICIAIS);
-  const valores = linhas.map((x) => Math.max(0, Number(x.comissao) || 0));
-  const iss = c.novo.iss_da_base;
-  const notas = valores.map((comissao) => calcularNota({ comissao, regime: c.regime, modo: c.modo, iss_da_base: iss, destaca: c.novo.destaque > 0 }));
-  const digitado = r2(valores.reduce((s, v) => s + v, 0));
-  const noDas = c.regime === 'simples';
+export function Nota({ abrir }: { abrir: Abrir }) {
+  const { valores: m, mudar, mudou, voltar } = useMes('nota');
+  const caminho = caminhoDe(m);
+  const [linhas, setLinhas] = useMemoria<Linha[]>('extrato', INICIAIS);
+  const [aberta, setAberta] = useMemoria<number>('nota-aberta', INICIAIS[0].id);
+  const noDas = caminho === 'simples';
+  // A receita do mês define a faixa do Simples: a fatia do ISS que sai da base e o crédito que a nota informa.
+  const mes = calcularCorretor({ comissao: m.comissao, regime: caminho, ano: 2027, aliquota_iss: m.iss / 100 })!;
+  const notaDe = (comissao: number) => calcularNota({ comissao, regime: caminho, modo: m.dentro ? 'dentro' : 'fora', iss_da_base: mes.iss_da_base, destaca: !noDas });
+  const notas = linhas.map((l) => ({ ...l, digitado: Math.max(0, Number(l.comissao) || 0), nota: notaDe(Math.max(0, Number(l.comissao) || 0)) }));
+  const atual = notas.find((n) => n.id === aberta) ?? notas[0];
+  const soma = (k: (typeof COLUNAS)[number][0]) => r2(notas.reduce((s, n) => s + n.nota[k], 0));
+  const ibs = aliquotaFinanceira(2027).ibs!;
+  const cbs = seis(aliquotaCorretagem(2027) - ibs);
+  const credito = r2((atual.nota.valor * mes.credito_cliente) / mes.valor);
+
+  /** O valor de cada campo na nota aberta. Campo sem conta usa o texto do catálogo. */
+  const valores: Record<string, string | undefined> = {
+    Tomador: 'GCS Seguradora, com o CNPJ dela',
+    Destinatário: `Segurado do contrato de ${atual.nome.toLowerCase()}, com CPF ou CNPJ`,
+    'Item do serviço': `${CODIGOS.item_lc116}, corretagem de seguros`,
+    NBS: CODIGOS.nbs,
+    'Classificação tributária': noDas ? 'Informar o crédito, sem destacar tributo' : `${CODIGOS.classificacao_adotada}, serviços financeiros`,
+    'Valor do serviço': reais(atual.nota.valor),
+    ISS: noDas || caminho === 'hibrido' ? 'Pago no DAS' : `${reais(atual.nota.iss)}, alíquota de ${pct(m.iss / 100, m.iss % 1 ? 1 : 0)}`,
+    'CBS e IBS': noDas ? `Nada a somar. Crédito informado: ${reais(credito)}` : `${reais(atual.nota.cbs)} de CBS (${pct(cbs, 2)}) e ${reais(atual.nota.ibs)} de IBS (${pct(ibs, 2)}), sobre ${reais(atual.nota.base)}`,
+  };
+  const editar = (id: number, parte: Partial<Linha>) => setLinhas(linhas.map((l) => (l.id === id ? { ...l, ...parte } : l)));
+  const incluir = () => {
+    const id = Math.max(-1, ...linhas.map((l) => l.id)) + 1;
+    setLinhas([...linhas, { id, nome: `Negócio ${linhas.length + 1}`, comissao: '' }]);
+  };
+  const tirar = (id: number) => setLinhas(linhas.filter((l) => l.id !== id));
+  const planilha = () => baixarCsv('notas-da-comissao', [['Negócio', 'Comissão digitada', 'Valor do serviço', ...COLUNAS.map(([, nome]) => nome)], ...notas.map((n) => [n.nome, n.digitado, n.nota.valor, ...COLUNAS.map(([k]) => n.nota[k])]), ['Soma', r2(notas.reduce((s, n) => s + n.digitado, 0)), r2(notas.reduce((s, n) => s + n.nota.valor, 0)), ...COLUNAS.map(([k]) => soma(k))]]);
+
   return (
-    <>
-      <h2>A nota da comissão, preenchida</h2>
-      <p>Cada negócio pede uma nota. As linhas abaixo são os contratos de exemplo. Troque pelas comissões do seu extrato. A página calcula cada nota de março de 2027 com o arredondamento do código aberto da Receita e os campos fiscais da corretagem.</p>
-      <div className="rolavel" tabIndex={0} role="region" aria-label="Notas de comissão">
-        <table className="lancamentos nota-linhas">
-          <thead>
-            <tr><th scope="col">Apólice</th><th scope="col">Comissão (R$)</th><th scope="col" className="valor">ISS</th><th scope="col" className="valor">Base</th><th scope="col" className="valor">CBS 8,75%</th><th scope="col" className="valor">IBS 0,10%</th><th scope="col" className="valor">Total da nota</th></tr>
-          </thead>
-          <tbody>
-            {linhas.map(({ id, nome, quem, comissao }, i) => (
-              <tr key={id}>
-                <td>{nome}<small className="apoio">{quem}</small></td>
-                <td><input type="number" inputMode="decimal" min={0} step="0.01" aria-label={`Comissão, ${nome}`} value={comissao} onChange={(e) => setLinhas(linhas.map((x) => (x.id === id ? { ...x, comissao: e.target.value } : x)))} /></td>
-                {COLUNAS.map((k) => <td key={k} className="valor">{num(notas[i][k], 2)}</td>)}
-              </tr>
+    <Pagina titulo="A nota da comissão, campo por campo" guia="Cada negócio pede uma nota. A companhia compra o serviço e entra em Tomador. O segurado entra em Destinatário, porque pode ser ele quem recupera o tributo.">
+      <div className="mesa da-nota">
+        <Painel mudou={mudou} voltar={voltar} aoVivo={[['Comissão', reais(atual.digitado)], ['Total da nota', reais(atual.nota.total)]]}>
+          <div><Escolher className="de-dois" titulo="Como recebe" valor={m.como} opcoes={CAMINHOS.map((c, i) => [i, NOMES_CAMINHO[c]] as const)} mudar={(como) => mudar({ como })} /></div>
+          {!noDas && <div><Escolher titulo="A companhia" valor={m.dentro} opcoes={[[0, 'Soma o tributo'], [1, 'Mantém o total']]} mudar={(dentro) => mudar({ dentro })} /></div>}
+          {(caminho === 'pf' || caminho === 'presumido') && <div><Controle rotulo="ISS da cidade" valor={m.iss} min={2} max={5} passo={0.5} formato={(v) => pct(v / 100, 1)} mudar={(iss) => mudar({ iss })} dica={<Ir para="geral/iss" abrir={abrir}>Procurar a alíquota da cidade</Ir>} /></div>}
+          {(noDas || caminho === 'hibrido') && <div><Controle rotulo="Comissão do mês" valor={m.comissao} min={500} max={60_000} passo={500} formato={inteiro} mudar={(comissao) => mudar({ comissao })} dica="A soma de todas as companhias. Ela define a faixa do Simples." /></div>}
+        </Painel>
+        <Bloco titulo="O extrato do mês" intro="Troque pelos negócios do extrato. Toque em Ver a nota para abrir os campos de cada um." acoes={<button type="button" className="botao leve" onClick={planilha}><Icone nome="baixar" />Baixar as notas</button>}>
+          <ul className="extrato">
+            {notas.map((n) => (
+              <li key={n.id} className={n.id === atual.id ? 'aberta' : undefined}>
+                <input aria-label="Negócio" value={n.nome} onChange={(e) => editar(n.id, { nome: e.target.value })} />
+                <span className="com-cifrao"><span aria-hidden="true">R$</span><input type="number" inputMode="decimal" min={0} step="0.01" aria-label={`Comissão de ${n.nome}, em reais`} value={n.comissao} onChange={(e) => editar(n.id, { comissao: e.target.value })} /></span>
+                <span className="total"><small>Total da nota</small>{num(n.nota.total, 2)}</span>
+                <button type="button" className="elo" aria-pressed={n.id === atual.id} onClick={() => setAberta(n.id)}>Ver a nota</button>
+                {notas.length > 1 && <button type="button" className="icone" aria-label={`Tirar ${n.nome}`} onClick={() => tirar(n.id)}><Icone nome="fechar" /></button>}
+              </li>
             ))}
-          </tbody>
-          <tfoot>
-            <tr><td>Soma</td><td>{num(digitado, 2)}</td>{COLUNAS.map((k) => <td key={k} className="valor">{num(r2(notas.reduce((s, n) => s + n[k], 0)), 2)}</td>)}</tr>
-          </tfoot>
-        </table>
-      </div>
-      <Resumo c={c} notas={notas} digitado={digitado} />
-      <div className="lado">
-        <div>
-          <h3>Campos da nota</h3>
-          <dl>
-            <Linha nome="Item do serviço" valor={CAMPOS.item_lc116} nota="corretagem de seguros, LC 116" />
-            <Linha nome="NBS" valor={CAMPOS.nbs} nota="agenciamento e corretagem de seguros" />
-            <Linha nome="Classificação tributária" valor={noDas ? 'informar crédito' : CAMPOS.classificacao_adotada} nota={noDas ? 'IBS e CBS seguem no DAS' : 'serviços financeiros, alíquota setorial'} />
-            <Linha nome="Indicador da operação" valor={CAMPOS.indicador} nota="domicílio de quem adquire" />
-            <Linha nome="Tomador" valor="Companhia" nota="quem paga a comissão" />
-            <Linha nome="Destinatário" valor="Segurado" nota="um por nota" />
-            <Linha nome="Seguro saúde" valor="1.0906.12.00" nota="outra classificação, 011003, fora desta conta" />
+          </ul>
+          <div className="soma-do-extrato">
+            <button type="button" className="botao leve" onClick={incluir}>Incluir negócio</button>
+            <p>{plural(notas.length, 'nota', 'notas')}, total de <b>{reais(soma('total'))}</b>{noDas ? '' : <>, com <b>{reais(r2(soma('cbs') + soma('ibs')))}</b> de CBS e IBS</>}.</p>
+          </div>
+        </Bloco>
+        <Bloco titulo={`A nota: ${atual.nome}`} acoes={<button type="button" className="botao leve" onClick={() => copiar(CONTEUDO.nota.map((c) => `${c.campo}: ${valores[c.campo] ?? c.por}`).join('\n'), 'Campos copiados')}><Icone nome="copiar" />Copiar os campos</button>}>
+          <dl className="folha-da-nota">
+            {CONTEUDO.nota.map((c) => (
+              <div key={c.campo}>
+                <dt>{c.campo}</dt>
+                <dd><b>{valores[c.campo] ?? c.por}</b><small>{c.por_que}<BaseLegal regras={c.regras} /></small></dd>
+              </div>
+            ))}
+            <div className="total"><dt>Total da nota</dt><dd><b>{reais(atual.nota.total)}</b></dd></div>
           </dl>
-        </div>
-        <div>
-          <h3>Duas fontes oficiais, dois códigos</h3>
-          <p>
-            A base do <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular">código aberto da Receita</a>, de 26/11/2026, liga a corretagem de seguros ao código {CAMPOS.classificacao_base_receita}, tributação integral. O{' '}
-            <a href="https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file">Anexo VIII da nota nacional</a>, de 26/10/2026, indica {CAMPOS.classificacao_adotada}, serviços financeiros.
-          </p>
-          <p>Esta página adota o {CAMPOS.classificacao_adotada}, porque a lei põe a corretagem entre os serviços financeiros e lhe dá a alíquota do seguro. Se o seu sistema copiar só a base do GitHub, ele pode aplicar a alíquota geral.</p>
-        </div>
+          <Regras regras={['documento-da-comissao', 'arredondamento', 'estorno-de-comissao']} />
+        </Bloco>
+        {!noDas && (
+          <Aviso titulo="Duas fontes oficiais, dois códigos">
+            <p>A tabela do <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noreferrer">código aberto da Receita</a> liga a corretagem ao código {CODIGOS.classificacao_base_receita}, da alíquota geral de 10,5%. O <a href="https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file" target="_blank" rel="noreferrer">Anexo VIII da nota nacional</a> indica {CODIGOS.classificacao_adotada}, serviços financeiros.</p>
+            <p>A página usa {CODIGOS.classificacao_adotada}, porque a lei põe a corretagem entre os serviços financeiros. Se o sistema trouxer o outro código, a nota sai com tributo a mais.</p>
+          </Aviso>
+        )}
       </div>
-      <DeOndeVem ids={['aliquota-da-corretagem', 'iss-fora-da-base', 'arredondamento', 'codigo-da-corretagem', 'uma-nota-por-negocio', 'documento-da-comissao', 'estorno-de-comissao', 'credito-de-quem-paga-comissao']} />
-    </>
+      <Seguir
+        abrir={abrir}
+        passos={[
+          { para: 'autonomo/cliente/companhia', nome: 'Falar com a companhia', texto: 'Pedir o CPF ou CNPJ do segurado no extrato e combinar o tributo.' },
+          { para: 'geral/credito', texto: 'Quem recupera o tributo da corretagem.' },
+          { para: 'colaborador/corretora/emissao', nome: 'Emissão em equipe', texto: 'A rotina de notas de uma corretora com funcionários.' },
+        ]}
+      />
+    </Pagina>
   );
 }

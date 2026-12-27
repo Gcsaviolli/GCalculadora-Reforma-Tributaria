@@ -1,4 +1,6 @@
-/** O que a pessoa leva da página: link, texto copiado, planilha e papel. */
+import { textoPuro } from './tipografia';
+
+/** O que a pessoa leva da página: link, texto copiado, planilha, agenda e papel. */
 const RECADO = 'gcalculadora-recado';
 
 /** Mostra um recado curto no pé da tela. */
@@ -11,7 +13,7 @@ export function aoAvisar(ouvir: (texto: string) => void) {
 
 export async function copiar(texto: string, recado = 'Copiado'): Promise<boolean> {
   try {
-    await navigator.clipboard.writeText(texto);
+    await navigator.clipboard.writeText(textoPuro(texto));
     avisar(recado);
     return true;
   } catch {
@@ -25,7 +27,7 @@ export async function compartilhar(titulo: string, texto = ''): Promise<void> {
   const url = location.href;
   if (matchMedia('(pointer: coarse)').matches && navigator.share) {
     try {
-      await navigator.share({ title: titulo, text: texto || titulo, url });
+      await navigator.share({ title: textoPuro(titulo), text: textoPuro(texto || titulo), url });
       return;
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return;
@@ -46,7 +48,7 @@ export function textoCsv(linhas: readonly (readonly (string | number)[])[]): str
 }
 
 function baixar(nome: string, tipo: string, texto: string, recado: string) {
-  const url = URL.createObjectURL(new Blob([texto], { type: `${tipo};charset=utf-8` }));
+  const url = URL.createObjectURL(new Blob([textoPuro(texto)], { type: `${tipo};charset=utf-8` }));
   const a = document.createElement('a');
   a.href = url;
   a.download = nome;

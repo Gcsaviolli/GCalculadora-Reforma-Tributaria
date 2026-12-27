@@ -9,7 +9,7 @@ import { CORRETORA, corretoraCom, LIMITES_CORRETORA, mesDaCorretora, REGIMES_DA_
 import { pct, reais } from '../../comum/formato';
 import type { Abrir } from '../../comum/rotas';
 import { aliquotaCorretagem, ANOS, fracaoIss } from '../../motor/regras';
-import { Painel } from './Painel';
+import { Painel } from '../../componentes/Painel';
 
 const inteiro = (x: number) => reais(x, 0);
 

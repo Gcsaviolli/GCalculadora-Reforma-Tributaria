@@ -2,8 +2,9 @@ import { useId } from 'react';
 import { useMarcados } from '../../componentes/controles';
 import { Tabela } from '../../componentes/dados';
 import { Icone } from '../../componentes/Icone';
-import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
-import { Regras } from '../../componentes/Regras';
+import { Duvidas } from '../../componentes/Duvidas';
+import { Bloco, BotaoCompartilhar, BotaoImprimir, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { BaseLegal } from '../../componentes/Regras';
 import { Progresso, Tarefas } from '../../componentes/Tarefas';
 import { agendaDe, areaDe, COLABORADOR, planilhaDe, porPrazo, type Area as AreaDaFrente } from '../../comum/colaborador';
 import { baixarAgenda, baixarCsv } from '../../comum/levar';
@@ -44,11 +45,11 @@ export function Area({ frente, area, todas, abrir }: { frente: FrenteId; area: A
             colunas={[
               { nome: 'Assunto', valor: (r) => r.assunto },
               { nome: 'Hoje', valor: (r) => <span className="de-hoje">{r.hoje}</span> },
-              { nome: 'Desde 1º de março', valor: (r) => <>{r.nova}<Regras regras={r.regras} /></> },
+              { nome: 'Desde 1º de março', valor: (r) => <>{r.nova}<BaseLegal regras={r.regras} /></> },
             ]}
           />
         </Bloco>
-        <Bloco titulo="O que fazer" intro="Marque o que já fez. A marca fica só neste aparelho.">
+        <Bloco titulo="O que fazer" intro="Marque o que já está pronto. A marca fica só neste aparelho.">
           <Tarefas itens={tarefas} feitas={marcados} marcar={marcar} abrir={abrir} />
         </Bloco>
         <aside className="painel" aria-label="O seu plano">
@@ -70,8 +71,7 @@ export function Area({ frente, area, todas, abrir }: { frente: FrenteId; area: A
             <p>{area.exemplo.texto}</p>
             <ol>{area.exemplo.passos.map((p) => <li key={p.texto}><span>{p.texto}</span>{p.valor && <b>{p.valor}</b>}</li>)}</ol>
             <p className="fim">{area.exemplo.fim}</p>
-            <p><Ir para={area.exemplo.tela} abrir={abrir} className="elo">Ver a conta completa</Ir></p>
-            <Regras regras={area.exemplo.regras} />
+            <div className="leva-a"><Ir para={area.exemplo.tela} abrir={abrir} className="elo">Ver a conta completa</Ir><BaseLegal regras={area.exemplo.regras} /></div>
           </div>
         </Bloco>
         <Bloco titulo="O erro mais comum">
@@ -79,16 +79,10 @@ export function Area({ frente, area, todas, abrir }: { frente: FrenteId; area: A
             <p><b>Evite</b>{area.erro.erro}</p>
             <p><b>Faça</b>{area.erro.certo}</p>
           </div>
-          <Regras regras={area.erro.regras} />
+          <BaseLegal regras={area.erro.regras} />
         </Bloco>
         <Bloco titulo="Dúvidas da área">
-          {area.perguntas.map((p) => (
-            <Dobra key={p.pergunta} titulo={p.pergunta}>
-              <p>{p.resposta}</p>
-              {p.tela && <p><Ir para={p.tela} abrir={abrir} className="elo">Ver na plataforma</Ir></p>}
-              <Regras regras={p.regras} />
-            </Dobra>
-          ))}
+          <Duvidas perguntas={area.perguntas} abrir={abrir} />
         </Bloco>
       </div>
       <Seguir

@@ -2,14 +2,23 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+import type { Plugin } from 'vite';
+import { arrumar } from './src/comum/tipografia';
 
 const raiz = path.resolve(import.meta.dirname, '..');
 const { atualizado_em } = JSON.parse(readFileSync(path.join(raiz, 'dados/noticias.json'), 'utf-8')) as { atualizado_em: string };
 
+/** Texto de dados/ e regras/ sai pronto para a tela: código, valor e data não se partem em duas linhas. */
+const tipografia: Plugin = {
+  name: 'tipografia-dos-textos',
+  enforce: 'pre',
+  transform: (codigo, id) => (/[\\/](dados|regras)[\\/].*\.json$/.test(id) ? JSON.stringify(arrumar(JSON.parse(codigo))) : null),
+};
+
 export default defineConfig({
   // Caminhos relativos: a mesma pasta funciona no GitHub Pages, em outro servidor ou em subpasta.
   base: './',
-  plugins: [react()],
+  plugins: [tipografia, react()],
   define: { __ATUALIZADO_EM__: JSON.stringify(atualizado_em.split('-').reverse().join('/')) },
   resolve: {
     alias: {

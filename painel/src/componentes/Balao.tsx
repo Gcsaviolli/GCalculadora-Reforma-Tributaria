@@ -10,6 +10,8 @@ export interface Explicacao {
   normas?: string[];
   fontes?: Fonte[];
   links?: Fonte[];
+  /** Várias explicações no mesmo balão, uma embaixo da outra. */
+  partes?: Explicacao[];
 }
 const EVENTO = 'gcalculadora-explicar';
 
@@ -17,6 +19,17 @@ const EVENTO = 'gcalculadora-explicar';
 export const explicar = (e: MouseEvent<HTMLElement>, x: Explicacao) => {
   dispatchEvent(new CustomEvent(EVENTO, { detail: { ...x, onde: e.currentTarget.getBoundingClientRect() } }));
 };
+
+function Corpo({ x, abrir }: { x: Explicacao; abrir: Abrir }) {
+  return (
+    <>
+      {x.paragrafos.map((p) => <p key={p}>{p}</p>)}
+      {!!x.normas?.length && <p className="apoio">Norma: <Normas ids={x.normas} abrir={abrir} /></p>}
+      {!!x.fontes?.length && <p className="apoio">Fonte: {x.fontes.map((f) => <a key={f.url + f.nome} href={f.url} target="_blank" rel="noreferrer">{f.nome}</a>)}</p>}
+      {x.links?.map((l) => <p key={l.url}><a href={l.url} target="_blank" rel="noreferrer">{l.nome}</a></p>)}
+    </>
+  );
+}
 
 /** Um balão só para a página inteira. Esc ou um toque fora fecham. */
 export function Balao({ abrir }: { abrir: Abrir }) {
@@ -38,15 +51,17 @@ export function Balao({ abrir }: { abrir: Abrir }) {
     el.focus({ preventScroll: true });
   }, [x]);
   const fechar = () => caixa.current?.hidePopover();
+  const sair: Abrir = (d) => {
+    fechar();
+    abrir(d);
+  };
   return (
     <div className="balao" popover="auto" ref={caixa} role="dialog" aria-label={x?.titulo ?? 'Explicação'} tabIndex={-1}>
       {x && (
         <>
           <b>{x.titulo}</b>
-          {x.paragrafos.map((p) => <p key={p}>{p}</p>)}
-          {!!x.normas?.length && <p className="apoio">Norma: <Normas ids={x.normas} abrir={(d) => { fechar(); abrir(d); }} /></p>}
-          {!!x.fontes?.length && <p className="apoio">Fonte: {x.fontes.map((f) => <a key={f.url + f.nome} href={f.url} target="_blank" rel="noreferrer">{f.nome}</a>)}</p>}
-          {x.links?.map((l) => <p key={l.url}><a href={l.url} target="_blank" rel="noreferrer">{l.nome}</a></p>)}
+          <Corpo x={x} abrir={sair} />
+          {x.partes?.map((p) => <div key={p.titulo} className="parte"><b>{p.titulo}</b><Corpo x={p} abrir={sair} /></div>)}
           <button type="button" onClick={fechar}>Fechar</button>
         </>
       )}

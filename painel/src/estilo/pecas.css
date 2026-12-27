@@ -2,7 +2,7 @@
 
 /* Tela: o título responde, a guia orienta */
 .tela {
-  padding-bottom: var(--e5);
+  padding-bottom: var(--e4);
 }
 .abre {
   padding-top: var(--e5);
@@ -62,6 +62,9 @@
 }
 
 /* Trabalho à esquerda, instrumento à direita. No celular o instrumento vem antes do resultado. */
+.abre + .mesa {
+  margin-top: var(--e5);
+}
 .mesa {
   display: grid;
   gap: var(--e5);
@@ -195,6 +198,16 @@ button.selo:hover {
   flex-wrap: wrap;
   gap: 12px 8px;
   align-items: center;
+}
+/* Dentro de lista e tabela, a base legal segue o texto na mesma linha. */
+:is(.pontos, .tabela, .folha-da-nota small) .regras {
+  display: inline-flex;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+:is(.pontos, .tabela) .selo {
+  min-height: 21px;
+  padding-block: 0;
 }
 .palavra {
   display: inline;
@@ -510,8 +523,9 @@ button.selo:hover {
   display: block;
   font-weight: 400;
 }
-.tabela tbody th .regras {
-  margin-top: 8px;
+.tabela + :is(p, .regras),
+.dobra + :is(p, .regras) {
+  margin-top: var(--e4);
 }
 .tabela .n {
   text-align: right;
@@ -886,20 +900,26 @@ input[type="range"]:focus-visible {
   }
 }
 
-/* Lista de tarefas */
+/* Lista de tarefas: marca, título e prazo à vista. O modo de fazer abre no toque. */
 .tarefas {
   border-top: 1px solid var(--linha);
 }
 .tarefa {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--linha);
+}
+.tarefa > :not(.marcar) {
+  grid-column: 2;
 }
 .tarefa .marcar {
   position: relative;
+  grid-row: 1 / span 2;
   display: block;
   width: 44px;
-  min-height: 52px;
+  height: 52px;
 }
 .tarefa input {
   appearance: none;
@@ -946,35 +966,65 @@ input[type="range"]:focus-visible {
 .tarefa input:focus-visible {
   outline-offset: -4px;
 }
-.tarefa .corpo {
-  display: grid;
-  gap: 6px;
-  padding: 14px 0 16px;
-}
-.tarefa .corpo > label {
+.tarefa > label {
+  padding-top: 14px;
   font-weight: 650;
   line-height: 1.35;
   cursor: pointer;
 }
-.tarefa .corpo > p {
-  max-width: 66ch;
-}
 .tarefa .quando {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 10px;
+  gap: 0 10px;
   align-items: baseline;
+  margin-top: 3px;
   font-size: 0.94rem;
+}
+.tarefa .quando b {
+  font-weight: 600;
 }
 .tarefa .quando span {
   color: var(--apoio);
 }
-.tarefa.feita .corpo > label {
+.tarefa.feita > label {
   color: var(--apoio);
   font-weight: 500;
 }
-.tarefa.feita .corpo > :not(label, .quando) {
+.como > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--acao);
+  font-size: 0.94rem;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.como > summary::-webkit-details-marker {
   display: none;
+}
+.como > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+.como[open] > summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+.como > summary:hover {
+  text-decoration: underline;
+}
+.como > p {
+  max-width: 66ch;
+}
+.como[open] {
+  padding-bottom: 14px;
 }
 @media (min-width: 900px) {
   .tarefa {
@@ -982,10 +1032,18 @@ input[type="range"]:focus-visible {
   }
   .tarefa .quando {
     grid-column: 3;
-    grid-row: 1;
+    grid-row: 1 / span 2;
     flex-direction: column;
-    padding: 14px 0 0 24px;
+    margin: 0;
+    padding: 14px 0 8px 24px;
   }
+}
+.leva-a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  margin-top: 10px;
 }
 .medidor {
   height: 8px;
@@ -1003,10 +1061,12 @@ input[type="range"]:focus-visible {
 .escolha-lista {
   display: grid;
   gap: 1px;
-  border: 1px solid var(--linha);
+  padding: 1px;
   border-radius: 8px;
-  background: var(--linha);
   overflow: clip;
+}
+.escolha-lista > * {
+  box-shadow: 0 0 0 1px var(--linha);
 }
 .escolha-lista > li > *,
 .escolha-lista > button,
@@ -1093,32 +1153,36 @@ input[type="range"]:focus-visible {
 }
 .balao p {
   margin-top: 8px;
+  font-size: 0.94rem;
 }
-.balao .apoio a + a::before {
-  content: ", ";
+.balao .apoio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  font-size: 0.875rem;
+}
+.balao .apoio :is(a, .elo) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+.balao .parte {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--linha);
+}
+.balao .parte > b {
+  font-stretch: 94%;
 }
 .balao > button {
-  min-height: 40px;
+  min-height: var(--alvo);
   margin-top: 10px;
   padding: 0;
   border: 0;
   background: none;
   color: var(--acao);
   font-weight: 650;
-}
-.balao .normas {
-  display: inline;
-}
-.balao .normas button,
-.balao .normas a {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--acao);
-  font-weight: 600;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 @media (max-width: 619px) {
   .balao {
@@ -1129,6 +1193,13 @@ input[type="range"]:focus-visible {
     padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
     border-width: 1px 0 0;
     border-radius: 14px 14px 0 0;
+  }
+  .balao .parte + button,
+  .balao > button {
+    width: 100%;
+    margin-top: 16px;
+    border: 1px solid var(--borda);
+    border-radius: var(--canto);
   }
   .balao::backdrop {
     background: rgb(14 10 24 / 0.45);

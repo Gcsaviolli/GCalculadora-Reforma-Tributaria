@@ -70,6 +70,23 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
+    // O papel não abre dobra: o que está fechado na tela sai aberto e volta a fechar depois.
+    let fechadas: HTMLDetailsElement[] = [];
+    const abrirTudo = () => {
+      fechadas = [...document.querySelectorAll<HTMLDetailsElement>('.tela:not([hidden]) details:not([open])')];
+      for (const d of fechadas) d.open = true;
+    };
+    const fechar = () => {
+      for (const d of fechadas) d.open = false;
+    };
+    addEventListener('beforeprint', abrirTudo);
+    addEventListener('afterprint', fechar);
+    return () => {
+      removeEventListener('beforeprint', abrirTudo);
+      removeEventListener('afterprint', fechar);
+    };
+  }, []);
+  useEffect(() => {
     document.documentElement.dataset.theme = tema;
     // A barra do navegador no celular acompanha a cor do topo.
     const topo = document.querySelector('.topo');

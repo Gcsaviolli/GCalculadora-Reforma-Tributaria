@@ -25,7 +25,7 @@
   --foco: light-dark(#6d28d9, #d9ccff);
 
   /* Hoje é cinza. Regra nova é roxo. Vermelho é o que piora para quem lê. */
-  --hoje: light-dark(#857a9c, #8579a0);
+  --hoje: light-dark(#857a9c, #736b87);
   --hoje-suave: light-dark(#ded7ea, #352b4d);
   --nova: light-dark(#6d28d9, #9b7bf7);
   --nova-suave: light-dark(#b79df0, #5b3fb0);

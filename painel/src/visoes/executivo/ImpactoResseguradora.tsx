@@ -9,7 +9,7 @@ import { pct, reais } from '../../comum/formato';
 import { telaDoContrato, type Abrir } from '../../comum/rotas';
 import { TIPOS_RESSEGURADORA } from '../../motor/apuracao';
 import { ALIQUOTAS } from '../../motor/regras';
-import { Painel } from './Painel';
+import { Painel } from '../../componentes/Painel';
 
 const porcento = (v: number) => `${v}%`;
 const mil = (x: number) => `${reais(x / 1000, 0)} mil`;

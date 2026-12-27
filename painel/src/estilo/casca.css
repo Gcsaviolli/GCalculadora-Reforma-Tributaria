@@ -175,7 +175,7 @@ main {
 .rodape {
   display: grid;
   gap: var(--e5) var(--e7);
-  margin: var(--e8) 16px 0;
+  margin: var(--e7) 16px 0;
   padding: var(--e5) 0 calc(96px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--linha);
   font-size: 0.875rem;
@@ -292,52 +292,6 @@ main {
   display: none;
 }
 
-/* Balão que explica um selo ou uma palavra */
-.balao {
-  position: fixed;
-  inset: auto;
-  margin: 0;
-  width: min(380px, calc(100vw - 24px));
-  max-height: 70vh;
-  overflow-y: auto;
-  padding: 16px 18px 12px;
-  border: 1px solid var(--borda);
-  border-radius: 8px;
-  background: var(--fundo);
-  color: var(--texto);
-  box-shadow: 0 12px 32px rgb(14 10 24 / 0.22);
-}
-.balao > b {
-  font-size: 1.06rem;
-  font-stretch: 90%;
-}
-.balao p {
-  margin-top: 8px;
-  font-size: 0.94rem;
-}
-.balao .apoio {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 12px;
-  font-size: 0.875rem;
-}
-.balao .apoio a,
-.balao .apoio .elo {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-.balao > button {
-  margin-top: 8px;
-  min-height: var(--alvo);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--acao);
-  font-weight: 700;
-}
-
 @media (max-width: 1039px) {
   .busca {
     width: 100vw;
@@ -418,7 +372,6 @@ main {
     font: 600 0.8125rem/1 "Archivo Variable", sans-serif;
     color: var(--apoio);
   }
-  .balao > button,
   .rodape .links a {
     min-height: 36px;
   }

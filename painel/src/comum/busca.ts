@@ -1,7 +1,10 @@
+import { CONTEUDO } from './autonomo';
 import { FUNDAMENTOS, NORMAS } from './catalogos';
+import { COLABORADOR } from './colaborador';
+import { EXECUTIVO } from './executivo';
 import { NOTICIAS } from './noticias';
 import { semAcento, TERMOS } from './publicos';
-import { VISOES, type Endereco, type VisaoId } from './rotas';
+import { FRENTES_DO_MERCADO, VISOES, type Endereco, type VisaoId } from './rotas';
 import { produtosDe } from './vidas';
 
 export interface Achado {
@@ -30,6 +33,7 @@ const DESCRICAO: Record<string, string> = {
   'colaborador/seguradora': 'O que muda em cada área e o que fazer',
   'colaborador/resseguradora': 'O que muda em cada área e o que fazer',
   'colaborador/corretora': 'O que muda em cada área e o que fazer',
+  'autonomo/caso': 'O que muda e o que fazer em cada caso',
   'autonomo/quanto': 'Comissão do mês, hoje e na regra nova',
   'autonomo/regime': 'Pessoa física, Simples, híbrido ou presumido',
   'autonomo/nota': 'Os campos da nota da comissão',
@@ -41,16 +45,21 @@ const DESCRICAO: Record<string, string> = {
   'contratos/calcular': 'A conta do mês com os seus valores',
 };
 
-/** Outras fontes de busca, como as áreas e as perguntas, entram por aqui. */
-export type Fornecedor = () => Achado[];
-const FORNECEDORES: Fornecedor[] = [];
-export const incluirNaBusca = (f: Fornecedor) => FORNECEDORES.push(f);
+const paraQuem = { 'cliente pessoa física': undefined, 'cliente empresa': 'empresa', companhia: 'companhia' };
+type NoIndice = { achado: Achado; titulo: string; tudo: string };
+const indexar = (achado: Achado): NoIndice => ({ achado, titulo: semAcento(achado.titulo), tudo: semAcento(`${achado.titulo} ${achado.texto} ${achado.outras ?? ''} ${achado.tipo}`) });
 
-let indice: { achado: Achado; titulo: string; tudo: string }[] | undefined;
+let indice: NoIndice[] | undefined;
 function montar() {
   const achados: Achado[] = [
     ...VISOES.flatMap((v) => v.abas.map(([aba, nome]) => ({ titulo: nome, tipo: v.nome, texto: DESCRICAO[`${v.id}/${aba}`] ?? '', tela: tela(v.id, aba) }))),
-    ...FORNECEDORES.flatMap((f) => f()),
+    ...FRENTES_DO_MERCADO.flatMap(([f, nome]) => COLABORADOR[f].map((a) => ({ titulo: a.nome, tipo: `Área da ${f}`, texto: a.titulo, outras: `${nome} ${a.resumo}`, tela: tela('colaborador', f, a.id) }))),
+    ...CONTEUDO.perfis.map((p) => ({ titulo: p.nome, tipo: 'Autônomo', texto: p.se, outras: p.resposta, tela: tela('autonomo', 'caso', p.id) })),
+    ...FRENTES_DO_MERCADO.flatMap(([f]) => COLABORADOR[f].flatMap((a) => a.perguntas.map((p) => ({ titulo: p.pergunta, tipo: `Dúvida, ${a.nome}`, texto: p.resposta, tela: tela('colaborador', f, a.id) })))),
+    ...CONTEUDO.perguntas.map((p) => ({ titulo: p.pergunta, tipo: 'Dúvida, autônomo', texto: p.resposta, tela: tela('autonomo', 'caso') })),
+    ...FRENTES_DO_MERCADO.flatMap(([f]) => EXECUTIVO[f].decisoes.map((d) => ({ titulo: d.pergunta, tipo: `Decisão da ${f}`, texto: d.por_que, tela: tela('executivo', 'decisoes', f) }))),
+    ...FRENTES_DO_MERCADO.flatMap(([f]) => COLABORADOR[f].flatMap((a) => a.tarefas.map((t) => ({ titulo: t.fazer, tipo: `Tarefa, ${a.nome}`, texto: `${t.marco}. ${t.como}`, tela: tela('colaborador', f, a.id) })))),
+    ...CONTEUDO.mensagens.map((m) => ({ titulo: m.situacao, tipo: 'Mensagem pronta', texto: m.texto, outras: m.para, tela: tela('autonomo', 'cliente', paraQuem[m.para]) })),
     ...produtosDe('seguradora').map((p) => ({ titulo: p.nome, tipo: 'Seguro', texto: `${p.quem}.`, outras: p.familia, tela: tela('contratos', 'seguro', p.id) })),
     ...produtosDe('resseguradora').map((p) => ({ titulo: p.nome, tipo: 'Resseguro', texto: `${p.quem}.`, outras: p.familia, tela: tela('contratos', 'resseguro', p.id) })),
     ...TERMOS.map((t) => ({ titulo: t.nome, tipo: 'Palavra', texto: t.texto, outras: t.formas.join(' '), tela: tela('newsletter', 'normas', t.normas[0]) })),
@@ -58,8 +67,16 @@ function montar() {
     ...FUNDAMENTOS.filter((f) => f.normas.length).map((f) => ({ titulo: f.titulo, tipo: 'Regra', texto: f.explicacao, tela: tela('newsletter', 'normas', f.normas[0]) })),
     ...NOTICIAS.itens.map((n) => ({ titulo: n.titulo, tipo: 'Publicação', texto: n.resumo, tela: tela('newsletter', 'edicao') })),
   ];
-  return achados.map((achado) => ({ achado, titulo: semAcento(achado.titulo), tudo: semAcento(`${achado.titulo} ${achado.texto} ${achado.outras ?? ''} ${achado.tipo}`) }));
+  return achados.map(indexar);
 }
+
+let cidades: Promise<void> | undefined;
+/** A lista de municípios é grande. Só entra na busca depois que ela abre. */
+export const carregarCidades = () =>
+  (cidades ??= import('./iss').then(({ MUNICIPIOS }) => {
+    indice ??= montar();
+    indice.push(...MUNICIPIOS.map((m) => indexar({ titulo: `${m.nome}, ${m.uf}`, tipo: 'ISS da cidade', texto: m.aliquota === null ? 'Fora do cadastro nacional' : `${m.aliquota.toLocaleString('pt-BR')}% na corretagem de seguros`, tela: tela('geral', 'iss', m.id) })));
+  }));
 
 /** Todas as palavras precisam aparecer. Título que começa com a busca vem primeiro. */
 export function buscar(texto: string, limite = 24): Achado[] {

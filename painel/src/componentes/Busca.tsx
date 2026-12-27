@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { buscar, type Achado } from '../comum/busca';
+import { buscar, carregarCidades, type Achado } from '../comum/busca';
 import { escreverEndereco, type Abrir } from '../comum/rotas';
 import { Icone } from './Icone';
 
@@ -11,7 +11,11 @@ export function Busca({ fechar, abrir }: { fechar: () => void; abrir: Abrir }) {
   const [texto, setTexto] = useState('');
   const [marcado, setMarcado] = useState(0);
   const achados = buscar(texto);
-  useEffect(() => caixa.current?.showModal(), []);
+  const [, comCidades] = useState(false);
+  useEffect(() => {
+    caixa.current?.showModal();
+    void carregarCidades().then(() => comCidades(true));
+  }, []);
   const ir = (a: Achado) => {
     fechar();
     abrir(a.tela);
@@ -34,7 +38,7 @@ export function Busca({ fechar, abrir }: { fechar: () => void; abrir: Abrir }) {
       <form method="dialog" role="search" onSubmit={(e) => e.preventDefault()}>
         <Icone nome="busca" />
         <input
-          type="search" autoFocus value={texto} placeholder="Procure por contrato, área, norma ou dúvida" aria-label="O que você procura"
+          type="search" autoFocus value={texto} placeholder="Contrato, área, cidade, norma ou dúvida" aria-label="O que você procura"
           role="combobox" aria-expanded="true" aria-controls="achados" aria-activedescendant={achados.length ? `achado-${marcado}` : undefined}
           onChange={(e) => { setTexto(e.target.value); setMarcado(0); }} onKeyDown={teclar}
         />

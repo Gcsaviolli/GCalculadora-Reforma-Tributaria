@@ -41,7 +41,8 @@ export const VISOES = [
     id: 'autonomo',
     nome: 'Autônomo',
     abas: [
-      ['quanto', 'Quanto fica comigo'],
+      ['caso', 'O seu caso'],
+      ['quanto', 'Quanto sobra no mês'],
       ['regime', 'Pessoa física ou empresa'],
       ['nota', 'Preencher a nota'],
       ['cliente', 'Falar com o cliente'],

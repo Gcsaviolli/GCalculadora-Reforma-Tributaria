@@ -11,7 +11,7 @@ import { comSinal, milhares, pct, reais } from '../../comum/formato';
 import { baixarCsv } from '../../comum/levar';
 import { telaDoContrato, type Abrir } from '../../comum/rotas';
 import { aliquotaFinanceira, ANOS } from '../../motor/regras';
-import { Painel } from './Painel';
+import { Painel } from '../../componentes/Painel';
 
 const porcento = (v: number) => `${v}%`;
 const soma = (l: Record<string, number>) => Object.values(l).reduce((s, v) => s + v, 0);

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useEscolhas } from '../../componentes/controles';
 import { Tabela } from '../../componentes/dados';
 import { Bloco, BotaoCompartilhar, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
-import { Regras } from '../../componentes/Regras';
+import { BaseLegal, Regras } from '../../componentes/Regras';
 import { areaDe } from '../../comum/colaborador';
 import { EXECUTIVO, numerosDe, type Decisao, type NumeroDaDecisao } from '../../comum/executivo';
 import { plural } from '../../comum/formato';
@@ -78,7 +78,7 @@ export function Decisoes({ frente, troca, abrir }: { frente: FrenteId; troca: Re
           linhas={riscos}
           chave={(r) => r.id}
           colunas={[
-            { nome: 'Risco', valor: (r) => <>{r.risco}<Regras regras={r.regras} /></> },
+            { nome: 'Risco', valor: (r) => <>{r.risco}<BaseLegal regras={r.regras} /></> },
             { nome: 'O que acontece', valor: (r) => r.efeito },
             { nome: 'O que fazer', valor: (r) => r.resposta },
             { nome: 'Quem cuida', valor: (r) => <Ir para={`colaborador/${frente}/${r.area}`} abrir={abrir}>{areaDe(frente, r.area).nome}</Ir> },
