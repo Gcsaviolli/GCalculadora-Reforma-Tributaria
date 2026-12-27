@@ -21,7 +21,7 @@ const LIMITES: Limites<typeof INICIO> = { regime: [0, REGIMES.length - 1], mes: 
 
 /** O que muda em cada regime, e as regras que sustentam a frase. */
 const LEITURA: Record<Regime, readonly [texto: string, regras: string[]]> = {
-  pf: ['A pessoa física não paga PIS nem Cofins hoje. Desde março ela paga IBS e CBS como a empresa, com nota e com qualquer receita. INSS e IR ficam fora desta conta.', ['corretor-pf-e-contribuinte', 'pessoa-fisica-hoje', 'aliquota-da-corretagem']],
+  pf: ['A pessoa física não paga PIS nem Cofins hoje. Desde março ela paga IBS e CBS como a empresa, com nota e, na leitura desta página, com qualquer receita. INSS e IR ficam fora desta conta.', ['corretor-pf-e-contribuinte', 'pessoa-fisica-hoje', 'aliquota-da-corretagem']],
   simples: ['IBS e CBS entram no lugar de PIS e Cofins dentro do DAS, e a guia fica do mesmo tamanho. O que muda é a nota, que passa a informar um crédito pequeno para o cliente empresa.', ['simples-aliquota', 'simples-nao-credita']],
   hibrido: ['IBS e CBS saem do DAS e vão destacados na nota. O cliente empresa ganha crédito cheio, e o DAS diminui.', ['simples-aliquota', 'aliquota-da-corretagem', 'janelas-do-hibrido']],
   presumido: ['Saem 3,65% de PIS e Cofins, que o corretor paga do próprio bolso. Entram 8,85% de IBS e CBS destacados na nota.', ['pis-cofins-presumido', 'aliquota-da-corretagem']],

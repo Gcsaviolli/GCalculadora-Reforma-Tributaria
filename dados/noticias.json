@@ -229,7 +229,7 @@
       "fonte_nome": "SUSEP, notícias",
       "tier": 1,
       "titulo": "SUSEP atualiza as regras do registro de corretores",
-      "resumo": "A Resolução SUSEP 111 trata de habilitação, registro, prepostos e pagamento de comissão. Vigora um ano depois da publicação. Não é norma de tributo.",
+      "resumo": "A Resolução SUSEP 111 detalha registro, prepostos e pagamento de comissão, e vale um ano depois da publicação. A Resolução CNSP 493, que ela regulamenta, vale já a partir de 17 de janeiro de 2027. Nenhuma das duas trata de tributo.",
       "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-publica-norma-que-atualiza-regras-para-corretores-de-seguros-e-entidades-autorreguladoras",
       "fontes": [
         {
@@ -243,11 +243,13 @@
         "corretores"
       ],
       "situacao": "Vigora em um ano",
-      "efeito_pagina": "Nenhuma conta muda. Esta edição leu a notícia da SUSEP, e não o texto da resolução.",
+      "efeito_pagina": "Nenhuma conta muda. A regra da comissão devolvida entrou na base legal. Esta edição leu a notícia da SUSEP, e não o texto das resoluções.",
       "aba": null,
       "selo": "contorno",
       "checagem_manual": false,
-      "normas": []
+      "normas": [
+        "cnsp-493"
+      ]
     },
     {
       "id": "ed0-sincor-obrigacoes",
@@ -895,7 +897,7 @@
         "corretores"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "O corretor pessoa física paga IBS e CBS com qualquer receita. O limite de R$ 55 mil só aparece para outras ocupações.",
+      "efeito_pagina": "Esta página lê que o corretor pessoa física paga IBS e CBS com qualquer receita. O limite de R$ 55 mil só aparece para outras ocupações.",
       "aba": "geral/credito/pf-pequena",
       "selo": "contorno",
       "checagem_manual": false,

@@ -134,9 +134,18 @@ describe('Executivo', () => {
     expect(com.novo).toBeCloseTo(100, 6);
     for (const g of [pf, sem]) expect(g.novo).toBeGreaterThan(100);
   });
-  it('os produtos vêm do que mais desce ao que mais sobe', () => {
+  it('a diferença por produto é a do preço que o cliente paga, na ordem do que mais desce ao que mais sobe', () => {
     const d = DIFERENCA_POR_PRODUTO.map((p) => p.diferenca);
     expect(d).toEqual([...d].sort((a, b) => a - b));
+    const de = (id: string) => DIFERENCA_POR_PRODUTO.find((p) => p.id === id)!.diferenca;
+    // Quem toma crédito recupera o tributo inteiro: a diferença é o IOF de hoje.
+    for (const p of DIFERENCA_POR_PRODUTO.filter((x) => x.credita)) expect(p.diferenca, p.id).toBeCloseTo(-7.38, 1);
+    // Automóvel: 3.200 de prêmio, 3.436,16 com IOF hoje e 3.290,27 na regra nova.
+    expect(de('automovel')).toBeCloseTo((3290.27 - 3436.16) / 32, 2);
+    // Agrícola: o tributo do contrato cai, porque houve sinistro, e o produtor paga mais, porque hoje não paga IOF.
+    const agricola = produtosDe('seguradora').find((p) => p.id === 'agricola')!;
+    expect(vidaDe('seguradora', agricola).diferenca).toBeLessThan(0);
+    expect(de('agricola')).toBeGreaterThan(0);
     for (const c of CONTRATOS_DE_RESSEGURO) expect(Math.min(c.hoje, c.credito), c.id).toBeGreaterThanOrEqual(0);
   });
 });

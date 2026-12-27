@@ -14,7 +14,7 @@
           ]
         },
         {
-          "texto": "Receber menos de R$ 55 mil por ano não livra o corretor, porque a corretagem não está na lista do MEI.",
+          "texto": "Receber menos de R$ 55 mil por ano não livra o corretor, na leitura desta página, porque a corretagem não está na lista do MEI. A Fenacor lê o contrário.",
           "regras": [
             "corretor-pf-e-contribuinte",
             "nanoempreendedor",
@@ -675,8 +675,8 @@
   ],
   "enganos": [
     {
-      "engano": "Corretor que recebe menos de R$ 55 mil por ano não paga CBS nem IBS.",
-      "verdade": "Paga. Esse limite só serve para ocupação da lista do MEI, e a corretagem de seguros não está nela. O guia da Receita avisa que não basta receber pouco.",
+      "engano": "Basta receber menos de R$ 55 mil por ano para não pagar CBS nem IBS.",
+      "verdade": "Não basta. O guia da Receita também pede ocupação da lista do MEI, e a corretagem de seguros não está nela. A Fenacor publicou outra leitura em novembro. Enquanto a Receita não cita o corretor pelo nome, ter o CNPJ e emitir a nota é o caminho mais seguro.",
       "regras": [
         "nanoempreendedor",
         "corretor-pf-e-contribuinte",
@@ -786,6 +786,15 @@
       "tela": "autonomo/nota"
     },
     {
+      "pergunta": "A apólice foi cancelada. A companhia pode pedir a comissão de volta?",
+      "resposta": "Pela regra do CNSP, sim, na proporção do prêmio devolvido. A Fenacor discorda, e não há decisão que encerre o assunto. Vale deixar escrito com a companhia sobre que valor a devolução é calculada e se ela inclui CBS e IBS.",
+      "regras": [
+        "devolucao-da-comissao",
+        "estorno-de-comissao"
+      ],
+      "tela": "contratos/corretagem/prestamista"
+    },
+    {
       "pergunta": "A apólice foi cancelada depois da nota. Perco o imposto?",
       "resposta": "O imposto devido acompanha a comissão que ficou. O que ainda falta é um documento próprio para recuperar o que foi pago a mais. Até lá, vale guardar o aviso de estorno da companhia, com data, apólice e valor.",
       "regras": [
@@ -803,7 +812,7 @@
     },
     {
       "pergunta": "E se um autônomo da lista do MEI passar de R$ 55 mil no meio do ano?",
-      "resposta": "Não foi localizada resposta oficial. O limite é a receita bruta do ano, sem descontar despesa, e nem a lei nem o guia da Receita dizem a partir de que mês se paga. Para o corretor a dúvida não existe: ele paga desde a primeira comissão de março.",
+      "resposta": "Não foi localizada resposta oficial. O limite é a receita bruta do ano, sem descontar despesa, e nem a lei nem o guia da Receita dizem a partir de que mês se paga. O corretor não depende desse limite: na leitura desta página, ele paga desde a primeira comissão de março.",
       "regras": [
         "passou-do-limite-no-ano",
         "corretor-pf-e-contribuinte"

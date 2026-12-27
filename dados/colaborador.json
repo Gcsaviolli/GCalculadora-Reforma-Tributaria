@@ -1085,6 +1085,7 @@
           "hoje": "Desconto no extrato seguinte.",
           "nova": "O valor devolvido volta para a base no mês do acerto.",
           "regras": [
+            "devolucao-da-comissao",
             "estorno-de-comissao"
           ]
         }
@@ -1221,7 +1222,7 @@
         },
         {
           "pergunta": "Corretor pessoa física sem nota: a comissão deduz?",
-          "resposta": "Em geral, não. A página lê que o corretor pessoa física é contribuinte e emite nota, porque a corretagem não está na lista do MEI. A DeRE só aceita comissão sem nota de quem é dispensado dela, nos códigos 111112617 e 111111614.",
+          "resposta": "Em geral, não. A página lê que o corretor pessoa física é contribuinte e emite nota, porque a corretagem não está na lista do MEI. A Fenacor lê o contrário para quem recebe menos de R$ 55 mil por ano. A DeRE só aceita comissão sem nota de quem é dispensado dela, nos códigos 111112617 e 111111614.",
           "regras": [
             "corretor-pf-e-contribuinte",
             "comissao-sem-nota"
@@ -3314,6 +3315,7 @@
           "hoje": "Vem descontado no extrato seguinte, só a comissão.",
           "nova": "Leva junto a CBS e o IBS, pela alíquota da nota original.",
           "regras": [
+            "devolucao-da-comissao",
             "estorno-de-comissao"
           ]
         },

@@ -63,7 +63,7 @@
         "tipo": "nao",
         "texto": "O cliente dele não credita nada, porque não há tributo pago."
       },
-      "cuidado": "Corretor de seguros não entra aqui, porque a corretagem não está na lista do MEI. O limite de R$ 55 mil depende da lei orçamentária.",
+      "cuidado": "Esta página lê que o corretor de seguros não entra aqui, porque a corretagem não está na lista do MEI. O limite de R$ 55 mil depende da lei orçamentária.",
       "regras": [
         "quem-nao-e-contribuinte",
         "nanoempreendedor",

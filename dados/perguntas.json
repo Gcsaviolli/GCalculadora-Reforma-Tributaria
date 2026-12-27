@@ -38,7 +38,7 @@
   },
   {
     "pergunta": "Quanto o corretor vai pagar?",
-    "resposta": "São 8,85% sobre a comissão em 2027 e 2028, para a pessoa física e para a empresa fora do DAS. No Simples, com tudo no DAS, a guia continua do mesmo tamanho. A pessoa física entra com qualquer receita, porque a corretagem não está na lista do MEI.",
+    "resposta": "São 8,85% sobre a comissão em 2027 e 2028, para a pessoa física e para a empresa fora do DAS. No Simples, com tudo no DAS, a guia continua do mesmo tamanho. Na leitura desta página, a pessoa física entra com qualquer receita, porque a corretagem não está na lista do MEI.",
     "regras": [
       "aliquota-da-corretagem",
       "corretor-pf-e-contribuinte",

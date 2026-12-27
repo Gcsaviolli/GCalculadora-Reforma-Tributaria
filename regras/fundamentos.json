@@ -656,6 +656,35 @@
     ]
   },
   {
+    "id": "devolucao-da-comissao",
+    "titulo": "Prêmio devolvido, comissão devolvida",
+    "grau": "imprensa",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras"
+    ],
+    "normas": [
+      "cnsp-493"
+    ],
+    "explicacao": "Com prêmio devolvido ou apólice cancelada, a comissão deixa de ser devida e o corretor restitui a parte proporcional. A Resolução CNSP 493 mantém essa regra a partir de 17 de janeiro de 2027. A Fenacor discorda e diz que cancelar depois não desfaz o direito. O artigo foi lido em análise de escritório, e não no Diário Oficial.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "SUSEP, notícia de 22/07/2026",
+        "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/julho-1/resolucao-do-cnsp-dispoe-sobre-atuacao-de-corretores-de-seguros-e-entidades-autorreguladoras"
+      },
+      {
+        "nome": "Lefosse, Resolução CNSP 493, art. 21",
+        "url": "https://lefosse.com/noticias/alerta/cnsp-consolida-regras-sobre-corretores-de-seguros-entidades-autorreguladoras-e-instituicoes-de-ensino/"
+      },
+      {
+        "nome": "CQCS, 26/11/2026",
+        "url": "https://cqcs.com.br/noticia/comissao-de-apolice-cancelada-ainda-gera-conflito-de-normas"
+      }
+    ]
+  },
+  {
     "id": "estorno-de-comissao",
     "titulo": "Estorno de comissão",
     "grau": "interpretacao",
@@ -2783,9 +2812,10 @@
     "normas": [
       "lc-214",
       "guia-cnpj-pf",
-      "cgsn-140"
+      "cgsn-140",
+      "fenacor-faq"
     ],
-    "explicacao": "A corretagem de seguros não está na lista do MEI. Por isso o corretor pessoa física entra em IBS e CBS a partir de 1º de março, qualquer que seja a receita. É leitura desta página a partir da lei e do guia da Receita, que não cita o corretor pelo nome.",
+    "explicacao": "A corretagem de seguros não está na lista do MEI. Por isso o corretor pessoa física entra em IBS e CBS a partir de 1º de março, qualquer que seja a receita. É leitura desta página a partir da lei e do guia da Receita, que não cita o corretor pelo nome. A Fenacor publicou outra leitura em novembro: quem recebe menos de R$ 55 mil por ano não seria contribuinte.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -2793,12 +2823,16 @@
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art21"
       },
       {
-        "nome": "Receita, guia do CNPJ da pessoa física, pergunta 16",
+        "nome": "Receita, guia do CNPJ da pessoa física, perguntas 16, 17 e 20",
         "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
       },
       {
         "nome": "Resolução CGSN 140, Anexo XI",
         "url": "http://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=54995"
+      },
+      {
+        "nome": "Fenacor, pergunta 31, em cópia do Sincor-GO",
+        "url": "https://www.sincorgo.com/post/faq-da-reforma-tributaria-para-corretores-e-corretoras-de-seguros"
       }
     ]
   },

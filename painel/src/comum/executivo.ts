@@ -61,11 +61,15 @@ export function custoPor100(g: { custo_hoje: number; custo_novo: number }) {
   return { hoje: (g.custo_hoje / premio) * 100, novo: (g.custo_novo / premio) * 100 };
 }
 
-/** Diferença do preço final por R$ 100 de prêmio em cada contrato de exemplo, do que mais desce ao que mais sobe. */
+/**
+ * O que o cliente paga a mais ou a menos por R$ 100 de prêmio em cada contrato de exemplo, já sem o crédito que recupera.
+ * É o preço, e não o tributo do contrato: o agrícola paga menos tributo porque teve sinistro, e mesmo assim custa mais ao produtor.
+ */
 export const DIFERENCA_POR_PRODUTO = produtosDe('seguradora')
   .map((p) => {
-    const premio = p.etapas.flatMap((e) => e.movimentos).reduce((s, [classe, v]) => s + (classe === 'premio' ? v : 0), 0);
-    return { id: p.id, nome: p.nome, quem: p.quem, credita: p.perfil !== 'sem_credito', diferenca: (vidaDe('seguradora', p).diferenca / premio) * 100 };
+    const { cliente_hoje, cliente_novo, credito_do_cliente } = vidaDe('seguradora', p);
+    const premio = cliente_hoje / (1 + (p.iof ?? 0));
+    return { id: p.id, nome: p.nome, credita: p.perfil !== 'sem_credito', diferenca: ((cliente_novo - credito_do_cliente - cliente_hoje) / premio) * 100 };
   })
   .sort((a, b) => a.diferenca - b.diferenca);
 

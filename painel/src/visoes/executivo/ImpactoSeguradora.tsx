@@ -127,7 +127,7 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
           <Regras regras={['sinistro-conforme-segurado', 'credito-do-segurado', 'regime-regular-credita']} />
         </Bloco>
 
-        <Bloco titulo="O efeito muda com o produto" intro="Diferença no preço final por R$ 100 de prêmio, em 12 contratos completos. Quem paga 7,38% de IOF hoje tende a pagar menos. Quem não paga IOF tende a pagar mais. Toque no nome para ver o contrato.">
+        <Bloco titulo="O efeito muda com o produto" intro="Diferença no que o cliente paga por R$ 100 de prêmio, já sem o crédito que ele recupera, em 12 contratos completos. Quem paga 7,38% de IOF hoje tende a pagar menos. Quem não paga IOF tende a pagar mais. Toque no nome para ver o contrato.">
           <Divergente
             titulo="Diferença do preço por produto"
             desce="Fica mais barato"
