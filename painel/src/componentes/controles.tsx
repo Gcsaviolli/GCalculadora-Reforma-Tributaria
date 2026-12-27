@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { guardado, guardar } from '../comum/guardar';
-import { useState } from 'react';
+import { useMemoria } from '../comum/memoria';
 
 /** Controle deslizante com o valor escrito grande ao lado. "marca" aponta um valor que importa, como o ponto de equilíbrio. */
 export function Controle({ rotulo, dica, valor, mudar, min = 0, max, passo = 1, formato, marca }: { rotulo: string; dica?: ReactNode; valor: number; mudar: (v: number) => void; min?: number; max: number; passo?: number; formato: (v: number) => string; marca?: { valor: number; nome: string } }) {
@@ -37,9 +37,9 @@ export function Escolher<T extends string | number>({ titulo, valor, opcoes, mud
   );
 }
 
-/** Lista de itens marcados, guardada só neste aparelho. */
+/** Lista de itens marcados, guardada só neste aparelho e igual em todas as telas. */
 export function useMarcados(chave: string) {
-  const [marcados, setMarcados] = useState<string[]>(() => (guardado(chave) ?? '').split('|').filter(Boolean));
+  const [marcados, setMarcados] = useMemoria<string[]>(`marcados:${chave}`, (guardado(chave) ?? '').split('|').filter(Boolean));
   const gravar = (novo: string[]) => {
     setMarcados(novo);
     guardar(chave, novo.join('|'));
@@ -48,5 +48,22 @@ export function useMarcados(chave: string) {
     marcados,
     marcar: (id: string) => gravar(marcados.includes(id) ? marcados.filter((x) => x !== id) : [...marcados, id]),
     limpar: () => gravar([]),
+  };
+}
+
+/** Uma resposta por pergunta, guardada só neste aparelho. Tocar de novo na mesma resposta desfaz. */
+export function useEscolhas(chave: string) {
+  const { marcados, limpar } = useMarcados(chave);
+  const [, setMarcados] = useMemoria<string[]>(`marcados:${chave}`, []);
+  const escolhas = Object.fromEntries(marcados.map((x) => x.split('='))) as Record<string, string>;
+  return {
+    escolhas,
+    escolher: (pergunta: string, resposta: string) => {
+      const { [pergunta]: antes, ...resto } = escolhas;
+      const novo = Object.entries(antes === resposta ? resto : { ...resto, [pergunta]: resposta }).map((x) => x.join('='));
+      setMarcados(novo);
+      guardar(chave, novo.join('|'));
+    },
+    limpar,
   };
 }

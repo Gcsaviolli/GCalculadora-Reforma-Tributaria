@@ -1,1 +1,166 @@
-/* Só da visão colaborador. */
+/* Colaborador: escolha da área, rotina, tarefas e caso resolvido. */
+.escolha-lista.areas {
+  margin-top: var(--e5);
+}
+.areas b {
+  color: var(--acao);
+  font-size: 1.06rem;
+}
+.areas span {
+  line-height: 1.35;
+}
+.areas > li > a {
+  gap: 4px;
+  padding: 16px;
+  align-content: start;
+}
+@media (min-width: 620px) {
+  .escolha-lista.areas {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+.mostrar-mais {
+  margin-top: var(--e4);
+}
+.progresso {
+  display: grid;
+  gap: 8px;
+}
+.bloco > .progresso {
+  max-width: 420px;
+  margin-bottom: var(--e4);
+}
+.onde-estou {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  margin-bottom: var(--e4);
+}
+.onde-estou .campo {
+  flex: 0 1 270px;
+}
+.onde-estou .elo {
+  min-height: var(--alvo);
+}
+.pilha {
+  display: grid;
+  gap: 8px;
+}
+.painel h2 {
+  font-size: 1.13rem;
+}
+.fala-com li {
+  display: grid;
+  gap: 1px;
+  padding: 9px 0;
+}
+.fala-com li + li {
+  border-top: 1px solid var(--linha);
+}
+.fala-com a {
+  font-weight: 650;
+  color: var(--acao);
+}
+.fala-com span {
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+.na-area {
+  margin-top: var(--e5);
+}
+.na-area .de-hoje {
+  color: var(--apoio);
+}
+.na-area td .regras {
+  margin-top: 8px;
+}
+@media (min-width: 760px) {
+  .na-area .tabela tbody th {
+    width: 21%;
+  }
+  .na-area .tabela td:nth-of-type(1) {
+    width: 33%;
+  }
+}
+
+/* Caso resolvido: conta em linhas, como no papel */
+.caso {
+  display: grid;
+  gap: var(--e3);
+  padding: 18px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--suave);
+}
+.caso ol {
+  counter-reset: passo;
+  border-top: 1px solid var(--linha);
+}
+.caso li {
+  counter-increment: passo;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.caso li::before {
+  content: counter(passo);
+  font-weight: 750;
+  font-stretch: 86%;
+  color: var(--apoio);
+}
+.caso li b {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.caso .fim {
+  font-size: 1.06rem;
+  font-weight: 650;
+  max-width: 62ch;
+}
+@media (max-width: 479px) {
+  .caso li {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .caso li b {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+.erro-e-certo {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--linha);
+  overflow: clip;
+}
+.erro-e-certo p {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 14px 16px;
+  background: var(--fundo);
+  border-top: 4px solid var(--piora);
+}
+.erro-e-certo p + p {
+  border-top-color: var(--nova);
+}
+@media (min-width: 620px) {
+  .erro-e-certo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media print {
+  .na-area > .painel,
+  .onde-estou {
+    display: none;
+  }
+  .na-area .dobra > .dentro {
+    display: block;
+  }
+}

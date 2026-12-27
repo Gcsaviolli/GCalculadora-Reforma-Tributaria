@@ -150,18 +150,18 @@ export interface Coluna<T> {
   valor: (x: T) => ReactNode;
   numero?: boolean;
 }
-/** Tabela de trabalho. No celular cada linha vira um bloco com o nome da coluna ao lado do valor. */
-export function Tabela<T>({ titulo, colunas, linhas, chave, total, empilha = true }: { titulo?: string; colunas: Coluna<T>[]; linhas: T[]; chave: (x: T) => string; total?: (x: T) => boolean; empilha?: boolean }) {
+/** Tabela de trabalho. No celular cada linha vira um bloco com o nome da coluna ao lado do valor, ou em cima quando a célula é texto. */
+export function Tabela<T>({ titulo, colunas, linhas, chave, total, empilha = true }: { titulo?: string; colunas: Coluna<T>[]; linhas: T[]; chave: (x: T) => string; total?: (x: T) => boolean; empilha?: boolean | 'texto' }) {
   const [primeira, ...resto] = colunas;
   return (
-    <table className={empilha ? 'tabela empilhada' : 'tabela'}>
+    <table className={['tabela', empilha && 'empilhada', empilha === 'texto' && 'de-texto'].filter(Boolean).join(' ')}>
       {titulo && <caption>{titulo}</caption>}
       <thead><tr>{colunas.map((c) => <th key={c.nome} scope="col" className={c.numero ? 'n' : undefined}>{c.nome}</th>)}</tr></thead>
       <tbody>
         {linhas.map((x) => (
           <tr key={chave(x)} className={total?.(x) ? 'total' : undefined}>
             <th scope="row">{primeira.valor(x)}</th>
-            {resto.map((c) => <td key={c.nome} data-c={c.nome} className={c.numero ? 'n' : undefined}>{c.valor(x)}</td>)}
+            {resto.map((c) => <td key={c.nome} data-c={c.nome} className={c.numero ? 'n' : undefined}><div>{c.valor(x)}</div></td>)}
           </tr>
         ))}
       </tbody>
@@ -172,4 +172,5 @@ export function Tabela<T>({ titulo, colunas, linhas, chave, total, empilha = tru
 /** Valores grandes: "R$ 25,1 milhões". */
 export const milhoes = (x: number, casas = 1) => `${reais(x / 1e6, casas)} ${Math.abs(x) < 2e6 && Math.abs(x) >= 1e6 ? 'milhão' : 'milhões'}`;
 /** Curto, para barra e tabela: "25,1 mi". */
+export const emMi = (x: number) => `${reais(x / 1e6, 1)} mi`;
 export const mi = (x: number, casas = 1) => `${x < 0 ? '−\u00a0' : ''}${num(Math.abs(x) / 1e6, casas)} mi`;

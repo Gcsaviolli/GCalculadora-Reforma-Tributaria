@@ -8,11 +8,9 @@ import type { Grau } from '../../comum/catalogos';
 import { passosDoCorretor } from '../../comum/passos';
 import { comSinal, mais, menos, pct, reais } from '../../comum/formato';
 
-function manchete({ regime, novo }: Cenario): [titulo: string, texto: string] {
+function manchete({ regime }: Cenario): [titulo: string, texto: string] {
   if (regime === 'pf')
-    return novo.nano
-      ? ['Você fica fora de IBS e CBS', `Com receita anual abaixo de R$ 55 mil, a pessoa física não é contribuinte. O ISS do município continua.${novo.duvida ? ' Atenção: entre R$ 40.500 e R$ 55 mil isso depende da lei orçamentária.' : ''}`]
-      : ['Você passa a pagar IBS e CBS', 'Hoje a pessoa física não paga PIS nem Cofins. Acima do limite, entra na regra geral, com inscrição e nota.'];
+    return ['Você passa a pagar IBS e CBS', 'Hoje a pessoa física não paga PIS nem Cofins. A dispensa por receita baixa não vale para o corretor, porque a corretagem não está na lista do MEI.'];
   return {
     simples: ['Sua guia continua do mesmo tamanho', 'IBS e CBS ocupam o lugar de PIS e Cofins dentro do DAS. O que muda é o crédito informado na nota.'],
     hibrido: ['Você paga IBS e CBS fora do DAS', 'É o chamado Simples híbrido. O cliente empresa ganha crédito cheio. O resultado depende de quem arca com o tributo. A próxima opção abre em março, com efeito em julho.'],
@@ -44,7 +42,6 @@ function Coluna({ titulo, c, x }: { titulo: string; c: Cenario; x: ResultadoCorr
         {simples && <Linha nome={nomeGuia} valor={menos(x.guia)} graus={['norma']} nota={`faixa ${x.faixa}, ${FAIXAS[x.faixa! - 1]}, alíquota efetiva de ${pct(x.aliquota_efetiva, 2)}`} />}
         {!simples && !regraNova && pis && <Linha nome="PIS e Cofins" valor={x.guia ? menos(x.guia) : 'não paga'} graus={[pis[0]]} nota={pis[1]} />}
         {destaca && <Linha nome="IBS e CBS a recolher" valor={menos(x.recolhe)} nota={x.credito_usado ? `destacado menos ${reais(x.credito_usado)} de créditos` : 'todo o destacado, sem créditos'} />}
-        {x.nano && <Linha nome="IBS e CBS" valor="não paga" graus={['norma']} nota="abaixo do limite de receita" />}
         <Linha nome="Fica com você" valor={reais(x.liquido)} nota={`antes de despesas${simples ? '' : ', IR e INSS'}`} total />
         {regraNova && <Linha nome="Crédito de quem paga" valor={reais(x.credito_cliente)} graus={['norma']} nota="se for contribuinte no regime regular" />}
       </dl>

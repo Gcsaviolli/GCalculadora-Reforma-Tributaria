@@ -11,6 +11,7 @@ const TRACOS = {
   imprimir: 'M7 9V3.5h10V9M7 17H4V9h16v8h-3M7 14h10v6.5H7z',
   compartilhar: 'M12 15V3.5M8 7.5l4-4 4 4M5 12v8.5h14V12',
   copiar: 'M9 9h11v11H9zM5.5 15H4V4h11v1.5',
+  calendario: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8',
   baixar: 'M12 3.5V15M8 11l4 4 4-4M5 20.5h14',
   fora: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
   certo: 'M4.5 12.5l5 5L19.5 7',

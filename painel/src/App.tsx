@@ -28,6 +28,8 @@ function temaInicial(): Tema {
 }
 
 const chaveDe = ({ visao, aba }: Endereco) => `${visao}/${aba}`;
+/** Nas telas do Executivo a frente escolhida em uma vale nas outras. */
+const mesmoItem = (chave: string) => (chave.startsWith('executivo/') ? abasDe('executivo').map(([a]) => `executivo/${a}`) : [chave]);
 const digitando = (e: KeyboardEvent) => e.target instanceof HTMLElement && e.target.matches('input, select, textarea, [contenteditable]');
 
 export default function App() {
@@ -46,7 +48,7 @@ export default function App() {
 
   if (!vistas.includes(chave)) setVistas([...vistas, chave]);
   if (ultimas[visao] !== aba) setUltimas({ ...ultimas, [visao]: aba });
-  if (item && itens[chave] !== item) setItens({ ...itens, [chave]: item });
+  if (item && itens[chave] !== item) setItens({ ...itens, ...Object.fromEntries(mesmoItem(chave).map((k) => [k, item])) });
 
   useEffect(() => {
     const aoVoltar = () => {
