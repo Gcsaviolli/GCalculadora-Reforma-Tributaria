@@ -205,7 +205,7 @@ export function Resumo({ abrir }: { abrir: Abrir }) {
           colunas={[
             { nome: 'Quem', valor: (q) => <Ir para={q.tela} abrir={abrir}>{q.nome}</Ir> },
             { nome: 'Até fevereiro', valor: (q) => <span className="de-hoje">{q.hoje}</span> },
-            { nome: 'De março em diante', valor: (q) => <>{q.nova}<BaseLegal regras={q.regras} /></> },
+            { nome: 'De março em diante', valor: (q) => <>{q.nova} <BaseLegal regras={q.regras} /></> },
             { nome: 'ISS', valor: (q) => q.iss },
             { nome: 'Toma crédito?', valor: (q) => q.credito },
           ]}

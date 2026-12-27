@@ -64,7 +64,6 @@ export function CalcularSeguradora({ exemplo, comecarPor, troca, abrir }: PropsD
       acoes={<><BotaoImprimir /><BotaoCompartilhar titulo="A apuração do mês na companhia" /></>}
     >
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: 'A recolher no mês', antes: x.hoje, depois: x.a_recolher, formato: curto, tom: tomDe(x.a_recolher - x.hoje), diferenca: comSinal(x.a_recolher - x.hoje, curto), nota: x.saldo_credor ? `E sobram ${curto(x.saldo_credor)} de crédito para os próximos meses.` : 'IOF, PIS e Cofins hoje. IBS e CBS na regra nova.' },
           { rotulo: 'Os clientes pagam', antes, depois, formato: curto, tom: tomDe(depois - antes), diferenca: comSinal(depois - antes, curto), nota: 'Prêmio com o tributo. Quem toma crédito ainda recupera uma parte.' },

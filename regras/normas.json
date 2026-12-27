@@ -213,10 +213,10 @@
   },
   {
     "id": "lei-9718",
-    "nome": "Leis 9.701 e 9.718/1998",
+    "nome": "Lei 9.718/1998",
     "tipo": "hoje",
-    "situacao": "Param em 1º/03/2027",
-    "define": "Definem a base de PIS e Cofins de hoje na companhia e na resseguradora.",
+    "situacao": "Para em 1º/03/2027",
+    "define": "Define a base de PIS e Cofins de hoje na companhia e na resseguradora.",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
   },
   {
@@ -246,10 +246,10 @@
   },
   {
     "id": "lc-123",
-    "nome": "LC 123/2006 e Resolução CGSN 196",
+    "nome": "LC 123/2006",
     "tipo": "hoje",
     "situacao": "Em vigor",
-    "define": "Trazem a tabela do Simples. A resolução acaba com o regime de caixa em 2027.",
+    "define": "Cria o Simples, com a tabela da guia única e a escolha de pagar IBS e CBS por fora dela.",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
   },
   {
@@ -320,6 +320,14 @@
     "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-190-de-4-de-agosto-de-2026-724454118"
   },
   {
+    "id": "cgsn-196",
+    "nome": "Resolução CGSN 196/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "define": "Traz a tabela do Simples para 2027 e as regras do fim do regime de caixa.",
+    "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+  },
+  {
     "id": "cronograma",
     "nome": "Cronograma dos documentos fiscais da reforma",
     "tipo": "orientacao",
@@ -387,7 +395,7 @@
     "id": "lei-9701",
     "nome": "Lei 9.701/1998",
     "tipo": "hoje",
-    "situacao": "Param em 1º/03/2027",
+    "situacao": "Para em 1º/03/2027",
     "define": "Lista o que a companhia tira da base de PIS e Cofins, como a parcela do prêmio destinada às provisões.",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
   },

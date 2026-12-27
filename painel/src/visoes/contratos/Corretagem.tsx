@@ -62,7 +62,6 @@ export function Corretagem({ p, voltarALista, trocar, abrir }: { p: Produto; vol
   return (
     <Pagina troca={onde} titulo={titulo} guia={`${p.quem}. ${p.para_o_corretor}`} acoes={<><BotaoImprimir /><BotaoCompartilhar titulo={titulo} /></>}>
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: 'Fica com o corretor', antes: x.fica_hoje, depois: x.fica_novo, formato: reais, tom: tomDe(x.diferenca, false), diferenca: comSinal(x.diferenca), nota: regime === 'pf' ? 'Antes de INSS, IR e custos.' : noSimples(regime) ? 'Depois do DAS, que já tem IR e INSS da empresa.' : 'Antes de IR, contribuição social e custos.' },
           { rotulo: 'A companhia paga', antes: x.comissao, depois: x.pago, formato: reais, tom: tomDe(x.pago - x.comissao), diferenca: comSinal(x.destaque), nota: v.dentro && destaca ? 'O mesmo total, com o tributo dentro.' : destaca ? 'A comissão e o tributo somado.' : 'O total das notas.' },

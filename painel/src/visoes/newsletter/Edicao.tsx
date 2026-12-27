@@ -77,7 +77,7 @@ function Saiu({ n, abrir }: { n: Noticia; abrir: Abrir }) {
         <h3>{n.titulo}</h3>
         <p><Texto>{n.resumo}</Texto></p>
         {n.efeito_pagina && (
-          <p className="efeito">
+          <p>
             <b>O que muda aqui.</b> {n.efeito_pagina} {n.aba && <Ir para={n.aba} abrir={abrir} className="elo">Ver em {nomeDoDestino(n.aba)}</Ir>}
           </p>
         )}

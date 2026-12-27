@@ -192,6 +192,36 @@
       ]
     },
     {
+      "id": "ed0-cgsn-199",
+      "data": "2026-12-22",
+      "data_texto": "22/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Resolução CGSN 199",
+      "tier": 1,
+      "titulo": "Simples recebe ajustes para 2027, e a tabela da corretagem fica como estava",
+      "resumo": "A Resolução CGSN 199 troca a tabela do comércio a partir de 2029 e o Anexo V. A corretagem está no Anexo III, que não mudou. A empresa do Simples também passa a ter de ajustar a apuração de IBS e CBS quando a nota faltar ou trouxer dado errado.",
+      "url": "https://www.stj.jus.br/internet_docs/biblioteca/clippinglegislacao/Res_199_2026_CGSN.pdf",
+      "fontes": [
+        {
+          "nome": "Resolução CGSN 199, cópia do STJ",
+          "url": "https://www.stj.jus.br/internet_docs/biblioteca/clippinglegislacao/Res_199_2026_CGSN.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Efeito em 1º/01/2027",
+      "efeito_pagina": "Nenhuma conta muda. Conferir a nota antes de fechar o mês evita o ajuste.",
+      "aba": "autonomo/nota",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "cgsn-196"
+      ]
+    },
+    {
       "id": "ed0-susep-111",
       "data": "2026-12-22",
       "data_texto": "22/12",
@@ -810,7 +840,7 @@
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
-        "lc-123"
+        "cgsn-196"
       ]
     },
     {

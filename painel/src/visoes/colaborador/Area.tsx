@@ -45,7 +45,7 @@ export function Area({ frente, area, todas, abrir }: { frente: FrenteId; area: A
             colunas={[
               { nome: 'Assunto', valor: (r) => r.assunto },
               { nome: 'Hoje', valor: (r) => <span className="de-hoje">{r.hoje}</span> },
-              { nome: 'Desde 1º de março', valor: (r) => <>{r.nova}<BaseLegal regras={r.regras} /></> },
+              { nome: 'Desde 1º de março', valor: (r) => <>{r.nova} <BaseLegal regras={r.regras} /></> },
             ]}
           />
         </Bloco>

@@ -78,7 +78,7 @@ export function Decisoes({ frente, troca, abrir }: { frente: FrenteId; troca: Re
           linhas={riscos}
           chave={(r) => r.id}
           colunas={[
-            { nome: 'Risco', valor: (r) => <>{r.risco}<BaseLegal regras={r.regras} /></> },
+            { nome: 'Risco', valor: (r) => <>{r.risco} <BaseLegal regras={r.regras} /></> },
             { nome: 'O que acontece', valor: (r) => r.efeito },
             { nome: 'O que fazer', valor: (r) => r.resposta },
             { nome: 'Quem cuida', valor: (r) => <Ir para={`colaborador/${frente}/${r.area}`} abrir={abrir}>{areaDe(frente, r.area).nome}</Ir> },

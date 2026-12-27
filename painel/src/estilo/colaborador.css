@@ -19,17 +19,6 @@
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
 }
-.progresso {
-  display: grid;
-  gap: 8px;
-}
-.bloco > .progresso {
-  max-width: 420px;
-  margin-bottom: var(--e4);
-}
-.painel h2 {
-  font-size: 1.13rem;
-}
 .fala-com li {
   display: grid;
   gap: 1px;
@@ -138,8 +127,7 @@
   }
 }
 @media print {
-  .na-area > .painel,
-  .onde-estou {
+  .na-area > .painel {
     display: none;
   }
 }

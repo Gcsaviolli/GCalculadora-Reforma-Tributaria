@@ -29,7 +29,6 @@ export function Quanto({ abrir }: { abrir: Abrir }) {
       acoes={<><Ir para="autonomo/regime" abrir={abrir} className="botao">Comparar com os outros regimes</Ir><BotaoCompartilhar titulo="Quanto sobra da comissão" /></>}
     >
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: 'Sobra no mês', antes: hoje.sobra, depois: nova.sobra, formato: reais, tom: tomDe(muda, false), diferenca: comSinal(muda), nota: caminho === 'pf' ? 'Depois de ISS, INSS e IR.' : 'Depois dos tributos, do INSS e do contador.' },
           { rotulo: 'Vai para tributos', antes: tributos(hoje), depois: tributos(nova), formato: reais, tom: tomDe(tributos(nova) - tributos(hoje)), nota: 'Com o INSS, que conta para a aposentadoria.' },

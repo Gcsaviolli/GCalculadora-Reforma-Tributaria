@@ -36,6 +36,10 @@
 .bloco > header p {
   max-width: 66ch;
 }
+.bloco > .regras,
+.bloco > .aviso {
+  margin-top: var(--e4);
+}
 .bloco > header .acoes {
   margin-top: var(--e2);
 }
@@ -110,11 +114,53 @@
 .painel > * + * {
   border-top: 1px solid var(--linha);
 }
-.painel > h2,
-.painel > h3 {
+.painel h2 {
   font-size: 1.13rem;
-  padding-block: 12px;
 }
+/* Painel de hipóteses */
+.cabeca-do-painel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 12px !important;
+}
+.cabeca-do-painel .elo {
+  min-height: 24px;
+  font-size: 0.875rem;
+}
+.hipoteses > div > .controle + .controle,
+.hipoteses .dentro > .controle + .controle {
+  margin-top: var(--e4);
+}
+.hipoteses > .dobra {
+  padding-block: 0;
+  border-bottom: 0;
+}
+.ao-vivo {
+  position: sticky;
+  top: var(--barra);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px !important;
+  background: var(--topo);
+}
+.ao-vivo dt {
+  font-size: 0.8125rem;
+  color: var(--topo-apoio);
+}
+.ao-vivo dd {
+  font-weight: 750;
+  font-stretch: 86%;
+}
+@media (min-width: 1040px) {
+  .ao-vivo {
+    display: none;
+  }
+}
+
 .duas {
   display: grid;
   gap: var(--e5) var(--e6);
@@ -223,10 +269,18 @@ button.selo:hover {
   gap: 12px 8px;
   align-items: center;
 }
+.normas-citadas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.normas-citadas .elo {
+  min-height: 24px;
+}
 /* Dentro de lista e tabela, a base legal segue o texto na mesma linha. */
 :is(.pontos, .tabela, .folha-da-nota small) .regras {
   display: inline-flex;
-  margin-left: 8px;
+  margin-left: 2px;
   vertical-align: middle;
 }
 :is(.pontos, .tabela) .selo {
@@ -333,10 +387,17 @@ button.selo:hover {
 .numeros {
   display: grid;
   gap: 0 var(--e6);
+  margin-top: var(--e5);
+  border-top: 2px solid var(--texto);
   border-bottom: 1px solid var(--linha);
+}
+.numeros + .mesa {
+  margin-top: var(--e5);
 }
 .numeros > div {
   padding: var(--e4) 0;
+}
+.numeros > div + div {
   border-top: 1px solid var(--linha);
 }
 .numeros dt {
@@ -369,7 +430,36 @@ button.selo:hover {
 }
 @media (min-width: 620px) {
   .numeros {
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  }
+  .numeros > div + div {
+    border-top: 0;
+  }
+  .numeros .numero {
+    font-size: clamp(1.8rem, 1.1rem + 1.4vw, 2.2rem);
+  }
+}
+
+/* Número à esquerda, o que ele quer dizer à direita */
+.contas-lado {
+  border-top: 1px solid var(--linha);
+}
+.contas-lado > li {
+  display: grid;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.contas-lado .numero {
+  font-size: 1.9rem;
+}
+.contas-lado span {
+  max-width: 62ch;
+}
+@media (min-width: 620px) {
+  .contas-lado > li {
+    grid-template-columns: 150px minmax(0, 1fr);
   }
 }
 
@@ -612,7 +702,7 @@ button.selo:hover {
 .tabela tbody th {
   font-weight: 600;
 }
-.tabela tbody th small {
+.tabela tbody small {
   display: block;
   font-weight: 400;
 }
@@ -1313,6 +1403,14 @@ input[type="range"]:focus-visible {
   align-items: center;
   margin-top: 10px;
 }
+.progresso {
+  display: grid;
+  gap: 8px;
+}
+.bloco > .progresso {
+  max-width: 420px;
+  margin-bottom: var(--e4);
+}
 .medidor {
   height: 8px;
   border-radius: 4px;
@@ -1339,6 +1437,9 @@ input[type="range"]:focus-visible {
 .mostrar-mais {
   margin-top: var(--e4);
 }
+.mostrar-mais + .dobra {
+  margin-top: var(--e5);
+}
 .onde-estou {
   display: flex;
   flex-wrap: wrap;
@@ -1357,6 +1458,10 @@ input[type="range"]:focus-visible {
 .curva figcaption {
   margin-bottom: 14px;
   font-weight: 650;
+}
+.curva + p {
+  margin-top: var(--e4);
+  max-width: 66ch;
 }
 .curva .quadro {
   display: grid;
@@ -1504,6 +1609,29 @@ input[type="range"]:focus-visible {
 }
 .leitura span i {
   height: 3px;
+}
+
+/* Procurar e filtrar uma lista */
+.filtros {
+  display: grid;
+  gap: var(--e4) var(--e5);
+  margin-top: var(--e5);
+}
+.filtros .campo > span {
+  font-weight: 650;
+  line-height: 1.25;
+}
+@media (min-width: 860px) {
+  .filtros {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+.contagem {
+  margin-top: var(--e3);
+}
+.contagem + .bloco {
+  margin-top: var(--e5);
 }
 
 /* Lista de contratos, áreas ou perfis para escolher */

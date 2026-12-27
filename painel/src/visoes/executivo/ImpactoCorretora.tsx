@@ -12,6 +12,12 @@ import { aliquotaCorretagem, ANOS, fracaoIss } from '../../motor/regras';
 import { Painel } from '../../componentes/Painel';
 
 const inteiro = (x: number) => reais(x, 0);
+/** O que fica em 2027, com a diferença para hoje embaixo. */
+function fica(novo: { liquido: number } | null, hoje: { liquido: number } | null): ReactNode {
+  if (!novo || !hoje) return 'não cabe';
+  const d = novo.liquido - hoje.liquido;
+  return <>{inteiro(novo.liquido)}<small><Dif valor={d} tom={tomDe(d, false)}>{Math.abs(d) < 0.005 ? 'Não muda' : inteiro(Math.abs(d))}</Dif></small></>;
+}
 
 export function ImpactoCorretora({ troca, abrir }: { troca: ReactNode; abrir: Abrir }) {
   const { valores: c, mudar, mudou, voltar } = useCenario('corretora', { visao: 'executivo', aba: 'impacto' }, CORRETORA, LIMITES_CORRETORA);
@@ -34,7 +40,7 @@ export function ImpactoCorretora({ troca, abrir }: { troca: ReactNode; abrir: Ab
       </Pagina>
     );
   const muda = nova.liquido - hoje.liquido;
-  const titulo = Math.abs(muda) < 0.01 ? 'A comissão líquida fica igual' : `${muda > 0 ? 'Sobram' : 'Faltam'} ${inteiro(Math.abs(muda))} por mês na corretora`;
+  const titulo = Math.abs(muda) < 0.01 ? 'A comissão líquida fica igual' : `Ficam ${inteiro(Math.abs(muda))} a ${muda > 0 ? 'mais' : 'menos'} por mês na corretora`;
   const regimes = REGIMES_DA_CORRETORA.map(([id, nome]) => {
     const h = mesDaCorretora(c, id === 'hibrido' ? 'simples' : id, 2026);
     return { id, nome, h, fora: mesDaCorretora(c, id, 2027, 'fora'), dentro: mesDaCorretora(c, id, 2027, 'dentro') };
@@ -48,7 +54,6 @@ export function ImpactoCorretora({ troca, abrir }: { troca: ReactNode; abrir: Ab
       acoes={<><Ir para="executivo/resumo/corretora" abrir={abrir} className="botao">Levar para a reunião</Ir><BotaoCompartilhar titulo="Impacto da reforma na corretora" /></>}
     >
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: 'Fica na corretora', antes: hoje.liquido, depois: nova.liquido, formato: inteiro, tom: tomDe(muda, false), nota: 'Comissão menos ISS, DAS, PIS e Cofins ou IBS e CBS. Antes de IR, salários e custos.' },
           { rotulo: 'A companhia paga', antes: hoje.total_pago, depois: nova.total_pago, formato: inteiro, tom: tomDe(nova.total_pago - hoje.total_pago), nota: 'Total da nota da comissão.' },
@@ -65,8 +70,8 @@ export function ImpactoCorretora({ troca, abrir }: { troca: ReactNode; abrir: Ab
             colunas={[
               { nome: 'Regime', valor: (l) => l.nome },
               { nome: 'Fica hoje', numero: true, valor: (l) => (l.h ? inteiro(l.h.liquido) : 'não cabe') },
-              { nome: 'Tributo somado', numero: true, valor: (l) => (l.h && l.fora ? <>{inteiro(l.fora.liquido)} <Dif valor={l.fora.liquido - l.h.liquido} tom={tomDe(l.fora.liquido - l.h.liquido, false)}>{inteiro(Math.abs(l.fora.liquido - l.h.liquido))}</Dif></> : 'não cabe') },
-              { nome: 'Total mantido', numero: true, valor: (l) => (l.h && l.dentro ? <>{inteiro(l.dentro.liquido)} <Dif valor={l.dentro.liquido - l.h.liquido} tom={tomDe(l.dentro.liquido - l.h.liquido, false)}>{inteiro(Math.abs(l.dentro.liquido - l.h.liquido))}</Dif></> : 'não cabe') },
+              { nome: 'Tributo somado', numero: true, valor: (l) => fica(l.fora, l.h) },
+              { nome: 'Total mantido', numero: true, valor: (l) => fica(l.dentro, l.h) },
             ]}
           />
           <Aviso>

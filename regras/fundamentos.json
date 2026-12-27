@@ -33,6 +33,7 @@
       "seguradoras"
     ],
     "normas": [
+      "lei-9701",
       "lei-9718"
     ],
     "explicacao": "São 4,65% sobre o prêmio retido menos o sinistro retido. Resseguro cedido e provisões ficam fora da base.",
@@ -362,7 +363,8 @@
       "corretores"
     ],
     "normas": [
-      "lc-123"
+      "lc-123",
+      "cgsn-196"
     ],
     "explicacao": "Anexo III. A receita de 12 meses vezes a alíquota da faixa, menos a parcela a deduzir, dividida pela receita. Aqui, 12 vezes a comissão do mês.",
     "codigo_oficial": "Atividade 07: Anexo III, sem fator R, com ISS dentro do DAS.",
@@ -1229,6 +1231,7 @@
       "resseguradoras"
     ],
     "normas": [
+      "lei-9701",
       "lei-9718"
     ],
     "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado. A Lei 9.701 lista o que sai da base, como o resseguro cedido, o sinistro e a parcela do prêmio destinada às provisões.",
@@ -2738,7 +2741,7 @@
       "corretores"
     ],
     "normas": [
-      "lc-123"
+      "cgsn-196"
     ],
     "explicacao": "A empresa do Simples que usou o regime de caixa em 2026 soma à base de dezembro o que faturou e não recebeu até o dia 31, mesmo com parcela a vencer. O recebimento em 2027 não entra de novo. Em 2027 o regime de caixa acaba.",
     "codigo_oficial": null,

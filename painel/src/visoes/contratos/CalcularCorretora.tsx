@@ -92,7 +92,6 @@ export function CalcularCorretora({ exemplo, troca, abrir }: PropsDoMes) {
       acoes={<><BotaoImprimir /><BotaoCompartilhar titulo="A apuração do mês na corretora" /></>}
     >
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: regime === 'pf' ? 'Fica com o corretor' : 'Fica na corretora', antes: hoje.liquido, depois: nova.liquido, formato: curto, tom: tomDe(muda, false), diferenca: comSinal(muda, curto), nota: duas[1].at(-1)!.nota!.replace(/^a/, 'A') + '.' },
           { rotulo: 'A companhia paga', antes: hoje.total_pago, depois: nova.total_pago, formato: curto, tom: tomDe(nova.total_pago - hoje.total_pago), diferenca: comSinal(nova.total_pago - hoje.total_pago, curto), nota: destaca ? (v.dentro ? 'O mesmo total, com o tributo dentro.' : 'A comissão e o tributo somado.') : 'O total das notas.' },

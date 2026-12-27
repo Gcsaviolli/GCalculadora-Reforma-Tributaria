@@ -17,10 +17,6 @@
   }
 }
 
-.curva + p {
-  margin-top: var(--e4);
-  max-width: 66ch;
-}
 .melhor {
   padding: 2px 5px;
   margin-inline: -5px;
@@ -146,7 +142,7 @@
 }
 
 /* Mensagens */
-.painel label.campo b {
+.das-mensagens label b {
   font-size: 0.94rem;
   font-weight: 650;
 }

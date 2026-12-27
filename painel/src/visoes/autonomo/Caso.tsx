@@ -16,7 +16,7 @@ import { CAMINHOS } from '../../motor/autonomo';
 const Afirmacoes = ({ titulo, itens }: { titulo: string; itens: Perfil['muda'] }) => (
   <div>
     <h3>{titulo}</h3>
-    <ul className="pontos">{itens.map((x) => <li key={x.texto}>{x.texto}<BaseLegal regras={x.regras} /></li>)}</ul>
+    <ul className="pontos">{itens.map((x) => <li key={x.texto}>{x.texto} <BaseLegal regras={x.regras} /></li>)}</ul>
   </div>
 );
 

@@ -1,101 +1,4 @@
-/* Executivo: impacto, decisões e folha da reunião. */
-.numeros.do-topo {
-  margin-top: var(--e5);
-  border-top: 2px solid var(--texto);
-}
-.numeros.do-topo > div:first-child {
-  border-top: 0;
-}
-@media (min-width: 620px) {
-  .numeros.do-topo {
-    grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
-  }
-  .numeros.do-topo > div {
-    border-top: 0;
-  }
-  .numeros.do-topo .numero {
-    font-size: clamp(1.8rem, 1.1rem + 1.4vw, 2.2rem);
-  }
-}
-.numeros.do-topo + .mesa {
-  margin-top: var(--e5);
-}
-
-/* Painel de hipóteses */
-.cabeca-do-painel {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding-block: 12px !important;
-}
-.cabeca-do-painel h2 {
-  font-size: 1.13rem;
-}
-.cabeca-do-painel .elo {
-  min-height: 24px;
-  font-size: 0.875rem;
-}
-.hipoteses > div > .controle + .controle,
-.hipoteses .dentro > .controle + .controle {
-  margin-top: var(--e4);
-}
-.hipoteses > .dobra {
-  padding-block: 0;
-  border-bottom: 0;
-}
-.ao-vivo {
-  position: sticky;
-  top: var(--barra);
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding-block: 8px !important;
-  background: var(--topo);
-}
-.ao-vivo dt {
-  font-size: 0.8125rem;
-  color: var(--topo-apoio);
-}
-.ao-vivo dd {
-  font-weight: 750;
-  font-stretch: 86%;
-}
-@media (min-width: 1040px) {
-  .ao-vivo {
-    display: none;
-  }
-}
-
-/* Número à esquerda, o que ele quer dizer à direita */
-.contas-lado {
-  border-top: 1px solid var(--linha);
-}
-.contas-lado > li {
-  display: grid;
-  gap: 4px 24px;
-  align-items: baseline;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--linha);
-}
-.contas-lado .numero {
-  font-size: 1.9rem;
-}
-.contas-lado span {
-  max-width: 62ch;
-}
-@media (min-width: 620px) {
-  .contas-lado > li {
-    grid-template-columns: 150px minmax(0, 1fr);
-  }
-}
-.bloco > .regras,
-.bloco > .aviso {
-  margin-top: var(--e4);
-}
-
-/* Decisões */
+/* Executivo: decisões e folha da reunião. */
 .estado {
   display: inline-block;
   padding: 1px 8px;
@@ -148,7 +51,7 @@
 .opcoes legend {
   float: left;
   width: 100%;
-  padding: 0 0 8px;
+  padding: 12px 0 4px;
   font-weight: 650;
 }
 .opcoes legend + * {

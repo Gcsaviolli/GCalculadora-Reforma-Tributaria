@@ -50,7 +50,6 @@ export function CalcularResseguradora({ exemplo, comecarPor, troca, abrir }: Pro
       acoes={<><BotaoImprimir /><BotaoCompartilhar titulo="A apuração do mês na resseguradora" /></>}
     >
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: 'A recolher no mês', antes: x.hoje, depois: 0, formato: curto, tom: tomDe(-x.hoje), diferenca: comSinal(-x.hoje, curto), nota: local ? 'PIS e Cofins hoje. Alíquota zero de IBS e CBS na regra nova.' : 'Esta página não calcula PIS e Cofins de quem opera do exterior.' },
           { rotulo: 'Crédito das compras', antes: 0, depois: x.saldo_credor, formato: curto, tom: tomDe(x.saldo_credor, false), diferenca: 'Novo direito', nota: 'Pode ser pedido em dinheiro.' },

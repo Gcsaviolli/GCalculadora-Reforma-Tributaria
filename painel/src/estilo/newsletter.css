@@ -165,7 +165,7 @@
 .saiu p {
   max-width: 66ch;
 }
-.saiu .efeito {
+.saiu p + p {
   margin-top: 8px;
 }
 .ficha {
@@ -180,16 +180,7 @@
 .ficha .elo {
   font-weight: 500;
 }
-.normas-citadas {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-}
-.normas-citadas .elo {
-  min-height: 24px;
-}
-.saiu + .dobra,
-.mostrar-mais + .dobra {
+.saiu + .dobra {
   margin-top: var(--e5);
 }
 @media (min-width: 1040px) {
@@ -232,27 +223,6 @@
 }
 
 /* Normas */
-.filtros {
-  display: grid;
-  gap: var(--e4) var(--e5);
-  margin-top: var(--e5);
-}
-.filtros .campo > span {
-  font-weight: 650;
-  line-height: 1.25;
-}
-@media (min-width: 860px) {
-  .filtros {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-  }
-}
-.contagem {
-  margin-top: var(--e3);
-}
-.contagem + .bloco {
-  margin-top: var(--e5);
-}
 .norma {
   scroll-margin-top: calc(var(--barra) + 12px);
 }

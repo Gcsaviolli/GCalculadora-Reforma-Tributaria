@@ -47,7 +47,7 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
     <Pagina
       troca={troca}
       titulo={`O tributo do ano ${direcao} de ${reais(a.hoje / 1e6, 1)} para ${milhoes(a.a_recolher)}`}
-      guia={`A GCS Seguradora é fictícia e vende ${milhoes(453_030_000, 0)} de seguro por ano. Mude as hipóteses e veja o efeito em imposto, lucro, preço e caixa.`}
+      guia={`A GCS Seguradora é fictícia e vende ${milhoes(453_030_000, 0)} de seguro por ano. Mude as hipóteses e veja o efeito em tributo, lucro, preço e caixa.`}
       acoes={
         <>
           <Ir para="executivo/resumo/seguradora" abrir={abrir} className="botao">Levar para a reunião</Ir>
@@ -57,7 +57,6 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
       }
     >
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: 'Tributo do ano', antes: a.hoje, depois: a.a_recolher, formato: emMi, tom: tomDe(a.a_recolher - a.hoje), nota: 'IOF, PIS e Cofins hoje. IBS e CBS na regra nova.' },
           { rotulo: 'Lucro do ano', antes: hoje.lucro, depois: nova.lucro, formato: emMi, tom: tomDe(nova.lucro - hoje.lucro, false), nota: 'Depois do imposto de renda.' },
@@ -84,7 +83,7 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
           </Dobra>
         </Painel>
 
-        <Bloco titulo="Quem fica com o ganho" intro={`São ${milhoes(ganho)} por ano. Vêm do imposto menor e do crédito de ${milhoes(x.carteira.credito_concedido)} que as empresas seguradas recuperam.`}>
+        <Bloco titulo="Quem fica com o ganho" intro={`São ${milhoes(ganho)} por ano. Vêm do tributo menor e do crédito de ${milhoes(x.carteira.credito_concedido)} que as empresas seguradas recuperam.`}>
           <Divisao
             titulo="Divisão do ganho no cenário escolhido"
             formato={milhoes}

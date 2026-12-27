@@ -68,7 +68,7 @@ export function Calendario({ abrir }: { abrir: Abrir }) {
         </div>
         <p className="apoio">Em 2027 a cobrança começa em março. A divisão entre CBS e IBS só está definida para 2027 e 2028: no seguro, 10,75% e 0,10%. <BaseLegal regras={['aliquota-do-seguro', 'aliquota-da-corretagem', 'iss-diminui', 'divisao-ate-2028']} /></p>
       </Bloco>
-      <Bloco titulo="2027, prazo por prazo" intro="É o ano com mais datas. As que são de março para trás pedem ação agora."><Eventos itens={doAno(2027)} /></Bloco>
+      <Bloco titulo="2027, prazo por prazo" intro="É o ano com mais datas. As que vencem até março pedem ação agora."><Eventos itens={doAno(2027)} /></Bloco>
       <Bloco titulo="De 2028 a 2033"><Eventos itens={ANOS.filter((a) => a > 2027).flatMap(doAno)} /></Bloco>
       <Bloco titulo="Como se chegou aqui">
         <Dobra titulo="O que aconteceu em 2026" nota="Alíquotas, regulamento e adiamento"><Eventos itens={doAno(2026)} /></Dobra>

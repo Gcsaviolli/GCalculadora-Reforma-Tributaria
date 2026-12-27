@@ -38,9 +38,9 @@ export interface Medida {
 const variacao = (a: number, d: number) => (a > 0 ? `${d < a ? '−' : '+'}\u00a0${pct(Math.abs(d / a - 1), Math.abs(d / a - 1) < 0.1 ? 1 : 0)}` : comSinal(d - a));
 
 /** Número principal da tela, com o de hoje ao lado e a variação. */
-export function Numeros({ itens, className }: { itens: Medida[]; className?: string }) {
+export function Numeros({ itens }: { itens: Medida[] }) {
   return (
-    <dl className={className ? `numeros ${className}` : 'numeros'} aria-live="polite">
+    <dl className="numeros" aria-live="polite">
       {itens.map((m) => {
         const d = m.depois - m.antes;
         return (

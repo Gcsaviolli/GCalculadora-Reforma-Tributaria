@@ -31,7 +31,6 @@ export function Regime({ abrir }: { abrir: Abrir }) {
       acoes={<BotaoCompartilhar titulo="Pessoa física ou empresa: a conta do corretor" />}
     >
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: 'Sobra como pessoa física', antes: hojeDe(m, 'pf').sobra, depois: pf!.sobra, formato: inteiro, tom: tomDe(pf!.sobra - hojeDe(m, 'pf').sobra, false), nota: `Com comissão de ${inteiro(m.comissao)}.` },
           { rotulo: 'Sobra no Simples', antes: hojeDe(m, 'simples').sobra, depois: simples!.sobra, formato: inteiro, tom: tomDe(simples!.sobra - hojeDe(m, 'simples').sobra, false), nota: 'Já pagos o DAS, o INSS e o contador.' },

@@ -36,7 +36,7 @@ function Movimentos({ frente, perfil, etapa }: { frente: Frente; perfil: string;
       linhas={etapa.movimentos}
       chave={(m) => m.classe}
       colunas={[
-        { nome: 'O que aconteceu', valor: (m) => <>{movimentos[m.classe].nome}<small>{porque(m.classe)}.<BaseLegal regras={[movimentos[m.classe].regra]} /></small></> },
+        { nome: 'O que aconteceu', valor: (m) => <>{movimentos[m.classe].nome}<small>{porque(m.classe)}. <BaseLegal regras={[movimentos[m.classe].regra]} /></small></> },
         { nome: 'Valor', numero: true, valor: (m) => reais(m.valor) },
         { nome: 'No tributo de hoje', numero: true, valor: (m) => <span className="de-hoje">{efeito(r2(m.pis_cofins + m.iof))}</span> },
         { nome: 'Na regra nova', numero: true, valor: (m) => <b>{efeito(r2(m.novo - m.credito))}</b> },
@@ -197,7 +197,7 @@ export function Contrato({ frente, original, voltarALista, trocar, abrir }: { fr
       guia={mudou ? `${p.quem}. Os valores agora são os seus, e o texto das etapas continua contando o exemplo.` : `${p.quem}. ${p.licao}`}
       acoes={<><BotaoImprimir /><BotaoCompartilhar titulo={compartilhado} /></>}
     >
-      <Numeros className="do-topo" itens={numeros(frente, x)} />
+      <Numeros itens={numeros(frente, x)} />
       <div className="mesa">
         <Painel titulo="Este contrato" mudou={mudou} voltar={voltar} aoVivo={[['Hoje', reais(x.hoje)], ['Regra nova', reais(x.liquido)]]}>
           <Ficha frente={frente} p={p} />

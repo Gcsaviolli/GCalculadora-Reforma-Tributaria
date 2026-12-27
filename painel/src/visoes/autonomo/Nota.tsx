@@ -96,7 +96,7 @@ export function Nota({ abrir }: { abrir: Abrir }) {
             {CONTEUDO.nota.map((c) => (
               <div key={c.campo}>
                 <dt>{c.campo}</dt>
-                <dd><b>{valores[c.campo] ?? c.por}</b><small>{c.por_que}<BaseLegal regras={c.regras} /></small></dd>
+                <dd><b>{valores[c.campo] ?? c.por}</b><small>{c.por_que} <BaseLegal regras={c.regras} /></small></dd>
               </div>
             ))}
             <div className="total"><dt>Total da nota</dt><dd><b>{reais(atual.nota.total)}</b></dd></div>

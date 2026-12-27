@@ -12,7 +12,7 @@ import { ALIQUOTAS } from '../../motor/regras';
 import { Painel } from '../../componentes/Painel';
 
 const porcento = (v: number) => `${v}%`;
-const mil = (x: number) => `${reais(x / 1000, 0)} mil`;
+const mil = (x: number) => (Math.abs(x) >= 10_000 ? `${reais(x / 1000, 0)} mil` : reais(x, 0));
 const total = CONTRATOS_DE_RESSEGURO.reduce((s, x) => ({ hoje: s.hoje + x.hoje, credito: s.credito + x.credito }), { hoje: 0, credito: 0 });
 
 export function ImpactoResseguradora({ troca, abrir }: { troca: ReactNode; abrir: Abrir }) {
@@ -26,7 +26,7 @@ export function ImpactoResseguradora({ troca, abrir }: { troca: ReactNode; abrir
   const recuperado = 100 * (1 - c.retrocessao / 100) * (c.sinistro / 100);
   const perda = Math.max(0, 100 - recuperado) * taxa;
   const titulo = local
-    ? `O contrato fica sem tributo, e as compras devolvem ${mil(x.saldo_credor)} por mês`
+    ? `O contrato fica sem tributo${x.saldo_credor ? `, e as compras devolvem ${mil(x.saldo_credor)} por mês` : ''}`
     : 'O contrato segue sem tributo aqui, e as compras não dão crédito';
   return (
     <Pagina
@@ -36,7 +36,6 @@ export function ImpactoResseguradora({ troca, abrir }: { troca: ReactNode; abrir
       acoes={<><Ir para="executivo/resumo/resseguradora" abrir={abrir} className="botao">Levar para a reunião</Ir><BotaoCompartilhar titulo="Impacto da reforma na resseguradora" /></>}
     >
       <Numeros
-        className="do-topo"
         itens={[
           { rotulo: 'Tributo do mês sobre o contrato', antes: x.hoje, depois: 0, formato: mil, tom: tomDe(-x.hoje), nota: local ? 'PIS e Cofins hoje. Alíquota zero de IBS e CBS na regra nova.' : 'Esta plataforma não calcula PIS e Cofins de quem opera do exterior.' },
           { rotulo: 'Saldo de crédito a receber', antes: 0, depois: x.saldo_credor, formato: mil, tom: tomDe(x.saldo_credor, false), diferenca: 'Novo direito', nota: 'IBS e CBS pagos nas compras do mês.' },
