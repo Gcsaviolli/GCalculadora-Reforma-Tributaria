@@ -1,65 +1,86 @@
 import tempo from '@regras/linha_do_tempo.json';
-import { useState } from 'react';
-import { Destaques, Fontes, Secao, Segmento, Selo } from '../../componentes/ui';
+import { Curva } from '../../componentes/Curva';
+import { Tabela } from '../../componentes/dados';
+import { Icone } from '../../componentes/Icone';
+import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Pagina, Seguir } from '../../componentes/pagina';
+import { BaseLegal } from '../../componentes/Regras';
+import { Fontes, Selo } from '../../componentes/ui';
 import type { Grau } from '../../comum/catalogos';
-import { pct } from '../../comum/formato';
+import { num, pct } from '../../comum/formato';
+import { baixarAgenda } from '../../comum/levar';
+import { proximasDatas } from '../../comum/noticias';
+import { LINKS, type Abrir } from '../../comum/rotas';
 import { aliquotaCorretagem, aliquotaFinanceira, ANOS, fracaoIss } from '../../motor/regras';
 
-const LINHAS = [
-  { nome: 'Seguro', cor: 'var(--melhora)', valor: (a: number) => aliquotaFinanceira(a).total },
-  { nome: 'Corretagem', cor: 'var(--piora)', valor: aliquotaCorretagem },
-];
-const TETO = 0.13;
-const TODOS_OS_ANOS = ['2026', ...ANOS.map(String)];
+type Evento = (typeof tempo.eventos)[number];
+const LINHAS = ANOS.map((ano) => ({ ano, seguro: aliquotaFinanceira(ano).total, corretagem: aliquotaCorretagem(ano), iss: fracaoIss(ano) }));
+const emPontos = (x: number) => Math.round(x * 10_000) / 100;
+const doAno = (ano: number) => tempo.eventos.filter((e) => e.ano === ano);
 
-export function Calendario() {
-  const [ano, setAno] = useState('2027');
-  const n = Number(ano);
-  const eventos = tempo.eventos.filter((e) => e.ano === n);
+const Eventos = ({ itens }: { itens: Evento[] }) => (
+  <ol className="tempo">
+    {itens.map((e) => (
+      <li key={e.titulo}>
+        <time>{e.quando}</time>
+        <div>
+          <h3>{e.titulo}</h3>
+          <p>{e.texto}</p>
+          <p className="ficha"><span><Selo grau={e.grau as Grau} /></span><span>Fonte: <Fontes fontes={e.fontes} /></span></p>
+        </div>
+      </li>
+    ))}
+  </ol>
+);
+
+/** O caminho até 2033: as alíquotas que a lei já fixou e o que acontece em cada ano. */
+export function Calendario({ abrir }: { abrir: Abrir }) {
+  const prazos = proximasDatas().flatMap((d) => (d.data ? [{ id: `prazo-${d.data}-${d.titulo.length}`, data: d.data, titulo: d.titulo, texto: `${d.rotulo}.\n${d.url}\n${LINKS.pagina}` }] : []));
   return (
-    <>
-      <h2>De 2026 a 2033, ano a ano</h2>
-      <p>A lei já fixou a soma de IBS e CBS de cada ano. Escolha um ano para ver as alíquotas e o que acontece nele.</p>
-      <div className="controles"><Segmento titulo="Ano" quebra valor={ano} mudar={setAno} opcoes={TODOS_OS_ANOS.map((a) => [a, a] as const)} /></div>
-      <Destaques
-        itens={
-          n < 2027
-            ? [{ valor: 'IOF, PIS e Cofins', texto: 'no seguro', grau: 'norma' }, { valor: 'PIS, Cofins e ISS', texto: 'na corretagem', grau: 'norma' }]
-            : [
-                { valor: pct(aliquotaFinanceira(n).total, 2), texto: 'de IBS e CBS no seguro', grau: 'norma' },
-                { valor: pct(aliquotaCorretagem(n), 2), texto: 'de IBS e CBS na corretagem', grau: 'norma' },
-                { valor: fracaoIss(n) ? `${pct(fracaoIss(n), 0)} do ISS` : 'Sem ISS', texto: 'na corretagem', grau: 'norma' },
-              ]
-        }
+    <Pagina
+      titulo="O caminho até 2033 já está escrito"
+      guia="A lei fixou a soma de IBS e CBS do seguro em cada ano. Ela sobe devagar. Na corretagem sobe mais, porque ocupa o lugar do ISS, que vai acabando."
+      acoes={<><button type="button" className="botao" onClick={() => baixarAgenda('reforma-no-seguro', prazos)}><Icone nome="calendario" />Pôr os prazos na agenda</button><BotaoImprimir /><BotaoCompartilhar titulo="Reforma no seguro, ano a ano até 2033" /></>}
+    >
+      <Bloco titulo="A alíquota de cada ano">
+        <div className="duas curva-e-tabela">
+          <Curva
+            titulo="Soma de IBS e CBS, em %"
+            xs={[...ANOS]}
+            series={[{ nome: 'Seguro', cor: 'nova', valores: LINHAS.map((l) => emPontos(l.seguro)) }, { nome: 'Corretagem', cor: 'texto', valores: LINHAS.map((l) => emPontos(l.corretagem)) }]}
+            nomesNo="comeco"
+            pontos
+            formatoX={String}
+            formatoY={(y) => `${num(y, y % 1 ? 2 : 0)}%`}
+            passoX={1}
+            passoY={1}
+          />
+          <Tabela
+            empilha={false}
+            linhas={LINHAS}
+            chave={(l) => String(l.ano)}
+            colunas={[
+              { nome: 'Ano', valor: (l) => l.ano },
+              { nome: 'Seguro', valor: (l) => pct(l.seguro, 2), numero: true },
+              { nome: 'Corretagem', valor: (l) => pct(l.corretagem, 2), numero: true },
+              { nome: 'ISS que resta', valor: (l) => (l.iss ? pct(l.iss, 0) : 'Acabou'), numero: true },
+            ]}
+          />
+        </div>
+        <p className="apoio">Em 2027 a cobrança começa em março. A divisão entre CBS e IBS só está definida para 2027 e 2028: no seguro, 10,75% e 0,10%. <BaseLegal regras={['aliquota-do-seguro', 'aliquota-da-corretagem', 'iss-diminui', 'divisao-ate-2028']} /></p>
+      </Bloco>
+      <Bloco titulo="2027, prazo por prazo" intro="É o ano com mais datas. As que são de março para trás pedem ação agora."><Eventos itens={doAno(2027)} /></Bloco>
+      <Bloco titulo="De 2028 a 2033"><Eventos itens={ANOS.filter((a) => a > 2027).flatMap(doAno)} /></Bloco>
+      <Bloco titulo="Como se chegou aqui">
+        <Dobra titulo="O que aconteceu em 2026" nota="Alíquotas, regulamento e adiamento"><Eventos itens={doAno(2026)} /></Dobra>
+      </Bloco>
+      <Seguir
+        abrir={abrir}
+        passos={[
+          { para: 'colaborador/seguradora', nome: 'Os prazos da sua área', texto: 'Tarefas com data, por área, para pôr na agenda.' },
+          { para: 'geral/resumo', texto: 'Entenda por que a base muda mais do que a alíquota.' },
+          { para: 'geral/iss', texto: 'Quanto a sua cidade cobra hoje na corretagem.' },
+        ]}
       />
-      <ol className="eventos">
-        {eventos.map((e) => (
-          <li key={e.titulo}>
-            <time>{e.quando}</time>
-            <div>
-              <h3>{e.titulo}</h3>
-              <p>{e.texto}</p>
-              <p className="apoio"><Selo grau={e.grau as Grau} /><Fontes fontes={e.fontes} /></p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <Secao titulo="A soma de IBS e CBS em cada ano" intro="As duas alíquotas se encontram em 2033, quando o ISS acaba.">
-        <div className="legenda" style={{ marginTop: 14 }}>
-          {LINHAS.map((l) => <span key={l.nome}><i style={{ background: l.cor }} />{l.nome}</span>)}
-        </div>
-        <div className="anos">
-          {ANOS.map((a) => (
-            <button key={a} type="button" aria-pressed={a === n} onClick={() => setAno(String(a))}>
-              <span className="anos-barras">
-                {LINHAS.map((l) => <i key={l.nome} style={{ height: `${(l.valor(a) / TETO) * 100}%`, background: l.cor }}><b><span className="so-leitor">{l.nome} </span>{pct(l.valor(a), 2)}</b></i>)}
-              </span>
-              {a}
-            </button>
-          ))}
-        </div>
-        <p className="apoio"><Selo grau="norma" />LC 214, art. 233, na redação da LC 227. O texto foi relido em 23/12/2026. A divisão entre CBS e IBS só está definida para 2027 e 2028: 10,75% e 0,10% no seguro.</p>
-      </Secao>
-    </>
+    </Pagina>
   );
 }

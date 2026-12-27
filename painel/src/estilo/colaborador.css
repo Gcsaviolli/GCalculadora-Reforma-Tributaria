@@ -19,9 +19,6 @@
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
 }
-.mostrar-mais {
-  margin-top: var(--e4);
-}
 .progresso {
   display: grid;
   gap: 8px;
@@ -29,19 +26,6 @@
 .bloco > .progresso {
   max-width: 420px;
   margin-bottom: var(--e4);
-}
-.onde-estou {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  align-items: center;
-  margin-bottom: var(--e4);
-}
-.onde-estou .campo {
-  flex: 0 1 270px;
-}
-.onde-estou .elo {
-  min-height: var(--alvo);
 }
 .pilha {
   display: grid;

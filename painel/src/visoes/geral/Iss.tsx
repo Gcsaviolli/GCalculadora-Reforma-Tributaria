@@ -1,120 +1,119 @@
 import { useState } from 'react';
-import { Barras } from '../../componentes/graficos';
-import { Campo, CampoLista, DeOndeVem, Destaques, Linha, Secao, Selo } from '../../componentes/ui';
-import { num, reais } from '../../comum/formato';
+import { Conta, Divisao } from '../../componentes/dados';
+import { Aviso, Bloco, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Regras } from '../../componentes/Regras';
+import { num, pct, reais } from '../../comum/formato';
 import { ARQUIVO, CODIGO, contar, FAIXAS_ISS, issPorAno, MUNICIPIOS, municipioDe, procurar, UFS, type FaixaIss, type Municipio } from '../../comum/iss';
 import type { Abrir } from '../../comum/rotas';
 import { calcularCorretor } from '../../motor/corretor';
+import { aliquotaCorretagem } from '../../motor/regras';
 
 const POR_VEZ = 27;
+const POUCAS = 6;
 const COMISSAO = 1000;
 const data = (iso: string) => iso.split('-').reverse().join('/');
-const taxa = (m: Municipio) => (m.aliquota === null ? 'Fora do cadastro' : `${m.aliquota.toLocaleString('pt-BR')}%`);
+const taxa = (a: number) => `${a.toLocaleString('pt-BR')}%`;
 
-function Fonte({ m }: { m: Municipio }) {
-  if (m.lei) return <><a href={m.lei.url} target="_blank" rel="noreferrer">{m.lei.norma}</a>{m.lei.nota && <small className="apoio">{m.lei.nota}</small>}</>;
-  if (m.aliquota === null) return <>De 2% a 5%. Confira na prefeitura.</>;
-  return <>Cadastro da NFS-e{m.desde && `, desde ${data(m.desde)}`}</>;
-}
+const deOnde = (m: Municipio) => (m.lei ? m.lei.norma : m.aliquota === null ? 'De 2% a 5%. Confira na prefeitura' : `Cadastro da NFS-e${m.desde ? `, desde ${data(m.desde)}` : ''}`);
 
-/** O município escolhido, com a conta de uma comissão e a queda até 2033. */
-function Escolhido({ m, fechar, abrir }: { m: Municipio; fechar: () => void; abrir: Abrir }) {
+/** A cidade escolhida: a alíquota, a conta de uma comissão e a queda até 2033. */
+function Cidade({ m, fechar, abrir }: { m: Municipio; fechar: () => void; abrir: Abrir }) {
+  const nome = `${m.nome}, ${m.uf}`;
+  const botao = <button type="button" className="botao leve" onClick={fechar}>Escolher outra</button>;
   if (m.aliquota === null)
     return (
-      <div className="resposta municipio" aria-live="polite">
-        <h3>{m.nome}, {m.uf}</h3>
-        <p>A prefeitura não informou a alíquota da corretagem ao cadastro nacional, e a lei dela ainda não foi lida aqui. A lei federal permite de 2% a 5%. Veja na sua nota de serviço ou na lei do município.</p>
-        <button type="button" onClick={fechar}>Fechar</button>
-      </div>
+      <Bloco titulo={nome} acoes={botao} className="cidade">
+        <Aviso titulo="A alíquota daqui não foi localizada">
+          <p>A prefeitura não informou a corretagem ao cadastro nacional, e a lei dela ainda não foi lida aqui. A lei federal permite de 2% a 5%. Veja na sua nota de serviço ou na lei do município.</p>
+        </Aviso>
+      </Bloco>
     );
   const x = calcularCorretor({ comissao: COMISSAO, regime: 'presumido', aliquota_iss: m.aliquota / 100 })!;
+  const anos = issPorAno(m.aliquota / 100);
   return (
-    <div className="resposta municipio" aria-live="polite">
-      <div>
-        <h3>{m.nome}, {m.uf}</h3>
-        <p className="taxa">{taxa(m)}</p>
-        <p>de ISS na corretagem de seguros.</p>
-        <p className="apoio"><Fonte m={m} /></p>
-        <button type="button" onClick={() => abrir({ visao: 'contratos', aba: 'calcular', item: `corretora.iss-${m.aliquota}` })}>Usar na conta da corretora</button>{' '}
-        <button type="button" className="fechar" onClick={fechar}>Fechar</button>
+    <Bloco titulo={nome} acoes={botao} className="cidade">
+      <p className="frase-do-topo"><b className="numero">{taxa(m.aliquota)}</b> de ISS na corretagem de seguros. {m.lei?.nota} <small>{m.lei ? <>Fonte: <a href={m.lei.url} target="_blank" rel="noreferrer">{m.lei.norma}</a></> : deOnde(m)}</small></p>
+      <div className="duas">
+        <div>
+          <h3>Em {reais(COMISSAO, 0)} de comissão, fora do DAS</h3>
+          <Conta
+            linhas={[
+              { nome: 'ISS para o município', valor: reais(x.iss) },
+              { nome: 'Base de IBS e CBS', valor: reais(COMISSAO - x.iss), nota: 'a comissão sem o ISS' },
+              { nome: 'IBS e CBS', valor: reais(x.destaque), nota: `${pct(aliquotaCorretagem(2027), 2)} sobre a base, desde março` },
+            ]}
+          />
+          <p className="mostrar-mais"><Ir para={`contratos/calcular/corretora.iss-${m.aliquota}`} abrir={abrir} className="elo">Calcular com a sua comissão</Ir></p>
+        </div>
+        <div>
+          <h3>Quanto resta do ISS a cada ano</h3>
+          <ol className="queda">
+            {anos.map(({ ano, aliquota }) => (
+              <li key={ano}><b>{aliquota ? taxa(Math.round(aliquota * 10_000) / 100) : 'Zero'}</b><i aria-hidden="true" style={{ height: `${(aliquota / 0.05) * 64}px` }} /><span>{ano}</span></li>
+            ))}
+          </ol>
+        </div>
       </div>
-      <div>
-        <h4>Em {reais(COMISSAO, 0)} de comissão, fora do DAS</h4>
-        <dl>
-          <Linha nome="ISS para o município" valor={reais(x.iss)} />
-          <Linha nome="Base de IBS e CBS" valor={reais(COMISSAO - x.iss)} nota="a comissão sem o ISS" />
-          <Linha nome="IBS e CBS, 8,85%" valor={reais(x.destaque)} />
-        </dl>
-        <h4>Quanto resta do ISS a cada ano</h4>
-        <ol className="queda">{issPorAno(m.aliquota / 100).map(({ ano, aliquota }) => <li key={ano}><b>{aliquota ? `${num(aliquota * 100, 2)}%` : 'Zero'}</b><span>{ano}</span></li>)}</ol>
-      </div>
-    </div>
+      <Regras regras={['iss-do-municipio', 'iss-fora-da-base', 'iss-diminui']} />
+    </Bloco>
   );
 }
+
+const CORES: Record<Exclude<FaixaIss, 'todas'>, string> = { '2': 'nova-suave', meio: 'nova', '5': 'texto', sem: 'hoje-suave' };
 
 export function Iss({ item, escolher, abrir }: { item?: string; escolher: (id?: string) => void; abrir: Abrir }) {
   const [texto, setTexto] = useState('');
   const [uf, setUf] = useState('');
   const [faixa, setFaixa] = useState<FaixaIss>('todas');
-  const [limite, setLimite] = useState(POR_VEZ);
+  const [pedidas, setPedidas] = useState<number>();
   const m = municipioDe(item);
   const lista = procurar(texto, uf, faixa);
-  const trocar = <T,>(mudar: (v: T) => void) => (v: T) => { mudar(v); setLimite(POR_VEZ); };
-  const abrirMunicipio = (id: string) => {
-    escolher(id);
-    document.getElementById('busca-iss')?.scrollIntoView();
-  };
-  const comAliquota = MUNICIPIOS.length - contar('sem');
+  const semFiltro = !texto && !uf && faixa === 'todas';
+  // Quem já achou a cidade não precisa da lista inteira embaixo.
+  const limite = pedidas ?? (m && semFiltro ? POUCAS : POR_VEZ);
+  const trocar = <T,>(mudar: (v: T) => void) => (v: T) => { mudar(v); setPedidas(undefined); };
   return (
-    <>
-      <h2>O ISS da corretagem, município por município</h2>
-      <p>Seguro e resseguro não pagam ISS. Só a corretagem paga, e quem escolhe a alíquota é o município onde fica o corretor. Não importa onde mora o segurado.</p>
-      <Destaques
-        itens={[
-          { valor: num(comAliquota, 0), texto: `de ${num(MUNICIPIOS.length, 0)} municípios têm alíquota nesta lista`, grau: 'publicado' },
-          { valor: `${num((contar('5') / comAliquota) * 100, 0)}%`, texto: 'deles cobram 5%, o máximo da lei' },
-          { valor: num(contar('2'), 0), texto: 'cobram 2%, o mínimo da lei' },
+    <Pagina titulo="Quanto a sua cidade cobra na corretagem" guia="Seguro e resseguro não pagam ISS. Só a corretagem paga, e a alíquota é a do município onde fica o corretor. Não importa onde mora o segurado.">
+      {m && <Cidade m={m} fechar={() => escolher()} abrir={abrir} />}
+      <Bloco titulo={m ? 'Outras cidades' : 'Procure a cidade'}>
+        <div className="filtros de-tres">
+          <label className="campo"><span>Município</span><input type="search" autoComplete="off" placeholder="Pode escrever sem acento" value={texto} onChange={(e) => trocar(setTexto)(e.target.value)} /></label>
+          <label className="campo"><span>Estado</span><select value={uf} onChange={(e) => trocar(setUf)(e.target.value)}><option value="">Todos</option>{UFS.map((x) => <option key={x}>{x}</option>)}</select></label>
+          <label className="campo"><span>Alíquota</span><select value={faixa} onChange={(e) => trocar(setFaixa)(e.target.value as FaixaIss)}>{FAIXAS_ISS.map(([f, nome]) => <option key={f} value={f}>{nome}</option>)}</select></label>
+        </div>
+        <p className="apoio contagem" role="status">{lista.length === 0 ? 'Nenhum município com esse filtro. Confira o nome ou tire o estado.' : semFiltro ? `As capitais vêm primeiro. São ${num(MUNICIPIOS.length)} municípios na lista.` : `${num(lista.length)} ${lista.length === 1 ? 'município' : 'municípios'}`}</p>
+        <ul className="cidades">
+          {lista.slice(0, limite).map((x) => (
+            <li key={x.id}>
+              <Ir para={`geral/iss/${x.id}`} abrir={abrir} atual={x.id === m?.id}>
+                <span><b>{x.nome}, {x.uf}</b><small>{deOnde(x)}</small></span>
+                <b className={x.aliquota === null ? 'taxa falta' : 'taxa'}>{x.aliquota === null ? 'Sem dado' : taxa(x.aliquota)}</b>
+              </Ir>
+            </li>
+          ))}
+        </ul>
+        {lista.length > limite && <p className="mostrar-mais"><button type="button" className="botao leve" onClick={() => setPedidas(limite + POR_VEZ)}>Mostrar mais {num(Math.min(POR_VEZ, lista.length - limite))}</button></p>}
+      </Bloco>
+      <Bloco titulo="A maioria cobra o máximo">
+        <Divisao titulo="Municípios por alíquota da corretagem" formato={(v) => num(v)} fatias={FAIXAS_ISS.slice(1).map(([f, nome]) => ({ nome, valor: contar(f), cor: CORES[f as Exclude<FaixaIss, 'todas'>] }))} />
+      </Bloco>
+      <Bloco titulo="Antes de usar a alíquota">
+        <ul className="pontos">
+          <li><b>De onde vem a lista.</b> Do cadastro nacional da nota de serviço, arquivo de {data(ARQUIVO)}, código {CODIGO}. É o que cada prefeitura informou.</li>
+          <li><b>A lei do município vale mais.</b> Se ela disser outra coisa, siga a lei. Onde a lei foi lida, o nome dela aparece na linha.</li>
+          <li><b>No Simples é diferente.</b> O ISS está dentro do DAS e segue a tabela do Simples, e não esta lista.</li>
+          <li><b>Pessoa física pode pagar valor fixo.</b> Em alguns municípios há isenção. Pergunte na prefeitura.</li>
+        </ul>
+        <Regras regras={['cadastro-de-iss', 'iss-do-municipio', 'simples-aliquota']} />
+      </Bloco>
+      <Seguir
+        abrir={abrir}
+        passos={[
+          { para: 'autonomo/quanto', texto: 'Quanto sobra da comissão com o ISS da sua cidade.' },
+          { para: 'autonomo/nota', texto: 'O campo do ISS e os outros campos da nota.' },
+          { para: 'newsletter/calendario', texto: 'O ISS diminui de 2029 a 2032 e acaba em 2033.' },
         ]}
       />
-      <div className="secao" id="busca-iss">
-        <h3>Procure a sua cidade</h3>
-        <div className="controles">
-          <Campo rotulo="Município" dica="Pode escrever sem acento." largo>
-            {(ids) => <input {...ids} type="text" autoComplete="off" value={texto} onChange={(e) => trocar(setTexto)(e.target.value)} />}
-          </Campo>
-          <CampoLista rotulo="Estado" valor={uf} mudar={trocar(setUf)} opcoes={[['', 'Todos'], ...UFS.map((x) => [x, x] as const)]} />
-          <CampoLista rotulo="Alíquota" valor={faixa} mudar={trocar(setFaixa)} opcoes={FAIXAS_ISS} />
-        </div>
-        {m && <Escolhido m={m} fechar={() => escolher()} abrir={abrir} />}
-        <p className="apoio" role="status">{lista.length === 1 ? '1 município' : `${num(lista.length, 0)} municípios`}. Capitais primeiro. Toque em um nome para ver a conta.</p>
-        {lista.length === 0 ? <p>Nenhum município com esse filtro. Confira o nome ou tire o estado.</p> : (
-          <table className="quadro lista-iss">
-            <thead><tr><th scope="col">Município</th><th scope="col">Alíquota</th><th scope="col">De onde vem</th></tr></thead>
-            <tbody>
-              {lista.slice(0, limite).map((x) => (
-                <tr key={x.id} aria-current={x.id === m?.id || undefined}>
-                  <th scope="row"><button type="button" className="elo" onClick={() => abrirMunicipio(x.id)}>{x.nome}, {x.uf}</button></th>
-                  <td className="taxa">{taxa(x)}</td>
-                  <td className="fonte"><Fonte m={x} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-        {lista.length > limite && <button type="button" className="claro ver-todos" onClick={() => setLimite(limite + POR_VEZ)}>Mostrar mais {num(Math.min(POR_VEZ, lista.length - limite), 0)}</button>}
-      </div>
-      <Secao titulo="Quantos municípios cobram cada alíquota">
-        <Barras formato={(v) => num(v, 0)} itens={FAIXAS_ISS.slice(1).map(([f, nome]) => ({ nome, valor: contar(f), destaque: f === '5' }))} />
-      </Secao>
-      <Secao titulo="Como ler esta lista">
-        <ul className="leitura-iss">
-          <li><Selo grau="publicado" />A lista vem do cadastro nacional da nota de serviço, arquivo de {data(ARQUIVO)}, código {CODIGO}. É o que cada prefeitura informou.</li>
-          <li><Selo grau="norma" />Se a lei do município disser outra coisa, vale a lei. Onde a lei foi lida, o link está na linha.</li>
-          <li><Selo grau="norma" />No Simples, o ISS está dentro do DAS e segue a tabela do Simples, e não esta lista.</li>
-          <li><Selo grau="norma" />O corretor pessoa física pode ter valor fixo ou isenção, conforme o município.</li>
-        </ul>
-      </Secao>
-      <DeOndeVem ids={['iss-do-municipio', 'cadastro-de-iss', 'iss-diminui', 'iss-fora-da-base', 'simples-aliquota', 'pessoa-fisica-hoje', 'aliquota-da-corretagem', 'exemplos-ficticios']} />
-    </>
+    </Pagina>
   );
 }

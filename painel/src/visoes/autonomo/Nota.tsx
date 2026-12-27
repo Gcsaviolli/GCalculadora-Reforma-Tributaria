@@ -4,7 +4,8 @@ import { Icone } from '../../componentes/Icone';
 import { Aviso, Bloco, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { Painel } from '../../componentes/Painel';
 import { BaseLegal, Regras } from '../../componentes/Regras';
-import { caminhoDe, CONTEUDO, NOMES_CAMINHO } from '../../comum/autonomo';
+import { CONTEUDO } from '../../comum/autonomo';
+import { caminhoDe, NOMES_CAMINHO } from '../../comum/mes';
 import { num, pct, plural, reais } from '../../comum/formato';
 import { baixarCsv, copiar } from '../../comum/levar';
 import { useMemoria } from '../../comum/memoria';
@@ -78,7 +79,7 @@ export function Nota({ abrir }: { abrir: Abrir }) {
             {notas.map((n) => (
               <li key={n.id} className={n.id === atual.id ? 'aberta' : undefined}>
                 <input aria-label="Negócio" value={n.nome} onChange={(e) => editar(n.id, { nome: e.target.value })} />
-                <span className="com-cifrao"><span aria-hidden="true">R$</span><input type="number" inputMode="decimal" min={0} step="0.01" aria-label={`Comissão de ${n.nome}, em reais`} value={n.comissao} onChange={(e) => editar(n.id, { comissao: e.target.value })} /></span>
+                <span className="com-unidade"><span aria-hidden="true">R$</span><input type="number" inputMode="decimal" min={0} step="0.01" aria-label={`Comissão de ${n.nome}, em reais`} value={n.comissao} onChange={(e) => editar(n.id, { comissao: e.target.value })} /></span>
                 <span className="total"><small>Total da nota</small>{num(n.nota.total, 2)}</span>
                 <button type="button" className="elo" aria-pressed={n.id === atual.id} onClick={() => setAberta(n.id)}>Ver a nota</button>
                 {notas.length > 1 && <button type="button" className="icone" aria-label={`Tirar ${n.nome}`} onClick={() => tirar(n.id)}><Icone nome="fechar" /></button>}

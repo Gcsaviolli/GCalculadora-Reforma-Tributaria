@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { guardado, guardar } from '../comum/guardar';
 import { useMemoria } from '../comum/memoria';
 
@@ -14,6 +14,25 @@ export function Controle({ rotulo, dica, valor, mudar, min = 0, max, passo = 1, 
         <input id={id} type="range" min={min} max={max} step={passo} value={valor} aria-valuetext={formato(valor)} aria-describedby={dica ? `${id}-d` : undefined} onChange={(e) => mudar(Number(e.target.value))} />
         {marca && <span className="marca-do-controle" aria-hidden="true">{marca.nome}</span>}
       </div>
+      {dica && <small id={`${id}-d`}>{dica}</small>}
+    </div>
+  );
+}
+
+/** Valor digitado, para quem tem o número certo na mão. Aceita ficar vazio enquanto a pessoa escreve, e vazio vale zero. */
+export function Digitar({ rotulo, dica, valor, mudar, max = 1e12, unidade = 'R$' }: { rotulo: string; dica?: ReactNode; valor: number; mudar: (v: number) => void; max?: number; unidade?: 'R$' | '%' }) {
+  const id = useId();
+  const [texto, setTexto] = useState(String(valor));
+  const lido = (t: string) => Math.min(max, Math.max(0, Number(t) || 0));
+  // O valor mudou por fora: outro exemplo, voltar ao começo ou o link de alguém.
+  if (lido(texto) !== valor) setTexto(String(valor));
+  return (
+    <div className="campo">
+      <label htmlFor={id}>{rotulo}</label>
+      <span className={unidade === '%' ? 'com-unidade no-fim' : 'com-unidade'}>
+        <span aria-hidden="true">{unidade}</span>
+        <input id={id} type="number" inputMode="decimal" min={0} max={max} step="0.01" value={texto} aria-describedby={dica ? `${id}-d` : undefined} onFocus={(e) => e.target.select()} onBlur={() => setTexto(String(valor))} onChange={(e) => { setTexto(e.target.value); mudar(lido(e.target.value)); }} />
+      </span>
       {dica && <small id={`${id}-d`}>{dica}</small>}
     </div>
   );

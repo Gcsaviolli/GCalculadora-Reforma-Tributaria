@@ -3,7 +3,7 @@ import { Controle, Escolher } from '../../componentes/controles';
 import { Ir } from '../../componentes/pagina';
 import { Painel } from '../../componentes/Painel';
 import { useCenario } from '../../comum/cenario';
-import { caminhoDe, LIMITES_MES, MES, NOMES_CAMINHO, usaMinimo, type Mes } from '../../comum/autonomo';
+import { caminhoDe, LIMITES_MES, MES, NOMES_CAMINHO, usaMinimo, type Mes } from '../../comum/mes';
 import { pct, reais } from '../../comum/formato';
 import type { Abrir } from '../../comum/rotas';
 import { CAMINHOS, salarioMinimo } from '../../motor/autonomo';

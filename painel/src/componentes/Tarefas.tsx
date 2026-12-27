@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { areaDe } from '../comum/colaborador';
 import { nomeDoDestino } from '../comum/destino';
 import { diasAte } from '../comum/formato';
 import type { Abrir } from '../comum/rotas';
@@ -27,7 +28,7 @@ export function Apoio({ texto, tela, regras, abrir }: { texto: string; tela?: st
     <>
       <p>{texto}</p>
       <div className="leva-a">
-        {tela && <Ir para={tela} abrir={abrir} className="elo">{nomeDoDestino(tela)}</Ir>}
+        {tela && <Ir para={tela} abrir={abrir} className="elo">{nomeDoDestino(tela, (frente, id) => areaDe(frente, id).nome)}</Ir>}
         <BaseLegal regras={regras} />
       </div>
     </>

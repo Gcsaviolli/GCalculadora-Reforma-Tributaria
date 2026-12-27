@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 
 /** Instrumento da tela: as hipóteses. No celular, o resultado acompanha o dedo no topo do painel. */
-export function Painel({ mudou, voltar, aoVivo, children }: { mudou: boolean; voltar: () => void; aoVivo: readonly (readonly [nome: string, valor: string])[]; children: ReactNode }) {
+export function Painel({ titulo = 'Mude as hipóteses', mudou, voltar, aoVivo, children }: { titulo?: string; mudou: boolean; voltar: () => void; aoVivo: readonly (readonly [nome: string, valor: string])[]; children: ReactNode }) {
   return (
-    <aside className="painel hipoteses" aria-label="Hipóteses">
+    <aside className="painel hipoteses" aria-label={titulo}>
       <div className="cabeca-do-painel">
-        <h2>Mude as hipóteses</h2>
+        <h2>{titulo}</h2>
         {mudou && <button type="button" className="elo" onClick={voltar}>Voltar ao começo</button>}
       </div>
       <dl className="ao-vivo" aria-hidden="true">

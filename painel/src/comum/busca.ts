@@ -3,7 +3,7 @@ import { FUNDAMENTOS, NORMAS } from './catalogos';
 import { COLABORADOR } from './colaborador';
 import { EXECUTIVO } from './executivo';
 import { NOTICIAS } from './noticias';
-import { semAcento, TERMOS } from './publicos';
+import { semAcento, TERMOS } from './termos';
 import { FRENTES_DO_MERCADO, VISOES, type Endereco, type VisaoId } from './rotas';
 import { produtosDe } from './vidas';
 
@@ -62,10 +62,10 @@ function montar() {
     ...CONTEUDO.mensagens.map((m) => ({ titulo: m.situacao, tipo: 'Mensagem pronta', texto: m.texto, outras: m.para, tela: tela('autonomo', 'cliente', paraQuem[m.para]) })),
     ...produtosDe('seguradora').map((p) => ({ titulo: p.nome, tipo: 'Seguro', texto: `${p.quem}.`, outras: p.familia, tela: tela('contratos', 'seguro', p.id) })),
     ...produtosDe('resseguradora').map((p) => ({ titulo: p.nome, tipo: 'Resseguro', texto: `${p.quem}.`, outras: p.familia, tela: tela('contratos', 'resseguro', p.id) })),
-    ...TERMOS.map((t) => ({ titulo: t.nome, tipo: 'Palavra', texto: t.texto, outras: t.formas.join(' '), tela: tela('newsletter', 'normas', t.normas[0]) })),
+    ...TERMOS.map((t) => ({ titulo: t.nome, tipo: 'Palavra', texto: t.texto, outras: t.formas.join(' '), tela: tela('geral', 'perguntas', t.id) })),
     ...NORMAS.map((n) => ({ titulo: n.nome, tipo: 'Norma', texto: n.define, tela: tela('newsletter', 'normas', n.id) })),
     ...FUNDAMENTOS.filter((f) => f.normas.length).map((f) => ({ titulo: f.titulo, tipo: 'Regra', texto: f.explicacao, tela: tela('newsletter', 'normas', f.normas[0]) })),
-    ...NOTICIAS.itens.map((n) => ({ titulo: n.titulo, tipo: 'Publicação', texto: n.resumo, tela: tela('newsletter', 'edicao') })),
+    ...NOTICIAS.itens.map((n) => ({ titulo: n.titulo, tipo: 'Publicação', texto: n.resumo, tela: tela('newsletter', 'edicao', n.id) })),
   ];
   return achados.map(indexar);
 }

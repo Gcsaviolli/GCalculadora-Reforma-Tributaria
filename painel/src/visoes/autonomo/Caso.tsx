@@ -5,10 +5,11 @@ import { Icone } from '../../componentes/Icone';
 import { Bloco, BotaoCompartilhar, BotaoImprimir, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { BaseLegal } from '../../componentes/Regras';
 import { Apoio, Progresso, Tarefas } from '../../componentes/Tarefas';
-import { agendaDoPerfil, CAMINHO_DO_PERFIL, CONTEUDO, MES, perfilDe, type Mes, type Perfil } from '../../comum/autonomo';
+import { agendaDoPerfil, CAMINHO_DO_PERFIL, CONTEUDO, perfilDe, type Perfil } from '../../comum/autonomo';
 import { porPrazo } from '../../comum/colaborador';
 import { baixarAgenda } from '../../comum/levar';
 import { useMemoria } from '../../comum/memoria';
+import { MES, type Mes } from '../../comum/mes';
 import type { Abrir } from '../../comum/rotas';
 import { CAMINHOS } from '../../motor/autonomo';
 

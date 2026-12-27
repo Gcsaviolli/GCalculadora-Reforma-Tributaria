@@ -10,7 +10,7 @@ import { demonstrar, planoDe } from './contabil';
 import { diasAte } from './formato';
 import { ehCapital, issPorAno, MUNICIPIOS, municipioDe, procurar } from './iss';
 import { HISTORIA, NOTICIAS } from './noticias';
-import { marcarTermos, PUBLICOS, publicoDe, TERMOS } from './publicos';
+import { marcarTermos, PUBLICOS, publicoDe, TERMOS } from './termos';
 import { buscar } from './busca';
 import { escreverCenario, lerCenario } from './cenario';
 import { textoCsv } from './levar';

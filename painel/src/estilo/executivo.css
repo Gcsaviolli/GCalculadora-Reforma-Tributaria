@@ -20,17 +20,6 @@
 .numeros.do-topo + .mesa {
   margin-top: var(--e5);
 }
-.mesa > .bloco {
-  margin-top: var(--e3);
-}
-@media (min-width: 1040px) {
-  .mesa > .bloco {
-    margin-top: var(--e5);
-  }
-  .mesa > .painel + .bloco {
-    margin-top: 0;
-  }
-}
 
 /* Painel de hipóteses */
 .cabeca-do-painel {
@@ -152,16 +141,6 @@
 }
 .lado-da-decisao h3 {
   font-size: 1rem;
-}
-.links-simples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-}
-.links-simples a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
 }
 .opcoes {
   border-top: 1px solid var(--linha);

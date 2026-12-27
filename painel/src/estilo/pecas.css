@@ -70,10 +70,14 @@
   gap: var(--e5);
   align-items: start;
 }
+.mesa > .bloco {
+  margin-top: var(--e3);
+}
 @media (min-width: 1040px) {
+  /* O painel ocupa todas as linhas. Com espaço entre linhas, as vazias abririam um buraco no fim. */
   .mesa {
     grid-template-columns: minmax(0, 1fr) 312px;
-    gap: var(--e5) 40px;
+    gap: 0 40px;
   }
   .mesa > .painel {
     grid-column: 2;
@@ -83,6 +87,13 @@
   }
   .mesa > :not(.painel) {
     grid-column: 1;
+    margin-top: var(--e6);
+  }
+  .mesa > .bloco {
+    margin-top: var(--e7);
+  }
+  .mesa > .painel + * {
+    margin-top: 0;
   }
 }
 .painel {
@@ -447,6 +458,69 @@ button.selo:hover {
   }
 }
 
+/* Extrato: nome, valor e de onde veio */
+.conta {
+  border-top: 1px solid var(--linha);
+}
+.conta > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.conta dt {
+  line-height: 1.35;
+}
+.conta small {
+  display: block;
+}
+.conta dd {
+  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.conta .total {
+  border-bottom-color: var(--borda);
+}
+.conta .total > * {
+  font-weight: 750;
+}
+/* O número da tela dentro de uma frase */
+.frase-do-topo {
+  max-width: 62ch;
+  font-size: 1.06rem;
+}
+.frase-do-topo .numero {
+  display: block;
+  margin-bottom: 4px;
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 2.8rem);
+  line-height: 1;
+}
+.frase-do-topo small {
+  display: block;
+  margin-top: 4px;
+}
+/* Nome curto à esquerda, explicação à direita */
+.em-linhas > div {
+  display: grid;
+  gap: 0 20px;
+  padding: 8px 0;
+  border-top: 1px solid var(--linha);
+}
+.em-linhas dt {
+  color: var(--apoio);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+@media (min-width: 480px) {
+  .em-linhas > div {
+    grid-template-columns: 116px minmax(0, 1fr);
+  }
+}
+
 /* Uma barra só, dividida */
 .divisao figcaption {
   font-weight: 650;
@@ -765,6 +839,37 @@ input[type="range"]:focus-visible {
   background: var(--fundo);
 }
 
+/* R$ ou % dentro do campo */
+.com-unidade {
+  position: relative;
+  display: block;
+}
+.com-unidade > span {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--apoio);
+  pointer-events: none;
+}
+.com-unidade input {
+  padding-left: 38px !important;
+}
+.com-unidade.no-fim > span {
+  left: auto;
+  right: 12px;
+}
+.com-unidade.no-fim input {
+  padding-inline: 12px 34px !important;
+}
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button {
+  display: none;
+}
+
 /* Seguradora, resseguradora ou corretora */
 .troca {
   display: inline-flex;
@@ -872,6 +977,7 @@ input[type="range"]:focus-visible {
 }
 .rumo {
   display: grid;
+  align-content: start;
   gap: 2px;
   height: 100%;
   padding: 14px 0;
@@ -1055,6 +1161,186 @@ input[type="range"]:focus-visible {
   display: block;
   height: 100%;
   background: var(--nova);
+}
+
+/* Links soltos, voltar e trocar, ver mais */
+.links-simples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.links-simples a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+.mostrar-mais {
+  margin-top: var(--e4);
+}
+.onde-estou {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  margin-bottom: var(--e4);
+}
+.onde-estou .campo {
+  flex: 0 1 270px;
+}
+.onde-estou .elo {
+  min-height: var(--alvo);
+}
+
+/* Linhas na mesma régua */
+.curva figcaption {
+  margin-bottom: 14px;
+  font-weight: 650;
+}
+.curva .quadro {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  grid-template-rows: 250px 24px;
+}
+.eixo-y,
+.eixo-x {
+  position: relative;
+  font-size: 0.8125rem;
+  color: var(--apoio);
+  font-variant-numeric: tabular-nums;
+}
+.eixo-y span {
+  position: absolute;
+  right: 8px;
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+.eixo-x {
+  grid-column: 2;
+}
+.eixo-x span {
+  position: absolute;
+  top: 6px;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.eixo-x .primeiro {
+  translate: 0 0;
+}
+.eixo-x .ultimo {
+  translate: -100% 0;
+}
+.plano {
+  position: relative;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.plano .risco {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--linha);
+}
+.plano svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plano polyline {
+  fill: none;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.plano .ponta {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1;
+}
+.plano .ponta::before {
+  content: "";
+  width: 14px;
+  height: 3px;
+  background: var(--cor);
+}
+.plano .ponta.comeco {
+  right: auto;
+  left: 8px;
+}
+.plano .ponta.cima {
+  translate: 0 -22px;
+}
+.plano .ponta.baixo {
+  translate: 0 12px;
+}
+.marca-x {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1.5px dashed var(--apoio);
+}
+.marca-x small {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 1px 4px;
+  background: var(--fundo);
+  font-weight: 650;
+  color: var(--texto);
+  white-space: nowrap;
+}
+.marca-x.da-direita small {
+  left: auto;
+  right: 6px;
+}
+.plano .mira {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--borda);
+}
+.plano .bolinha {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--fundo);
+}
+.plano .leitura {
+  position: absolute;
+  top: 4px;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  margin-left: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--canto);
+  background: var(--fundo);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.plano .leitura.da-direita {
+  margin-left: -10px;
+  translate: -100% 0;
+}
+.leitura span {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.leitura span i {
+  height: 3px;
 }
 
 /* Lista de contratos, áreas ou perfis para escolher */

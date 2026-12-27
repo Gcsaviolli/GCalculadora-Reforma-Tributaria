@@ -28,153 +28,6 @@
   grid-template-columns: 1fr;
 }
 
-/* Linhas na mesma régua */
-.curva figcaption {
-  margin-bottom: 14px;
-  font-weight: 650;
-}
-.curva .quadro {
-  display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
-  grid-template-rows: 250px 24px;
-}
-.eixo-y,
-.eixo-x {
-  position: relative;
-  font-size: 0.8125rem;
-  color: var(--apoio);
-  font-variant-numeric: tabular-nums;
-}
-.eixo-y span {
-  position: absolute;
-  right: 8px;
-  translate: 0 -50%;
-  white-space: nowrap;
-}
-.eixo-x {
-  grid-column: 2;
-}
-.eixo-x span {
-  position: absolute;
-  top: 6px;
-  translate: -50% 0;
-  white-space: nowrap;
-}
-.eixo-x .primeiro {
-  translate: 0 0;
-}
-.eixo-x .ultimo {
-  translate: -100% 0;
-}
-.plano {
-  position: relative;
-  touch-action: pan-y;
-  cursor: crosshair;
-}
-.plano .risco {
-  position: absolute;
-  inset-inline: 0;
-  height: 1px;
-  background: var(--linha);
-}
-.plano svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.plano polyline {
-  fill: none;
-  stroke-width: 2.5px;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.plano .ponta {
-  position: absolute;
-  right: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.875rem;
-  font-weight: 650;
-  line-height: 1;
-}
-.plano .ponta::before {
-  content: "";
-  width: 14px;
-  height: 3px;
-  background: var(--cor);
-}
-.plano .ponta.cima {
-  translate: 0 -22px;
-}
-.plano .ponta.baixo {
-  translate: 0 12px;
-}
-.marca-x {
-  position: absolute;
-  inset-block: 0;
-  border-left: 1.5px dashed var(--apoio);
-}
-.marca-x small {
-  position: absolute;
-  bottom: 6px;
-  left: 6px;
-  padding: 1px 4px;
-  background: var(--fundo);
-  font-weight: 650;
-  color: var(--texto);
-  white-space: nowrap;
-}
-.marca-x.da-direita small {
-  left: auto;
-  right: 6px;
-}
-.plano .mira {
-  position: absolute;
-  inset-block: 0;
-  width: 1px;
-  background: var(--borda);
-}
-.plano .bolinha {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--fundo);
-}
-.plano .leitura {
-  position: absolute;
-  top: 4px;
-  z-index: 1;
-  display: grid;
-  gap: 3px;
-  margin-left: 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--borda);
-  border-radius: var(--canto);
-  background: var(--fundo);
-  font-size: 0.875rem;
-  line-height: 1.25;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.plano .leitura.da-direita {
-  margin-left: -10px;
-  translate: -100% 0;
-}
-.leitura span {
-  display: grid;
-  grid-template-columns: 12px 1fr auto;
-  gap: 8px;
-  align-items: center;
-}
-.leitura span i {
-  height: 3px;
-}
 .curva + p {
   margin-top: var(--e4);
   max-width: 66ch;
@@ -209,21 +62,7 @@
 .extrato > li > input {
   grid-column: 1 / 3;
 }
-.com-cifrao {
-  position: relative;
-  display: block;
-}
-.com-cifrao > span {
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  translate: 0 -50%;
-  color: var(--apoio);
-}
-.com-cifrao input {
-  padding-left: 38px;
-}
-.extrato .com-cifrao {
+.extrato .com-unidade {
   grid-column: 1;
   grid-row: 2;
 }
@@ -262,7 +101,7 @@
   .extrato > li > input {
     grid-column: 1;
   }
-  .extrato .com-cifrao {
+  .extrato .com-unidade {
     grid-column: 2;
   }
   .extrato .total {

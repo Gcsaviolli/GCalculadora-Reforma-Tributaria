@@ -5,12 +5,12 @@ export interface Serie {
   /** Nome da cor em base.css, sem os dois traços. */
   cor: string;
   valores: readonly number[];
-  /** Onde o nome fica em relação à linha, na ponta direita. */
+  /** Onde o nome fica em relação à linha. */
   lado?: 'cima' | 'baixo';
 }
 
 /** Linhas na mesma régua. A tabela embaixo do gráfico traz os mesmos números para quem não vê o desenho. */
-export function Curva({ titulo, xs, series, marca, formatoX, formatoY, passoX, passoY = 10 }: { titulo: string; xs: readonly number[]; series: readonly Serie[]; marca?: { x: number; nome: string } | null; formatoX: (x: number) => string; formatoY: (y: number) => string; passoX: number; passoY?: number }) {
+export function Curva({ titulo, xs, series, marca, formatoX, formatoY, passoX, passoY = 10, nomesNo = 'fim', pontos }: { titulo: string; xs: readonly number[]; series: readonly Serie[]; marca?: { x: number; nome: string } | null; formatoX: (x: number) => string; formatoY: (y: number) => string; passoX: number; passoY?: number; /** Em que ponta da linha o nome é escrito. */ nomesNo?: 'comeco' | 'fim'; /** Marca cada valor. É para série com um valor por ano. */ pontos?: boolean }) {
   const [ponto, setPonto] = useState<number>();
   const todos = series.flatMap((s) => s.valores);
   const piso = Math.floor(Math.min(...todos) / passoY) * passoY;
@@ -36,8 +36,9 @@ export function Curva({ titulo, xs, series, marca, formatoX, formatoY, passoX, p
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
             {series.map((s) => <polyline key={s.nome} points={s.valores.map((v, i) => `${px(xs[i])},${py(v)}`).join(' ')} style={{ stroke: `var(--${s.cor})` }} />)}
           </svg>
+          {pontos && series.flatMap((s) => s.valores.map((v, i) => <i key={s.nome + xs[i]} className="bolinha" style={{ ...onde(xs[i], v), background: `var(--${s.cor})` }} />))}
           {series.map((s) => (
-            <span key={s.nome} className={`ponta ${s.lado ?? 'cima'}`} style={{ top: `${py(s.valores[s.valores.length - 1])}%`, '--cor': `var(--${s.cor})` } as CSSProperties}>{s.nome}</span>
+            <span key={s.nome} className={`ponta ${s.lado ?? 'cima'} ${nomesNo}`} style={{ top: `${py(nomesNo === 'fim' ? s.valores[s.valores.length - 1] : s.valores[0])}%`, '--cor': `var(--${s.cor})` } as CSSProperties}>{s.nome}</span>
           ))}
           {ponto !== undefined && (
             <>

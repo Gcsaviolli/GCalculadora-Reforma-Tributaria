@@ -1,7 +1,7 @@
 import { Dif, Divisao, Numeros, Tabela, tomDe } from '../../componentes/dados';
 import { Aviso, Bloco, BotaoCompartilhar, Ir, Pagina, Seguir } from '../../componentes/pagina';
 import { Regras } from '../../componentes/Regras';
-import { caminhoDe, compararMes, ESTIMADO_EM_2027, hojeDe, linhasDoMes, NOMES_CAMINHO } from '../../comum/autonomo';
+import { caminhoDe, compararMes, ESTIMADO_EM_2027, hojeDe, linhasDoMes, NOMES_CAMINHO } from '../../comum/mes';
 import { comSinal, pct, reais } from '../../comum/formato';
 import type { Abrir } from '../../comum/rotas';
 import { r2 } from '../../motor/base';

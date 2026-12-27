@@ -169,6 +169,26 @@ export function Tabela<T>({ titulo, colunas, linhas, chave, total, empilha = tru
   );
 }
 
+export interface LinhaDaConta {
+  nome: ReactNode;
+  valor: ReactNode;
+  nota?: ReactNode;
+  total?: boolean;
+}
+/** Extrato: nome à esquerda, valor à direita, de onde veio embaixo do nome. */
+export function Conta({ linhas, className }: { linhas: (LinhaDaConta | false | null | undefined)[]; className?: string }) {
+  return (
+    <dl className={className ? `conta ${className}` : 'conta'}>
+      {linhas.map((l, i) => l && (
+        <div key={i} className={l.total ? 'total' : undefined}>
+          <dt>{l.nome}{l.nota && <small>{l.nota}</small>}</dt>
+          <dd>{l.valor}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** Valores grandes: "R$ 25,1 milhões". */
 export const milhoes = (x: number, casas = 1) => `${reais(x / 1e6, casas)} ${Math.abs(x) < 2e6 && Math.abs(x) >= 1e6 ? 'milhão' : 'milhões'}`;
 /** Curto, para barra e tabela: "25,1 mi". */

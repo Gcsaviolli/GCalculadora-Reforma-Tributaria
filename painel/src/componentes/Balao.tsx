@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Fonte } from '../comum/catalogos';
-import { marcarTermos, type Termo } from '../comum/publicos';
+import { marcarTermos, type Termo } from '../comum/termos';
 import type { Abrir } from '../comum/rotas';
 import { Normas } from './Normas';
 

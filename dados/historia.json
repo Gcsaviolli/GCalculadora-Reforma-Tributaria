@@ -1,7 +1,13 @@
 [
   {
+    "id": "data",
     "titulo": "Tudo começa em 1º de março de 2027",
-    "texto": "O acordo homologado pelo STF adiou a cobrança por dois meses. Até 28 de fevereiro valem IOF, PIS e Cofins. O plenário ainda vai confirmar a data.",
+    "texto": "O STF homologou um acordo que adiou a cobrança por dois meses. Até 28 de fevereiro valem IOF, PIS e Cofins. O plenário ainda vai confirmar a data, sem dia marcado.",
+    "regras": [
+      "inicio-em-marco",
+      "destaque-antes-da-cobranca",
+      "iss-diminui"
+    ],
     "normas": [
       "stf-adiamento",
       "comunicado-24-12",
@@ -12,18 +18,20 @@
       "ed0-stf-adiamento",
       "ed0-stf-destaque"
     ],
-    "exemplo": null,
     "tela": "newsletter/calendario",
-    "chamada": "Ver o calendário até 2033",
-    "publicos": [
-      "seguradora",
-      "resseguradora",
-      "corretor"
-    ]
+    "chamada": "Ver o calendário até 2033"
   },
   {
-    "titulo": "O seguro deixa de pagar sobre o prêmio e passa a pagar sobre a margem",
-    "texto": "O IOF incide sobre o prêmio inteiro. IBS e CBS incidem sobre o que sobra depois da comissão e do sinistro. Quem pagava 7,38% de IOF tende a pagar menos.",
+    "id": "base",
+    "titulo": "O tributo deixa de olhar para o prêmio e passa a olhar para a margem",
+    "texto": "O IOF incide sobre o prêmio inteiro. IBS e CBS incidem só sobre o que sobra depois da comissão e, para quem não toma crédito, depois da indenização. A alíquota nova é maior e a base é menor. Onde o IOF é de 7,38%, a conta tende a cair ou a ficar parecida. Onde ele é baixo ou zero, tende a subir.",
+    "regras": [
+      "base-e-a-margem",
+      "iof-de-hoje",
+      "pis-cofins-de-hoje",
+      "sinistro-conforme-segurado",
+      "resseguro-cedido"
+    ],
     "normas": [
       "lc-214",
       "ato-conjunto-23"
@@ -32,35 +40,19 @@
       "ed0-ato-23",
       "ed0-stf-reservas"
     ],
-    "exemplo": [
-      "seguradora",
-      "automovel"
-    ],
-    "publicos": [
-      "seguradora"
-    ]
+    "tela": "contratos/seguro/automovel",
+    "chamada": "Ver um seguro de carro do início ao fim"
   },
   {
-    "titulo": "A alíquota já está escrita até 2033, e ela sobe",
-    "texto": "São 10,85% em 2027 e 12,50% em 2033. Um contrato longo atravessa todos os degraus. O habitacional do SFH, que hoje não paga IOF, sente mais.",
-    "normas": [
-      "lc-227",
-      "dere-manual"
-    ],
-    "noticias": [
-      "ed0-dere-140"
-    ],
-    "exemplo": [
-      "seguradora",
-      "habitacional"
-    ],
-    "publicos": [
-      "seguradora"
-    ]
-  },
-  {
+    "id": "cliente",
     "titulo": "Quem é o cliente muda a conta da companhia",
-    "texto": "Empresa no regime regular recupera o tributo do prêmio. Em troca, o sinistro dela não reduz a base. Pessoa física e seguro de uso pessoal seguem o caminho contrário.",
+    "texto": "A empresa que toma crédito recupera o tributo do prêmio. Em troca, a indenização dela não reduz a base da companhia. Com a pessoa física é o contrário: ela não recupera nada, e a indenização reduz a base.",
+    "regras": [
+      "credito-do-segurado",
+      "sinistro-conforme-segurado",
+      "credito-sobre-corretagem",
+      "regime-regular-credita"
+    ],
     "normas": [
       "decreto-13194",
       "decreto-12955"
@@ -69,18 +61,37 @@
       "ed0-decreto-13194",
       "ed0-senado-aliquota"
     ],
-    "exemplo": [
-      "seguradora",
-      "empresarial"
-    ],
-    "publicos": [
-      "seguradora",
-      "corretor"
-    ]
+    "tela": "geral/credito",
+    "chamada": "Achar o seu caso"
   },
   {
-    "titulo": "O tributo do cliente ganha conta própria e nunca passa pelo resultado",
-    "texto": "No seguro de pessoa física, o sinistro ainda não aconteceu quando o prêmio entra. A SUSEP manda estimar a CBS, aferir depois e levar a diferença para as estimativas seguintes. No automóvel do exemplo, dá para seguir isso lançamento por lançamento.",
+    "id": "aliquota",
+    "titulo": "A alíquota já está escrita até 2033, e ela sobe",
+    "texto": "Um contrato longo atravessa todos os degraus. O habitacional do SFH, que hoje não paga IOF, sente mais.",
+    "regras": [
+      "aliquota-do-seguro",
+      "aliquota-da-corretagem",
+      "divisao-ate-2028"
+    ],
+    "normas": [
+      "lc-227",
+      "dere-manual"
+    ],
+    "noticias": [
+      "ed0-dere-140"
+    ],
+    "tela": "contratos/seguro/habitacional",
+    "chamada": "Ver o habitacional até 2033"
+  },
+  {
+    "id": "contas",
+    "titulo": "O tributo tem conta própria e não passa pelo resultado",
+    "texto": "O prêmio vai ao resultado já sem o tributo. No seguro de pessoa física, o sinistro ainda não aconteceu quando o prêmio entra. Por isso a SUSEP manda estimar a CBS, aferir depois e levar a diferença para as estimativas seguintes.",
+    "regras": [
+      "contas-da-cbs",
+      "estimar-e-aferir",
+      "leitura-das-contas"
+    ],
     "normas": [
       "susep-manual",
       "susep-elenco",
@@ -90,33 +101,36 @@
       "ed0-susep-manual",
       "ed0-cfc-ot3"
     ],
-    "exemplo": null,
-    "tela": "contratos/seguro/automovel",
-    "chamada": "Ver os lançamentos do automóvel",
-    "publicos": [
-      "seguradora"
-    ]
+    "tela": "colaborador/seguradora/contabilidade",
+    "chamada": "Ver a rotina da contabilidade"
   },
   {
+    "id": "resseguro",
     "titulo": "O resseguro fica com alíquota zero",
-    "texto": "A resseguradora não paga IBS nem CBS e a local ainda guarda o crédito das compras. Do outro lado, a companhia perde a redução que tinha em PIS e Cofins ao ceder o risco.",
+    "texto": "A resseguradora não paga IBS nem CBS, e a local ainda recebe de volta o tributo das compras. Do outro lado, a companhia perde a redução que tinha em PIS e Cofins ao ceder o risco.",
+    "regras": [
+      "resseguro-aliquota-zero",
+      "resseguro-mantem-credito",
+      "resseguro-cedido"
+    ],
     "normas": [
       "lc-214",
       "lc-126"
     ],
     "noticias": [],
-    "exemplo": [
-      "resseguradora",
-      "quota-parte"
-    ],
-    "publicos": [
-      "seguradora",
-      "resseguradora"
-    ]
+    "tela": "contratos/resseguro/quota-parte",
+    "chamada": "Ver o quota-parte do início ao fim"
   },
   {
+    "id": "corretor",
     "titulo": "O corretor vira peça da conta dos outros",
     "texto": "Sem a nota do corretor, a companhia não reduz a base. Sem o segurado na nota, a empresa cliente perde crédito. Quanto o corretor paga depende do regime dele.",
+    "regras": [
+      "comissao-de-quem-credita",
+      "credito-sobre-corretagem",
+      "documento-da-comissao",
+      "quanto-vale-deduzir"
+    ],
     "normas": [
       "receita-perguntas",
       "nfse-anexo8",
@@ -126,13 +140,7 @@
       "ed0-receita-nota",
       "ed0-receita-codigo"
     ],
-    "exemplo": [
-      "corretor",
-      "automovel"
-    ],
-    "publicos": [
-      "corretor",
-      "seguradora"
-    ]
+    "tela": "autonomo/nota",
+    "chamada": "Preencher a nota da comissão"
   }
 ]
