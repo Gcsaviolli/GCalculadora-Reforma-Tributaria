@@ -319,6 +319,7 @@ main {
     top: 0;
     height: 100dvh;
     overflow-y: auto;
+    scrollbar-width: thin;
     display: flex;
     flex-direction: column;
     gap: var(--e5);
@@ -471,6 +472,12 @@ main {
   }
   .recado {
     bottom: 32px;
+  }
+}
+/* Em notebook baixo o menu inteiro cabe sem rolar. A contagem de dias continua na capa. */
+@media (min-width: 1040px) and (max-height: 720px) {
+  .prazo {
+    display: none;
   }
 }
 @media (min-width: 1360px) {
