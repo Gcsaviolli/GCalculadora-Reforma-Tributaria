@@ -205,15 +205,15 @@
       "fala_com": [
         {
           "area": "contabilidade",
-          "assunto": "Recebe cada conta com um só código de tributação da DeRE"
+          "assunto": "Recebe cada conta com um só código de tributação da DeRE."
         },
         {
           "area": "comissoes",
-          "assunto": "Recebe a chave de cada nota de corretor para a relação de deduções"
+          "assunto": "Recebe a chave de cada nota de corretor para a relação de deduções."
         },
         {
           "area": "sistemas",
-          "assunto": "Recebe os arquivos do D-2251 e do D-2252 prontos para transmitir"
+          "assunto": "Recebe os arquivos do D-2251 e do D-2252 prontos para transmitir."
         }
       ]
     },
@@ -419,15 +419,15 @@
       "fala_com": [
         {
           "area": "financeiro",
-          "assunto": "Recebe o recebido e o pago do mês, separados do emitido"
+          "assunto": "Recebe o recebido e o pago do mês, separados do emitido."
         },
         {
           "area": "fiscal",
-          "assunto": "Entrega o balancete por código de tributação e confere o retorno do fechamento"
+          "assunto": "Entrega o balancete por código de tributação e confere o retorno do fechamento."
         },
         {
           "area": "produtos",
-          "assunto": "Recebe a margem estimada de cada produto para o saldo da 211672"
+          "assunto": "Recebe a margem estimada de cada produto para o saldo da 211672."
         }
       ]
     },
@@ -622,15 +622,15 @@
       "fala_com": [
         {
           "area": "fiscal",
-          "assunto": "Entrega os dias em cobertura e o resgate de cada ativo para o D-1106"
+          "assunto": "Entrega os dias em cobertura e o resgate de cada ativo para o D-1106."
         },
         {
           "area": "comercial",
-          "assunto": "Recebe CPF ou CNPJ e município de quem paga cada parcela"
+          "assunto": "Recebe CPF ou CNPJ e município de quem paga cada parcela."
         },
         {
           "area": "contabilidade",
-          "assunto": "Entrega o extrato do recebido e do pago, por data"
+          "assunto": "Entrega o extrato do recebido e do pago, por data."
         }
       ]
     },
@@ -817,15 +817,15 @@
       "fala_com": [
         {
           "area": "contabilidade",
-          "assunto": "Entrega a margem estimada e recebe o saldo da 211672"
+          "assunto": "Entrega a margem estimada e recebe o saldo da 211672."
         },
         {
           "area": "resseguro",
-          "assunto": "Recebe o custo da cessão sem o abatimento de PIS e Cofins"
+          "assunto": "Recebe o custo da cessão sem o abatimento de PIS e Cofins."
         },
         {
           "area": "comercial",
-          "assunto": "Entrega o preço com e sem crédito para a proposta de empresa"
+          "assunto": "Entrega o preço com e sem crédito para a proposta de empresa."
         }
       ]
     },
@@ -1026,15 +1026,15 @@
       "fala_com": [
         {
           "area": "comercial",
-          "assunto": "Recebe o regime do segurado e a data em que ele mudou"
+          "assunto": "Recebe o regime do segurado e a data em que ele mudou."
         },
         {
           "area": "fiscal",
-          "assunto": "Entrega a chave das notas de oficina para o D-1121"
+          "assunto": "Entrega a chave das notas de oficina para o D-1121."
         },
         {
           "area": "resseguro",
-          "assunto": "Entrega o valor pago por sinistro, sem descontar a recuperação"
+          "assunto": "Entrega o valor pago por sinistro, sem descontar a recuperação."
         }
       ]
     },
@@ -1250,15 +1250,15 @@
       "fala_com": [
         {
           "area": "fiscal",
-          "assunto": "Entrega a chave e a conta de cada nota de corretor para o D-1121"
+          "assunto": "Entrega a chave e a conta de cada nota de corretor para o D-1121."
         },
         {
           "area": "comercial",
-          "assunto": "Recebe CPF ou CNPJ do segurado e número da apólice para a nota"
+          "assunto": "Recebe CPF ou CNPJ do segurado e número da apólice para a nota."
         },
         {
           "area": "financeiro",
-          "assunto": "Recebe a data em que a comissão saiu, que é o mês da dedução"
+          "assunto": "Recebe a data em que a comissão saiu, que é o mês da dedução."
         }
       ]
     },
@@ -1452,15 +1452,15 @@
       "fala_com": [
         {
           "area": "sinistros",
-          "assunto": "Entrega o regime do segurado e a data da mudança"
+          "assunto": "Entrega o regime do segurado e a data da mudança."
         },
         {
           "area": "sistemas",
-          "assunto": "Pede os campos de regime, município e tipo de custeio"
+          "assunto": "Pede os campos de regime, município e tipo de custeio."
         },
         {
           "area": "juridico",
-          "assunto": "Recebe o modelo de aceite para apólice em vigor"
+          "assunto": "Recebe o modelo de aceite para apólice em vigor."
         }
       ]
     },
@@ -1637,15 +1637,15 @@
       "fala_com": [
         {
           "area": "produtos",
-          "assunto": "Entrega o custo da cessão sem o abatimento de PIS e Cofins"
+          "assunto": "Entrega o custo da cessão sem o abatimento de PIS e Cofins."
         },
         {
           "area": "sinistros",
-          "assunto": "Combina a fração da companhia em cada sinistro de cosseguro"
+          "assunto": "Combina a fração da companhia em cada sinistro de cosseguro."
         },
         {
           "area": "contabilidade",
-          "assunto": "Pede contas separadas para cosseguro e resseguro cedidos"
+          "assunto": "Pede contas separadas para cosseguro e resseguro cedidos."
         }
       ]
     },
@@ -1836,15 +1836,15 @@
       "fala_com": [
         {
           "area": "contabilidade",
-          "assunto": "Entrega a nota com o tributo separado para a 114461"
+          "assunto": "Entrega a nota com o tributo separado para a 114461."
         },
         {
           "area": "sinistros",
-          "assunto": "Recebe a marca de quais notas são de sinistro"
+          "assunto": "Recebe a marca de quais notas são de sinistro."
         },
         {
           "area": "juridico",
-          "assunto": "Pede a cláusula de preço com e sem tributo"
+          "assunto": "Pede a cláusula de preço com e sem tributo."
         }
       ]
     },
@@ -2048,15 +2048,15 @@
       "fala_com": [
         {
           "area": "comercial",
-          "assunto": "Recebe a lista de regimes e de tipos de custeio para a tela"
+          "assunto": "Recebe a lista de regimes e de tipos de custeio para a tela."
         },
         {
           "area": "fiscal",
-          "assunto": "Entrega D-2251 e D-2252 prontos e o retorno de cada envio"
+          "assunto": "Entrega D-2251 e D-2252 prontos e o retorno de cada envio."
         },
         {
           "area": "comissoes",
-          "assunto": "Recebe a chave da nota de cada corretor"
+          "assunto": "Recebe a chave da nota de cada corretor."
         }
       ]
     },
@@ -2259,15 +2259,15 @@
       "fala_com": [
         {
           "area": "comercial",
-          "assunto": "Entrega o modelo de aceite e a resposta padrão sobre crédito"
+          "assunto": "Entrega o modelo de aceite e a resposta padrão sobre crédito."
         },
         {
           "area": "produtos",
-          "assunto": "Entrega a cláusula de tributos com valor estimado"
+          "assunto": "Entrega a cláusula de tributos com valor estimado."
         },
         {
           "area": "fiscal",
-          "assunto": "Registra as leituras adotadas e recebe o artigo que as apoia"
+          "assunto": "Registra as leituras adotadas e recebe o artigo que as apoia."
         }
       ]
     }

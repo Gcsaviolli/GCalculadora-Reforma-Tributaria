@@ -88,7 +88,7 @@ export function Area({ frente, area, todas, abrir }: { frente: FrenteId; area: A
       <Seguir
         abrir={abrir}
         passos={[
-          { para: `colaborador/${frente}/${seguinte.id}`, nome: `${nome}: ${seguinte.nome}`, texto: seguinte.titulo },
+          { para: `colaborador/${frente}/${seguinte.id}`, nome: `${nome}: ${seguinte.nome}`, texto: `${seguinte.titulo}.` },
           { para: area.exemplo.tela, texto: 'O exemplo desta tela, com a conta e os lançamentos.' },
           { para: `executivo/decisoes/${frente}`, texto: 'O que depende da direção.' },
         ]}

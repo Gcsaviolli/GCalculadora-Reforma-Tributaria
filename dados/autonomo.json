@@ -557,7 +557,7 @@
     {
       "campo": "ISS",
       "por": "A alíquota da cidade, de 2% a 5%. No Simples, o ISS já está no DAS",
-      "por_que": "O ISS sai da conta de CBS e IBS. Em R$ 8.000 com ISS de 5%, eles incidem sobre R$ 7.600.",
+      "por_que": "O ISS sai da conta de CBS e IBS. A base deles é a comissão menos o ISS.",
       "regras": [
         "iss-do-municipio",
         "iss-fora-da-base"
@@ -566,10 +566,12 @@
     {
       "campo": "CBS e IBS",
       "por": "8,75% de CBS e 0,10% de IBS sobre a comissão sem o ISS. Com tudo no DAS, não se soma nada",
-      "por_que": "Em R$ 8.000 com ISS de 5%, são R$ 665,00 de CBS e R$ 7,60 de IBS.",
+      "por_que": "O segurado que toma crédito recupera esse valor. A companhia não, porque já desconta a nota inteira da base dela.",
       "regras": [
         "aliquota-da-corretagem",
         "iss-fora-da-base",
+        "credito-sobre-corretagem",
+        "comissao-deduzida-com-tributo",
         "arredondamento"
       ]
     }

@@ -51,14 +51,23 @@
     margin-top: 7mm;
   }
   .bloco > header {
+    break-inside: avoid;
     break-after: avoid;
     margin-bottom: 3mm;
   }
+  :is(h2, h3, summary) {
+    break-after: avoid;
+  }
   li,
   tr,
-  .numeros > div,
-  .aviso {
+  .numeros,
+  .aviso,
+  .dobra:not(:has(ol, table)) {
     break-inside: avoid;
+  }
+  /* Uma etapa com todos os lançamentos passa de meia página. Ela pode quebrar entre um lançamento e outro. */
+  .etapas > li {
+    break-inside: auto;
   }
   .mesa {
     display: block;
@@ -67,7 +76,9 @@
     max-height: none;
   }
   .numeros {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 0 6mm;
   }
   .numeros .numero {

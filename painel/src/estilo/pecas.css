@@ -177,6 +177,9 @@
   display: grid;
   gap: var(--e5);
 }
+.painel > .pilha {
+  gap: var(--e2);
+}
 .pilha h3 {
   margin-bottom: 6px;
 }
@@ -325,7 +328,7 @@ button.selo:hover {
 /* A seta diz a direção. A cor diz se ajuda quem lê. */
 .dif {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 6px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -334,6 +337,7 @@ button.selo:hover {
 .dif::before {
   content: "";
   flex: none;
+  align-self: center;
   width: 0;
   height: 0;
   border: 5px solid transparent;
@@ -661,8 +665,9 @@ button.selo:hover {
 .divisao li > i {
   width: 14px;
   height: 14px;
+  margin-top: 5px;
   border-radius: 3px;
-  align-self: center;
+  align-self: start;
 }
 .divisao li small {
   display: block;
@@ -1638,7 +1643,7 @@ input[type="range"]:focus-visible {
 .escolha-lista {
   display: grid;
   gap: 1px;
-  padding: 1px;
+  border: 1px solid var(--linha);
   border-radius: 8px;
   overflow: clip;
 }

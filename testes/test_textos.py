@@ -157,7 +157,7 @@ CONTAS_DA_PROSA = {
     *(r2(INSS["pessoa"] * v) for v in (MINIMO["2026"], MINIMO["2027"], 5000)), OITO["fora"]["pf"]["ibs_cbs"], OITO["fora"]["pf"]["ir"], COM_PRO_LABORE["sobra"],
     *(OITO["fora"][c]["sobra"] for c in ("pf", "simples")), OITO["dentro"]["hibrido"]["sobra"], r2(OITO["fora"]["pf"]["sobra"] - OITO["dentro"]["pf"]["sobra"]),
     r2(OITO["fora"]["hibrido"]["sobra"] - OITO["fora"]["simples"]["sobra"]), r2(OITO["fora"]["simples"]["sobra"] - OITO["dentro"]["hibrido"]["sobra"]),
-    calcular_corretor(8000, "simples", 2027)["guia"], calcular_corretor(8000, "hibrido", 2027)["guia"], *(calcular_nota(8000, "pf")[k] for k in ("base", "cbs", "ibs")),
+    calcular_corretor(8000, "simples", 2027)["guia"], calcular_corretor(8000, "hibrido", 2027)["guia"],
 }
 PROSA = [(f"{nome}{onde}", t) for nome in ("colaborador", "autonomo", "executivo", "perguntas", "historia") for onde, t in textos(ler(f"dados/{nome}.json")) if ".exemplo" not in onde]
 
