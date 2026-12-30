@@ -2,7 +2,7 @@
   "vertical": "corretores",
   "titulo": "Corretor de seguros",
   "versao": "1.2.0",
-  "atualizado_em": "2026-12-27",
+  "atualizado_em": "2026-12-30",
   "selo": "contorno",
   "base_legal": [
     {
@@ -18,6 +18,13 @@
       "selo": "contorno",
       "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233",
       "nota": "O ISS sai da base e a alíquota cai 2 pontos em 2027 e 2028, porque a corretagem também paga ISS. Resultado: 8,85%."
+    },
+    {
+      "norma": "Ato Conjunto RFB/CGIBS 29/2026",
+      "artigos": "art. 5º, II",
+      "selo": "contorno",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf",
+      "nota": "Divide os 8,85% de 2027: 8,766% de CBS e 0,084% de IBS, metade do estado e metade do município."
     },
     {
       "norma": "LC 214/2025",

@@ -2,7 +2,7 @@
   "vertical": "resseguradoras",
   "titulo": "Resseguradora",
   "versao": "1.2.0",
-  "atualizado_em": "2026-12-27",
+  "atualizado_em": "2026-12-30",
   "selo": "contorno",
   "base_legal": [
     {
@@ -91,7 +91,7 @@
       "id": "res-hoje",
       "titulo": "PIS e Cofins de hoje na resseguradora",
       "selo": "dourado",
-      "leitura_adotada": "Usa 4,65% sobre o prêmio retido menos sinistro, sem deduzir comissão.",
+      "leitura_adotada": "Usa 4,65% sobre o prêmio ganho, menos retrocessão e sinistro, sem deduzir comissão.",
       "risco": "É a mesma leitura usada para a companhia de seguro.",
       "referencia": "Lei 9.718, art. 3º, § 6º, e Cosit 91/2018"
     }

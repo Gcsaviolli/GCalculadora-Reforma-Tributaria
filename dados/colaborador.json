@@ -2333,10 +2333,11 @@
       "rotina": [
         {
           "assunto": "Prêmio aceito",
-          "hoje": "Entra na base de PIS e Cofins, menos retrocessão e sinistro.",
+          "hoje": "O prêmio ganho entra na base de PIS e Cofins, menos retrocessão e sinistro.",
           "nova": "Alíquota zero no proporcional, no não proporcional e no facultativo.",
           "regras": [
             "pis-cofins-de-hoje",
+            "premio-ganho",
             "resseguro-aliquota-zero"
           ]
         },
@@ -2523,10 +2524,11 @@
       "rotina": [
         {
           "assunto": "Tributo sobre prêmio",
-          "hoje": "PIS e Cofins de 4,65% sobre prêmio retido menos sinistro.",
+          "hoje": "PIS e Cofins de 4,65% sobre o prêmio ganho, menos retrocessão e sinistro.",
           "nova": "CBS e IBS a zero. PIS e Cofins param em 1º de março.",
           "regras": [
             "pis-cofins-supervisionadas",
+            "premio-ganho",
             "resseguro-aliquota-zero",
             "inicio-em-marco"
           ]
@@ -2744,10 +2746,11 @@
         },
         {
           "assunto": "PIS e Cofins",
-          "hoje": "Provisão mensal de 4,65% sobre prêmio retido menos sinistro.",
-          "nova": "Última provisão em fevereiro. Não há CBS estimada sobre prêmio de resseguro.",
+          "hoje": "Lançamento mensal de 4,65% sobre o prêmio ganho, menos retrocessão e sinistro.",
+          "nova": "Último lançamento em fevereiro. Não há CBS estimada sobre prêmio de resseguro.",
           "regras": [
             "pis-cofins-supervisionadas",
+            "premio-ganho",
             "inicio-em-marco",
             "resseguro-aliquota-zero"
           ]

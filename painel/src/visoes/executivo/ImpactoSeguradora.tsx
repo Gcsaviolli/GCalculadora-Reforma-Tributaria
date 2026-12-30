@@ -146,7 +146,7 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
               { nome: 'Cliente', valor: (g) => <>{NOMES_GRUPO[g.grupo][0]}<small>{NOMES_GRUPO[g.grupo][1]}</small></> },
               { nome: 'Parte do prêmio', numero: true, valor: (g) => pct(g.premio / totalPremio, 0) },
               { nome: 'Hoje, com IOF', numero: true, valor: (g) => reais(g.hoje) },
-              { nome: 'Regra nova, sem o crédito', numero: true, valor: (g) => <b>{reais(g.novo)}</b> },
+              { nome: 'Regra nova, depois do crédito', numero: true, valor: (g) => <b>{reais(g.novo)}</b> },
               { nome: 'Diferença', numero: true, valor: (g) => <Dif valor={g.novo - g.hoje} tom={tomDe(g.novo - g.hoje)} /> },
             ]}
           />

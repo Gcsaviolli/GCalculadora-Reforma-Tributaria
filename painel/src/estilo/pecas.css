@@ -332,7 +332,7 @@ button.selo:hover {
   margin-top: 8px;
 }
 
-/* A seta diz a direção. A cor diz se ajuda quem lê. */
+/* A seta diz a direção. A cor diz se ajuda quem lê. O traço é só de quem não mudou. */
 .dif {
   display: inline-flex;
   align-items: baseline;
@@ -357,7 +357,7 @@ button.selo:hover {
   border-top: 8px solid currentColor;
   border-bottom: 0;
 }
-.dif.igual::before {
+.dif.igual:not(.sobe, .desce)::before {
   width: 10px;
   height: 2px;
   border: 0;
@@ -1662,6 +1662,9 @@ input[type="range"]:focus-visible {
   display: grid;
   gap: var(--e4) var(--e5);
   margin-top: var(--e5);
+}
+.filtros .campo {
+  gap: 8px;
 }
 .filtros .campo > span {
   font-weight: 650;

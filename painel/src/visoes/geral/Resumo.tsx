@@ -131,7 +131,7 @@ function DoContrato({ frente, id, nota }: { frente: 'seguradora' | 'ressegurador
     <div className="figura">
       <p><b>{p.nome}.</b> {p.quem}.</p>
       <dl className="dois-valores">
-        <div><dt>Tributo da companhia na vida inteira, hoje</dt><dd><i style={{ width: `${(x.hoje / teto) * 100}%` }} /><b className="numero">{reais(x.hoje, 0)}</b></dd></div>
+        <div><dt>Tributo da {frente === 'seguradora' ? 'companhia' : 'resseguradora'} na vida inteira, hoje</dt><dd><i style={{ width: `${(x.hoje / teto) * 100}%` }} /><b className="numero">{reais(x.hoje, 0)}</b></dd></div>
         <div className="nova"><dt>Na regra nova</dt><dd><i className={x.liquido < 0 ? 'credito' : undefined} style={{ width: `${(Math.abs(x.liquido) / teto) * 100}%` }} /><b className="numero">{reais(x.liquido, 0)}</b></dd></div>
       </dl>
       <p className="fim">{nota}</p>

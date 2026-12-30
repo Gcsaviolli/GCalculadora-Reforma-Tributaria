@@ -40,8 +40,8 @@ function Movimentos({ frente, perfil, etapa }: { frente: Frente; perfil: string;
       colunas={[
         { nome: 'O que aconteceu', valor: (m) => <>{movimentos[m.classe].nome}<small>{porque(m.classe)}. <BaseLegal regras={[movimentos[m.classe].regra]} /></small></> },
         { nome: 'Valor', numero: true, valor: (m) => reais(m.valor) },
-        { nome: 'No PIS e na Cofins de hoje', numero: true, valor: (m) => <span className="de-hoje">{efeito(r2(m.hoje + m.importacao))}</span> },
-        { nome: 'No IBS e na CBS', numero: true, valor: (m) => <b>{efeito(r2(m.novo - m.credito))}</b> },
+        { nome: 'PIS e Cofins de hoje', numero: true, valor: (m) => <span className="de-hoje">{efeito(r2(m.hoje + m.importacao))}</span> },
+        { nome: 'IBS e CBS', numero: true, valor: (m) => <b>{efeito(r2(m.novo - m.credito))}</b> },
       ]}
     />
   );
