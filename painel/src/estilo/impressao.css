@@ -1,0 +1,143 @@
+/* Papel: só o conteúdo da tela aberta, em preto sobre branco. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+  :root,
+  :root[data-theme] {
+    color-scheme: only light;
+    font-size: 10.5pt;
+  }
+  .casca {
+    display: block;
+  }
+  .trilho,
+  .topo,
+  .secoes,
+  .rodape,
+  .recado,
+  .busca,
+  .balao,
+  .pular,
+  .seguir,
+  .onde-estou,
+  .acoes,
+  .troca,
+  input[type="range"] {
+    display: none !important;
+  }
+  .so-papel {
+    display: block;
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: 1px solid var(--borda);
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .abre {
+    padding-top: 0;
+  }
+  h1 {
+    font-size: 20pt;
+    max-width: none;
+  }
+  h2 {
+    font-size: 13pt;
+  }
+  .bloco {
+    margin-top: 7mm;
+  }
+  .bloco > header {
+    break-inside: avoid;
+    break-after: avoid;
+    margin-bottom: 3mm;
+  }
+  :is(h2, h3, summary) {
+    break-after: avoid;
+  }
+  li,
+  tr,
+  .numeros,
+  .aviso,
+  .dobra:not(:has(ol, table)) {
+    break-inside: avoid;
+  }
+  /* Uma etapa com todos os lançamentos passa de meia página. Ela pode quebrar entre um lançamento e outro. */
+  .etapas > li {
+    break-inside: auto;
+  }
+  .mesa {
+    display: block;
+  }
+  .mesa > .painel {
+    max-height: none;
+  }
+  .numeros {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0 6mm;
+  }
+  .numeros .numero {
+    font-size: 16pt;
+  }
+  .palavra {
+    text-decoration: none;
+  }
+  /* A folha da reunião já tem título e rodapé, e cabe em uma página só. */
+  .tela:has(.papel) .abre,
+  .casca:has(.tela:not([hidden]) .papel) .so-papel {
+    display: none;
+  }
+  .papel {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 8.8pt;
+    line-height: 1.38;
+  }
+  .papel > header {
+    gap: 1mm;
+    padding-bottom: 2.5mm;
+  }
+  .papel h3 {
+    margin: 4mm 0 1mm;
+    font-size: 10.5pt;
+  }
+  .papel :is(small, dt, footer, .de-quem, .numeros-do-papel span) {
+    font-size: 8pt;
+  }
+  .papel .numeros-do-papel {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 5mm;
+  }
+  .numeros-do-papel > div {
+    padding: 2mm 0;
+  }
+  .numeros-do-papel .numero {
+    font-size: 14pt;
+  }
+  .papel .pontos {
+    gap: 1mm;
+  }
+  .papel :is(.datas-do-papel, .decisoes-do-papel) li {
+    padding: 1.2mm 0;
+  }
+  .papel footer {
+    gap: 1mm;
+    margin-top: 4mm;
+  }
+  .selo {
+    min-height: 0;
+    padding: 0 4px;
+    font-size: 8pt;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

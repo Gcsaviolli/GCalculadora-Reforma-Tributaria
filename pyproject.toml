@@ -1,6 +1,6 @@
 [project]
 name = "gcalculadora-reforma-tributaria"
-version = "1.0.0b1"
+version = "1.0.0"
 description = "GCalculadora Reforma Tributária: motor de IBS e CBS no mercado de seguros e agente diário da newsletter"
 requires-python = ">=3.11"
 dependencies = [

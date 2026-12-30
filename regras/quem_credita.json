@@ -54,7 +54,7 @@
       "id": "pf-pequena",
       "grupo": "pf",
       "nome": "Autônomo de receita baixa",
-      "exemplo": "Corretor pessoa física que recebe menos de R$ 40.500 por ano",
+      "exemplo": "Pedreiro, cabeleireiro ou outra ocupação da lista do MEI, sem ser MEI, com menos de R$ 55 mil por ano",
       "credita": "nao",
       "resumo": "Não paga IBS e CBS sobre o que cobra e não recupera o que paga nas compras.",
       "compras": "Nenhum crédito, a menos que opte pelo regime regular.",
@@ -63,17 +63,18 @@
         "tipo": "nao",
         "texto": "O cliente dele não credita nada, porque não há tributo pago."
       },
-      "cuidado": "Entre R$ 40.500 e R$ 55 mil por ano, ficar de fora depende da lei orçamentária.",
+      "cuidado": "Esta página lê que o corretor de seguros não entra aqui, porque a corretagem não está na lista do MEI. O limite de R$ 55 mil depende da lei orçamentária.",
       "regras": [
         "quem-nao-e-contribuinte",
-        "nanoempreendedor"
+        "nanoempreendedor",
+        "corretor-pf-e-contribuinte"
       ]
     },
     {
       "id": "pf-contribuinte",
       "grupo": "pf",
       "nome": "Autônomo contribuinte",
-      "exemplo": "Corretor ou profissional liberal acima do limite de receita",
+      "exemplo": "Corretor de seguros, médico ou advogado sem empresa, com qualquer receita",
       "credita": "sim",
       "resumo": "Entra no regime regular. Paga sobre o que cobra e recupera o que comprou para trabalhar.",
       "compras": "Credita sistema, equipamento, aluguel de empresa e outros gastos da atividade.",
@@ -82,11 +83,12 @@
         "tipo": "cheio",
         "texto": "O cliente do regime regular credita todo o tributo destacado."
       },
-      "cuidado": "Separe o que é da profissão do que é da casa. A compra para si mesmo não dá crédito.",
+      "cuidado": "Separe o que é da profissão do que é da casa. Faça o CNPJ de cadastro até 28 de fevereiro, porque sem ele não há nota.",
       "regras": [
         "regime-regular-credita",
-        "uso-pessoal",
-        "nanoempreendedor"
+        "corretor-pf-e-contribuinte",
+        "cnpj-da-pessoa-fisica",
+        "uso-pessoal"
       ]
     },
     {
@@ -247,7 +249,7 @@
         "resseguro-cedido",
         "credito-do-segurado"
       ],
-      "tela": "seguradora/creditos"
+      "tela": "contratos/creditos"
     },
     {
       "id": "resseguradora",
@@ -268,7 +270,7 @@
         "resseguro-sem-credito-ao-comprador",
         "tipos-de-resseguradora"
       ],
-      "tela": "resseguradora/vida"
+      "tela": "contratos/resseguro"
     },
     {
       "id": "corretora",
@@ -278,7 +280,7 @@
       "credita": "depende",
       "resumo": "Depende do regime. No DAS não credita. No híbrido, no presumido e no real, credita.",
       "compras": "Fora do DAS, credita sistema, aluguel de empresa e publicidade. Salário e pró-labore não dão crédito.",
-      "seguro": "O crédito da corretagem é do segurado, e não de quem paga a comissão. Sem o segurado na nota, a companhia pode ficar com ele.",
+      "seguro": "O crédito da corretagem é do segurado empresa, e não da companhia que paga a comissão. A companhia deduz a comissão.",
       "repassa": {
         "tipo": "depende",
         "texto": "Cheio fora do DAS. Dentro do DAS, só a parte de IBS e CBS da guia."
@@ -290,7 +292,7 @@
         "creditos-das-compras",
         "comissao-de-quem-credita"
       ],
-      "tela": "corretor/calcular"
+      "tela": "contratos/calcular/corretora"
     }
   ]
 }

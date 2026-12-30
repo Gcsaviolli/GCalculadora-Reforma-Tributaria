@@ -1,7 +1,7 @@
 import issJson from '@dados/iss.json';
 import { r2 } from '../motor/base';
 import { ANOS, fracaoIss } from '../motor/regras';
-import { semAcento } from './publicos';
+import { semAcento } from './termos';
 
 /** Alíquota lida na lei do município, para quem não está no cadastro nacional ou tem regra que o cadastro não mostra. */
 interface Lei {

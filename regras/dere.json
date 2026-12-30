@@ -1,0 +1,801 @@
+{
+  "nota": "Como a DeRE lê o balancete da seguradora de danos e de pessoas sem cobertura por sobrevivência. Os dois motores leem este arquivo.",
+  "versao_do_manual": "1.4.0",
+  "eventos": [
+    {
+      "codigo": "D-1001",
+      "nome": "Cadastro da companhia",
+      "tipo": "cadastro",
+      "prazo": "Antes do primeiro envio",
+      "o_que": "Diz quem declara e em que regime está."
+    },
+    {
+      "codigo": "D-1011",
+      "nome": "Plano de contas",
+      "tipo": "cadastro",
+      "prazo": "Antes do primeiro balancete",
+      "o_que": "Dá a cada conta um código de tributação de nove dígitos."
+    },
+    {
+      "codigo": "D-2251",
+      "nome": "Prêmio de quem não toma crédito",
+      "tipo": "operacao",
+      "prazo": "Sete dias depois de cada um dos cinco períodos do mês",
+      "o_que": "Diz quem pagou e de qual município. Não calcula tributo."
+    },
+    {
+      "codigo": "D-2252",
+      "nome": "Prêmio de quem toma crédito",
+      "tipo": "operacao",
+      "prazo": "Dia 6 do mês seguinte",
+      "o_que": "Um registro por segurado, com a base e o tributo já calculados."
+    },
+    {
+      "codigo": "D-1101",
+      "nome": "Balancete do mês",
+      "tipo": "mes",
+      "prazo": "Dia 15 do mês seguinte",
+      "o_que": "Saldo e movimento de todas as contas, com o valor que cada uma leva para a apuração."
+    },
+    {
+      "codigo": "D-1106",
+      "nome": "Aplicações financeiras",
+      "tipo": "mes",
+      "prazo": "Dia 15 do mês seguinte",
+      "o_que": "Rendimento recebido ou resgatado, pelos dias em que o ativo cobriu provisões."
+    },
+    {
+      "codigo": "D-1121",
+      "nome": "Relação de deduções",
+      "tipo": "mes",
+      "prazo": "Dia 15 do mês seguinte",
+      "o_que": "As notas que comprovam comissão e conserto."
+    },
+    {
+      "codigo": "D-1199",
+      "nome": "Fechamento do mês",
+      "tipo": "mes",
+      "prazo": "Dia 15 do mês seguinte",
+      "o_que": "Junta os três anteriores e confessa o débito."
+    },
+    {
+      "codigo": "D-9199",
+      "nome": "Retorno do fechamento",
+      "tipo": "retorno",
+      "prazo": "Depois do fechamento",
+      "o_que": "Traz a base, a CBS, o IBS do estado, o IBS do município e a base negativa."
+    }
+  ],
+  "bases": {
+    "3020": {
+      "nome": "Segurados que não tomam crédito",
+      "grupo": "sem",
+      "debito": "D-1101",
+      "receitas": "1111121",
+      "transicao": "1111124",
+      "deducoes": "11111261",
+      "aplicacoes": "11111230"
+    },
+    "3010": {
+      "nome": "Segurados que tomam crédito",
+      "grupo": "com",
+      "debito": "D-2252",
+      "receitas": "1111111",
+      "transicao": "1111114",
+      "deducoes": "11111161",
+      "aplicacoes": null
+    }
+  },
+  "codigos": {
+    "111112101": {
+      "nome": "Prêmio recebido",
+      "efeito": "soma",
+      "dispositivo": "LC 214, art. 223, I, a",
+      "regra": "base-e-a-margem"
+    },
+    "111112102": {
+      "nome": "Salvado vendido",
+      "efeito": "soma",
+      "dispositivo": "LC 214, art. 223, II, a",
+      "regra": "salvados"
+    },
+    "111112103": {
+      "nome": "Ressarcimento recebido",
+      "efeito": "soma",
+      "dispositivo": "LC 214, art. 223, II, a",
+      "regra": "sinistro-conforme-segurado"
+    },
+    "111112301": {
+      "nome": "Aplicação que cobre provisões",
+      "efeito": "aplicacao",
+      "dispositivo": "LC 214, art. 223, I, b",
+      "regra": "rendimento-das-reservas"
+    },
+    "111112302": {
+      "nome": "Aplicação livre",
+      "efeito": "fora",
+      "dispositivo": null,
+      "regra": "rendimento-das-reservas"
+    },
+    "111112401": {
+      "nome": "Prêmio que já pagou PIS e Cofins",
+      "efeito": "transicao",
+      "dispositivo": "LC 214, art. 408, § 1º",
+      "regra": "premio-que-ja-pagou-pis-cofins"
+    },
+    "111112611": {
+      "nome": "Indenização paga em dinheiro",
+      "efeito": "reduz",
+      "dispositivo": "LC 214, art. 223, II, a",
+      "regra": "sinistro-conforme-segurado"
+    },
+    "111112612": {
+      "nome": "Conserto pago com nota",
+      "efeito": "reduz",
+      "dispositivo": "LC 214, art. 223, II, a",
+      "regra": "dere-relacao-de-deducoes"
+    },
+    "111112613": {
+      "nome": "Prêmio devolvido",
+      "efeito": "reduz",
+      "dispositivo": "LC 214, art. 223, II, b",
+      "regra": "dere-devolucao"
+    },
+    "111112614": {
+      "nome": "Comissão paga com nota",
+      "efeito": "reduz",
+      "dispositivo": "LC 214, art. 223, II, c",
+      "regra": "comissao-deduzida-com-tributo"
+    },
+    "111112615": {
+      "nome": "Cosseguro cedido pago",
+      "efeito": "reduz",
+      "dispositivo": "LC 214, art. 223, II, d",
+      "regra": "cosseguro-cada-um-a-sua-parte"
+    },
+    "111111101": {
+      "nome": "Prêmio recebido",
+      "efeito": "soma",
+      "dispositivo": "LC 214, art. 223, I, a",
+      "regra": "base-e-a-margem"
+    },
+    "111111401": {
+      "nome": "Prêmio que já pagou PIS e Cofins",
+      "efeito": "transicao",
+      "dispositivo": "LC 214, art. 408, § 1º",
+      "regra": "premio-que-ja-pagou-pis-cofins"
+    },
+    "111111611": {
+      "nome": "Prêmio devolvido",
+      "efeito": "reduz",
+      "dispositivo": "LC 214, art. 223, II, b",
+      "regra": "dere-devolucao"
+    },
+    "111111612": {
+      "nome": "Comissão paga, segurado por segurado",
+      "efeito": "reduz",
+      "dispositivo": "LC 214, art. 223, II, c",
+      "regra": "comissao-de-quem-credita"
+    },
+    "111111613": {
+      "nome": "Cosseguro cedido pago",
+      "efeito": "reduz",
+      "dispositivo": "LC 214, art. 223, II, d",
+      "regra": "cosseguro-cada-um-a-sua-parte"
+    },
+    "111111801": {
+      "nome": "Indenização que não reduz a base",
+      "efeito": "fora",
+      "dispositivo": "LC 214, art. 223, II, a",
+      "regra": "sinistro-conforme-segurado"
+    },
+    "118915099": {
+      "nome": "Outras contas do ativo circulante",
+      "efeito": "fora",
+      "dispositivo": null,
+      "regra": null
+    },
+    "118925099": {
+      "nome": "Outras contas do ativo não circulante",
+      "efeito": "fora",
+      "dispositivo": null,
+      "regra": null
+    },
+    "211111001": {
+      "nome": "Provisão técnica exigida",
+      "efeito": "fora",
+      "dispositivo": null,
+      "regra": null
+    },
+    "218910099": {
+      "nome": "Outras contas do passivo circulante",
+      "efeito": "fora",
+      "dispositivo": null,
+      "regra": null
+    },
+    "218930099": {
+      "nome": "Outras contas do patrimônio líquido",
+      "efeito": "fora",
+      "dispositivo": null,
+      "regra": null
+    },
+    "311111171": {
+      "nome": "Receita pela competência, tributada pelo caixa",
+      "efeito": "classifica",
+      "dispositivo": null,
+      "regra": "dere-balancete-pelo-caixa"
+    },
+    "311113701": {
+      "nome": "Receita pela competência, tributada pelo caixa",
+      "efeito": "classifica",
+      "dispositivo": null,
+      "regra": "dere-balancete-pelo-caixa"
+    },
+    "311998099": {
+      "nome": "Outras receitas fora da base",
+      "efeito": "fora",
+      "dispositivo": null,
+      "regra": null
+    },
+    "411113701": {
+      "nome": "Despesa pela competência, dedutível pelo caixa",
+      "efeito": "classifica",
+      "dispositivo": null,
+      "regra": "dere-balancete-pelo-caixa"
+    },
+    "411113899": {
+      "nome": "Outras despesas que não reduzem a base",
+      "efeito": "fora",
+      "dispositivo": null,
+      "regra": null
+    },
+    "411998004": {
+      "nome": "Despesa administrativa",
+      "efeito": "fora",
+      "dispositivo": "LC 214, art. 187",
+      "regra": null
+    }
+  },
+  "contas": [
+    {
+      "id": "bancos",
+      "codigo": "11131",
+      "nome": "Bancos",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "118915099",
+      "lado": "D"
+    },
+    {
+      "id": "aplic_titulo",
+      "codigo": "11221",
+      "nome": "Título público que cobre provisões",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "111112301",
+      "lado": "C"
+    },
+    {
+      "id": "aplic_cdb",
+      "codigo": "11211",
+      "nome": "CDB que cobre provisões",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "111112301",
+      "lado": "C"
+    },
+    {
+      "id": "aplic_fundo",
+      "codigo": "11261",
+      "nome": "Fundo que cobre provisões",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "111112301",
+      "lado": "C"
+    },
+    {
+      "id": "aplic_livre",
+      "codigo": "11262",
+      "nome": "Fundo livre",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "111112302",
+      "lado": "C"
+    },
+    {
+      "id": "premios_sem",
+      "codigo": "113111",
+      "nome": "Prêmios a receber",
+      "grupo": "sem",
+      "tipo": "ativo",
+      "codTrib": "111112101",
+      "lado": "C"
+    },
+    {
+      "id": "premios_com",
+      "codigo": "113111",
+      "nome": "Prêmios a receber",
+      "grupo": "com",
+      "tipo": "ativo",
+      "codTrib": "111111101",
+      "lado": "C"
+    },
+    {
+      "id": "antigos_sem",
+      "codigo": "113111",
+      "nome": "Prêmios a receber que já pagaram PIS e Cofins",
+      "grupo": "sem",
+      "tipo": "ativo",
+      "codTrib": "111112401",
+      "lado": "C"
+    },
+    {
+      "id": "antigos_com",
+      "codigo": "113111",
+      "nome": "Prêmios a receber que já pagaram PIS e Cofins",
+      "grupo": "com",
+      "tipo": "ativo",
+      "codTrib": "111111401",
+      "lado": "C"
+    },
+    {
+      "id": "resseguro_receber",
+      "codigo": "1134",
+      "nome": "Créditos de resseguro",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "118915099",
+      "lado": "D"
+    },
+    {
+      "id": "ressarcimentos_sem",
+      "codigo": "11415",
+      "nome": "Ressarcimentos a receber",
+      "grupo": "sem",
+      "tipo": "ativo",
+      "codTrib": "111112103",
+      "lado": "C"
+    },
+    {
+      "id": "ressarcimentos_com",
+      "codigo": "11415",
+      "nome": "Ressarcimentos a receber",
+      "grupo": "com",
+      "tipo": "ativo",
+      "codTrib": "118915099",
+      "lado": "C"
+    },
+    {
+      "id": "recuperar",
+      "codigo": "114461",
+      "nome": "IBS e CBS a recuperar",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "118915099",
+      "lado": "D"
+    },
+    {
+      "id": "outros_creditos",
+      "codigo": "11418",
+      "nome": "Outros créditos",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "118915099",
+      "lado": "D"
+    },
+    {
+      "id": "salvados_sem",
+      "codigo": "11511",
+      "nome": "Salvados à venda",
+      "grupo": "sem",
+      "tipo": "ativo",
+      "codTrib": "111112102",
+      "lado": "C"
+    },
+    {
+      "id": "salvados_com",
+      "codigo": "11511",
+      "nome": "Salvados à venda",
+      "grupo": "com",
+      "tipo": "ativo",
+      "codTrib": "118915099",
+      "lado": "C"
+    },
+    {
+      "id": "comissao_diferida",
+      "codigo": "11811",
+      "nome": "Comissões diferidas",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "118915099",
+      "lado": "D"
+    },
+    {
+      "id": "imobilizado",
+      "codigo": "123",
+      "nome": "Imobilizado e intangível",
+      "grupo": null,
+      "tipo": "ativo",
+      "codTrib": "118925099",
+      "lado": "D"
+    },
+    {
+      "id": "contas_a_pagar",
+      "codigo": "2111",
+      "nome": "Contas a pagar",
+      "grupo": null,
+      "tipo": "passivo",
+      "codTrib": "218910099",
+      "lado": "C"
+    },
+    {
+      "id": "pis_cofins",
+      "codigo": "21163",
+      "nome": "PIS e Cofins de fevereiro",
+      "grupo": null,
+      "tipo": "passivo",
+      "codTrib": "218910099",
+      "lado": "C"
+    },
+    {
+      "id": "recolher",
+      "codigo": "211671",
+      "nome": "IBS e CBS a recolher",
+      "grupo": null,
+      "tipo": "passivo",
+      "codTrib": "218910099",
+      "lado": "C"
+    },
+    {
+      "id": "estimado",
+      "codigo": "211672",
+      "nome": "IBS e CBS estimados",
+      "grupo": null,
+      "tipo": "passivo",
+      "codTrib": "218910099",
+      "lado": "C"
+    },
+    {
+      "id": "restituir_sem",
+      "codigo": "21211",
+      "nome": "Prêmios a devolver",
+      "grupo": "sem",
+      "tipo": "passivo",
+      "codTrib": "111112613",
+      "lado": "D"
+    },
+    {
+      "id": "restituir_com",
+      "codigo": "21211",
+      "nome": "Prêmios a devolver",
+      "grupo": "com",
+      "tipo": "passivo",
+      "codTrib": "111111611",
+      "lado": "D"
+    },
+    {
+      "id": "cosseguro_sem",
+      "codigo": "21223",
+      "nome": "Cosseguro cedido a pagar",
+      "grupo": "sem",
+      "tipo": "passivo",
+      "codTrib": "111112615",
+      "lado": "D"
+    },
+    {
+      "id": "cosseguro_com",
+      "codigo": "21223",
+      "nome": "Cosseguro cedido a pagar",
+      "grupo": "com",
+      "tipo": "passivo",
+      "codTrib": "111111613",
+      "lado": "D"
+    },
+    {
+      "id": "comissoes_sem",
+      "codigo": "21241",
+      "nome": "Comissões a pagar",
+      "grupo": "sem",
+      "tipo": "passivo",
+      "codTrib": "111112614",
+      "lado": "D"
+    },
+    {
+      "id": "comissoes_com",
+      "codigo": "21241",
+      "nome": "Comissões a pagar",
+      "grupo": "com",
+      "tipo": "passivo",
+      "codTrib": "111111612",
+      "lado": "D"
+    },
+    {
+      "id": "depositos",
+      "codigo": "215",
+      "nome": "Depósitos de terceiros",
+      "grupo": null,
+      "tipo": "passivo",
+      "codTrib": "218910099",
+      "lado": "C"
+    },
+    {
+      "id": "ppng",
+      "codigo": "21611",
+      "nome": "Provisão de prêmios não ganhos",
+      "grupo": null,
+      "tipo": "passivo",
+      "codTrib": "211111001",
+      "lado": "C"
+    },
+    {
+      "id": "sinistros_sem",
+      "codigo": "21615",
+      "nome": "Sinistros a liquidar",
+      "grupo": "sem",
+      "tipo": "passivo",
+      "codTrib": "211111001",
+      "lado": "C"
+    },
+    {
+      "id": "sinistros_com",
+      "codigo": "21615",
+      "nome": "Sinistros a liquidar",
+      "grupo": "com",
+      "tipo": "passivo",
+      "codTrib": "211111001",
+      "lado": "C"
+    },
+    {
+      "id": "ibnr",
+      "codigo": "21616",
+      "nome": "Sinistros ocorridos e não avisados",
+      "grupo": null,
+      "tipo": "passivo",
+      "codTrib": "211111001",
+      "lado": "C"
+    },
+    {
+      "id": "outros_debitos",
+      "codigo": "2119",
+      "nome": "Outros débitos",
+      "grupo": null,
+      "tipo": "passivo",
+      "codTrib": "218910099",
+      "lado": "C"
+    },
+    {
+      "id": "patrimonio",
+      "codigo": "241",
+      "nome": "Patrimônio líquido",
+      "grupo": null,
+      "tipo": "patrimonio",
+      "codTrib": "218930099",
+      "lado": "C"
+    },
+    {
+      "id": "tributo_sem",
+      "codigo": "211672",
+      "nome": "Tributo dentro do prêmio recebido",
+      "grupo": "sem",
+      "tipo": "auxiliar",
+      "codTrib": "111112101",
+      "lado": "C"
+    },
+    {
+      "id": "tributo_com",
+      "codigo": "211672",
+      "nome": "Tributo dentro do prêmio recebido",
+      "grupo": "com",
+      "tipo": "auxiliar",
+      "codTrib": "111111101",
+      "lado": "C"
+    },
+    {
+      "id": "pago_dinheiro_sem",
+      "codigo": "21615",
+      "nome": "Sinistros pagos em dinheiro",
+      "grupo": "sem",
+      "tipo": "auxiliar",
+      "codTrib": "111112611",
+      "lado": "D"
+    },
+    {
+      "id": "pago_nota_sem",
+      "codigo": "21615",
+      "nome": "Sinistros pagos com nota de oficina",
+      "grupo": "sem",
+      "tipo": "auxiliar",
+      "codTrib": "111112612",
+      "lado": "D"
+    },
+    {
+      "id": "pago_com",
+      "codigo": "21615",
+      "nome": "Sinistros pagos",
+      "grupo": "com",
+      "tipo": "auxiliar",
+      "codTrib": "111111801",
+      "lado": "D"
+    },
+    {
+      "id": "r_premios_sem",
+      "codigo": "3111111",
+      "nome": "Prêmios emitidos",
+      "grupo": "sem",
+      "tipo": "receita",
+      "codTrib": "311113701",
+      "lado": "C"
+    },
+    {
+      "id": "r_premios_com",
+      "codigo": "3111111",
+      "nome": "Prêmios emitidos",
+      "grupo": "com",
+      "tipo": "receita",
+      "codTrib": "311111171",
+      "lado": "C"
+    },
+    {
+      "id": "r_cancelados_sem",
+      "codigo": "3111115",
+      "nome": "Prêmios cancelados",
+      "grupo": "sem",
+      "tipo": "receita",
+      "codTrib": "311113701",
+      "lado": "D"
+    },
+    {
+      "id": "r_cancelados_com",
+      "codigo": "3111115",
+      "nome": "Prêmios cancelados",
+      "grupo": "com",
+      "tipo": "receita",
+      "codTrib": "311111171",
+      "lado": "D"
+    },
+    {
+      "id": "r_restituidos_sem",
+      "codigo": "3111116",
+      "nome": "Prêmios restituídos",
+      "grupo": "sem",
+      "tipo": "receita",
+      "codTrib": "411113701",
+      "lado": "D"
+    },
+    {
+      "id": "r_restituidos_com",
+      "codigo": "3111116",
+      "nome": "Prêmios restituídos",
+      "grupo": "com",
+      "tipo": "receita",
+      "codTrib": "411113701",
+      "lado": "D"
+    },
+    {
+      "id": "r_cosseguro",
+      "codigo": "311113",
+      "nome": "Cosseguro cedido",
+      "grupo": null,
+      "tipo": "despesa",
+      "codTrib": "411113701",
+      "lado": "D"
+    },
+    {
+      "id": "r_ppng",
+      "codigo": "3118111",
+      "nome": "Variação da provisão de prêmios",
+      "grupo": null,
+      "tipo": "despesa",
+      "codTrib": "411113899",
+      "lado": "D"
+    },
+    {
+      "id": "r_sinistros_sem",
+      "codigo": "3131",
+      "nome": "Sinistros avisados",
+      "grupo": "sem",
+      "tipo": "despesa",
+      "codTrib": "411113701",
+      "lado": "D"
+    },
+    {
+      "id": "r_sinistros_com",
+      "codigo": "3131",
+      "nome": "Sinistros avisados",
+      "grupo": "com",
+      "tipo": "despesa",
+      "codTrib": "411113899",
+      "lado": "D"
+    },
+    {
+      "id": "r_salvados",
+      "codigo": "3133",
+      "nome": "Salvados",
+      "grupo": null,
+      "tipo": "receita",
+      "codTrib": "311113701",
+      "lado": "C"
+    },
+    {
+      "id": "r_ressarcimentos",
+      "codigo": "3134",
+      "nome": "Ressarcimentos",
+      "grupo": null,
+      "tipo": "receita",
+      "codTrib": "311113701",
+      "lado": "C"
+    },
+    {
+      "id": "r_ibnr",
+      "codigo": "3135",
+      "nome": "Variação dos sinistros não avisados",
+      "grupo": null,
+      "tipo": "despesa",
+      "codTrib": "411113899",
+      "lado": "D"
+    },
+    {
+      "id": "r_comissoes",
+      "codigo": "3141",
+      "nome": "Comissões",
+      "grupo": null,
+      "tipo": "despesa",
+      "codTrib": "411113701",
+      "lado": "D"
+    },
+    {
+      "id": "r_diferimento",
+      "codigo": "3145",
+      "nome": "Variação da comissão diferida",
+      "grupo": null,
+      "tipo": "despesa",
+      "codTrib": "411113899",
+      "lado": "D"
+    },
+    {
+      "id": "r_recuperacao",
+      "codigo": "3191",
+      "nome": "Recuperação do resseguro",
+      "grupo": null,
+      "tipo": "receita",
+      "codTrib": "311998099",
+      "lado": "C"
+    },
+    {
+      "id": "r_resseguro",
+      "codigo": "3193",
+      "nome": "Resseguro cedido",
+      "grupo": null,
+      "tipo": "despesa",
+      "codTrib": "411113899",
+      "lado": "D"
+    },
+    {
+      "id": "r_despesas",
+      "codigo": "35",
+      "nome": "Despesas administrativas e outras",
+      "grupo": null,
+      "tipo": "despesa",
+      "codTrib": "411998004",
+      "lado": "D"
+    },
+    {
+      "id": "r_rendimento",
+      "codigo": "361",
+      "nome": "Rendimento das aplicações que cobrem provisões",
+      "grupo": null,
+      "tipo": "receita",
+      "codTrib": "311113701",
+      "lado": "C"
+    },
+    {
+      "id": "r_rendimento_livre",
+      "codigo": "361",
+      "nome": "Rendimento das aplicações livres",
+      "grupo": null,
+      "tipo": "receita",
+      "codTrib": "311998099",
+      "lado": "C"
+    }
+  ]
+}

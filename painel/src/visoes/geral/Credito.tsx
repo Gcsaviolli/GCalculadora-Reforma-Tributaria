@@ -1,125 +1,141 @@
 import { useEffect, useState } from 'react';
-import { Texto } from '../../componentes/Balao';
-import { Normas } from '../../componentes/Normas';
-import { CampoNumero, DeOndeVem, Destaques, Linha, Secao, Segmento, Selo, Selos, useNumero } from '../../componentes/ui';
-import { normasDe } from '../../comum/catalogos';
-import { CONDICOES, contratoPara, creditoDaCompra, FATIA_DO_DAS, GRUPOS, PERFIS, type Fornecedor, type Perfil, type Repasse, type Resposta } from '../../comum/credito';
-import { pct, reais } from '../../comum/formato';
-import { lerEndereco, type Abrir } from '../../comum/rotas';
+import { Digitar, Escolher } from '../../componentes/controles';
+import { Conta } from '../../componentes/dados';
+import { Bloco, BotaoCompartilhar, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Painel } from '../../componentes/Painel';
+import { BaseLegal, Regras } from '../../componentes/Regras';
+import { useCenario, type Limites } from '../../comum/cenario';
+import { CONDICOES, contratoPara, creditoDaCompra, FATIA_DO_DAS, PERFIS, type Perfil, type Repasse, type Resposta } from '../../comum/credito';
+import { nomeDoDestino } from '../../comum/destino';
+import { num, pct, reais } from '../../comum/formato';
+import type { Abrir } from '../../comum/rotas';
+import { r2 } from '../../motor/base';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira } from '../../motor/regras';
 
-const RESPOSTA: Record<Resposta, [sinal: string, texto: string]> = { sim: ['✓', 'Toma crédito'], nao: ['✕', 'Não toma'], depende: ['?', 'Depende do regime'] };
+const RESPOSTAS: Record<Resposta, [sinal: string, titulo: string]> = { sim: ['✓', 'Toma crédito'], nao: ['✕', 'Não toma'], depende: ['?', 'Depende do regime'] };
 const REPASSE: Record<Repasse, string> = { cheio: 'Credita tudo', parte: 'Credita pouco', nao: 'Não credita', depende: 'Depende do regime', nao_se_aplica: 'Não se aplica' };
 const RECEITA_SIMPLES = `${reais(ALIQUOTAS.estimativas.receita_anual_corretora_simples / 1000, 0)} mil por ano`;
 const EXEMPLO = { premio: 1000, comissao: 200 };
-
-function Etiqueta({ de }: { de: Perfil }) {
-  const [sinal, texto] = RESPOSTA[de.credita];
-  return <span className={`credita ${de.credita}`}><i aria-hidden="true">{sinal}</i>{de.novidade ?? texto}</span>;
-}
 
 /** Quanto volta no seguro de exemplo. Só para quem contrata seguro, e não para quem vende. */
 function NoExemplo({ p }: { p: Perfil }) {
   if (p.grupo === 'mercado') return null;
   const x = contratoPara(p.credita === 'sim', EXEMPLO);
   return (
-    <p className="no-seguro">
-      <b>{reais(x.volta)}</b> voltam em um seguro de {reais(EXEMPLO.premio, 0)} com {reais(EXEMPLO.comissao, 0)} de comissão.{' '}
-      {x.volta > 0 ? `São ${reais(x.tributo)} do prêmio e ${reais(x.corretagem)} da corretagem, com corretor fora do DAS.` : 'O tributo fica no custo do seguro.'}
-      <Selo grau="exemplo" />
+    <p className="no-exemplo">
+      <b className="numero">{reais(x.volta)}</b>
+      <span>voltam em um seguro de {reais(EXEMPLO.premio, 0)}, com {reais(EXEMPLO.comissao, 0)} de comissão. {x.volta > 0 ? `São ${reais(x.tributo)} do prêmio e ${reais(x.corretagem)} da corretagem, com corretor fora do DAS.` : 'O tributo fica no custo do seguro.'}</span>
     </p>
   );
 }
 
-function Caso({ p, aberto, abrir }: { p: Perfil; aberto: boolean; abrir: Abrir }) {
+function UmPerfil({ p, pedido, abrir }: { p: Perfil; pedido: boolean; abrir: Abrir }) {
+  const [aberto, setAberto] = useState(pedido);
+  useEffect(() => {
+    if (!pedido) return;
+    setAberto(true);
+    document.getElementById(`credito-${p.id}`)?.scrollIntoView();
+  }, [pedido, p.id]);
   return (
-    <details className={`caso ${p.credita}`} id={`credito-${p.id}`} open={aberto}>
-      <summary>
-        <Etiqueta de={p} />
-        <span className="nome"><b>{p.nome}</b><small>{p.exemplo}</small></span>
-        <span className="resumo">{p.resumo}</span>
-      </summary>
-      <div className="caso-corpo">
+    <details className="dobra perfil" id={`credito-${p.id}`} open={aberto} onToggle={(e) => setAberto(e.currentTarget.open)}>
+      <summary><span>{p.nome}{p.novidade && <em>Novidade</em>}<small>{p.exemplo}</small></span></summary>
+      <div className="dentro">
+        <p>{p.resumo}</p>
         <NoExemplo p={p} />
-        <dl>
+        <dl className="em-linhas">
           <div><dt>Nas compras</dt><dd>{p.compras}</dd></div>
           <div><dt>No seguro</dt><dd>{p.seguro}</dd></div>
-          <div><dt>O cliente dele</dt><dd><strong>{REPASSE[p.repassa.tipo]}.</strong> {p.repassa.texto}</dd></div>
+          <div><dt>O cliente dele</dt><dd><b>{REPASSE[p.repassa.tipo]}.</b> {p.repassa.texto}</dd></div>
           <div><dt>Cuidado</dt><dd>{p.cuidado}</dd></div>
         </dl>
-        <p className="apoio">Norma: <Normas ids={normasDe(p.regras).map((n) => n.id)} abrir={abrir} />{p.tela && <button type="button" className="elo" onClick={() => abrir(lerEndereco(p.tela!))}>Ver na prática</button>}</p>
+        <div className="leva-a">
+          {p.tela && <Ir para={p.tela} abrir={abrir} className="elo">{nomeDoDestino(p.tela)}</Ir>}
+          <BaseLegal regras={p.regras} />
+        </div>
       </div>
     </details>
   );
 }
 
-function QuantoVolta() {
-  const [compra, setCompra] = useState<'seguro' | 'comum'>('seguro');
-  const [de, setDe] = useState<Fornecedor>('regular');
-  const premio = useNumero(1000);
-  const comissao = useNumero(20, { max: 100 });
-  const pago = useNumero(1000);
-  const seguro = compra === 'seguro';
-  const valorComissao = Math.round(premio.valor * comissao.valor) / 100;
-  const x = contratoPara(true, { premio: premio.valor, comissao: valorComissao }, de);
-  const volta = seguro ? x.volta : creditoDaCompra(pago.valor, de);
+function Lista({ resposta, item, abrir }: { resposta: Resposta; item?: string; abrir: Abrir }) {
+  const [sinal, titulo] = RESPOSTAS[resposta];
   return (
-    <>
-      <div className="controles">
-        <Segmento titulo="O que você comprou" valor={compra} mudar={setCompra} opcoes={[['seguro', 'Um seguro'], ['comum', 'Outro serviço ou produto']]} />
-        {seguro ? (
-          <>
-            <CampoNumero rotulo="Prêmio sem tributo (R$)" dica="Está na apólice ou na proposta." campo={premio} />
-            <CampoNumero rotulo="Comissão (% do prêmio)" dica="Pergunte ao corretor." campo={comissao} max={100} />
-          </>
-        ) : <CampoNumero rotulo="Valor pago (R$)" dica="O total da nota, com o tributo." campo={pago} />}
-        <Segmento titulo={seguro ? 'O corretor está' : 'O fornecedor está'} valor={de} mudar={setDe} opcoes={[['regular', 'Fora do DAS'], ['simples', 'No Simples, tudo no DAS']]} />
+    <div className={`lado ${resposta}`}>
+      <h3><i aria-hidden="true">{sinal}</i>{titulo}</h3>
+      {PERFIS.filter((p) => p.credita === resposta).map((p) => <UmPerfil key={p.id} p={p} pedido={p.id === item} abrir={abrir} />)}
+    </div>
+  );
+}
+
+const INICIO = { compra: 0, premio: EXEMPLO.premio, comissao: 20, pago: 1000, das: 0 };
+const LIMITES: Limites<typeof INICIO> = { compra: [0, 1, 1], premio: [0, 1e9], comissao: [0, 100], pago: [0, 1e9], das: [0, 1, 1] };
+
+function QuantoVolta() {
+  const { valores: v, mudar, mudou, voltar } = useCenario('credito', { visao: 'geral', aba: 'credito' }, INICIO, LIMITES);
+  const seguro = v.compra === 0;
+  const de = v.das ? 'simples' : 'regular';
+  const x = contratoPara(true, { premio: v.premio, comissao: r2((v.premio * v.comissao) / 100) }, de);
+  const volta = seguro ? x.volta : creditoDaCompra(v.pago, de);
+  const taxaDaCorretagem = v.das ? `${pct(FATIA_DO_DAS, 2)} da comissão, em corretora de ${RECEITA_SIMPLES}` : `${pct(aliquotaCorretagem(2027), 2)} sobre a comissão sem o ISS de 5%`;
+  return (
+    <Bloco titulo="Quanto volta para você" intro="Escreva os valores da sua apólice ou da nota. A conta usa as alíquotas de 2027 e vale para quem está no regime regular." acoes={<BotaoCompartilhar titulo="Quanto volta de crédito" />}>
+      <div className="mesa">
+        <Painel titulo="Os seus valores" mudou={mudou} voltar={voltar} aoVivo={[['Volta', reais(volta)]]}>
+          <div><Escolher titulo="O que você comprou" valor={v.compra} mudar={(compra) => mudar({ compra })} opcoes={[[0, 'Um seguro'], [1, 'Outra compra']]} /></div>
+          {seguro ? (
+            <>
+              <div><Digitar rotulo="Prêmio pago" dica="O total, com IBS e CBS dentro. Está no boleto." valor={v.premio} max={1e9} mudar={(premio) => mudar({ premio })} /></div>
+              <div><Digitar rotulo="Comissão do corretor" dica="Parte do prêmio. Pergunte ao corretor." unidade="%" valor={v.comissao} max={100} mudar={(comissao) => mudar({ comissao })} /></div>
+            </>
+          ) : <div><Digitar rotulo="Valor pago" dica="O total da nota, com o tributo." valor={v.pago} max={1e9} mudar={(pago) => mudar({ pago })} /></div>}
+          <div><Escolher titulo={seguro ? 'O corretor está' : 'O fornecedor está'} valor={v.das} mudar={(das) => mudar({ das })} opcoes={[[0, 'Fora do DAS'], [1, 'No DAS']]} /></div>
+        </Painel>
+        <div className="corrido">
+          <p className="frase-do-topo"><b className="numero">{seguro ? '' : 'até '}{reais(volta)}</b> é o crédito de quem está no regime regular. Pessoa física, MEI e empresa no DAS não recuperam nada.</p>
+          <Conta
+            linhas={[
+              seguro && { nome: 'Tributo do prêmio', valor: reais(x.tributo), nota: `${pct(aliquotaFinanceira(2027).total, 2)} sobre ${reais(x.base)}, que é o prêmio menos a comissão, dividido por ${num(1 + aliquotaFinanceira(2027).total, 4)}` },
+              seguro && { nome: 'Tributo da corretagem', valor: reais(x.corretagem), nota: `${taxaDaCorretagem}, se a nota trouxer você como segurado` },
+              !seguro && { nome: 'Tributo contido na nota', valor: reais(volta), nota: v.das ? `${pct(FATIA_DO_DAS, 2)} do valor, em prestador do Anexo III com ${RECEITA_SIMPLES}` : `alíquota geral de ${pct(ALIQUOTAS.aliquota_geral.total)}. ICMS ou ISS dentro do preço diminuem o crédito` },
+              { nome: 'Crédito', valor: reais(volta), total: true },
+            ]}
+          />
+          <Regras regras={seguro ? ['credito-do-segurado', 'credito-sobre-corretagem', ...(v.das ? ['credito-de-quem-paga-comissao'] : [])] : ['quando-nasce-o-credito', v.das ? 'simples-nao-credita' : 'aliquota-geral']} />
+        </div>
       </div>
-      <Destaques
-        itens={[
-          { valor: `${seguro ? '' : 'até '}${reais(volta)}`, texto: 'voltam para quem está no regime regular' },
-          { valor: reais(0), texto: 'voltam para pessoa física, MEI e Simples no DAS' },
-        ]}
-      />
-      <dl className="conta-credito">
-        {seguro ? (
-          <>
-            <Linha nome="Tributo do prêmio" valor={reais(x.tributo)} graus={['norma']} nota={`${pct(aliquotaFinanceira(2027).total, 2)} sobre ${reais(x.base)}, que é o prêmio menos a comissão`} />
-            <Linha nome="Tributo da corretagem" valor={reais(x.corretagem)} graus={[de === 'regular' ? 'norma' : 'estimativa']} nota={de === 'regular' ? `${pct(aliquotaCorretagem(2027), 2)} sobre a comissão sem o ISS de 5%, se o corretor identificar você na nota` : `${pct(FATIA_DO_DAS, 2)} da comissão, em corretora de ${RECEITA_SIMPLES}, se ela identificar você na nota`} />
-          </>
-        ) : (
-          <Linha nome="Tributo contido na nota" valor={reais(volta)} graus={[de === 'regular' ? 'norma' : 'estimativa']} nota={de === 'regular' ? `alíquota geral de ${pct(ALIQUOTAS.aliquota_geral.total)}. ICMS ou ISS dentro do preço diminuem o crédito` : `${pct(FATIA_DO_DAS, 2)} do valor, em prestador do Anexo III com ${RECEITA_SIMPLES}`} />
-        )}
-        <Linha nome="Crédito" valor={reais(volta)} total />
-      </dl>
-    </>
+    </Bloco>
   );
 }
 
 export function Credito({ item, abrir }: { item?: string; abrir: Abrir }) {
-  useEffect(() => {
-    if (item) document.getElementById(`credito-${item}`)?.scrollIntoView();
-  }, [item]);
   return (
-    <>
-      <h2>Quem toma crédito, e quem não toma</h2>
-      <p><Texto>Crédito é o IBS e a CBS que você pagou em uma compra e abate do que deve. Pagar tributo na compra não basta. São três condições, e as três precisam valer ao mesmo tempo.</Texto></p>
+    <Pagina titulo="Quem toma crédito, e quem não toma" guia="Crédito é o IBS e a CBS que você pagou em uma compra e abate do que deve. São três condições, e as três precisam valer ao mesmo tempo.">
       <ol className="condicoes">
-        {CONDICOES.map((c) => <li key={c.titulo}><b>{c.titulo}</b><p>{c.texto}</p><Normas ids={normasDe([c.regra]).map((n) => n.id).slice(-1)} abrir={abrir} /></li>)}
-      </ol>
-      <Secao titulo="Ache o seu caso" intro="O selo diz a resposta. Toque para ver o que você credita, o que o seu cliente credita e o cuidado a tomar.">
-        {GRUPOS.map((g) => (
-          <div className="grupo-credito" key={g.id}>
-            <h4>{g.nome}</h4>
-            {PERFIS.filter((p) => p.grupo === g.id).map((p) => <Caso key={p.id} p={p} aberto={p.id === item} abrir={abrir} />)}
-          </div>
+        {CONDICOES.map((c, i) => (
+          <li key={c.titulo}>
+            <span className="numero" aria-hidden="true">{i + 1}</span>
+            <div><h2>{c.titulo}</h2><p>{c.texto} <BaseLegal regras={[c.regra]} /></p></div>
+          </li>
         ))}
-      </Secao>
-      <Secao titulo="Quanto volta para você" intro="Troque os valores. A conta usa as alíquotas de 2027.">
-        <QuantoVolta />
-        <p className="apoio"><Selos graus={['exemplo']} />Os valores que aparecem ao abrir são inventados. No seguro, a conta considera só prêmio e comissão, sem rendimento das reservas nem devolução.</p>
-      </Secao>
-      <DeOndeVem ids={['regime-regular-credita', 'simples-nao-credita', 'quem-nao-e-contribuinte', 'imune-anula-credito', 'presumido-sem-credito-hoje', 'uso-pessoal', 'quando-nasce-o-credito', 'credito-do-segurado', 'credito-sobre-corretagem', 'comissao-de-quem-credita', 'deduzir-ou-creditar', 'resseguro-mantem-credito', 'resseguro-sem-credito-ao-comprador', 'aliquota-geral', 'nanoempreendedor', 'simples-aliquota', 'exemplos-ficticios']} />
-    </>
+      </ol>
+      <Bloco titulo="Ache o seu caso" intro="Toque no nome para ver quanto volta em um seguro, o que o seu cliente credita e o cuidado a tomar.">
+        <div className="duas lados">
+          <div><Lista resposta="sim" item={item} abrir={abrir} /></div>
+          <div>
+            <Lista resposta="nao" item={item} abrir={abrir} />
+            <Lista resposta="depende" item={item} abrir={abrir} />
+          </div>
+        </div>
+      </Bloco>
+      <QuantoVolta />
+      <Seguir
+        abrir={abrir}
+        passos={[
+          { para: 'contratos/creditos', texto: 'Na companhia, o que abate a base e o que gera crédito.' },
+          { para: 'autonomo/cliente/empresa', nome: 'Falar com o cliente empresa', texto: 'A mensagem pronta para explicar o crédito.' },
+          { para: 'executivo/impacto/seguradora', nome: 'O peso do crédito na companhia', texto: 'Troque a parte de clientes empresa e veja a conta mudar.' },
+        ]}
+      />
+    </Pagina>
   );
 }

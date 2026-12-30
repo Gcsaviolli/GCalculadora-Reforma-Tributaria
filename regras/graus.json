@@ -2,7 +2,7 @@
   "norma": {
     "rotulo": "Lei",
     "selo": "contorno",
-    "significado": "Lei, decreto, resolução ou manual em vigor."
+    "significado": "Está em lei, decreto, resolução ou manual em vigor."
   },
   "jurisprudencia": {
     "rotulo": "Julgado",
@@ -57,6 +57,6 @@
   "exemplo": {
     "rotulo": "Exemplo ilustrativo",
     "selo": "dourado",
-    "significado": "GCS Seguradora, GCS Corretora e as demais entidades GCS são fictícias. Todos os valores foram inventados."
+    "significado": "GCS Seguradora, GCS Corretora e as demais entidades GCS são fictícias. Nenhum valor é de empresa real."
   }
 }

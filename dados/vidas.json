@@ -8,7 +8,8 @@
       "familia": "Automóvel",
       "quem": "Uma motorista segura o carro de passeio por um ano",
       "perfil": "sem_credito",
-      "licao": "O IOF de 7,38% desaparece, e a batida passa a reduzir a base de IBS e CBS.",
+      "licao": "A motorista deixa de pagar IOF. O tributo da companhia sobe, e a batida só reduz a base no mês em que o conserto é pago.",
+      "para_o_corretor": "Uma venda, uma nota. A batida não mexe na comissão.",
       "iof": 0.0738,
       "margem_estimada": 0.26,
       "etapas": [
@@ -39,7 +40,11 @@
               640
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            12
+          ]
         },
         {
           "quando": "Agosto de 2027",
@@ -52,7 +57,11 @@
               1920
             ]
           ],
-          "corretor": "O sinistro não mexe na comissão."
+          "corretor": "O sinistro não mexe na comissão.",
+          "corrido": [
+            3,
+            11
+          ]
         },
         {
           "quando": "Setembro de 2027",
@@ -64,6 +73,10 @@
               "salvados",
               120
             ]
+          ],
+          "corrido": [
+            1,
+            8
           ]
         },
         {
@@ -76,6 +89,10 @@
               "rendimento",
               190
             ]
+          ],
+          "corrido": [
+            6,
+            7
           ]
         },
         {
@@ -84,7 +101,11 @@
           "titulo": "Fim da vigência",
           "texto": "O seguro vence. Nada mais entra na base. Se a motorista renovar, começa outro contrato, com nova apuração.",
           "movimentos": [],
-          "corretor": "Sem renovação, não há nova comissão nem nova nota."
+          "corretor": "Sem renovação, não há nova comissão nem nova nota.",
+          "corrido": [
+            1,
+            1
+          ]
         }
       ]
     },
@@ -94,7 +115,8 @@
       "familia": "Casa",
       "quem": "Uma família segura o apartamento contra incêndio e roubo",
       "perfil": "sem_credito",
-      "licao": "Sem sinistro para deduzir, a base fica maior. Mesmo assim o tributo cai, porque o IOF acaba.",
+      "licao": "Sem sinistro para deduzir, o tributo da companhia sobe. A família deixa de pagar um IOF maior do que esse aumento.",
+      "para_o_corretor": "A comissão entra uma vez só, e o contrato acaba sem devolução.",
       "iof": 0.0738,
       "margem_estimada": 0.46,
       "etapas": [
@@ -121,7 +143,11 @@
               195
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            12
+          ]
         },
         {
           "quando": "Fevereiro de 2028",
@@ -133,6 +159,10 @@
               "rendimento",
               39
             ]
+          ],
+          "corrido": [
+            10,
+            11
           ]
         },
         {
@@ -141,7 +171,11 @@
           "titulo": "Fim sem sinistro",
           "texto": "O contrato vence sem uso. A margem inteira já foi tributada.",
           "movimentos": [],
-          "corretor": "O contrato termina sem devolução de comissão."
+          "corretor": "O contrato termina sem devolução de comissão.",
+          "corrido": [
+            1,
+            1
+          ]
         }
       ]
     },
@@ -151,7 +185,8 @@
       "familia": "Pessoas",
       "quem": "A GCS Têxtil segura 200 empregados",
       "perfil": "sem_credito",
-      "licao": "O IOF de hoje é de só 0,38%. Como há pouco imposto para sair, a conta nova tende a subir.",
+      "licao": "O IOF de hoje é de só 0,38%. O fim dele quase não aparece no preço, e o tributo da companhia sobe.",
+      "para_o_corretor": "Dois empregados saem da empresa, e uma parte da comissão volta.",
       "iof": 0.0038,
       "margem_estimada": 0.36,
       "etapas": [
@@ -178,7 +213,11 @@
               30000
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            12
+          ]
         },
         {
           "quando": "Agosto de 2027",
@@ -191,7 +230,11 @@
               50000
             ]
           ],
-          "corretor": "O pagamento à família não mexe na comissão."
+          "corretor": "O pagamento à família não mexe na comissão.",
+          "corrido": [
+            4,
+            11
+          ]
         },
         {
           "quando": "Outubro de 2027",
@@ -201,14 +244,18 @@
           "movimentos": [
             [
               "restituicao",
-              1200
+              500
             ],
             [
               "estorno_comissao",
-              300
+              125
             ]
           ],
-          "corretor": "Parte da comissão volta para a companhia. O tributo acompanha o que ficou, mas ainda falta documento próprio para o ajuste."
+          "corretor": "Parte da comissão volta para a companhia. O tributo acompanha o que ficou, mas ainda falta documento próprio para o ajuste.",
+          "corrido": [
+            2,
+            7
+          ]
         },
         {
           "quando": "Fevereiro de 2028",
@@ -220,6 +267,10 @@
               "rendimento",
               7200
             ]
+          ],
+          "corrido": [
+            4,
+            5
           ]
         },
         {
@@ -228,7 +279,11 @@
           "titulo": "Fim da vigência",
           "texto": "A apólice vence e a empresa negocia a renovação.",
           "movimentos": [],
-          "corretor": "A renovação gera nova comissão e nova nota."
+          "corretor": "A renovação gera nova comissão e nova nota.",
+          "corrido": [
+            1,
+            1
+          ]
         }
       ]
     },
@@ -239,6 +294,7 @@
       "quem": "Um cliente segura o empréstimo de 24 meses",
       "perfil": "sem_credito",
       "licao": "O empréstimo é quitado antes da hora. O cancelamento devolve prêmio e comissão, e desfaz parte do tributo.",
+      "para_o_corretor": "O cliente quita a dívida antes, e mais da metade da comissão volta.",
       "iof": 0.0038,
       "margem_estimada": 0.5,
       "etapas": [
@@ -265,7 +321,11 @@
               320
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            24
+          ]
         },
         {
           "quando": "Dezembro de 2027",
@@ -277,6 +337,10 @@
               "rendimento",
               40
             ]
+          ],
+          "corrido": [
+            8,
+            23
           ]
         },
         {
@@ -294,7 +358,11 @@
               186.67
             ]
           ],
-          "corretor": "A comissão dos 14 meses que faltavam volta para a companhia. É o fim do contrato."
+          "corretor": "A comissão dos 14 meses que faltavam volta para a companhia. É o fim do contrato.",
+          "corrido": [
+            1,
+            1
+          ]
         }
       ]
     },
@@ -305,6 +373,7 @@
       "quem": "Um casal viaja quinze dias ao exterior",
       "perfil": "sem_credito",
       "licao": "A vida inteira cabe em um mês. Prêmio, comissão e despesa médica entram na mesma apuração.",
+      "para_o_corretor": "Venda, nota e fim do contrato no mesmo mês.",
       "iof": 0.0038,
       "margem_estimada": 0.25,
       "etapas": [
@@ -352,7 +421,11 @@
           "titulo": "Volta para casa",
           "texto": "A cobertura acaba no desembarque. Não há mais nada a apurar.",
           "movimentos": [],
-          "corretor": "O contrato termina. Não há comissão a devolver."
+          "corretor": "O contrato termina. Não há comissão a devolver.",
+          "corrido": [
+            1,
+            1
+          ]
         }
       ]
     },
@@ -363,6 +436,7 @@
       "quem": "Uma família financia a casa pelo SFH e paga o seguro todo mês",
       "perfil": "sem_credito",
       "licao": "Hoje não há IOF. A conta nova parte de um valor maior e ainda sobe com a alíquota, até 2033.",
+      "para_o_corretor": "A comissão chega todo mês até 2033. No caminho, a alíquota sobe e o ISS acaba.",
       "iof": 0,
       "margem_estimada": 0.58,
       "etapas": [
@@ -381,7 +455,11 @@
               105
             ]
           ],
-          "corretor": "A comissão vem em parcelas, junto com o prêmio."
+          "corretor": "A comissão vem em parcelas, junto com o prêmio.",
+          "corrido": [
+            10,
+            10
+          ]
         },
         {
           "quando": "2028",
@@ -398,7 +476,11 @@
               126
             ]
           ],
-          "corretor": "Nada muda para o corretor neste ano."
+          "corretor": "Nada muda para o corretor neste ano.",
+          "corrido": [
+            12,
+            12
+          ]
         },
         {
           "quando": "2029",
@@ -415,7 +497,11 @@
               126
             ]
           ],
-          "corretor": "Fora do Simples, o ISS começa a cair e a alíquota de IBS e CBS sobe."
+          "corretor": "Fora do Simples, o ISS começa a cair e a alíquota de IBS e CBS sobe.",
+          "corrido": [
+            12,
+            12
+          ]
         },
         {
           "quando": "2030",
@@ -432,7 +518,11 @@
               126
             ]
           ],
-          "corretor": "Fora do Simples, o ISS cai para 80% do valor de hoje."
+          "corretor": "Fora do Simples, o ISS cai para 80% do valor de hoje.",
+          "corrido": [
+            12,
+            12
+          ]
         },
         {
           "quando": "2031",
@@ -449,7 +539,11 @@
               126
             ]
           ],
-          "corretor": "Fora do Simples, o ISS cai para 70%."
+          "corretor": "Fora do Simples, o ISS cai para 70%.",
+          "corrido": [
+            12,
+            12
+          ]
         },
         {
           "quando": "2032",
@@ -466,7 +560,11 @@
               126
             ]
           ],
-          "corretor": "Fora do Simples, o ISS cai para 60%, no último ano em que existe."
+          "corretor": "Fora do Simples, o ISS cai para 60%, no último ano em que existe.",
+          "corrido": [
+            12,
+            12
+          ]
         },
         {
           "quando": "2033",
@@ -483,7 +581,11 @@
               126
             ]
           ],
-          "corretor": "O ISS acaba. Fora do Simples, a corretagem paga a mesma alíquota do seguro. O contrato termina."
+          "corretor": "O ISS acaba. Fora do Simples, a corretagem paga a mesma alíquota do seguro. O contrato termina.",
+          "corrido": [
+            12,
+            12
+          ]
         }
       ]
     },
@@ -493,11 +595,12 @@
       "familia": "Rural",
       "quem": "Um produtor segura cem hectares de soja contra a seca",
       "perfil": "sem_credito",
-      "licao": "A seca faz a indenização passar do prêmio. A base negativa abate a de outros contratos, e o resseguro não entra na conta nova.",
+      "licao": "A seca faz a indenização passar do prêmio. A base negativa abate outros contratos de quem não toma crédito, e o resseguro não entra na conta nova.",
+      "para_o_corretor": "Uma safra, uma comissão. A seca não muda a nota.",
       "iof": 0,
       "margem_estimada": 0.38,
       "liga": {
-        "tela": "resseguradora/vida/quota-parte",
+        "tela": "contratos/resseguro/quota-parte",
         "texto": "Ver o mesmo risco na resseguradora"
       },
       "etapas": [
@@ -524,7 +627,11 @@
               2160
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            7
+          ]
         },
         {
           "quando": "Novembro de 2027",
@@ -536,6 +643,10 @@
               "resseguro",
               10800
             ]
+          ],
+          "corrido": [
+            1,
+            6
           ]
         },
         {
@@ -553,7 +664,11 @@
               18000
             ]
           ],
-          "corretor": "O sinistro não mexe na comissão."
+          "corretor": "O sinistro não mexe na comissão.",
+          "corrido": [
+            3,
+            5
+          ]
         },
         {
           "quando": "Abril de 2028",
@@ -561,7 +676,11 @@
           "titulo": "Fim da safra",
           "texto": "A colheita encerra a cobertura. O que faltou de base abate outros contratos do mês ou os meses seguintes, por até cinco anos.",
           "movimentos": [],
-          "corretor": "A próxima safra gera outro contrato e outra comissão."
+          "corretor": "A próxima safra gera outro contrato e outra comissão.",
+          "corrido": [
+            2,
+            2
+          ]
         }
       ]
     },
@@ -572,6 +691,7 @@
       "quem": "A GCS Móveis segura a loja contra incêndio e roubo",
       "perfil": "com_credito",
       "licao": "A empresa recupera todo o tributo do prêmio. Em troca, o sinistro não reduz a base da companhia.",
+      "para_o_corretor": "Com a loja identificada na nota, ela credita o tributo da corretagem.",
       "iof": 0.0738,
       "margem_estimada": 0.74,
       "etapas": [
@@ -598,7 +718,11 @@
               2080
             ]
           ],
-          "corretor": "Aqui a nota vale mais: sem identificar o segurado, a loja perde o crédito da corretagem."
+          "corretor": "Aqui a nota vale mais: sem identificar o segurado, a loja perde o crédito da corretagem.",
+          "corrido": [
+            1,
+            12
+          ]
         },
         {
           "quando": "Setembro de 2027",
@@ -615,7 +739,11 @@
               552.5
             ]
           ],
-          "corretor": "O sinistro não mexe na comissão."
+          "corretor": "O sinistro não mexe na comissão.",
+          "corrido": [
+            5,
+            11
+          ]
         },
         {
           "quando": "Março de 2028",
@@ -623,7 +751,11 @@
           "titulo": "Fim da vigência",
           "texto": "O contrato vence. A loja já recuperou como crédito o tributo que pagou.",
           "movimentos": [],
-          "corretor": "A renovação gera nova comissão e nova nota."
+          "corretor": "A renovação gera nova comissão e nova nota.",
+          "corrido": [
+            6,
+            6
+          ]
         }
       ]
     },
@@ -633,11 +765,12 @@
       "familia": "Empresas",
       "quem": "A GCS Construções segura a obra de um galpão por dois anos",
       "perfil": "com_credito",
-      "licao": "A obra atrasa e o contrato é prorrogado. Quase todo o risco vai para o resseguro, que deixa de reduzir a base.",
+      "licao": "A obra atrasa e o contrato é prorrogado. A maior parte do risco vai para o resseguro, que deixa de reduzir a base.",
+      "para_o_corretor": "A obra atrasa, e o endosso pede outra nota.",
       "iof": 0.0738,
       "margem_estimada": 0.86,
       "liga": {
-        "tela": "resseguradora/vida/facultativo",
+        "tela": "contratos/resseguro/facultativo",
         "texto": "Ver a mesma obra na resseguradora"
       },
       "etapas": [
@@ -668,7 +801,11 @@
               8400
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            18
+          ]
         },
         {
           "quando": "Maio de 2027",
@@ -680,6 +817,10 @@
               "resseguro",
               42000
             ]
+          ],
+          "corrido": [
+            1,
+            17
           ]
         },
         {
@@ -701,7 +842,11 @@
               4200
             ]
           ],
-          "corretor": "O endosso é outro negócio. O corretor emite outra nota."
+          "corretor": "O endosso é outro negócio. O corretor emite outra nota.",
+          "corrido": [
+            15,
+            16
+          ]
         },
         {
           "quando": "Março de 2029",
@@ -709,7 +854,11 @@
           "titulo": "Entrega do galpão",
           "texto": "A obra termina sem sinistro e a cobertura acaba.",
           "movimentos": [],
-          "corretor": "O contrato termina sem devolução de comissão."
+          "corretor": "O contrato termina sem devolução de comissão.",
+          "corrido": [
+            7,
+            7
+          ]
         }
       ]
     },
@@ -720,6 +869,7 @@
       "quem": "Uma clínica do Simples se protege contra erro de procedimento",
       "perfil": "sem_credito",
       "licao": "O prêmio é tributado em 2027 e a reclamação só chega em 2029. A dedução vale a alíquota do ano em que o dinheiro sai.",
+      "para_o_corretor": "A indenização só sai em 2029. Para o corretor, o contrato já tinha acabado.",
       "iof": 0.0738,
       "margem_estimada": 0.55,
       "etapas": [
@@ -746,7 +896,11 @@
               1200
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            12
+          ]
         },
         {
           "quando": "Março de 2028",
@@ -759,7 +913,11 @@
               600
             ]
           ],
-          "corretor": "Para o corretor, a vida do contrato acaba aqui."
+          "corretor": "Para o corretor, a vida do contrato acaba aqui.",
+          "corrido": [
+            11,
+            11
+          ]
         },
         {
           "quando": "Maio de 2029",
@@ -788,7 +946,8 @@
       "familia": "Garantia",
       "quem": "A GCS Construções garante ao município a entrega de uma escola",
       "perfil": "sem_credito",
-      "licao": "Hoje não há IOF e o resseguro reduz PIS e Cofins. Na regra nova, a base passa a ser quase todo o prêmio.",
+      "licao": "Hoje não há IOF e o resseguro reduz PIS e Cofins. Na regra nova, só a comissão reduz a base.",
+      "para_o_corretor": "Quem paga é a construtora. O segurado, que vai na nota, é o município.",
       "iof": 0,
       "margem_estimada": 0.82,
       "etapas": [
@@ -815,7 +974,11 @@
               4400
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            23
+          ]
         },
         {
           "quando": "Junho de 2027",
@@ -827,6 +990,10 @@
               "resseguro",
               13000
             ]
+          ],
+          "corrido": [
+            1,
+            22
           ]
         },
         {
@@ -839,6 +1006,10 @@
               "rendimento",
               1500
             ]
+          ],
+          "corrido": [
+            18,
+            21
           ]
         },
         {
@@ -847,7 +1018,11 @@
           "titulo": "Escola entregue",
           "texto": "O município recebe a obra e libera a garantia. O contrato acaba sem indenização.",
           "movimentos": [],
-          "corretor": "A garantia é liberada. Não há comissão a devolver."
+          "corretor": "A garantia é liberada. Não há comissão a devolver.",
+          "corrido": [
+            3,
+            3
+          ]
         }
       ]
     },
@@ -858,6 +1033,7 @@
       "quem": "A GCS Eletrônicos segura as entregas por rodovia",
       "perfil": "com_credito",
       "licao": "O prêmio acompanha as viagens. No fechamento, a companhia devolve o que cobrou a mais, e o crédito da empresa diminui.",
+      "para_o_corretor": "Houve menos viagens que o previsto, e uma parte da comissão volta.",
       "iof": 0.0738,
       "margem_estimada": 0.8,
       "etapas": [
@@ -888,7 +1064,11 @@
               4800
             ]
           ],
-          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário."
+          "corretor": "O corretor emite uma nota só para este negócio. A companhia é a tomadora e o segurado é o destinatário.",
+          "corrido": [
+            1,
+            12
+          ]
         },
         {
           "quando": "Outubro de 2027",
@@ -905,7 +1085,11 @@
               2400
             ]
           ],
-          "corretor": "O roubo não mexe na comissão."
+          "corretor": "O roubo não mexe na comissão.",
+          "corrido": [
+            6,
+            11
+          ]
         },
         {
           "quando": "Março de 2028",
@@ -922,7 +1106,11 @@
               300
             ]
           ],
-          "corretor": "A comissão volta na mesma proporção do prêmio. O contrato termina."
+          "corretor": "A comissão volta na mesma proporção do prêmio. O contrato termina.",
+          "corrido": [
+            5,
+            5
+          ]
         }
       ]
     }
@@ -936,7 +1124,7 @@
       "perfil": "local",
       "licao": "O prêmio aceito não paga nada. O crédito das compras vira direito a receber.",
       "liga": {
-        "tela": "seguradora/vida/agricola",
+        "tela": "contratos/seguro/agricola",
         "texto": "Ver o contrato do produtor"
       },
       "etapas": [
@@ -944,7 +1132,7 @@
           "quando": "Julho de 2027",
           "ano": 2027,
           "titulo": "Contrato anual",
-          "texto": "A cedente repassa 60% dos prêmios de cem produtores. Entre eles está o da visão Seguradora.",
+          "texto": "A cedente repassa 60% dos prêmios de cem produtores. Um deles é o do contrato agrícola desta página.",
           "movimentos": [
             [
               "premio_aceito",
@@ -962,6 +1150,10 @@
               "comissao",
               129600
             ]
+          ],
+          "corrido": [
+            1,
+            12
           ]
         },
         {
@@ -974,6 +1166,10 @@
               "retrocessao",
               324000
             ]
+          ],
+          "corrido": [
+            1,
+            11
           ]
         },
         {
@@ -986,6 +1182,10 @@
               "compra",
               22100
             ]
+          ],
+          "corrido": [
+            3,
+            10
           ]
         },
         {
@@ -998,6 +1198,10 @@
               "sinistro",
               420000
             ]
+          ],
+          "corrido": [
+            2,
+            7
           ]
         },
         {
@@ -1005,7 +1209,11 @@
           "ano": 2028,
           "titulo": "Prestação de contas",
           "texto": "As partes acertam as contas e o contrato termina. Sobra o crédito das compras.",
-          "movimentos": []
+          "movimentos": [],
+          "corrido": [
+            5,
+            5
+          ]
         }
       ]
     },
@@ -1043,6 +1251,10 @@
               "retrocessao",
               120000
             ]
+          ],
+          "corrido": [
+            1,
+            12
           ]
         },
         {
@@ -1055,6 +1267,10 @@
               "compra",
               11050
             ]
+          ],
+          "corrido": [
+            4,
+            11
           ]
         },
         {
@@ -1067,6 +1283,10 @@
               "sinistro",
               140000
             ]
+          ],
+          "corrido": [
+            3,
+            7
           ]
         },
         {
@@ -1074,7 +1294,11 @@
           "ano": 2028,
           "titulo": "Encerramento",
           "texto": "A carteira volta para a cedente e as contas são fechadas.",
-          "movimentos": []
+          "movimentos": [],
+          "corrido": [
+            4,
+            4
+          ]
         }
       ]
     },
@@ -1083,8 +1307,8 @@
       "nome": "Excesso de danos por risco",
       "familia": "Não proporcional",
       "quem": "A resseguradora paga o que passar de R$ 5 milhões no incêndio de uma fábrica",
-      "perfil": "admitida",
-      "licao": "A resseguradora admitida tem alíquota zero. A conta não lhe dá crédito de compras, porque não foi localizada orientação.",
+      "perfil": "admitida_apoio",
+      "licao": "O escritório no Brasil só dá apoio. Por isso quem cede paga hoje PIS e Cofins de importação, que acabam em março.",
       "etapas": [
         {
           "quando": "Março de 2027",
@@ -1108,6 +1332,10 @@
               "compra",
               22100
             ]
+          ],
+          "corrido": [
+            1,
+            12
           ]
         },
         {
@@ -1120,6 +1348,10 @@
               "sinistro",
               400000
             ]
+          ],
+          "corrido": [
+            6,
+            11
           ]
         },
         {
@@ -1132,6 +1364,10 @@
               "premio_aceito",
               30000
             ]
+          ],
+          "corrido": [
+            5,
+            5
           ]
         }
       ]
@@ -1142,7 +1378,7 @@
       "familia": "Não proporcional",
       "quem": "Um vendaval soma centenas de casas e passa do limite da cedente",
       "perfil": "eventual",
-      "licao": "O prêmio vai para o exterior e também tem alíquota zero.",
+      "licao": "O prêmio vai para o exterior com alíquota zero, e a cedente deixa de pagar PIS e Cofins de importação.",
       "etapas": [
         {
           "quando": "Março de 2027",
@@ -1166,6 +1402,10 @@
               "sinistro",
               250000
             ]
+          ],
+          "corrido": [
+            3,
+            12
           ]
         },
         {
@@ -1178,6 +1418,10 @@
               "premio_aceito",
               60000
             ]
+          ],
+          "corrido": [
+            1,
+            9
           ]
         },
         {
@@ -1185,7 +1429,11 @@
           "ano": 2028,
           "titulo": "Fim do contrato",
           "texto": "O ano termina sem outro evento.",
-          "movimentos": []
+          "movimentos": [],
+          "corrido": [
+            8,
+            8
+          ]
         }
       ]
     },
@@ -1223,6 +1471,10 @@
               "compra",
               33150
             ]
+          ],
+          "corrido": [
+            1,
+            12
           ]
         },
         {
@@ -1235,6 +1487,10 @@
               "sinistro",
               210000
             ]
+          ],
+          "corrido": [
+            11,
+            11
           ]
         },
         {
@@ -1252,9 +1508,9 @@
       "familia": "Caso a caso",
       "quem": "Um contrato só para a obra do galpão da GCS Construções",
       "perfil": "admitida",
-      "licao": "É a outra ponta do seguro de engenharia. O que a companhia cedeu chega aqui com alíquota zero.",
+      "licao": "É a outra ponta do seguro de engenharia. A admitida fecha contratos aqui e paga hoje PIS e Cofins como a local.",
       "liga": {
-        "tela": "seguradora/vida/engenharia",
+        "tela": "contratos/seguro/engenharia",
         "texto": "Ver a mesma obra na companhia"
       },
       "etapas": [
@@ -1280,6 +1536,10 @@
               "comissao",
               4200
             ]
+          ],
+          "corrido": [
+            1,
+            16
           ]
         },
         {
@@ -1296,6 +1556,10 @@
               "comissao",
               420
             ]
+          ],
+          "corrido": [
+            14,
+            15
           ]
         },
         {
@@ -1303,7 +1567,11 @@
           "ano": 2029,
           "titulo": "Entrega do galpão",
           "texto": "A obra termina sem sinistro e o contrato se encerra.",
-          "movimentos": []
+          "movimentos": [],
+          "corrido": [
+            7,
+            7
+          ]
         }
       ]
     },
@@ -1341,6 +1609,10 @@
               "compra",
               16575
             ]
+          ],
+          "corrido": [
+            1,
+            12
           ]
         },
         {
@@ -1353,6 +1625,10 @@
               "sinistro",
               140000
             ]
+          ],
+          "corrido": [
+            8,
+            11
           ]
         },
         {
@@ -1360,7 +1636,11 @@
           "ano": 2028,
           "titulo": "Encerramento",
           "texto": "As contas são fechadas entre as duas resseguradoras.",
-          "movimentos": []
+          "movimentos": [],
+          "corrido": [
+            3,
+            3
+          ]
         }
       ]
     }

@@ -1,0 +1,94 @@
+[
+  {
+    "pergunta": "Quando a cobrança começa?",
+    "resposta": "Em 1º de março de 2027. Até 28 de fevereiro seguem IOF, PIS e Cofins. A data veio de um acordo homologado pelo STF, e o plenário ainda vai julgar, sem dia marcado.",
+    "regras": [
+      "inicio-em-marco"
+    ],
+    "tela": "newsletter/calendario"
+  },
+  {
+    "pergunta": "O seguro vai ficar mais caro?",
+    "resposta": "Depende do produto e da companhia. O IOF, que o cliente paga por cima do prêmio, acaba. O tributo da companhia sobe em quase todos os ramos, e ela decide quanto disso põe no preço. Onde o IOF era baixo ou zero, como em vida, habitacional e garantia, sobra pouco espaço para compensar.",
+    "regras": [
+      "iof-de-hoje",
+      "base-e-a-margem"
+    ],
+    "tela": "contratos/seguro"
+  },
+  {
+    "pergunta": "O que acontece com a apólice que já está em vigor?",
+    "resposta": "Ela não muda sozinha. Aumentar o preço ou reduzir a cobertura por causa do tributo depende de aceite expresso do segurado. A parcela que vence depois de 1º de março também não pode trazer o IOF.",
+    "regras": [
+      "contrato-vigente",
+      "parcela-segue-o-recebimento"
+    ],
+    "tela": "colaborador/seguradora/juridico"
+  },
+  {
+    "pergunta": "Quem recupera o tributo do seguro?",
+    "resposta": "Quem está no regime regular: lucro real, lucro presumido, Simples híbrido e autônomo contribuinte, no seguro usado para trabalhar. A pessoa física que segura o próprio carro e a empresa que paga tudo no DAS não recuperam.",
+    "regras": [
+      "credito-do-segurado",
+      "regime-regular-credita",
+      "simples-nao-credita",
+      "uso-pessoal"
+    ],
+    "tela": "geral/credito"
+  },
+  {
+    "pergunta": "Quanto o corretor vai pagar?",
+    "resposta": "São 8,85% sobre a comissão em 2027 e 2028, para a pessoa física e para a empresa fora do DAS. No Simples, com tudo no DAS, a guia continua do mesmo tamanho. Na leitura desta página, a pessoa física entra com qualquer receita, porque a corretagem não está na lista do MEI.",
+    "regras": [
+      "aliquota-da-corretagem",
+      "corretor-pf-e-contribuinte",
+      "simples-aliquota"
+    ],
+    "tela": "autonomo/quanto"
+  },
+  {
+    "pergunta": "A companhia pode tirar o tributo de dentro da comissão?",
+    "resposta": "A lei não diz quem arca com ele. Se a comissão combinada já inclui o tributo, sobra menos para o corretor. Se o tributo é somado, a comissão fica inteira. O que vale é o contrato, por isso convém acertar por escrito antes de março.",
+    "regras": [
+      "somado-ou-contido",
+      "sem-retencao-na-comissao"
+    ],
+    "tela": "autonomo/cliente/companhia"
+  },
+  {
+    "pergunta": "O ISS acaba?",
+    "resposta": "Acaba em 2033. Até 2028 nada muda. De 2029 a 2032 a alíquota da cidade cai 10%, 20%, 30% e 40%. Só a corretagem paga ISS. Seguro e resseguro não pagam.",
+    "regras": [
+      "iss-diminui",
+      "iss-do-municipio"
+    ],
+    "tela": "geral/iss"
+  },
+  {
+    "pergunta": "O resseguro paga IBS e CBS?",
+    "resposta": "A alíquota é zero. A resseguradora local ainda recebe de volta o tributo das compras. Quem compra resseguro não toma crédito, porque não houve tributo.",
+    "regras": [
+      "resseguro-aliquota-zero",
+      "resseguro-mantem-credito",
+      "resseguro-sem-credito-ao-comprador"
+    ],
+    "tela": "contratos/resseguro"
+  },
+  {
+    "pergunta": "E quando a norma não responde à dúvida?",
+    "resposta": "A plataforma mostra a leitura que adotou, com selo dourado e o risco dela. Em 2027, quem segue uma leitura razoável e fundamentada não é multado por obrigação acessória. O tributo em si não entra nessa proteção.",
+    "regras": [
+      "programa-de-conformidade"
+    ],
+    "tela": "newsletter/normas"
+  },
+  {
+    "pergunta": "Os números daqui são de empresas reais?",
+    "resposta": "Não. Pessoas, contratos e valores GCS são fictícios. A GCS Seguradora inteira parte de demonstrações publicadas, com cada conta alterada por um fator. Alíquotas, artigos, datas e tabelas legais são reais.",
+    "regras": [
+      "exemplos-ficticios",
+      "companhia-gcs"
+    ],
+    "tela": "executivo/impacto/seguradora"
+  }
+]

@@ -192,7 +192,7 @@ def test_proposta_valida_e_aplicada(copia: Path) -> None:
     [
         (proposta(["vigencia", "inicio"], "2027-01-01", "2027-06-01"), "partiu de"),
         (proposta(["vigencia", "nao_existe"], None, 1), "Caminho inexistente"),
-        (proposta(["regime_financeiro", "cronograma", "2027", "cbs"], 0.1075, 0.2), "não fecham"),
+        (proposta(["regime_financeiro", "cronograma", "2027", "cbs"], 0.10746, 0.2), "não fecham"),
         (proposta(["regime_financeiro", "cronograma"], None, None), "partiu de"),
         (proposta(["vigencia", "inicio"], "2027-03-01", "2027-06-01", "https://gov.br.exemplo.com/ato"), "não oficial"),
     ],

@@ -1,6 +1,6 @@
 {
-  "versao": "1.1.0",
-  "atualizado_em": "2026-12-23",
+  "versao": "1.2.0",
+  "atualizado_em": "2026-12-30",
   "vigencia": {
     "inicio": "2027-03-01",
     "status": "em_vigor_aguardando_referendo",
@@ -37,53 +37,67 @@
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
       },
       {
-        "nome": "Manual da DeRE 1.4.0",
-        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 5º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
       }
     ],
-    "nota": "total é a soma de IBS e CBS do art. 233. reducao_iss é a redução do § 10, para serviço também sujeito ao ISS, como a corretagem. A divisão entre CBS e IBS só foi localizada para 2027 e 2028. De 2029 em diante ela depende de ato e fica nula.",
+    "nota": "total é a soma de IBS e CBS do art. 233. reducao_iss é a redução do § 10, para serviço também sujeito ao ISS, como a corretagem. cbs e ibs dividem o total, e cbs_com_iss e ibs_com_iss dividem o que sobra da redução. Metade do IBS é do estado e metade é do município. A divisão de 2027 é a do Ato Conjunto 29. A de 2028 ainda depende de ato, e a conta repete a de 2027. De 2029 em diante ela fica nula.",
     "cronograma": {
       "2027": {
         "total": 0.1085,
         "reducao_iss": 0.02,
-        "cbs": 0.1075,
-        "ibs": 0.001
+        "cbs": 0.10746,
+        "ibs": 0.00104,
+        "cbs_com_iss": 0.08766,
+        "ibs_com_iss": 0.00084
       },
       "2028": {
         "total": 0.1085,
         "reducao_iss": 0.02,
-        "cbs": 0.1075,
-        "ibs": 0.001
+        "cbs": 0.10746,
+        "ibs": 0.00104,
+        "cbs_com_iss": 0.08766,
+        "ibs_com_iss": 0.00084
       },
       "2029": {
         "total": 0.11,
         "reducao_iss": 0.018,
         "cbs": null,
-        "ibs": null
+        "ibs": null,
+        "cbs_com_iss": null,
+        "ibs_com_iss": null
       },
       "2030": {
         "total": 0.1115,
         "reducao_iss": 0.016,
         "cbs": null,
-        "ibs": null
+        "ibs": null,
+        "cbs_com_iss": null,
+        "ibs_com_iss": null
       },
       "2031": {
         "total": 0.113,
         "reducao_iss": 0.014,
         "cbs": null,
-        "ibs": null
+        "ibs": null,
+        "cbs_com_iss": null,
+        "ibs_com_iss": null
       },
       "2032": {
         "total": 0.115,
         "reducao_iss": 0.012,
         "cbs": null,
-        "ibs": null
+        "ibs": null,
+        "cbs_com_iss": null,
+        "ibs_com_iss": null
       },
       "2033": {
         "total": 0.125,
         "reducao_iss": 0.0,
         "cbs": null,
-        "ibs": null
+        "ibs": null,
+        "cbs_com_iss": null,
+        "ibs_com_iss": null
       }
     }
   },
@@ -97,9 +111,24 @@
       {
         "nome": "Resolução do Senado 61",
         "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
+      },
+      {
+        "nome": "Ato Conjunto RFB/CGIBS 29, arts. 2º a 4º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
       }
     ],
     "nota": "Vale para compras comuns em 2027. O uso do mesmo número nos anos seguintes é estimativa, com selo dourado."
+  },
+  "profissao_com_conselho": {
+    "reducao": 0.3,
+    "selo": "contorno",
+    "fontes": [
+      {
+        "nome": "LC 214, art. 127",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art127"
+      }
+    ],
+    "nota": "Corta 30% da alíquota geral em 18 profissões fiscalizadas por conselho. O serviço precisa ser o da profissão."
   },
   "iss_transicao": {
     "selo": "contorno",
@@ -129,9 +158,8 @@
         "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
       }
     ],
-    "nota": "teto em reais por ano. aliquota_2026 e aliquota_2027 são nominais. cbs, ibs e iss são a partilha do DAS a partir de 2027. O ISS dentro do DAS para em 5%. Na sexta faixa, ISS e IBS são pagos fora do DAS.",
+    "nota": "teto em reais por ano. aliquota_2026 e aliquota_2027 são nominais. cbs, ibs e iss são a partilha do DAS a partir de 2027. O ISS dentro do DAS para em 5%. Na sexta faixa, ISS e IBS são pagos fora do DAS, e o IBS é o da corretagem, em regime_financeiro.",
     "teto_iss": 0.05,
-    "ibs_fora_sexta_faixa": 0.001,
     "faixas": [
       {
         "teto": 180000,
@@ -190,18 +218,22 @@
     ]
   },
   "pessoa_fisica": {
-    "limite_certo": 40500,
-    "limite_condicionado": 55000,
+    "limite_anual": 55000,
+    "limite_sem_a_lei_orcamentaria": 40500,
     "selo": "contorno",
-    "nota": "Abaixo do limite anual a pessoa física não é contribuinte de IBS e CBS. O valor maior depende da lei orçamentária.",
+    "nota": "Abaixo do limite anual, a pessoa física com ocupação da lista do MEI não é contribuinte de IBS e CBS. O valor maior depende da lei orçamentária. O corretor de seguros não está na lista e paga com qualquer receita.",
     "fontes": [
       {
         "nome": "LC 214, art. 26, IV",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26"
       },
       {
-        "nome": "LC 238",
+        "nome": "LC 238, arts. 2º e 3º",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+      },
+      {
+        "nome": "Receita, guia do CNPJ da pessoa física, pergunta 16",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
       }
     ]
   },
@@ -211,6 +243,8 @@
     "pis_cofins_companhia": 0.0465,
     "pis_cofins_presumido": 0.0365,
     "pis_cofins_real": 0.0925,
+    "pis_cofins_importacao": 0.0925,
+    "base_do_resseguro_no_exterior": 0.15,
     "iss_padrao": 0.05,
     "nota": "IOF, PIS e Cofins seguem em janeiro e fevereiro de 2027. O ISS não entra na base de PIS e Cofins (STF, Tema 118).",
     "fontes": [
@@ -225,6 +259,10 @@
       {
         "nome": "STF, Tema 118",
         "url": "https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins"
+      },
+      {
+        "nome": "Lei 10.865, arts. 7º, § 1º, e 8º, II",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/L10.865compilado.htm"
       }
     ]
   },

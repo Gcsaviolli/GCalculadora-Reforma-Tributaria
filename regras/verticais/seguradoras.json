@@ -1,8 +1,8 @@
 {
   "vertical": "seguradoras",
   "titulo": "Seguradora",
-  "versao": "1.1.0",
-  "atualizado_em": "2026-12-24",
+  "versao": "1.2.0",
+  "atualizado_em": "2026-12-30",
   "selo": "contorno",
   "base_legal": [
     {
@@ -10,7 +10,7 @@
       "artigos": "art. 223",
       "selo": "contorno",
       "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223",
-      "nota": "Regime de caixa. Soma prêmios e parte do rendimento das reservas. Deduz sinistro pago de quem não toma crédito, restituição, intermediação e cosseguro cedido."
+      "nota": "Regime de caixa. Soma prêmios e parte do rendimento das reservas. Deduz sinistro pago de quem não toma crédito, restituição, intermediação e cosseguro cedido. A provisão só é deduzida no seguro com resgate."
     },
     {
       "norma": "LC 214/2025",
@@ -20,11 +20,25 @@
       "nota": "Soma de IBS e CBS: 10,85% em 2027 e 2028, até 12,50% em 2033."
     },
     {
+      "norma": "Ato Conjunto RFB/CGIBS 29/2026",
+      "artigos": "art. 5º, I",
+      "selo": "contorno",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf",
+      "nota": "Divide os 10,85% de 2027: 10,746% de CBS e 0,104% de IBS, metade do estado e metade do município."
+    },
+    {
+      "norma": "IN RFB 2.121/2022",
+      "artigos": "art. 736",
+      "selo": "contorno",
+      "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866",
+      "nota": "PIS e Cofins de hoje, pela competência. Exclui cosseguro e resseguro cedidos, cancelamentos, a parte do prêmio que vai para as provisões e a indenização paga."
+    },
+    {
       "norma": "Decreto 12.955/2026",
-      "artigos": "arts. 319 a 325",
+      "artigos": "arts. 273 a 280 e 319 a 325",
       "selo": "contorno",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm",
-      "nota": "Regulamenta base, dedução, identificação do segurado e crédito, com a redação do Decreto 13.194."
+      "nota": "Regulamenta a fórmula da base, a base negativa, a dedução, a identificação do segurado e o crédito, com a redação do Decreto 13.194."
     },
     {
       "norma": "CFC, OT 3/2026",
@@ -105,6 +119,22 @@
       "leitura_adotada": "A CBS é registrada no recebimento do prêmio, como nas tabelas do manual e no capítulo 4.",
       "risco": "O texto do item 3.1.1 fala em reconhecer no início do contrato, e a tabela da emissão põe a CBS no valor a receber sem mostrar a contrapartida.",
       "referencia": "Manual da SUSEP de dezembro de 2026, itens 3.1.1 e 4.2"
+    },
+    {
+      "id": "seg-provisao-antiga",
+      "titulo": "Prêmio que estava na provisão no fim de fevereiro",
+      "selo": "dourado",
+      "leitura_adotada": "Não paga PIS e Cofins, que acabam, nem CBS, que segue o recebimento. A página não soma esse ganho em nenhum total.",
+      "risco": "A LC 214, art. 223, § 3º, põe na base a provisão revertida que a companhia retém, e o Decreto 12.955, art. 319, § 3º, limita isso ao seguro com resgate. Não foi localizada orientação.",
+      "referencia": "Decreto 12.955, art. 273, § 1º, I"
+    },
+    {
+      "id": "seg-tributo-no-premio",
+      "titulo": "Tributo embutido no prêmio recebido",
+      "selo": "dourado",
+      "leitura_adotada": "A diferença entre o total recebido e a baixa da conta 113111 vai para uma conta auxiliar da DeRE.",
+      "risco": "Sem ela, a base ficaria menor que a da fórmula do regulamento. Não foi localizado exemplo oficial.",
+      "referencia": "Manual da DeRE 1.4.0, item 1.2.4.5"
     }
   ]
 }

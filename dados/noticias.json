@@ -1,6 +1,6 @@
 {
   "edicao": 0,
-  "atualizado_em": "2026-12-24",
+  "atualizado_em": "2026-12-30",
   "proximas_datas": [
     {
       "data": "2026-12-31",
@@ -35,6 +35,16 @@
       "selo": "contorno"
     },
     {
+      "data": "2027-02-28",
+      "rotulo": "28/02/2027",
+      "titulo": "Corretor e prestador pessoa física precisam ter o CNPJ de cadastro e emitir nota.",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs",
+      "verticais": [
+        "corretores"
+      ],
+      "selo": "contorno"
+    },
+    {
       "data": "2027-03-01",
       "rotulo": "1º/03/2027",
       "titulo": "Começa a cobrança de IBS e CBS no seguro e na corretagem. IOF, PIS e Cofins param.",
@@ -58,9 +68,9 @@
     },
     {
       "data": "2027-03-01",
-      "rotulo": "Março de 2027",
-      "titulo": "Abre a próxima janela do Simples híbrido, com efeito em julho.",
-      "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria",
+      "rotulo": "1º a 31/03/2027",
+      "titulo": "Janela para entrar no Simples híbrido ou sair dele, com efeito em 1º de julho.",
+      "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-190-de-4-de-agosto-de-2026-724454118",
       "verticais": [
         "corretores"
       ],
@@ -79,6 +89,69 @@
     }
   ],
   "itens": [
+    {
+      "id": "ed0-ato-29",
+      "data": "2026-12-29",
+      "data_texto": "29/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 29",
+      "tier": 1,
+      "titulo": "Sai a divisão oficial de 2027: no seguro, 10,746% de CBS e 0,104% de IBS",
+      "resumo": "A soma de 10,85% já estava na lei e não muda. O ato diz quanto vai para cada tributo. Na corretagem, que também paga ISS, são 8,766% de CBS e 0,084% de IBS. Metade do IBS é do estado e metade é do município.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 29",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras"
+      ],
+      "situacao": "Vale de 1º de janeiro a 31 de dezembro de 2027",
+      "efeito_pagina": "A DeRE, as contas e a nota da comissão já usam a divisão nova. O total muda só em centavos, pelo arredondamento de cada parte.",
+      "aba": "dere/mes",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-29"
+      ]
+    },
+    {
+      "id": "ed0-ato-28",
+      "data": "2026-12-29",
+      "data_texto": "29/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 28",
+      "tier": 1,
+      "titulo": "Programa de conformidade de 2026 segue até 28 de fevereiro",
+      "resumo": "As regras do programa de 2026 passam a cobrir janeiro e fevereiro de 2027, enquanto valer o adiamento homologado pelo STF. Quem for avisado de inconsistência nos dados pode corrigir até 28 de fevereiro.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 28",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras"
+      ],
+      "situacao": "Vale até 28/02/2027",
+      "efeito_pagina": "Nenhuma conta muda. A cobrança continua marcada para 1º de março.",
+      "aba": "newsletter/calendario",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-28"
+      ]
+    },
     {
       "id": "ed0-susep-manual",
       "data": "2026-12-24",
@@ -107,7 +180,7 @@
       ],
       "situacao": "Vale a partir de janeiro de 2027",
       "efeito_pagina": "Os lançamentos de todos os contratos trazem o código da SUSEP, e a diferença da estimativa aparece no fim da história do contrato que parte de uma.",
-      "aba": "seguradora/vida/automovel",
+      "aba": "contratos/seguro/automovel",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -174,11 +247,41 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Nenhuma conta muda. As notas de exemplo já são de março de 2027.",
-      "aba": "corretor/nota",
+      "aba": "autonomo/nota",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
         "ato-conjunto-27"
+      ]
+    },
+    {
+      "id": "ed0-cgsn-199",
+      "data": "2026-12-22",
+      "data_texto": "22/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Resolução CGSN 199",
+      "tier": 1,
+      "titulo": "Simples recebe ajustes para 2027, e a tabela da corretagem fica como estava",
+      "resumo": "A Resolução CGSN 199 troca a tabela do comércio a partir de 2029 e o Anexo V. A corretagem está no Anexo III, que não mudou. A empresa do Simples também passa a ter de ajustar a apuração de IBS e CBS quando a nota faltar ou trouxer dado errado.",
+      "url": "https://www.stj.jus.br/internet_docs/biblioteca/clippinglegislacao/Res_199_2026_CGSN.pdf",
+      "fontes": [
+        {
+          "nome": "Resolução CGSN 199, cópia do STJ",
+          "url": "https://www.stj.jus.br/internet_docs/biblioteca/clippinglegislacao/Res_199_2026_CGSN.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Efeito em 1º/01/2027",
+      "efeito_pagina": "Nenhuma conta muda. Conferir a nota antes de fechar o mês evita o ajuste.",
+      "aba": "autonomo/nota",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "cgsn-196"
       ]
     },
     {
@@ -189,7 +292,7 @@
       "fonte_nome": "SUSEP, notícias",
       "tier": 1,
       "titulo": "SUSEP atualiza as regras do registro de corretores",
-      "resumo": "A Resolução SUSEP 111 trata de habilitação, registro, prepostos e pagamento de comissão. Vigora um ano depois da publicação. Não é norma de tributo.",
+      "resumo": "A Resolução SUSEP 111 detalha registro, prepostos e pagamento de comissão, e vale um ano depois da publicação. A Resolução CNSP 493, que ela regulamenta, vale já a partir de 17 de janeiro de 2027. Nenhuma das duas trata de tributo.",
       "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-publica-norma-que-atualiza-regras-para-corretores-de-seguros-e-entidades-autorreguladoras",
       "fontes": [
         {
@@ -203,11 +306,13 @@
         "corretores"
       ],
       "situacao": "Vigora em um ano",
-      "efeito_pagina": "Nenhuma conta muda. Esta edição leu a notícia da SUSEP, e não o texto da resolução.",
+      "efeito_pagina": "Nenhuma conta muda. A regra da comissão devolvida entrou na base legal. Esta edição leu a notícia da SUSEP, e não o texto das resoluções.",
       "aba": null,
       "selo": "contorno",
       "checagem_manual": false,
-      "normas": []
+      "normas": [
+        "cnsp-493"
+      ]
     },
     {
       "id": "ed0-sincor-obrigacoes",
@@ -232,7 +337,7 @@
       ],
       "situacao": "Informativo",
       "efeito_pagina": "Nenhuma conta muda. O Ato Conjunto 27 e o comunicado de 24/12 responderam depois a parte da dúvida.",
-      "aba": "corretor/nota",
+      "aba": "autonomo/nota",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -337,7 +442,7 @@
       ],
       "situacao": "Orientação",
       "efeito_pagina": "Os lançamentos de cada etapa põem o tributo no passivo, fora do resultado.",
-      "aba": "seguradora/vida/automovel",
+      "aba": "contratos/seguro/automovel",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -366,8 +471,8 @@
         "seguradoras"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "O rendimento aparece como etapa própria e soma na base do seguro.",
-      "aba": "seguradora/vida/residencial",
+      "efeito_pagina": "O rendimento soma na base de cada mês, contado pelos dias em que o ativo garantiu provisões.",
+      "aba": "dere/mes",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -403,7 +508,7 @@
       ],
       "situacao": "Orientação",
       "efeito_pagina": "Os exemplos tratam de contratos novos. O prêmio de contrato antigo não pode subir sem aceite.",
-      "aba": "seguradora/vida/automovel",
+      "aba": "contratos/seguro/automovel",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -433,11 +538,46 @@
       ],
       "situacao": "Orientação",
       "efeito_pagina": "Cada produto vira uma nota própria, com o segurado como destinatário.",
-      "aba": "corretor/nota",
+      "aba": "autonomo/nota",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
         "receita-perguntas"
+      ]
+    },
+    {
+      "id": "ed0-cosit-229",
+      "titulo": "Receita: provisão que diminui volta para a base de PIS e Cofins",
+      "data": "2026-12-16",
+      "data_texto": "16/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Atlas Público",
+      "tier": 2,
+      "resumo": "A Solução de Consulta Cosit 229 trata de operadora de plano de saúde. A reversão da provisão técnica não sai da base, porque o valor já tinha sido retirado quando a provisão foi constituída.",
+      "url": "https://atlaspublico.com.br/noticias/receita-federal-veda-exclusao-de-reversao-de-provisoes-111385",
+      "fontes": [
+        {
+          "nome": "Atlas Público",
+          "url": "https://atlaspublico.com.br/noticias/receita-federal-veda-exclusao-de-reversao-de-provisoes-111385"
+        },
+        {
+          "nome": "Contadores.cnt",
+          "url": "https://www.contadores.cnt.br/noticias/tecnicas/2026/12/17/receita-decide-que-reversao-de-provisoes-tecnicas-de-operadora-de-planos-de-saude-nao-pode-ser-excluida-da-base-de-calculo-de-pis-pasep-e-cofins.html"
+        }
+      ],
+      "grau": "imprensa",
+      "grupo": "imprensa",
+      "verticais": [
+        "seguradoras"
+      ],
+      "situacao": "Lida em notícia",
+      "efeito_pagina": "Reforça a conta de hoje: o prêmio paga PIS e Cofins à medida que a provisão diminui. Levar a mesma lógica ao seguro é leitura desta página.",
+      "aba": "geral/resumo",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "cosit-229",
+        "lei-9718"
       ]
     },
     {
@@ -498,7 +638,7 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Nenhuma conta muda. Não há contrato de exemplo com seguro importado, e o resseguro segue com alíquota zero.",
-      "aba": "seguradora/creditos",
+      "aba": "contratos/creditos",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -532,8 +672,8 @@
         "resseguradoras"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "Nenhuma conta muda. É a DeRE que comprova as deduções usadas nos exemplos.",
-      "aba": "seguradora/creditos",
+      "efeito_pagina": "A visão DeRE lista cada evento com o prazo e o que ele leva.",
+      "aba": "dere/contas",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -568,7 +708,7 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Nenhuma conta muda. Confirma a nota de serviço como o documento da comissão.",
-      "aba": "corretor/nota",
+      "aba": "autonomo/nota",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -601,7 +741,7 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Define o valor do crédito das compras: até R$ 9,50 a cada R$ 100 pagos.",
-      "aba": "seguradora/creditos",
+      "aba": "contratos/creditos",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -632,7 +772,7 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "No seguro de vida em grupo, a morte de um empregado reduz a base.",
-      "aba": "seguradora/vida/vida-em-grupo",
+      "aba": "contratos/seguro/vida-em-grupo",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -678,8 +818,8 @@
       "fonte_id": "curadoria",
       "fonte_nome": "Manual da DeRE 1.4.0",
       "tier": 1,
-      "titulo": "Manual da DeRE 1.4.0 traz a alíquota do seguro",
-      "resumo": "O manual da declaração mensal dos regimes específicos confirma 10,85% em 2027: 10,75% de CBS e 0,10% de IBS.",
+      "titulo": "Manual da DeRE 1.4.0 mostra como montar a base do seguro",
+      "resumo": "O manual dá um código de tributação a cada conta do balancete e separa quem toma crédito de quem não toma. O prêmio conta na baixa do recebimento, e a soma é dividida por 1 mais a alíquota. Em 2027 são 10,85%.",
       "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf",
       "fontes": [
         {
@@ -694,8 +834,8 @@
         "resseguradoras"
       ],
       "situacao": "Orientação",
-      "efeito_pagina": "Confirma a alíquota usada em todas as etapas de 2027.",
-      "aba": "seguradora/vida/habitacional",
+      "efeito_pagina": "A visão DeRE monta o balancete e os eventos de doze meses, de março de 2027 a fevereiro de 2028.",
+      "aba": "dere/mes",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -730,7 +870,7 @@
       ],
       "situacao": "Em aberto",
       "efeito_pagina": "A página adota o 010002, que combina com a lei. Sistema que copiar só a base aberta pode aplicar a alíquota errada.",
-      "aba": "corretor/nota",
+      "aba": "autonomo/nota",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -762,7 +902,7 @@
       ],
       "situacao": "Superada pelo elenco",
       "efeito_pagina": "A proposta foi substituída pelas contas do elenco de dezembro.",
-      "aba": "seguradora/vida/automovel",
+      "aba": "contratos/seguro/automovel",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -796,11 +936,11 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "As contas do Simples já usam a comissão do mês, recebida ou não.",
-      "aba": "corretor/calcular",
+      "aba": "contratos/calcular/corretora",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
-        "lc-123"
+        "cgsn-196"
       ]
     },
     {
@@ -826,11 +966,42 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "É a base dos campos da nota.",
-      "aba": "corretor/nota",
+      "aba": "autonomo/nota",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
         "nfse-anexo8"
+      ]
+    },
+    {
+      "id": "ed0-lc-238",
+      "data": "2026-10-21",
+      "data_texto": "21/10",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Senado Federal",
+      "tier": 1,
+      "titulo": "LC 238 leva o limite do MEI a R$ 110 mil em 2027",
+      "resumo": "O limite do MEI vai a R$ 110 mil em 2027 e a R$ 140 mil a partir de 2028, se a lei orçamentária previr a perda de receita. A pessoa física que recebe menos da metade e tem ocupação da lista do MEI fica fora de IBS e CBS. A corretagem de seguros não está nessa lista.",
+      "url": "https://legis.senado.leg.br/norma/44276013/publicacao/44280206",
+      "fontes": [
+        {
+          "nome": "Senado Federal, LC 238/2026",
+          "url": "https://legis.senado.leg.br/norma/44276013/publicacao/44280206"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores"
+      ],
+      "situacao": "Em vigor",
+      "efeito_pagina": "Esta página lê que o corretor pessoa física paga IBS e CBS com qualquer receita. O limite de R$ 55 mil só aparece para outras ocupações.",
+      "aba": "geral/credito/pf-pequena",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "lc-238",
+        "lc-214"
       ]
     },
     {
@@ -856,7 +1027,7 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "A conta de hoje do corretor já desconta o ISS. A LC 214 faz o mesmo com IBS e CBS.",
-      "aba": "corretor/calcular",
+      "aba": "contratos/calcular/corretora",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -886,7 +1057,7 @@
       ],
       "situacao": "Em vigor",
       "efeito_pagina": "Hoje o rendimento fica fora da conta. De março em diante, soma na base.",
-      "aba": "seguradora/vida/residencial",
+      "aba": "contratos/seguro/residencial",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [

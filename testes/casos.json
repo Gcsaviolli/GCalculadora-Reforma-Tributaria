@@ -103,6 +103,22 @@
       "tolerancia": 1e-09
     },
     {
+      "id": "corretor-simples-sexta-faixa",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 400000,
+        "regime": "simples",
+        "ano": 2027
+      },
+      "esperado": {
+        "iss": 20000,
+        "guia": 77919.2,
+        "liquido": 302080.8,
+        "credito_cliente": 15288.24
+      },
+      "conta": "400.000 × 12 = 4.800.000, na sexta faixa, com alíquota efetiva de 19,4%: 77.600 no DAS. ISS e IBS são pagos fora dele. ISS: 400.000 × 5% = 20.000. IBS da corretagem: (400.000 − 20.000) × 0,084% = 319,20. Guia: 77.919,20. O crédito do cliente soma a CBS do DAS e o IBS: 400.000 × 3,74226% + 319,20 = 15.288,24."
+    },
+    {
       "id": "simples-acima-do-teto",
       "funcao": "calcular_corretor",
       "entrada": {
@@ -157,10 +173,10 @@
       "esperado": {
         "iss": 50,
         "destaque": 84.08,
-        "ibs": 0.95,
+        "ibs": 0.8,
         "carga": 134.08
       },
-      "conta": "ISS: 50. Base: 950. 950 × 8,85% = 84,075, metade exata que vai para 84,08. IBS: 950 × 0,1% = 0,95."
+      "conta": "ISS: 50. Base: 950. 950 × 8,85% = 84,075, metade exata que vai para 84,08. IBS: 950 × 0,042% = 0,40 para o estado e 0,40 para o município."
     },
     {
       "id": "corretor-presumido-por-fora",
@@ -194,6 +210,43 @@
         "total_pago": 2000
       },
       "conta": "2.000 ÷ 1,0885 = 1.837,39. O que falta para 2.000 é o tributo: 162,61."
+    },
+    {
+      "id": "corretor-com-estorno",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 50000,
+        "regime": "presumido",
+        "ano": 2027,
+        "aliquota_iss": 0.05,
+        "estorno": 2000
+      },
+      "esperado": {
+        "valor": 48000,
+        "estorno": 2000,
+        "iss": 2400,
+        "destaque": 4035.6,
+        "total_pago": 52035.6,
+        "liquido": 45600
+      },
+      "conta": "Ficam 50.000 − 2.000 = 48.000. ISS: 48.000 × 5% = 2.400. Base: 45.600. 45.600 × 8,85% = 4.035,60, somado à nota. Sobram 48.000 − 2.400 = 45.600."
+    },
+    {
+      "id": "corretor-com-estorno-no-das",
+      "funcao": "calcular_corretor",
+      "entrada": {
+        "comissao": 52000,
+        "regime": "simples",
+        "ano": 2027,
+        "estorno": 2000
+      },
+      "esperado": {
+        "valor": 50000,
+        "estorno": 2000,
+        "guia": 5280,
+        "liquido": 44720
+      },
+      "conta": "Ficam 52.000 − 2.000 = 50.000, e a conta é a mesma de quem recebeu 50.000: DAS de 10,56%, 5.280, e sobram 44.720."
     },
     {
       "id": "corretor-presumido-2033",
@@ -262,17 +315,211 @@
       "esperado": {
         "iss": 50,
         "base": 950,
-        "ibs": 0.95,
-        "cbs": 83.12,
-        "total": 1084.07
+        "ibs": 0.8,
+        "cbs": 83.28,
+        "total": 1084.08
       },
-      "conta": "Base: 950. IBS: 950 × 0,1% = 0,95. CBS: 950 × 8,75% = 83,125, metade exata que vai para 83,12. A nota arredonda cada tributo em separado."
+      "conta": "Base: 950. CBS: 950 × 8,766% = 83,28. IBS: 950 × 0,042% = 0,40 para o estado e 0,40 para o município. Total: 1.000 + 83,28 + 0,80 = 1.084,08. A nota arredonda cada tributo em separado."
+    },
+    {
+      "id": "base-do-manual",
+      "funcao": "fechar_base",
+      "entrada": {
+        "receitas": 560000,
+        "deducoes": 0,
+        "ano": 2027
+      },
+      "esperado": {
+        "base_cbs": 505187.19,
+        "base_ibs": 505187.19,
+        "cbs": 54287.42,
+        "ibs_estadual": 262.7,
+        "ibs_municipal": 262.7,
+        "tributo": 54812.82
+      },
+      "conta": "Números do manual da DeRE. O total recebido traz o tributo dentro: 560.000 ÷ 1,1085 = 505.187,19. A divisão é a do Ato Conjunto 29, que saiu depois do manual: CBS de 10,746% = 54.287,42 e IBS de 0,052% para o estado e 0,052% para o município = 262,70 cada. Somam 54.812,82, dois centavos a mais que no manual."
+    },
+    {
+      "id": "base-fica-negativa",
+      "funcao": "fechar_base",
+      "entrada": {
+        "receitas": 100000,
+        "deducoes": 120000,
+        "ano": 2027
+      },
+      "esperado": {
+        "margem": -20000,
+        "base_cbs": -18042.4,
+        "apurada_cbs": 0,
+        "tributo": 0,
+        "negativa_cbs": 18042.4,
+        "negativa_ibs": 18042.4
+      },
+      "conta": "100.000 − 120.000 = −20.000. Dividido por 1,1085 dá −18.042,40. Não há tributo no mês, e os 18.042,40 abatem os meses seguintes."
+    },
+    {
+      "id": "base-negativa-abate-o-mes-seguinte",
+      "funcao": "fechar_base",
+      "entrada": {
+        "receitas": 50000,
+        "deducoes": 10000,
+        "ano": 2027,
+        "negativa_ibs": 18042.4,
+        "negativa_cbs": 18042.4
+      },
+      "esperado": {
+        "base_cbs": 36084.8,
+        "usada_cbs": 18042.4,
+        "apurada_cbs": 18042.4,
+        "cbs": 1938.84,
+        "ibs_estadual": 9.38,
+        "tributo": 1957.6,
+        "negativa_cbs": 0
+      },
+      "conta": "40.000 ÷ 1,1085 = 36.084,80. Menos os 18.042,40 do mês anterior, ficam 18.042,40. CBS: 1.938,84. IBS: 9,38 + 9,38. Total: 1.957,60."
+    },
+    {
+      "id": "premio-que-so-paga-ibs",
+      "funcao": "fechar_base",
+      "entrada": {
+        "receitas": 80000,
+        "transicao": 20000,
+        "deducoes": 10000,
+        "ano": 2027
+      },
+      "esperado": {
+        "margem": 90000,
+        "base_cbs": 64952.64,
+        "base_ibs": 82933.94,
+        "cbs": 6979.81,
+        "ibs_estadual": 43.13,
+        "tributo": 7066.07
+      },
+      "conta": "Dos 100.000 recebidos, 20.000 já pagaram PIS e Cofins. A margem de 90.000 se divide na mesma proporção: 72.000 e 18.000. Base da CBS: 72.000 ÷ 1,1085 = 64.952,64. Base do IBS: soma 18.000 ÷ 1,00104 = 17.981,30 e chega a 82.933,94. CBS: 6.979,81. IBS: 43,13 + 43,13."
+    },
+    {
+      "id": "pis-cofins-pela-competencia",
+      "funcao": "pis_cofins_do_mes",
+      "entrada": {
+        "emitidos": 1350000,
+        "aumento_ppng": 1000000,
+        "indenizacoes": 250000,
+        "cedidos": 70000
+      },
+      "esperado": {
+        "base": 30000,
+        "tributo": 1395
+      },
+      "conta": "1.350.000 emitidos − 1.000.000 que foi para a provisão − 70.000 cedidos − 250.000 de sinistro pago = 30.000. A 4,65% = 1.395."
+    },
+    {
+      "id": "valor-apurado-do-manual",
+      "funcao": "valor_apurado",
+      "entrada": {
+        "lado": "C",
+        "debito": 500000,
+        "credito": 600000,
+        "ajuste_debito": 10000,
+        "ajuste_credito": 50000
+      },
+      "esperado": 560000,
+      "conta": "Exemplo 2 do manual da DeRE. Dos 600.000 de baixa saem 50.000 de cancelamento, sem dinheiro, e entram 10.000 recebidos que foram lançados do outro lado: 560.000."
+    },
+    {
+      "id": "rendimento-do-manual",
+      "funcao": "rendimento_apurado",
+      "entrada": {
+        "recebido": 0,
+        "resgatado": 40000,
+        "dias_em_cobertura": 56,
+        "dias_em_carteira": 105
+      },
+      "esperado": 21333.33,
+      "conta": "Exemplo do manual da DeRE. O ativo ficou 105 dias em carteira e 56 cobrindo provisões: 40.000 × 56 ÷ 105 = 21.333,33."
+    },
+    {
+      "id": "dere-um-mes",
+      "funcao": "dere_do_mes",
+      "entrada": {
+        "fatos": {
+          "sem": {
+            "taxa": 0.05,
+            "emitido": 1000,
+            "cancelado": 100,
+            "recebido": 600,
+            "antigo": 100,
+            "restituido": 50,
+            "aumento_ppng": 700,
+            "comissao": 150,
+            "comissao_paga": 120,
+            "cosseguro": 40,
+            "avisado": 300,
+            "pago": 200,
+            "salvados": 20,
+            "ressarcimentos": 10
+          },
+          "com": {
+            "taxa": 0.08,
+            "emitido": 500,
+            "cancelado": 0,
+            "recebido": 400,
+            "antigo": 0,
+            "restituido": 0,
+            "aumento_ppng": 300,
+            "comissao": 75,
+            "comissao_paga": 60,
+            "cosseguro": 0,
+            "avisado": 100,
+            "pago": 80,
+            "salvados": 0,
+            "ressarcimentos": 0
+          },
+          "comissao_diferida": 0,
+          "ibnr": 0,
+          "resseguro": 30,
+          "recuperacao": 0,
+          "compras": 110.5,
+          "despesas": 50,
+          "fracao_regular": 1,
+          "pago_com_nota": 0.5,
+          "aplicacoes": [
+            {
+              "conta": "aplic_fundo",
+              "rendimento": 12,
+              "recebido": 0,
+              "resgatado": 12,
+              "principal": 0,
+              "dias_em_cobertura": 45,
+              "dias_em_carteira": 90
+            }
+          ]
+        },
+        "ano": 2027
+      },
+      "esperado": {
+        "rendimento": 6,
+        "codigos.111112101": 600,
+        "codigos.111111101": 400,
+        "sem.margem": 323.6,
+        "sem.base_cbs": 252.38,
+        "sem.base_ibs": 296.17,
+        "sem.tributo": 27.42,
+        "com.margem": 340,
+        "com.base_cbs": 306.72,
+        "com.tributo": 33.28,
+        "apuracao.tributo": 60.7,
+        "apuracao.credito_compras": 10.5,
+        "apuracao.a_recolher": 50.2,
+        "hoje.base": 30,
+        "hoje.tributo": 1.4
+      },
+      "conta": "Rendimento: 12 × 45 ÷ 90 = 6, e 600 ÷ 1.000 dele vai para quem não toma crédito: 3,60. Base 3020: 600 + 20 + 10 + 100 antigos − 200 − 50 − 120 − 40 = 320. A parte dos antigos é 320 × 100 ÷ 730 = 43,84 e só paga IBS. Base da CBS: (276,16 + 3,60) ÷ 1,1085 = 252,38. Base do IBS: mais 43,84 ÷ 1,00104 = 296,17. Tributo: 27,12 + 0,15 + 0,15. Base 3010: 400 − 60 = 340 ÷ 1,1085 = 306,72, e o tributo é 32,96 + 0,16 + 0,16. Crédito: 110,50 × 10,5 ÷ 110,5 = 10,50. Hoje: 1.350 emitidos − 1.000 da provisão − 70 cedidos − 250 de sinistro = 30, a 4,65%."
     },
     {
       "id": "seguradora-exemplo",
       "funcao": "calcular_seguradora",
       "entrada": {
-        "premios": 1000000,
+        "premios_recebidos": 1000000,
         "sinistros_sem_credito": 480000,
         "comissoes": 180000,
         "rendimento_reservas": 60000,
@@ -281,31 +528,52 @@
         "resseguro_cedido": 40000
       },
       "esperado": {
-        "base": 400000,
-        "tributo": 43400,
+        "sem_credito.margem": 400000,
+        "sem_credito.base_cbs": 360847.99,
+        "tributo": 39152.01,
         "credito_compras": 6081.45,
-        "a_recolher": 37318.55,
-        "hoje": 96120
+        "a_recolher": 33070.56,
+        "hoje.base": 480000,
+        "hoje.tributo": 22320,
+        "diferenca": 10750.56
       },
-      "conta": "Margem: 1.000.000 + 60.000 − 480.000 − 180.000 = 400.000. Tributo: 43.400. Crédito: 80.000 × 80% × 10,5% ÷ 1,105 = 6.081,45. Hoje: 73.800 de IOF + (1.000.000 − 40.000 − 480.000) × 4,65% = 22.320."
+      "conta": "Margem: 1.000.000 + 60.000 − 480.000 − 180.000 = 400.000. Dividida por 1,1085 dá 360.847,99. Tributo: 38.776,73 de CBS + 187,64 + 187,64 de IBS = 39.152,01. Crédito: 80.000 × 80% × 10,5 ÷ 110,5 = 6.081,45. Hoje: (1.000.000 − 40.000 − 480.000) × 4,65% = 22.320."
+    },
+    {
+      "id": "seguradora-emite-e-ainda-nao-recebe",
+      "funcao": "calcular_seguradora",
+      "entrada": {
+        "premios_recebidos": 250000,
+        "premios_emitidos": 1000000,
+        "aumento_ppng": 900000,
+        "ano": 2027
+      },
+      "esperado": {
+        "hoje.base": 100000,
+        "hoje.tributo": 4650,
+        "sem_credito.base_cbs": 225530,
+        "tributo": 24470.01,
+        "diferenca": 19820.01
+      },
+      "conta": "Hoje conta o prêmio ganho: 1.000.000 − 900.000 = 100.000, a 4,65% = 4.650. Na regra nova conta o que entrou: 250.000 ÷ 1,1085 = 225.530,00. CBS de 24.235,45 e IBS de 117,28 + 117,28 = 24.470,01. A metade exata do centavo vai para o par."
     },
     {
       "id": "seguradora-base-negativa",
       "funcao": "calcular_seguradora",
       "entrada": {
-        "premios": 100000,
+        "premios_recebidos": 100000,
         "sinistros_sem_credito": 90000,
         "comissoes": 20000,
         "compras_pagas": 0,
         "ano": 2027
       },
       "esperado": {
-        "margem": -10000,
-        "base": 0,
+        "sem_credito.margem": -10000,
         "tributo": 0,
-        "base_negativa_a_transportar": 10000
+        "sem_credito.negativa_cbs": 9021.2,
+        "hoje.tributo": 465
       },
-      "conta": "100.000 − 90.000 − 20.000 = −10.000. Não há tributo, e os 10.000 abatem a base dos meses seguintes."
+      "conta": "100.000 − 90.000 − 20.000 = −10.000. Não há tributo, e 10.000 ÷ 1,1085 = 9.021,20 abatem a base dos meses seguintes. Hoje a comissão não sai da base: 10.000 × 4,65% = 465."
     },
     {
       "id": "resseguradora-local",
@@ -330,6 +598,23 @@
       "conta": "Alíquota zero: tributo 0. Crédito das compras: 110.500 ÷ 1,105 × 10,5% = 10.500. Hoje: (800.000 − 500.000) × 4,65% = 13.950."
     },
     {
+      "id": "resseguradora-provisao",
+      "funcao": "calcular_resseguradora",
+      "entrada": {
+        "premios_aceitos": 1000000,
+        "retrocessao": 200000,
+        "aumento_ppng": 100000,
+        "sinistros": 500000
+      },
+      "esperado": {
+        "premio_retido": 800000,
+        "resultado_tecnico": 200000,
+        "hoje": 9300,
+        "diferenca": -9300
+      },
+      "conta": "Hoje a parte que foi para a provisão ainda não conta: 1.000.000 − 200.000 − 100.000 − 500.000 = 200.000, e 200.000 × 4,65% = 9.300. Na regra nova, zero."
+    },
+    {
       "id": "resseguradora-eventual",
       "funcao": "calcular_resseguradora",
       "entrada": {
@@ -341,9 +626,28 @@
       "esperado": {
         "tributo": 0,
         "credito_compras": 0,
-        "hoje": 0
+        "hoje": 0,
+        "importacao_hoje": 13875
       },
-      "conta": "Sem estabelecimento no Brasil não há crédito aqui, e a página não calcula PIS e Cofins de quem opera do exterior."
+      "conta": "A eventual não paga PIS e Cofins aqui. Quem cede paga na importação: 1.000.000 × 15% = 150.000, e 150.000 × 9,25% = 13.875. Sem estabelecimento no Brasil, a conta não dá crédito."
+    },
+    {
+      "id": "resseguradora-admitida",
+      "funcao": "calcular_resseguradora",
+      "entrada": {
+        "premios_aceitos": 1000000,
+        "sinistros": 400000,
+        "compras_pagas": 110500,
+        "tipo": "admitida"
+      },
+      "esperado": {
+        "tributo": 0,
+        "credito_compras": 0,
+        "hoje": 27900,
+        "importacao_hoje": 0,
+        "diferenca": -27900
+      },
+      "conta": "A admitida que fecha contratos aqui paga como a local: (1.000.000 − 400.000) × 4,65% = 27.900. Na regra nova, zero. A conta não lhe dá crédito das compras."
     },
     {
       "id": "vida-automovel",
@@ -369,6 +673,10 @@
           },
           {
             "ano": 2027,
+            "corrido": [
+              1,
+              12
+            ],
             "movimentos": [
               [
                 "comissao",
@@ -378,6 +686,10 @@
           },
           {
             "ano": 2027,
+            "corrido": [
+              3,
+              11
+            ],
             "movimentos": [
               [
                 "sinistro",
@@ -387,6 +699,10 @@
           },
           {
             "ano": 2027,
+            "corrido": [
+              1,
+              8
+            ],
             "movimentos": [
               [
                 "salvados",
@@ -396,6 +712,10 @@
           },
           {
             "ano": 2028,
+            "corrido": [
+              6,
+              7
+            ],
             "movimentos": [
               [
                 "rendimento",
@@ -405,25 +725,89 @@
           },
           {
             "ano": 2028,
+            "corrido": [
+              1,
+              1
+            ],
             "movimentos": []
           }
         ]
       },
       "esperado": {
-        "iof": 236.16,
-        "pis_cofins": 65.1,
-        "hoje": 301.26,
-        "base": 950,
-        "novo": 103.08,
+        "margem": 950,
+        "novo": 93,
         "credito": 10.5,
-        "liquido": 92.58,
-        "diferenca": -208.68,
-        "cobrado": 90.27,
+        "liquido": 82.5,
+        "hoje": 65.1,
+        "diferenca": 17.4,
+        "iof": 236.16,
+        "etapas.0.novo": 313.22,
+        "etapas.0.hoje": 0,
+        "etapas.1.hoje": 12.4,
+        "estimado": 81.44,
+        "ajuste_da_estimativa": -11.56,
         "cliente_hoje": 3436.16,
-        "cliente_novo": 3290.27,
-        "credito_do_cliente": 0
+        "cliente_novo": 3200,
+        "credito_do_cliente": 0,
+        "reajuste_neutro": 0.007534
       },
-      "conta": "Regra nova: 3.200 − 640 − 1.920 + 120 + 190 = 950. A 10,85%, etapa por etapa: 347,20 − 69,44 − 208,32 + 13,02 + 20,62 = 103,08. O crédito da vistoria é 110,50 × 10,5 ÷ 110,5 = 10,50. Regra de hoje: IOF de 3.200 × 7,38% = 236,16 e PIS e Cofins de (3.200 − 1.920 + 120) × 4,65% = 65,10. O cliente paga 3.200 × 26% × 10,85% = 90,27."
+      "tolerancia": 5e-06,
+      "conta": "Regra nova, cada valor ÷ 1,1085 × 10,85%: 313,22 do prêmio, já no primeiro mês, − 62,64 da comissão − 187,93 da batida + 11,75 do salvado + 18,60 do rendimento = 93,00. O crédito da vistoria é 110,50 × 10,5 ÷ 110,5 = 10,50. Hoje, 3.200 de prêmio contam mês a mês e somam 148,80. Saem 89,28 da batida e entram 5,58 do salvado: 65,10. O IOF, de 3.200 × 7,38% = 236,16, é da motorista. Estimativa: 3.200 × 26% ÷ 1,1085 × 10,85% = 81,44. Reajuste neutro: 17,40 ÷ (2.560 ÷ 1,1085) = 0,7534%."
+    },
+    {
+      "id": "vida-empresa-que-credita",
+      "funcao": "calcular_vida",
+      "entrada": {
+        "frente": "seguradora",
+        "perfil": "com_credito",
+        "iof": 0.0738,
+        "margem_estimada": 0.8,
+        "etapas": [
+          {
+            "ano": 2027,
+            "movimentos": [
+              [
+                "premio",
+                1000
+              ],
+              [
+                "comissao",
+                200
+              ],
+              [
+                "resseguro",
+                100
+              ]
+            ]
+          },
+          {
+            "ano": 2028,
+            "corrido": [
+              12,
+              12
+            ],
+            "movimentos": [
+              [
+                "sinistro",
+                500
+              ]
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "margem": 800,
+        "novo": 78.3,
+        "hoje": 18.6,
+        "diferenca": 59.7,
+        "iof": 73.8,
+        "estimado": 78.3,
+        "ajuste_da_estimativa": 0,
+        "cliente_hoje": 1073.8,
+        "cliente_novo": 1000,
+        "credito_do_cliente": 78.3
+      },
+      "conta": "Regra nova: 1.000 ÷ 1,1085 × 10,85% = 97,88, menos 19,58 da comissão = 78,30. A indenização não reduz, porque a empresa recupera os 78,30. Hoje: (1.000 − 100 de resseguro − 500 de indenização) × 4,65% = 18,60."
     },
     {
       "id": "vida-resseguro-local",
@@ -447,6 +831,10 @@
           },
           {
             "ano": 2028,
+            "corrido": [
+              12,
+              12
+            ],
             "movimentos": [
               [
                 "sinistro",
@@ -466,12 +854,388 @@
       },
       "esperado": {
         "hoje": 23.25,
+        "etapas.0.hoje": -13.95,
         "novo": 0,
         "credito": 21,
         "liquido": -21,
-        "diferenca": -44.25
+        "diferenca": -44.25,
+        "cliente_hoje": 1000
       },
-      "conta": "Hoje: (1.000 − 300 − 200) × 4,65% = 23,25. A comissão não deduz. Na regra nova a alíquota é zero e as compras deixam crédito de 221 × 10,5 ÷ 110,5 = 21,00."
+      "conta": "Hoje: (1.000 − 300 − 200) × 4,65% = 23,25. A comissão não deduz, e o prêmio só conta quando o ano corre. Na regra nova a alíquota é zero e as compras deixam crédito de 221 × 10,5 ÷ 110,5 = 21,00."
+    },
+    {
+      "id": "vida-catastrofe",
+      "funcao": "calcular_vida",
+      "entrada": {
+        "frente": "resseguradora",
+        "perfil": "eventual",
+        "etapas": [
+          {
+            "ano": 2027,
+            "movimentos": [
+              [
+                "premio_aceito",
+                300000
+              ]
+            ]
+          },
+          {
+            "ano": 2027,
+            "corrido": [
+              3,
+              12
+            ],
+            "movimentos": [
+              [
+                "sinistro",
+                250000
+              ]
+            ]
+          },
+          {
+            "ano": 2027,
+            "corrido": [
+              1,
+              9
+            ],
+            "movimentos": [
+              [
+                "premio_aceito",
+                60000
+              ]
+            ]
+          },
+          {
+            "ano": 2028,
+            "corrido": [
+              8,
+              8
+            ],
+            "movimentos": []
+          }
+        ]
+      },
+      "esperado": {
+        "importacao": 4995,
+        "hoje": 0,
+        "novo": 0,
+        "credito": 0,
+        "liquido": 0,
+        "diferenca": 0,
+        "cliente_hoje": 364995,
+        "cliente_novo": 360000
+      },
+      "conta": "Resseguradora eventual não paga PIS e Cofins no Brasil. Quem paga é a cedente, na importação: 9,25% sobre 15% de cada prêmio, 4.162,50 + 832,50 = 4.995. Na regra nova a alíquota é zero."
+    },
+    {
+      "id": "carteira-tres-clientes",
+      "funcao": "calcular_carteira",
+      "entrada": {
+        "premios": 1000,
+        "sinistros": 500,
+        "comissoes": 200,
+        "participacao_pj": 0.5,
+        "pj_com_credito": 0.5,
+        "ano": 2027
+      },
+      "esperado": {
+        "grupos.0.margem": 150,
+        "grupos.0.tributo": 14.68,
+        "grupos.1.tributo": 7.35,
+        "grupos.2.margem": 200,
+        "grupos.2.tributo": 19.57,
+        "credito_concedido": 19.57,
+        "grupos.2.custo_hoje": 268.45,
+        "grupos.2.custo_novo": 230.43,
+        "iof_hoje": 73.8
+      },
+      "conta": "PF: 500 − 100 − 250 = 150, ÷ 1,1085 = 135,32, e o tributo é 14,54 + 0,07 + 0,07 = 14,68. PJ sem crédito: 250 − 50 − 125 = 75, e o tributo é 7,27 + 0,04 + 0,04 = 7,35. PJ com crédito: 250 − 50 = 200, sem deduzir a indenização, e o tributo é 19,57, que volta inteiro para o cliente. Hoje a PJ paga 250 + 7,38% de IOF = 268,45. Na regra nova paga 250 e recupera 19,57."
+    },
+    {
+      "id": "dere-um-ano-de-um-mes",
+      "funcao": "dere_do_ano",
+      "entrada": {
+        "contas": {
+          "premios_emitidos": 110000,
+          "aumento_ppng": 30000,
+          "premios_a_receber": 20000,
+          "aumento_premios_a_receber": 10000,
+          "ppng": 40000,
+          "depositos": 0,
+          "indenizacoes": 40000,
+          "assistencia_e_despesas": 0,
+          "salvados_e_ressarcimentos": 0,
+          "aumento_ibnr": 0,
+          "sinistros_a_pagar": 0,
+          "ibnr": 0,
+          "aumento_sinistros_a_pagar": 0,
+          "salvados_em_estoque": 0,
+          "comissoes": 20000,
+          "aumento_comissao_diferida": 0,
+          "comissao_diferida": 0,
+          "debitos_operacionais": 0,
+          "resseguro_cedido": 0,
+          "recuperacao_resseguro": 0,
+          "creditos_de_resseguro": 0,
+          "pessoal": 5000,
+          "servicos_de_terceiros": 11050,
+          "instalacoes": 0,
+          "publicidade": 0,
+          "diversas": 0,
+          "outras_operacionais": 0,
+          "outros_tributos": 0,
+          "imobilizado_e_intangivel": 0,
+          "contas_a_pagar": 0,
+          "outros_debitos": 0,
+          "outros_creditos": 0,
+          "receitas_financeiras": 2000,
+          "despesas_financeiras": 0,
+          "caixa": 1000,
+          "aplicacoes": 60000,
+          "participacoes": 0,
+          "dividendos": 1000
+        },
+        "ritmo": {
+          "parte_ja_tributada": 0,
+          "cancelados": 0,
+          "restituidos": 0,
+          "pago_com_nota": 0,
+          "salvados": 1,
+          "meses": [
+            {
+              "mes": "2027-03",
+              "dias": 90,
+              "emissao": 1,
+              "ganho": 1,
+              "recebimento": 1,
+              "avisado_sem": 1,
+              "pago_sem": 1,
+              "avisado_com": 1,
+              "pago_com": 1,
+              "salvados": 1
+            }
+          ],
+          "aplicacoes": [
+            {
+              "conta": "aplic_fundo",
+              "parte": 1,
+              "dias_de_cobertura": null,
+              "vence": null,
+              "recebe": null
+            }
+          ]
+        },
+        "participacao_pj": 0.5,
+        "pj_com_credito": 0.5,
+        "fracao_regular": 1,
+        "ano": 2027
+      },
+      "esperado": {
+        "total.recebido": 100000,
+        "total.tributo_sem": 3083.23,
+        "total.tributo_com": 1957.6,
+        "total.tributo": 5040.83,
+        "total.credito_compras": 1050,
+        "total.a_recolher": 3990.83,
+        "total.hoje": 1860,
+        "meses.0.sem.margem": 31500,
+        "meses.0.com.margem": 20000
+      },
+      "conta": "Ano com um mês só. Entram 110.000 emitidos − 10.000 ainda a receber = 100.000, dos quais 75.000 de quem não toma crédito. Base 3020: 75.000 − 15.000 de comissão − 30.000 de sinistro + 75% dos 2.000 de rendimento = 31.500, e o tributo é 3.053,67 + 14,78 + 14,78. Base 3010: 25.000 − 5.000 = 20.000, e o tributo é 1.957,60. Crédito: 11.050 × 10,5 ÷ 110,5 = 1.050. Hoje: (110.000 − 30.000 da provisão − 40.000 de sinistro) × 4,65% = 1.860."
+    },
+    {
+      "id": "companhia-um-ano",
+      "funcao": "calcular_companhia",
+      "entrada": {
+        "contas": {
+          "premios_emitidos": 110000,
+          "aumento_ppng": 30000,
+          "premios_a_receber": 20000,
+          "aumento_premios_a_receber": 10000,
+          "ppng": 40000,
+          "depositos": 0,
+          "indenizacoes": 40000,
+          "assistencia_e_despesas": 0,
+          "salvados_e_ressarcimentos": 0,
+          "aumento_ibnr": 0,
+          "sinistros_a_pagar": 0,
+          "ibnr": 0,
+          "aumento_sinistros_a_pagar": 0,
+          "salvados_em_estoque": 0,
+          "comissoes": 20000,
+          "aumento_comissao_diferida": 0,
+          "comissao_diferida": 0,
+          "debitos_operacionais": 0,
+          "resseguro_cedido": 0,
+          "recuperacao_resseguro": 0,
+          "creditos_de_resseguro": 0,
+          "pessoal": 5000,
+          "servicos_de_terceiros": 11050,
+          "instalacoes": 0,
+          "publicidade": 0,
+          "diversas": 0,
+          "outras_operacionais": 0,
+          "outros_tributos": 0,
+          "imobilizado_e_intangivel": 0,
+          "contas_a_pagar": 0,
+          "outros_debitos": 0,
+          "outros_creditos": 0,
+          "receitas_financeiras": 2000,
+          "despesas_financeiras": 0,
+          "caixa": 1000,
+          "aplicacoes": 60000,
+          "participacoes": 0,
+          "dividendos": 1000
+        },
+        "ritmo": {
+          "parte_ja_tributada": 0,
+          "cancelados": 0,
+          "restituidos": 0,
+          "pago_com_nota": 0,
+          "salvados": 1,
+          "meses": [
+            {
+              "mes": "2027-03",
+              "dias": 90,
+              "emissao": 1,
+              "ganho": 1,
+              "recebimento": 1,
+              "avisado_sem": 1,
+              "pago_sem": 1,
+              "avisado_com": 1,
+              "pago_com": 1,
+              "salvados": 1
+            }
+          ],
+          "aplicacoes": [
+            {
+              "conta": "aplic_fundo",
+              "parte": 1,
+              "dias_de_cobertura": null,
+              "vence": null,
+              "recebe": null
+            }
+          ]
+        },
+        "participacao_pj": 0.5,
+        "pj_com_credito": 0.5,
+        "fracao_regular": 1,
+        "ano": 2027,
+        "ir_efetivo": 0.4
+      },
+      "esperado": {
+        "apuracao.tributo": 5040.83,
+        "apuracao.a_recolher": 3990.83,
+        "apuracao.pis_cofins_hoje": 1860,
+        "apuracao.iof_hoje": 7380,
+        "hoje.dre.antes_do_ir": 4090,
+        "hoje.dre.lucro": 2454,
+        "nova.tributo_na_provisao": 1008.17,
+        "nova.dre.premios_ganhos": 75967.34,
+        "nova.dre.antes_do_ir": 2967.34,
+        "nova.dre.lucro": 1780.4,
+        "inicio.passivo.patrimonio": 40845,
+        "hoje.balanco.passivo.patrimonio": 42299,
+        "hoje.balanco.ativo.aplicacoes": 81454,
+        "nova.balanco.passivo.patrimonio": 41625.4,
+        "nova.balanco.ativo.aplicacoes": 78941.64,
+        "nova.balanco.passivo.tributos_a_recolher": 332.57,
+        "hoje.diferenca_do_balanco": 0,
+        "nova.diferenca_do_balanco": 0
+      },
+      "conta": "Hoje: 80.000 de prêmio ganho − 40.000 − 20.000 − 5.000 − 11.050 − 1.860 de PIS e Cofins + 2.000 = 4.090, menos 40% de IR = 2.454. Na regra nova o tributo é 5,04083% do prêmio recebido. O prêmio a receber e a provisão ficam sem ele: a provisão cresce 1.512,25 a menos e o valor a receber, 504,08 a menos. Por isso 1.008,17 do tributo ficam para os anos seguintes. Prêmio ganho: 80.000 − (5.040,83 − 1.008,17) = 75.967,34. Resultado: 75.967,34 − 40.000 − 20.000 − 5.000 − 10.000 + 2.000 = 2.967,34, menos 40% = 1.780,40. O IOF de 7,38% sobre 100.000 é do cliente e não entra em nenhum dos dois."
+    },
+    {
+      "id": "reajuste-de-um-por-cento",
+      "funcao": "calcular_reajuste",
+      "entrada": {
+        "contas": {
+          "premios_emitidos": 110000,
+          "aumento_ppng": 30000,
+          "premios_a_receber": 20000,
+          "aumento_premios_a_receber": 10000,
+          "ppng": 40000,
+          "depositos": 0,
+          "indenizacoes": 40000,
+          "assistencia_e_despesas": 0,
+          "salvados_e_ressarcimentos": 0,
+          "aumento_ibnr": 0,
+          "sinistros_a_pagar": 0,
+          "ibnr": 0,
+          "aumento_sinistros_a_pagar": 0,
+          "salvados_em_estoque": 0,
+          "comissoes": 20000,
+          "aumento_comissao_diferida": 0,
+          "comissao_diferida": 0,
+          "debitos_operacionais": 0,
+          "resseguro_cedido": 0,
+          "recuperacao_resseguro": 0,
+          "creditos_de_resseguro": 0,
+          "pessoal": 5000,
+          "servicos_de_terceiros": 11050,
+          "instalacoes": 0,
+          "publicidade": 0,
+          "diversas": 0,
+          "outras_operacionais": 0,
+          "outros_tributos": 0,
+          "imobilizado_e_intangivel": 0,
+          "contas_a_pagar": 0,
+          "outros_debitos": 0,
+          "outros_creditos": 0,
+          "receitas_financeiras": 2000,
+          "despesas_financeiras": 0,
+          "caixa": 1000,
+          "aplicacoes": 60000,
+          "participacoes": 0,
+          "dividendos": 1000
+        },
+        "ritmo": {
+          "parte_ja_tributada": 0,
+          "cancelados": 0,
+          "restituidos": 0,
+          "pago_com_nota": 0,
+          "salvados": 1,
+          "meses": [
+            {
+              "mes": "2027-03",
+              "dias": 90,
+              "emissao": 1,
+              "ganho": 1,
+              "recebimento": 1,
+              "avisado_sem": 1,
+              "pago_sem": 1,
+              "avisado_com": 1,
+              "pago_com": 1,
+              "salvados": 1
+            }
+          ],
+          "aplicacoes": [
+            {
+              "conta": "aplic_fundo",
+              "parte": 1,
+              "dias_de_cobertura": null,
+              "vence": null,
+              "recebe": null
+            }
+          ]
+        },
+        "participacao_pj": 0.5,
+        "pj_com_credito": 0.5,
+        "fracao_regular": 1,
+        "ano": 2027,
+        "ir_efetivo": 0.4,
+        "reajuste": 0.01
+      },
+      "esperado": {
+        "companhia.apuracao.tributo": 5119.13,
+        "companhia.nova.dre.lucro": 2102.82,
+        "ganho_da_companhia": -351.18,
+        "ganho_dos_clientes": 8357.18,
+        "reajuste_neutro": 0.020892,
+        "companhia.nova.diferenca_do_balanco": 0
+      },
+      "tolerancia": 5e-06,
+      "conta": "Mesma companhia, com 1% a mais no prêmio e na comissão. O tributo vai a 5.119,13 e o lucro, a 2.102,82. Cada 1% devolve 322,42 de lucro. Faltavam 2.454,00 − 1.780,40 = 673,60, então o reajuste neutro é 673,60 ÷ 322,42 = 2,0892%. O cliente pagava 107.380 com IOF. Agora paga 101.000 e a empresa recupera 1.977,18, ou seja, 8.357,18 a menos."
     },
     {
       "id": "vida-corretor-presumido",
@@ -501,6 +1265,133 @@
         "fica_novo": 608
       },
       "conta": "Hoje: ISS de 5%, 32,00, mais 3,65% sobre 95% da comissão, 22,19. Sobram 585,81. Em 2027 o IBS e a CBS de 640 × 95% × 8,85% = 53,81 são somados à nota e recolhidos. Só o ISS de 32,00 sai do corretor, e sobram 608,00."
+    },
+    {
+      "id": "vida-corretor-total-mantido",
+      "funcao": "calcular_vida_corretor",
+      "entrada": {
+        "regime": "presumido",
+        "receita_mensal": 50000,
+        "aliquota_iss": 0.05,
+        "modo": "dentro",
+        "etapas": [
+          {
+            "ano": 2027,
+            "movimentos": [
+              640
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "comissao": 640,
+        "pago": 640,
+        "destaque": 49.63,
+        "novo": 79.15,
+        "fica_hoje": 585.81,
+        "fica_novo": 560.85
+      },
+      "conta": "A companhia paga os mesmos 640. No mês, 50.000 ÷ (1 + 95% × 8,85%) = 46.122,27 de comissão, 3.877,73 de IBS e CBS e 2.306,11 de ISS. O contrato é 1,28% do mês: 49,63 de IBS e CBS e 79,15 de tributos. Sobram 560,85."
+    },
+    {
+      "id": "ir-do-mes-8-mil",
+      "funcao": "ir_do_mes",
+      "entrada": {
+        "rendimento": 8000,
+        "inss": 880,
+        "despesas": 400
+      },
+      "esperado": {
+        "imposto": 939.27,
+        "base": 6720,
+        "deducao": 1280,
+        "reducao": 0,
+        "simplificado": false
+      },
+      "conta": "Com 400 de livro-caixa. Deduções de 880 mais 400 passam dos 607,20. Base de 6.720 x 27,5% = 1.848, menos 908,73 = 939,27. Acima de 7.350 não há redução."
+    },
+    {
+      "id": "ir-do-mes-na-reducao",
+      "funcao": "ir_do_mes",
+      "entrada": {
+        "rendimento": 6000,
+        "inss": 660,
+        "despesas": 0
+      },
+      "esperado": {
+        "imposto": 380.02,
+        "base": 5340,
+        "deducao": 660,
+        "reducao": 179.75,
+        "simplificado": false
+      },
+      "conta": "Base de 5.340 x 27,5% = 1.468,50, menos 908,73 = 559,77. Redução de 978,62 menos 0,133145 x 6.000 = 179,75. Sobra 380,02."
+    },
+    {
+      "id": "autonomo-8-mil-em-marco",
+      "funcao": "comparar_autonomo",
+      "entrada": {
+        "comissao": 8000,
+        "ano": 2027,
+        "aliquota_iss": 0.05,
+        "contador": 300
+      },
+      "esperado": {
+        "pf.iss": 400,
+        "pf.ibs_cbs": 672.6,
+        "pf.pago_pela_companhia": 8672.6,
+        "pf.inss": 880,
+        "pf.ir": 1049.27,
+        "pf.ir_que_volta": 110,
+        "pf.sobra": 5670.73,
+        "simples.da_nota": 480,
+        "simples.inss": 191.73,
+        "simples.ir": 0,
+        "simples.sobra": 7028.27,
+        "hibrido.da_nota": 405.12,
+        "hibrido.ibs_cbs": 693.77,
+        "hibrido.sobra": 7103.15,
+        "presumido.iss": 400,
+        "presumido.da_nota": 0,
+        "presumido.irpj": 384,
+        "presumido.csll": 230.4,
+        "presumido.inss": 540.33,
+        "presumido.sobra": 6145.27
+      },
+      "conta": "Pessoa física: ISS de 5% = 400. INSS retido, 11% = 880. A companhia desconta o IR sem tirar o ISS: 8.000 − 880 = 7.120, × 27,5% = 1.958 − 908,73 = 1.049,27. Sobram 5.670,73. Na declaração, o ISS no livro-caixa tira 400 × 27,5% = 110 desse IR. A nota leva 8.000 − 400 = 7.600 × 8,85% = 672,60 a mais, pagos pela companhia. Simples: DAS de 6% = 480, INSS de 11% sobre o pró-labore de 1.743 = 191,73, contador de 300. Sobram 7.028,27. Híbrido: a fatia de IBS e CBS, 15,6% do DAS, sai da guia: 480 − 74,88 = 405,12. O tributo por fora é 8.000 × (1 − 2,01% de ISS do DAS) × 8,85% = 693,77. Sobram 7.103,15. Presumido: ISS de 400, IRPJ de 15% e CSLL de 9% sobre 32% da receita, 2.560, = 384 e 230,40. INSS de 191,73 mais 20% da empresa, 348,60. Contador de 300. Sobram 6.145,27."
+    },
+    {
+      "id": "vistoriador-3-mil-por-dentro",
+      "funcao": "comparar_autonomo",
+      "entrada": {
+        "comissao": 3000,
+        "ano": 2027,
+        "aliquota_iss": 0.05,
+        "modo": "dentro",
+        "servico": "comum"
+      },
+      "esperado": {
+        "pf.valor_da_nota": 2727.89,
+        "pf.ibs_cbs": 272.11,
+        "pf.pago_pela_companhia": 3000,
+        "pf.iss": 136.39,
+        "pf.inss": 300.07,
+        "pf.ir": 0,
+        "pf.sobra": 2291.43,
+        "simples": null
+      },
+      "conta": "Vistoria paga a alíquota geral. Fator de 10,5% x 95% = 9,975%. Preço sem tributo: 3.000 / 1,09975 = 2.727,89. IBS e CBS: 272,11. ISS de 5% = 136,39. INSS de 11% = 300,07. Base do IR de 2.727,89 menos 607,20 = 2.120,69, isenta. Sobram 3.000 - 272,11 - 136,39 - 300,07 = 2.291,43."
+    },
+    {
+      "id": "virada-pf-para-simples",
+      "funcao": "virada_autonomo",
+      "entrada": {
+        "ano": 2027,
+        "aliquota_iss": 0.05,
+        "contador": 300
+      },
+      "esperado": 4918,
+      "conta": "Sem IR, a pessoa física fica com 84% da comissão e o Simples com 94% menos 300 e 191,73. Empatam em 491,73 / 10% = 4.917,30."
     }
   ]
 }

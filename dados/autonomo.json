@@ -1,0 +1,868 @@
+{
+  "perfis": [
+    {
+      "id": "corretor-pf",
+      "nome": "Corretor pessoa física",
+      "se": "Recebe a comissão no CPF, tem registro de corretor e não tem empresa.",
+      "resposta": "Paga CBS e IBS desde a primeira comissão de março, mesmo recebendo pouco. Se a companhia somar o imposto à comissão, sobra o mesmo de hoje.",
+      "muda": [
+        {
+          "texto": "A comissão passa a ter 8,85% de CBS e IBS, calculados depois de tirar o ISS.",
+          "regras": [
+            "aliquota-da-corretagem",
+            "iss-fora-da-base"
+          ]
+        },
+        {
+          "texto": "Receber menos de R$ 55 mil por ano não livra o corretor, na leitura desta página, porque a corretagem não está na lista do MEI. A Fenacor lê o contrário.",
+          "regras": [
+            "corretor-pf-e-contribuinte",
+            "nanoempreendedor",
+            "corretor-nao-e-mei"
+          ]
+        },
+        {
+          "texto": "Passa a ser preciso ter o CNPJ da pessoa física. É só cadastro e não cria empresa.",
+          "regras": [
+            "cnpj-da-pessoa-fisica"
+          ]
+        },
+        {
+          "texto": "Cada comissão pede nota de serviço. O imposto de março é pago em abril, pelo próprio corretor.",
+          "regras": [
+            "nota-da-pessoa-fisica",
+            "prazo-de-pagamento"
+          ]
+        }
+      ],
+      "nao_muda": [
+        {
+          "texto": "IR e INSS não mudam com a reforma. A companhia continua descontando 11% de INSS, até o teto.",
+          "regras": [
+            "pessoa-fisica-hoje",
+            "inss-retido-do-autonomo"
+          ]
+        },
+        {
+          "texto": "A reforma só mexe no ISS da cidade a partir de 2029.",
+          "regras": [
+            "iss-do-municipio",
+            "iss-diminui"
+          ]
+        },
+        {
+          "texto": "Até 28 de fevereiro, CBS e IBS não são cobrados.",
+          "regras": [
+            "inicio-em-marco"
+          ]
+        }
+      ],
+      "fazer": [
+        {
+          "id": "pf-cnpj",
+          "fazer": "Tirar o CNPJ da pessoa física",
+          "como": "No Portal de Serviços da Receita, abrir o aplicativo CNPJ Pessoa Física com Atividade Econômica. Ele pede conta gov.br prata ou ouro, ocupação, endereço e telefone. É gratuito.",
+          "quando": "2027-02-28",
+          "marco": "até 28 de fevereiro",
+          "regras": [
+            "cnpj-da-pessoa-fisica"
+          ],
+          "tela": "newsletter/calendario"
+        },
+        {
+          "id": "pf-emissor",
+          "fazer": "Descobrir onde a cidade emite a nota de serviço",
+          "como": "Perguntar na prefeitura se vale o emissor nacional ou o da cidade. Emitir as notas de janeiro e fevereiro já com CBS e IBS: até 28 de fevereiro o destaque não gera cobrança.",
+          "quando": "2027-01-01",
+          "marco": "desde 1º de janeiro",
+          "regras": [
+            "nota-da-pessoa-fisica"
+          ],
+          "tela": "autonomo/nota"
+        },
+        {
+          "id": "pf-combinar",
+          "fazer": "Perguntar a cada companhia se ela soma o imposto à comissão",
+          "como": "Pedir a resposta por escrito. Somado, R$ 3.000 de comissão continuam R$ 3.000. Por dentro, viram R$ 2.767,34 de comissão e R$ 232,66 de imposto.",
+          "quando": "2027-02-28",
+          "marco": "antes da primeira nota de março",
+          "regras": [
+            "somado-ou-contido",
+            "aliquota-da-corretagem"
+          ],
+          "tela": "autonomo/cliente"
+        },
+        {
+          "id": "pf-separar",
+          "fazer": "Separar o imposto assim que a comissão cair na conta",
+          "como": "Em R$ 8.000 com ISS de 5%, entram R$ 672,60 a mais, que são do imposto. Pagando tudo de uma vez, o de março vence em 30/04/2027. O ato que fixa o prazo ainda pode ser ajustado.",
+          "quando": "2027-04-30",
+          "marco": "30/04/2027, para o imposto de março",
+          "regras": [
+            "prazo-de-pagamento",
+            "aliquota-da-corretagem",
+            "conta-do-autonomo"
+          ],
+          "tela": "autonomo/quanto"
+        },
+        {
+          "id": "pf-empresa",
+          "fazer": "Fazer a conta de abrir empresa no Simples",
+          "como": "Com ISS de 5% e contador de R$ 300, a empresa passa a deixar mais a partir de R$ 4.918 de comissão por mês. Ela também precisa de registro de corretora.",
+          "quando": null,
+          "marco": "antes de tirar o CNPJ da pessoa física",
+          "regras": [
+            "conta-do-autonomo",
+            "comissao-so-ao-corretor"
+          ],
+          "tela": "autonomo/regime"
+        }
+      ]
+    },
+    {
+      "id": "corretora-simples",
+      "nome": "Corretora pequena no Simples",
+      "se": "Tem CNPJ de corretora e paga os impostos na guia do DAS.",
+      "resposta": "O DAS continua do mesmo tamanho, com CBS e IBS no lugar de PIS e Cofins. Falta acertar a nota de março e decidir se vale pagar os dois fora do DAS.",
+      "muda": [
+        {
+          "texto": "Dentro do DAS, CBS e IBS entram no lugar de PIS e Cofins. Até R$ 3,6 milhões por ano, a alíquota da faixa não muda.",
+          "regras": [
+            "simples-aliquota"
+          ]
+        },
+        {
+          "texto": "A nota pelas regras novas é obrigatória a partir de 1º de março, sempre no emissor nacional.",
+          "regras": [
+            "documento-da-comissao"
+          ]
+        },
+        {
+          "texto": "O cliente empresa só recupera a fatia de CBS e IBS do DAS: R$ 28,08 em comissão de R$ 3.000.",
+          "regras": [
+            "credito-de-quem-paga-comissao",
+            "simples-nao-credita"
+          ]
+        },
+        {
+          "texto": "O regime de caixa acaba em 31 de dezembro. Comissão ganha e não recebida até lá entra no DAS de dezembro.",
+          "regras": [
+            "fim-do-regime-de-caixa"
+          ]
+        }
+      ],
+      "nao_muda": [
+        {
+          "texto": "O ISS e o INSS da empresa continuam dentro do DAS.",
+          "regras": [
+            "simples-aliquota",
+            "inss-da-empresa-no-das"
+          ]
+        },
+        {
+          "texto": "Quem paga tudo no DAS continua sem crédito das compras.",
+          "regras": [
+            "simples-nao-credita"
+          ]
+        },
+        {
+          "texto": "O lucro distribuído ao dono segue sem IR, até R$ 50 mil por mês.",
+          "regras": [
+            "lucro-sem-ir"
+          ]
+        }
+      ],
+      "fazer": [
+        {
+          "id": "sn-dezembro",
+          "fazer": "Conferir com o contador o DAS de dezembro",
+          "como": "Se a corretora usa o regime de caixa, levar o extrato de comissões a receber em 31 de dezembro. O que já foi ganho entra nesse DAS e não é tributado de novo quando cair na conta.",
+          "quando": null,
+          "marco": "no DAS de dezembro",
+          "regras": [
+            "fim-do-regime-de-caixa"
+          ],
+          "tela": null
+        },
+        {
+          "id": "sn-nota",
+          "fazer": "Acertar o cadastro no emissor nacional da nota",
+          "como": "A corretora do Simples usa o emissor nacional, mesmo que a cidade tenha outro. Deixar salvos o código do serviço e o CNPJ de cada companhia.",
+          "quando": "2027-03-01",
+          "marco": "até 1º de março",
+          "regras": [
+            "documento-da-comissao"
+          ],
+          "tela": "autonomo/nota"
+        },
+        {
+          "id": "sn-segurado",
+          "fazer": "Pedir o CPF ou CNPJ do segurado em cada linha do extrato",
+          "como": "A nota leva a companhia como tomadora e o segurado como destinatário, um por nota. Sem esse dado no extrato, alguém terá de digitar.",
+          "quando": "2027-02-28",
+          "marco": "antes da primeira nota de março",
+          "regras": [
+            "uma-nota-por-negocio",
+            "credito-sobre-corretagem"
+          ],
+          "tela": "autonomo/cliente"
+        },
+        {
+          "id": "sn-prolabore",
+          "fazer": "Ajustar o pró-labore, se ele é de um salário mínimo",
+          "como": "Com o mínimo de R$ 1.743, o INSS do dono passa de R$ 178,31 para R$ 191,73. Pró-labore de até R$ 5.000 não paga IR na tabela de 2026 e aumenta a base da aposentadoria.",
+          "quando": "2027-01-31",
+          "marco": "na retirada de janeiro",
+          "regras": [
+            "salario-minimo-2027",
+            "ir-mensal-2026"
+          ],
+          "tela": "autonomo/quanto"
+        },
+        {
+          "id": "sn-hibrido",
+          "fazer": "Decidir em março se vale o Simples híbrido",
+          "como": "A escolha de março vale de julho a dezembro. Em R$ 8.000 por mês, o híbrido deixa R$ 74,88 a mais se a companhia somar o imposto, e R$ 531,20 a menos se ela não somar.",
+          "quando": "2027-03-31",
+          "marco": "durante março, para valer em julho",
+          "regras": [
+            "janelas-do-hibrido",
+            "conta-do-autonomo",
+            "somado-ou-contido"
+          ],
+          "tela": "autonomo/regime"
+        }
+      ]
+    },
+    {
+      "id": "preposto",
+      "nome": "Preposto de corretor",
+      "se": "Vende em nome de um corretor e recebe dele uma parte da comissão.",
+      "resposta": "Quem paga a parte do preposto é o corretor, e não a companhia. Quem trabalha por conta própria emite nota para o corretor. Quem tem carteira assinada não emite.",
+      "muda": [
+        {
+          "texto": "Preposto por conta própria passa a emitir nota de serviço para o corretor.",
+          "regras": [
+            "preposto-recebe-do-corretor",
+            "nota-da-pessoa-fisica"
+          ]
+        },
+        {
+          "texto": "Só fica fora de CBS e IBS quem recebe menos de R$ 55 mil por ano e tem ocupação da lista do MEI.",
+          "regras": [
+            "nanoempreendedor"
+          ]
+        },
+        {
+          "texto": "A alíquota está em aberto: 8,85% se for intermediação de seguro, 10,5% se for serviço comum.",
+          "regras": [
+            "preposto-recebe-do-corretor",
+            "aliquota-da-corretagem",
+            "aliquota-geral"
+          ]
+        }
+      ],
+      "nao_muda": [
+        {
+          "texto": "A companhia continua pagando comissão só ao corretor que assinou a proposta.",
+          "regras": [
+            "comissao-so-ao-corretor"
+          ]
+        },
+        {
+          "texto": "Salário e comissão de quem tem carteira assinada não pagam CBS nem IBS.",
+          "regras": [
+            "salario-fora-do-imposto"
+          ]
+        },
+        {
+          "texto": "O preposto continua precisando de registro.",
+          "regras": [
+            "comissao-so-ao-corretor"
+          ]
+        },
+        {
+          "texto": "O INSS não muda. A corretora desconta 11%. De corretor pessoa física, o preposto recebe sem desconto e paga 20% por conta própria. A conta do mês usa 11%.",
+          "regras": [
+            "inss-retido-do-autonomo"
+          ]
+        }
+      ],
+      "fazer": [
+        {
+          "id": "pre-vinculo",
+          "fazer": "Definir com o corretor qual é o vínculo",
+          "como": "Com carteira assinada, não há nota nem CBS e IBS. Por conta própria, há nota a cada repasse. A lei do corretor de seguros não diz qual dos dois é o certo.",
+          "quando": "2027-02-28",
+          "marco": "antes do primeiro repasse de março",
+          "regras": [
+            "comissao-so-ao-corretor",
+            "salario-fora-do-imposto"
+          ],
+          "tela": null
+        },
+        {
+          "id": "pre-lista",
+          "fazer": "Procurar a ocupação na lista do MEI",
+          "como": "É o Anexo XI da Resolução CGSN 140. Só não paga quem está na lista e recebe menos de R$ 55 mil no ano. Fora da lista, paga desde o primeiro repasse de março.",
+          "quando": "2027-02-28",
+          "marco": "até 28 de fevereiro",
+          "regras": [
+            "nanoempreendedor"
+          ],
+          "tela": "geral/credito/pf-pequena"
+        },
+        {
+          "id": "pre-cnpj",
+          "fazer": "Tirar o CNPJ da pessoa física, se tiver de pagar",
+          "como": "No Portal de Serviços da Receita, com conta gov.br prata ou ouro. É gratuito e não cria empresa. Quem tem carteira assinada não precisa.",
+          "quando": "2027-02-28",
+          "marco": "até 28 de fevereiro",
+          "regras": [
+            "cnpj-da-pessoa-fisica",
+            "salario-fora-do-imposto"
+          ],
+          "tela": null
+        },
+        {
+          "id": "pre-combinar",
+          "fazer": "Combinar se o imposto entra além da parte do preposto",
+          "como": "Somado, a parte fica inteira. Se o corretor mantiver o total, o imposto sai de dentro dela. Corretor que paga CBS e IBS fora do DAS recupera esse valor. Com tudo no DAS, não recupera.",
+          "quando": "2027-02-28",
+          "marco": "antes do primeiro repasse de março",
+          "regras": [
+            "somado-ou-contido",
+            "regime-regular-credita",
+            "simples-nao-credita"
+          ],
+          "tela": "autonomo/cliente/corretor"
+        }
+      ]
+    },
+    {
+      "id": "prestador",
+      "nome": "Vistoriador, perito ou regulador",
+      "se": "Faz vistoria, perícia ou regulação de sinistro e cobra da companhia por serviço.",
+      "resposta": "Fora do Simples, paga a alíquota geral, de 10,5%, e não a da corretagem. Cai para 7,35% se o serviço for de uma das 18 profissões da lista, como engenheiro ou contador.",
+      "muda": [
+        {
+          "texto": "Por conta própria e fora da lista do MEI, paga CBS e IBS desde a primeira nota de março.",
+          "regras": [
+            "nanoempreendedor",
+            "aliquota-geral",
+            "inicio-em-marco"
+          ]
+        },
+        {
+          "texto": "A alíquota é de 10,5%. Os 8,85% da corretagem não valem para vistoria, perícia nem regulação.",
+          "regras": [
+            "aliquota-geral",
+            "vistoria-regulacao-e-pericia"
+          ]
+        },
+        {
+          "texto": "Engenheiro, arquiteto, contador, técnico industrial e outras profissões da lista pagam 7,35%.",
+          "regras": [
+            "profissoes-com-reducao"
+          ]
+        },
+        {
+          "texto": "A nota de vistoria ou regulação usa o item 18.01, o NBS 1.0906.20.00 e a classificação 000001. A de profissão com conselho usa a 200052.",
+          "regras": [
+            "codigo-da-vistoria"
+          ]
+        }
+      ],
+      "nao_muda": [
+        {
+          "texto": "IR e INSS não mudam com a reforma. A companhia continua descontando 11% de INSS, até o teto.",
+          "regras": [
+            "inss-retido-do-autonomo"
+          ]
+        },
+        {
+          "texto": "A reforma só mexe no ISS da cidade a partir de 2029.",
+          "regras": [
+            "iss-diminui"
+          ]
+        }
+      ],
+      "fazer": [
+        {
+          "id": "pres-profissao",
+          "fazer": "Ver se a profissão está na lista dos 30%",
+          "como": "São 18 profissões com conselho, no art. 127 da LC 214. Vistoriador, perito e regulador não aparecem pelo nome. Engenheiro que assina a vistoria como engenheiro entra.",
+          "quando": "2027-02-28",
+          "marco": "antes da primeira nota de março",
+          "regras": [
+            "profissoes-com-reducao",
+            "vistoria-regulacao-e-pericia"
+          ],
+          "tela": null
+        },
+        {
+          "id": "pres-lista",
+          "fazer": "Procurar a ocupação na lista do MEI",
+          "como": "É o Anexo XI da Resolução CGSN 140. Só não paga quem está na lista e recebe menos de R$ 55 mil no ano. O que conta é o total recebido, sem descontar despesa.",
+          "quando": "2027-02-28",
+          "marco": "até 28 de fevereiro",
+          "regras": [
+            "nanoempreendedor",
+            "passou-do-limite-no-ano"
+          ],
+          "tela": "geral/credito/pf-pequena"
+        },
+        {
+          "id": "pres-cnpj",
+          "fazer": "Tirar o CNPJ da pessoa física, se tiver de pagar",
+          "como": "No Portal de Serviços da Receita, com conta gov.br prata ou ouro. É gratuito e não cria empresa. Profissão com conselho pede declaração de registro em dia.",
+          "quando": "2027-02-28",
+          "marco": "até 28 de fevereiro",
+          "regras": [
+            "cnpj-da-pessoa-fisica"
+          ],
+          "tela": null
+        },
+        {
+          "id": "pres-preco",
+          "fazer": "Refazer com a companhia o preço de cada serviço",
+          "como": "Perguntar se os 10,5% entram além do preço. Em R$ 1.000 com ISS de 5%, são R$ 99,75. A companhia recupera o imposto que o prestador destaca na nota, e esse é o argumento para somar. De prestador com tudo no DAS, ela recupera só a fatia do DAS.",
+          "quando": "2027-02-28",
+          "marco": "antes da primeira nota de março",
+          "regras": [
+            "deduzir-ou-creditar",
+            "regime-regular-credita",
+            "aliquota-geral"
+          ],
+          "tela": "autonomo/cliente/companhia"
+        },
+        {
+          "id": "pres-anexo",
+          "fazer": "Conferir o anexo do Simples, se já tem empresa",
+          "como": "Perícia, avaliação e engenharia seguem o Anexo V. Quando folha e pró-labore chegam a 28% da receita, passam ao Anexo III, que começa em 6%.",
+          "quando": null,
+          "marco": "antes de fixar o pró-labore de janeiro",
+          "regras": [
+            "pericia-no-simples",
+            "simples-aliquota"
+          ],
+          "tela": null
+        }
+      ]
+    }
+  ],
+  "decidir": [
+    {
+      "se": "Pessoa física, até uns R$ 5.000 de comissão por mês, e a companhia soma o imposto",
+      "entao": "Continuar como pessoa física tende a deixar mais dinheiro no mês.",
+      "por_que": "Até R$ 5.000 não há IR, e a empresa paga contador. Com ISS de 5%, a virada é em R$ 4.918 com contador de R$ 300 e em R$ 5.405 com contador de R$ 500.",
+      "regras": [
+        "conta-do-autonomo",
+        "ir-mensal-2026"
+      ]
+    },
+    {
+      "se": "Pessoa física, acima de uns R$ 6.000 de comissão por mês",
+      "entao": "Abrir empresa no Simples tende a deixar mais, mesmo pagando contador.",
+      "por_que": "Em R$ 8.000, sobram R$ 7.028,27 no Simples e R$ 5.670,73 na pessoa física. A companhia desconta R$ 1.049,27 de IR da pessoa física, e o lucro da empresa não paga.",
+      "regras": [
+        "conta-do-autonomo",
+        "lucro-sem-ir",
+        "simples-aliquota"
+      ]
+    },
+    {
+      "se": "Pessoa física, e a companhia não soma o imposto à comissão",
+      "entao": "A empresa no Simples passa a compensar bem antes: a partir de R$ 2.978 por mês, com ISS de 5% e contador de R$ 300.",
+      "por_que": "Por dentro, o imposto sai da comissão: R$ 232,66 em R$ 3.000. No Simples com tudo no DAS, a nota não separa imposto e a comissão fica inteira.",
+      "regras": [
+        "somado-ou-contido",
+        "conta-do-autonomo"
+      ]
+    },
+    {
+      "se": "Corretora no Simples, e a companhia aceita somar CBS e IBS à comissão",
+      "entao": "O híbrido tende a deixar um pouco mais, com mais trabalho todo mês.",
+      "por_que": "Em R$ 8.000, o DAS cai de R$ 480,00 para R$ 405,12. São R$ 74,88 por mês, que somem se o contador cobrar mais. A próxima escolha é em março e vale a partir de julho.",
+      "regras": [
+        "janelas-do-hibrido",
+        "conta-do-autonomo",
+        "somado-ou-contido"
+      ]
+    },
+    {
+      "se": "Corretora no Simples, e a companhia mantém o total que paga hoje",
+      "entao": "Ficar com tudo no DAS tende a deixar mais.",
+      "por_que": "Em R$ 8.000, sobram R$ 7.028,27 com tudo no DAS e R$ 6.497,07 no híbrido, porque nele o imposto sai de dentro da comissão.",
+      "regras": [
+        "conta-do-autonomo",
+        "somado-ou-contido"
+      ]
+    },
+    {
+      "se": "Quer abrir empresa sem diminuir a base da aposentadoria",
+      "entao": "Retirar pró-labore maior que o salário mínimo, até R$ 5.000.",
+      "por_que": "O INSS do dono conta sobre o pró-labore. Com R$ 5.000 ele é de R$ 550,00, e o IR continua zero. Em comissão de R$ 8.000, sobram R$ 6.670,00 no Simples.",
+      "regras": [
+        "inss-da-empresa-no-das",
+        "inss-retido-do-autonomo",
+        "ir-mensal-2026",
+        "conta-do-autonomo"
+      ]
+    }
+  ],
+  "nota": [
+    {
+      "campo": "Tomador",
+      "por": "A companhia que paga a comissão, com o CNPJ dela",
+      "por_que": "Ela compra o serviço e desconta a comissão da base do imposto dela.",
+      "regras": [
+        "uma-nota-por-negocio",
+        "base-e-a-margem"
+      ]
+    },
+    {
+      "campo": "Destinatário",
+      "por": "O segurado, com CPF ou CNPJ. Um por nota",
+      "por_que": "Se ele for empresa com direito a crédito, é esse dado que permite recuperar o imposto da corretagem.",
+      "regras": [
+        "uma-nota-por-negocio",
+        "credito-sobre-corretagem"
+      ]
+    },
+    {
+      "campo": "Item do serviço",
+      "por": "10.01, corretagem de seguros. No código nacional, 10.01.02",
+      "por_que": "É o item da lista do ISS. A prefeitura define a alíquota por ele.",
+      "regras": [
+        "iss-do-municipio",
+        "cadastro-de-iss"
+      ]
+    },
+    {
+      "campo": "NBS",
+      "por": "1.0906.11.00, agenciamento e corretagem de seguros",
+      "por_que": "É o código que a tabela da Receita liga à corretagem de seguros.",
+      "regras": [
+        "codigo-da-corretagem"
+      ]
+    },
+    {
+      "campo": "Classificação tributária",
+      "por": "010002, serviços financeiros. Com tudo no DAS, a nota só informa o crédito",
+      "por_que": "Se o sistema trouxer 000001, pode aplicar 10,5% no lugar de 8,85%. Duas fontes oficiais discordam, e a página segue a que combina com a lei.",
+      "regras": [
+        "codigo-da-corretagem",
+        "aliquota-da-corretagem",
+        "credito-de-quem-paga-comissao"
+      ]
+    },
+    {
+      "campo": "Valor do serviço",
+      "por": "A comissão cheia do negócio, sem tirar a parte do preposto",
+      "por_que": "A parte do preposto é outro serviço, prestado ao corretor.",
+      "regras": [
+        "uma-nota-por-negocio",
+        "preposto-recebe-do-corretor"
+      ]
+    },
+    {
+      "campo": "ISS",
+      "por": "A alíquota da cidade, de 2% a 5%. No Simples, o ISS já está no DAS",
+      "por_que": "O ISS sai da conta de CBS e IBS. A base deles é a comissão menos o ISS.",
+      "regras": [
+        "iss-do-municipio",
+        "iss-fora-da-base"
+      ]
+    },
+    {
+      "campo": "CBS e IBS",
+      "por": "8,766% de CBS e 0,084% de IBS sobre a comissão sem o ISS. Com tudo no DAS, não se soma nada",
+      "por_que": "O segurado que toma crédito recupera esse valor. A companhia não, porque já desconta a nota inteira da base dela.",
+      "regras": [
+        "aliquota-da-corretagem",
+        "iss-fora-da-base",
+        "credito-sobre-corretagem",
+        "comissao-deduzida-com-tributo",
+        "arredondamento"
+      ]
+    }
+  ],
+  "mensagens": [
+    {
+      "id": "pf-renovacao",
+      "para": "pessoa-fisica",
+      "situacao": "Renovação a partir de 1º de março",
+      "texto": "Oi, [nome]. Seu seguro de [produto] vence em [data]. A partir de 1º de março os impostos do seguro mudam: sai o IOF e entram a CBS e o IBS. O preço final depende de cada companhia, e ainda não sei se sobe ou desce. Vou cotar e te mando o valor já com os impostos. Os dados da apólice atual continuam valendo?",
+      "regras": [
+        "iof-de-hoje",
+        "aliquota-do-seguro",
+        "inicio-em-marco"
+      ]
+    },
+    {
+      "id": "pf-esperar",
+      "para": "pessoa-fisica",
+      "situacao": "Pergunta se vale esperar março para contratar",
+      "texto": "Oi, [nome]. Não dá para dizer que em março fica mais barato. O IOF acaba, mas entram dois impostos novos, e cada companhia monta o próprio preço. O que é certo: sem apólice, você fica sem o seguro de [produto] até lá. Posso te mandar a cotação de hoje, de [valor], e fazer outra em março para comparar.",
+      "regras": [
+        "iof-de-hoje",
+        "aliquota-do-seguro",
+        "inicio-em-marco"
+      ]
+    },
+    {
+      "id": "pf-nada-a-pagar",
+      "para": "pessoa-fisica",
+      "situacao": "Pergunta se precisa pagar guia ou fazer cadastro",
+      "texto": "Oi, [nome]. Você não precisa pagar guia nem fazer cadastro por causa do seguro. O imposto já vem no valor cobrado pela companhia. Quem contrata para uso próprio não recupera esse imposto. Eu não cobro nada à parte por isso. Se alguém pedir um pagamento separado, me mostre antes de pagar.",
+      "regras": [
+        "regime-regular-credita",
+        "uso-pessoal"
+      ]
+    },
+    {
+      "id": "pj-com-credito",
+      "para": "empresa",
+      "situacao": "Lucro real, lucro presumido ou Simples híbrido",
+      "texto": "Olá, [nome]. A partir de 1º de março, empresa do lucro real, do presumido ou do Simples híbrido pode recuperar a CBS e o IBS do seguro da própria atividade. Para isso, o CNPJ certo precisa estar na apólice de [produto]. Pode confirmar com o contador o regime da empresa e o CNPJ? Seguro para uso pessoal de sócio, em regra, não entra.",
+      "regras": [
+        "credito-do-segurado",
+        "regime-regular-credita",
+        "credito-sobre-corretagem",
+        "uso-pessoal"
+      ]
+    },
+    {
+      "id": "pj-no-das",
+      "para": "empresa",
+      "situacao": "Empresa do Simples que paga tudo no DAS",
+      "texto": "Olá, [nome]. Como a empresa paga tudo no DAS, ela não recupera a CBS e o IBS do seguro. Para o seguro de [produto], não é preciso mandar nenhum documento novo por causa disso. O preço a partir de 1º de março depende da companhia, e eu envio a cotação antes do vencimento. Se a empresa mudar de regime, me avise.",
+      "regras": [
+        "simples-nao-credita",
+        "inicio-em-marco"
+      ]
+    },
+    {
+      "id": "cia-somar",
+      "para": "companhia",
+      "situacao": "Pessoa física, híbrido ou presumido: quem paga o imposto",
+      "texto": "Olá, [nome]. A partir de 1º de março, minha nota de comissão terá CBS e IBS destacados: 8,85% sobre a comissão sem o ISS. Preciso saber, por escrito, se a companhia soma esse valor à comissão combinada ou se considera que ele já está dentro dela. Preciso também do dia limite para a nota chegar. Meu registro é [registro].",
+      "regras": [
+        "aliquota-da-corretagem",
+        "iss-fora-da-base",
+        "somado-ou-contido"
+      ]
+    },
+    {
+      "id": "cia-no-das",
+      "para": "companhia",
+      "situacao": "Corretora do Simples que paga tudo no DAS",
+      "texto": "Olá, [nome]. A corretora [nome da corretora] é do Simples e paga CBS e IBS dentro do DAS. Por isso, a nota não soma imposto à comissão, e o segurado empresa credita só a fatia de CBS e IBS do DAS. Vocês precisam desse percentual em algum campo da nota ou no portal? Me digam também o dia limite para a nota de março.",
+      "regras": [
+        "credito-de-quem-paga-comissao",
+        "simples-nao-credita",
+        "documento-da-comissao"
+      ]
+    },
+    {
+      "id": "cia-prestador",
+      "para": "companhia",
+      "situacao": "Vistoriador, perito ou regulador: imposto além do preço",
+      "texto": "Olá, [nome]. A partir de 1º de março, minha nota de serviço terá CBS e IBS destacados, com alíquota de [alíquota] sobre o preço sem o ISS. A companhia recupera esse valor quando usa o serviço na própria atividade. Por isso peço que ele entre além do preço combinado, de [valor]. Pode confirmar por escrito e me dizer o dia limite para a nota?",
+      "regras": [
+        "aliquota-geral",
+        "profissoes-com-reducao",
+        "vistoria-regulacao-e-pericia",
+        "somado-ou-contido"
+      ]
+    },
+    {
+      "id": "cia-extrato",
+      "para": "companhia",
+      "situacao": "O extrato de comissões não mostra o segurado",
+      "texto": "Olá, [nome]. A nota de comissão leva o segurado como destinatário, uma por negócio. O extrato que recebo não mostra o CPF ou o CNPJ dele. Vocês podem incluir essa coluna antes de março? Sem esse dado, o segurado que é empresa pode perder o crédito do imposto da corretagem.",
+      "regras": [
+        "uma-nota-por-negocio",
+        "credito-sobre-corretagem"
+      ]
+    },
+    {
+      "id": "cia-estorno",
+      "para": "companhia",
+      "situacao": "Comissão estornada depois da nota emitida",
+      "texto": "Olá, [nome]. A comissão de [valor] da apólice [número] foi estornada, e a nota já estava emitida. Preciso do aviso de estorno com data, segurado e valor, para acertar a nota e o imposto. Se a companhia somou CBS e IBS nessa comissão, o estorno inclui essa parte?",
+      "regras": [
+        "estorno-de-comissao"
+      ]
+    },
+    {
+      "id": "cor-preposto",
+      "para": "corretor",
+      "situacao": "Preposto por conta própria combina o imposto da sua parte",
+      "texto": "Olá, [nome]. A partir de 1º de março, vou emitir nota de serviço da minha parte da comissão, com CBS e IBS destacados. Precisamos deixar por escrito se esse valor entra além da minha parte ou sai de dentro dela. Quem paga CBS e IBS fora do DAS recupera o que vier destacado na minha nota.",
+      "regras": [
+        "preposto-recebe-do-corretor",
+        "somado-ou-contido",
+        "regime-regular-credita"
+      ]
+    }
+  ],
+  "enganos": [
+    {
+      "engano": "Basta receber menos de R$ 55 mil por ano para não pagar CBS nem IBS.",
+      "verdade": "Não basta. O guia da Receita também pede ocupação da lista do MEI, e a corretagem de seguros não está nela. A Fenacor publicou outra leitura em novembro. Enquanto a Receita não cita o corretor pelo nome, ter o CNPJ e emitir a nota é o caminho mais seguro.",
+      "regras": [
+        "nanoempreendedor",
+        "corretor-pf-e-contribuinte",
+        "corretor-nao-e-mei"
+      ]
+    },
+    {
+      "engano": "É só abrir um MEI que resolve.",
+      "verdade": "Corretor de seguros não pode ser MEI. A empresa pequena possível é a do Simples, que começa em 6% da comissão, com ISS e INSS da empresa dentro.",
+      "regras": [
+        "corretor-nao-e-mei",
+        "simples-aliquota",
+        "inss-da-empresa-no-das"
+      ]
+    },
+    {
+      "engano": "O CNPJ da pessoa física transforma o autônomo em empresa.",
+      "verdade": "Não transforma. É um cadastro gratuito, usado só para CBS e IBS. O CPF continua valendo, e o IR segue a tabela da pessoa física.",
+      "regras": [
+        "cnpj-da-pessoa-fisica",
+        "ir-mensal-2026"
+      ]
+    },
+    {
+      "engano": "O corretor vai perder 8,85% da comissão.",
+      "verdade": "Só perde se a companhia mantiver o total pago. Somado, R$ 8.000 de comissão continuam inteiros. Por dentro, a pessoa física fica com R$ 369,32 a menos no mês.",
+      "regras": [
+        "somado-ou-contido",
+        "conta-do-autonomo"
+      ]
+    },
+    {
+      "engano": "O seguro vai subir 10,85% em março.",
+      "verdade": "Não é uma soma. Saem IOF, PIS e Cofins, e os 10,85% incidem sobre a margem da companhia, e não sobre o prêmio inteiro. O preço final é de cada companhia.",
+      "regras": [
+        "iof-de-hoje",
+        "pis-cofins-de-hoje",
+        "base-e-a-margem",
+        "aliquota-do-seguro"
+      ]
+    },
+    {
+      "engano": "Todo vistoriador e todo perito paga 30% menos.",
+      "verdade": "A redução é de 18 profissões com conselho. Vistoriador, perito e regulador não estão entre elas. Engenheiro ou contador que presta o serviço da profissão tem a redução.",
+      "regras": [
+        "profissoes-com-reducao",
+        "vistoria-regulacao-e-pericia"
+      ]
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Preciso abrir empresa por causa da reforma?",
+      "resposta": "Não. O corretor pode continuar como pessoa física, com o CNPJ de cadastro e a nota. Abrir empresa é conta de dinheiro: com ISS de 5% e contador de R$ 300, ela passa a deixar mais a partir de R$ 4.918 de comissão por mês. Se a companhia não somar o imposto, a partir de R$ 2.978.",
+      "regras": [
+        "corretor-pf-e-contribuinte",
+        "cnpj-da-pessoa-fisica",
+        "conta-do-autonomo"
+      ],
+      "tela": "autonomo/regime"
+    },
+    {
+      "pergunta": "Já pago CBS e IBS em janeiro?",
+      "resposta": "Não. A cobrança começa em 1º de março. Em janeiro e fevereiro, a nota da pessoa física mostra CBS e IBS, mas nada é pago. A corretora que paga tudo no DAS só começa a nota nova em março.",
+      "regras": [
+        "inicio-em-marco",
+        "nota-da-pessoa-fisica",
+        "documento-da-comissao"
+      ],
+      "tela": "newsletter/calendario"
+    },
+    {
+      "pergunta": "A companhia continua descontando INSS e IR da minha comissão?",
+      "resposta": "Continua. O INSS é de 11% da comissão, até R$ 932,31 com o teto de 2026. O IR segue a tabela do mês, e rendimento de até R$ 5.000 não paga. A tabela do IR e o teto do INSS de 2027 não foram localizados, por isso a página usa os de 2026.",
+      "regras": [
+        "inss-retido-do-autonomo",
+        "ir-mensal-2026"
+      ],
+      "tela": "autonomo/quanto"
+    },
+    {
+      "pergunta": "A companhia também paga INSS sobre a minha comissão?",
+      "resposta": "Paga, e isso não sai do bolso do corretor. São 20% mais 2,5% sobre a comissão da pessoa física: R$ 675,00 em R$ 3.000. A contribuição é sobre pagamento a pessoa física, e não a empresa. Esse custo pode pesar quando a companhia escolhe a quem pagar.",
+      "regras": [
+        "inss-pago-pela-companhia"
+      ],
+      "tela": null
+    },
+    {
+      "pergunta": "Quando pago o imposto da comissão de março?",
+      "resposta": "Pagando tudo de uma vez, até 30/04/2027. Quem preferir paga uma estimativa nessa data e o saldo da CBS no mês seguinte. O ato que fixa os prazos é anterior ao adiamento e pode ser ajustado. Quem paga tudo no DAS não tem guia nova.",
+      "regras": [
+        "prazo-de-pagamento",
+        "simples-aliquota"
+      ],
+      "tela": "newsletter/calendario"
+    },
+    {
+      "pergunta": "Pago uma parte ao preposto. A minha nota sai menor?",
+      "resposta": "Não. A nota para a companhia leva a comissão cheia. A parte do preposto é outro serviço, prestado ao corretor. Se o preposto destacar CBS e IBS, o corretor que paga os dois fora do DAS recupera esse valor. Com tudo no DAS, não recupera.",
+      "regras": [
+        "uma-nota-por-negocio",
+        "preposto-recebe-do-corretor",
+        "regime-regular-credita",
+        "simples-nao-credita"
+      ],
+      "tela": "autonomo/nota"
+    },
+    {
+      "pergunta": "A apólice foi cancelada. A companhia pode pedir a comissão de volta?",
+      "resposta": "Pela regra do CNSP, sim, na proporção do prêmio devolvido. A Fenacor discorda, e não há decisão que encerre o assunto. Vale deixar escrito com a companhia sobre que valor a devolução é calculada e se ela inclui CBS e IBS.",
+      "regras": [
+        "devolucao-da-comissao",
+        "estorno-de-comissao"
+      ],
+      "tela": "contratos/corretagem/prestamista"
+    },
+    {
+      "pergunta": "A apólice foi cancelada depois da nota. Perco o imposto?",
+      "resposta": "O imposto devido acompanha a comissão que ficou. O que ainda falta é um documento próprio para recuperar o que foi pago a mais. Até lá, vale guardar o aviso de estorno da companhia, com data, apólice e valor.",
+      "regras": [
+        "estorno-de-comissao"
+      ],
+      "tela": null
+    },
+    {
+      "pergunta": "Dá para entrar no Simples híbrido agora?",
+      "resposta": "Em março de 2027, para valer de julho a dezembro. A escolha para o primeiro semestre foi em setembro de 2026. Empresa nova pode escolher na abertura. Dentro do semestre não dá para voltar atrás.",
+      "regras": [
+        "janelas-do-hibrido"
+      ],
+      "tela": "autonomo/regime"
+    },
+    {
+      "pergunta": "E se um autônomo da lista do MEI passar de R$ 55 mil no meio do ano?",
+      "resposta": "Não foi localizada resposta oficial. O limite é a receita bruta do ano, sem descontar despesa, e nem a lei nem o guia da Receita dizem a partir de que mês se paga. O corretor não depende desse limite: na leitura desta página, ele paga desde a primeira comissão de março.",
+      "regras": [
+        "passou-do-limite-no-ano",
+        "corretor-pf-e-contribuinte"
+      ],
+      "tela": "geral/credito/pf-pequena"
+    },
+    {
+      "pergunta": "Empresa no Simples diminui a minha aposentadoria?",
+      "resposta": "Pode diminuir. A pessoa física contribui sobre a comissão, até o teto. Na empresa, conta só o pró-labore. Em comissão de R$ 8.000 com pró-labore de R$ 5.000, o INSS é de R$ 550,00, o IR fica em zero e sobram R$ 6.670,00.",
+      "regras": [
+        "inss-retido-do-autonomo",
+        "inss-da-empresa-no-das",
+        "conta-do-autonomo"
+      ],
+      "tela": "autonomo/quanto"
+    }
+  ]
+}

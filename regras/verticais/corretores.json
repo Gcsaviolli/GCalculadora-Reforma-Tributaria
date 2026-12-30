@@ -1,8 +1,8 @@
 {
   "vertical": "corretores",
   "titulo": "Corretor de seguros",
-  "versao": "1.1.0",
-  "atualizado_em": "2026-12-23",
+  "versao": "1.2.0",
+  "atualizado_em": "2026-12-30",
   "selo": "contorno",
   "base_legal": [
     {
@@ -20,11 +20,18 @@
       "nota": "O ISS sai da base e a alíquota cai 2 pontos em 2027 e 2028, porque a corretagem também paga ISS. Resultado: 8,85%."
     },
     {
+      "norma": "Ato Conjunto RFB/CGIBS 29/2026",
+      "artigos": "art. 5º, II",
+      "selo": "contorno",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf",
+      "nota": "Divide os 8,85% de 2027: 8,766% de CBS e 0,084% de IBS, metade do estado e metade do município."
+    },
+    {
       "norma": "LC 214/2025",
       "artigos": "art. 26, IV",
       "selo": "contorno",
       "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26",
-      "nota": "Pessoa física com receita abaixo do limite não é contribuinte."
+      "nota": "Fica de fora a pessoa física de receita baixa com ocupação da lista do MEI. A corretagem de seguros não está na lista."
     },
     {
       "norma": "LC 123/2006",
@@ -93,12 +100,12 @@
       "referencia": "LC 214, art. 233"
     },
     {
-      "id": "corr-nano",
-      "titulo": "Pessoa física entre R$ 40.500 e R$ 55 mil por ano",
+      "id": "corr-pf",
+      "titulo": "Corretor pessoa física de receita baixa",
       "selo": "dourado",
-      "leitura_adotada": "Trata como fora de IBS e CBS, com aviso.",
-      "risco": "O limite maior depende da lei orçamentária.",
-      "referencia": "LC 214, art. 26, IV, e LC 238"
+      "leitura_adotada": "Paga IBS e CBS com qualquer receita, porque a corretagem não está na lista de ocupações do MEI.",
+      "risco": "O guia da Receita diz que receber pouco não basta, mas não cita o corretor pelo nome.",
+      "referencia": "LC 214, art. 26, IV, LC 123, art. 18-A, § 4º-B, e guia do CNPJ da pessoa física, pergunta 16"
     }
   ]
 }

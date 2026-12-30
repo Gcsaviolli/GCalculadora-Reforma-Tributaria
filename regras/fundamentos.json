@@ -11,7 +11,7 @@
       "decreto-6306",
       "ec-132"
     ],
-    "explicacao": "Incide sobre o prêmio: 7,38% na regra geral, 0,38% em vida e acidentes, zero em rural, garantia e habitacional do SFH. Acaba para seguros em 1º de março.",
+    "explicacao": "Incide sobre o prêmio: 7,38% na regra geral e 0,38% em vida e acidentes. O rural é isento, e garantia e habitacional do SFH têm alíquota zero. Acaba para seguros em 1º de março.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -33,18 +33,51 @@
       "seguradoras"
     ],
     "normas": [
+      "in-2121",
+      "lei-9701",
       "lei-9718"
     ],
-    "explicacao": "São 4,65% sobre o prêmio retido menos o sinistro retido. Resseguro cedido e provisões ficam fora da base.",
+    "explicacao": "São 4,65% sobre o prêmio, pela competência. Saem da base o cosseguro e o resseguro cedidos, os cancelamentos, a parte do prêmio que vai para as provisões e o sinistro pago, já sem salvados, ressarcimentos e a parte do resseguro.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "Lei 9.701",
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+      },
+      {
+        "nome": "Lei 9.701, art. 1º, IV",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
       },
       {
         "nome": "Lei 10.684",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.684.htm"
+      }
+    ]
+  },
+  {
+    "id": "premio-ganho",
+    "titulo": "Hoje o prêmio conta mês a mês",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "in-2121",
+      "lei-9701",
+      "cosit-229"
+    ],
+    "explicacao": "A parte do prêmio que vai para a provisão sai da base de PIS e Cofins (IN RFB 2.121/2022, art. 736, III). Quando o risco corre, a provisão diminui e essa parte volta. A Receita disse isso para plano de saúde, em dezembro de 2026, e esta página aplica ao seguro. Por isso só conta o prêmio ganho.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+      },
+      {
+        "nome": "Cosit 229/2026, em notícia",
+        "url": "https://atlaspublico.com.br/noticias/receita-federal-veda-exclusao-de-reversao-de-provisoes-111385"
       }
     ]
   },
@@ -75,25 +108,84 @@
   },
   {
     "id": "base-e-a-margem",
-    "titulo": "Base de 2027: a margem",
+    "titulo": "A base é a margem do mês",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
       "seguradoras"
     ],
     "normas": [
-      "lc-214"
+      "lc-214",
+      "decreto-12955"
     ],
-    "explicacao": "Prêmio recebido mais rendimento dos ativos garantidores, menos comissão com nota, cosseguro cedido, devolução e, quando o segurado não toma crédito, sinistro pago. Margem negativa passa para os meses seguintes.",
+    "explicacao": "Prêmio recebido, com o tributo dentro, mais o rendimento das reservas, menos comissão, cosseguro cedido, devolução e, quando o segurado não toma crédito, o sinistro pago. O resultado é dividido por 1 mais a alíquota. Mês negativo abate os seguintes.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "LC 214, art. 223",
+        "nome": "LC 214/2025, art. 223",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 274, §§ 1º e 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       },
       {
         "nome": "LC 214, art. 301",
         "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+      }
+    ]
+  },
+  {
+    "id": "da-competencia-ao-caixa",
+    "titulo": "Da competência para o caixa",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "A receita conta na medida do efetivo recebimento, pelo regime de caixa, e a dedução conta quando é paga (LC 214/2025, art. 223). A parte do prêmio que vai para a provisão deixa de sair da base, salvo no seguro com resgate. Por isso o prêmio do ano inteiro é tributado no mês em que entra.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 319",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "duas-bases",
+    "titulo": "Duas bases que não se misturam",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "decreto-12955"
+    ],
+    "explicacao": "A DeRE soma em bases separadas o segurado que toma crédito, código 3010, e o que não toma, código 3020. Se a dedução passa da receita, a base negativa só abate meses seguintes do mesmo código. Por isso um mês de muito sinistro não reduz o tributo dos contratos de empresa.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 4.1.5.1",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "DeRE, Anexo I, Tabela 12",
+        "url": "https://cgibs.gov.br/declaracao-de-regimes-especificos-dere"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 278",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       }
     ]
   },
@@ -108,9 +200,9 @@
     "normas": [
       "lc-227",
       "lc-214",
-      "dere-manual"
+      "ato-conjunto-29"
     ],
-    "explicacao": "Em 2027 e 2028 são 10,75% de CBS e 0,10% de IBS. Sobe até 12,50% em 2033. A redução de dois pontos vale onde há ISS, e seguro não paga ISS.",
+    "explicacao": "Em 2027 são 10,746% de CBS e 0,104% de IBS, metade do estado e metade do município. A soma sobe até 12,50% em 2033. A redução de dois pontos vale onde há ISS, e seguro não paga ISS.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -118,8 +210,8 @@
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
       },
       {
-        "nome": "Manual da DeRE 1.4.0",
-        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 5º, I",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
       }
     ]
   },
@@ -132,20 +224,34 @@
       "seguradoras"
     ],
     "normas": [
+      "lc-214",
+      "decreto-12955",
+      "dere-manual",
       "ato-conjunto-23",
-      "stf-reservas",
-      "lc-214"
+      "stf-reservas"
     ],
-    "explicacao": "O rendimento dos ativos que garantem as provisões entra na base na liquidação ou no resgate, e só pelo tempo em que serviu de garantia. Hoje ele está fora de PIS e Cofins por decisão do STF.",
+    "explicacao": "O rendimento dos ativos que garantem as provisões entra na base na liquidação ou no resgate, só pelo tempo em que serviu de garantia. A proporção é o prêmio recebido de quem não toma crédito sobre o prêmio recebido de todos. Conta o rendimento obtido desde 1º de janeiro de 2027. Hoje ele está fora de PIS e Cofins por decisão do STF.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "STF, reservas técnicas",
-        "url": "https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/"
+        "nome": "LC 214/2025, art. 223, I, b",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 319, I, b, e § 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "DeRE, Anexo I, Tabela 12, código 3020",
+        "url": "https://cgibs.gov.br/declaracao-de-regimes-especificos-dere"
       },
       {
         "nome": "Ato Conjunto 23",
         "url": "https://www.cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf"
+      },
+      {
+        "nome": "STF, reservas técnicas",
+        "url": "https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/"
       }
     ]
   },
@@ -158,14 +264,19 @@
       "seguradoras"
     ],
     "normas": [
-      "lc-214"
+      "lc-214",
+      "decreto-12955"
     ],
-    "explicacao": "Quem está no regime regular recupera o tributo do prêmio. Em troca, a companhia não deduz o sinistro desse contrato.",
+    "explicacao": "Quem está no regime regular recupera o tributo do prêmio. Em troca, a companhia não deduz o sinistro desse contrato. O crédito do prêmio é calculado sobre o prêmio já sem a comissão, e a comissão dá crédito à parte.",
     "codigo_oficial": "Na base da Receita, 010002 marca crédito ao adquirente igual a 1.",
     "fontes": [
       {
         "nome": "LC 214, art. 223, § 1º",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955, art. 319, § 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       }
     ]
   },
@@ -234,7 +345,7 @@
       "ato-conjunto-12",
       "dere-manual"
     ],
-    "explicacao": "Balancete, rendimentos das reservas e relação de deduções vão até o dia 15 do mês seguinte. A identificação de quem comprou vai até o sétimo dia depois de cada um dos cinco períodos do mês. No seguro, o segurado que é contribuinte é informado até o dia 6 do mês seguinte. O ressegurador que só opera com alíquota zero envia apenas o cadastro.",
+    "explicacao": "Balancete, rendimentos das reservas e relação de deduções vão até o dia 15 do mês seguinte, e o fechamento vence junto. A identificação de quem comprou vai até o sétimo dia depois de cada um dos cinco períodos do mês. O segurado que toma crédito é informado até o dia 6 do mês seguinte. O dia 15 não muda quando cai em fim de semana ou feriado.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -261,7 +372,7 @@
       "lc-214",
       "lc-116"
     ],
-    "explicacao": "O STF tirou o ISS da base de PIS e Cofins em outubro de 2026. A LC 214 exclui o ISS da base de IBS e CBS nos serviços financeiros.",
+    "explicacao": "O STF tirou o ISS da base de PIS e Cofins em outubro de 2026. A LC 214 exclui o ISS da base de IBS e CBS: na corretagem, pelo art. 233, e nos outros serviços, pelo art. 12, até o fim de 2032.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -271,6 +382,10 @@
       {
         "nome": "LC 214, art. 233, § 9º",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+      },
+      {
+        "nome": "LC 214, art. 12, § 2º, V",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art12"
       }
     ]
   },
@@ -284,9 +399,10 @@
     ],
     "normas": [
       "lc-214",
-      "lc-227"
+      "lc-227",
+      "ato-conjunto-29"
     ],
-    "explicacao": "A corretagem segue a alíquota do seguro que intermedeia, com redução de dois pontos em 2027 e 2028. São 8,75% de CBS e 0,10% de IBS. A redução diminui a cada ano até acabar com o ISS em 2033.",
+    "explicacao": "A corretagem segue a alíquota do seguro que intermedeia, com redução de dois pontos em 2027 e 2028. Em 2027 são 8,766% de CBS e 0,084% de IBS. A redução diminui a cada ano até acabar com o ISS em 2033.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -296,6 +412,10 @@
       {
         "nome": "LC 214, art. 233, § 10",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+      },
+      {
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 5º, II",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
       }
     ]
   },
@@ -352,7 +472,8 @@
       "corretores"
     ],
     "normas": [
-      "lc-123"
+      "lc-123",
+      "cgsn-196"
     ],
     "explicacao": "Anexo III. A receita de 12 meses vezes a alíquota da faixa, menos a parcela a deduzir, dividida pela receita. Aqui, 12 vezes a comissão do mês.",
     "codigo_oficial": "Atividade 07: Anexo III, sem fator R, com ISS dentro do DAS.",
@@ -398,7 +519,7 @@
     "normas": [
       "cgsn-140"
     ],
-    "explicacao": "A lista de ocupações do MEI não inclui corretagem de seguros. Por isso não há essa opção no topo.",
+    "explicacao": "A lista de ocupações do MEI não inclui corretagem de seguros. Por isso o corretor não pode ser MEI, nem usar a dispensa de IBS e CBS que depende dessa lista.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -409,25 +530,36 @@
   },
   {
     "id": "nanoempreendedor",
-    "titulo": "Pessoa física pequena",
+    "titulo": "Autônomo de receita baixa",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
       "corretores"
     ],
     "normas": [
-      "lc-214"
+      "lc-214",
+      "lc-238",
+      "guia-cnpj-pf",
+      "cgsn-140"
     ],
-    "explicacao": "Não é contribuinte quem recebe menos da metade do limite do MEI. O valor maior, R$ 55 mil, depende da lei orçamentária.",
+    "explicacao": "Fica fora de IBS e CBS a pessoa física que recebe menos da metade do limite do MEI, não é MEI e tem ocupação da lista do MEI. Em 2027 a metade é R$ 55 mil por ano, se a lei orçamentária confirmar o aumento. O guia da Receita avisa que receber pouco não basta. A corretagem de seguros não está na lista.",
     "codigo_oficial": null,
     "fontes": [
       {
         "nome": "LC 214, art. 26, IV",
-        "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26"
       },
       {
-        "nome": "LC 238",
+        "nome": "LC 238, arts. 2º e 3º",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+      },
+      {
+        "nome": "Receita, guia do CNPJ da pessoa física, pergunta 16",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
+      },
+      {
+        "nome": "LC 123, art. 18-A, § 4º-B",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
       }
     ]
   },
@@ -442,7 +574,7 @@
     "normas": [
       "lc-116"
     ],
-    "explicacao": "Não paga PIS nem Cofins sobre a comissão. ISS conforme o município, que pode cobrar valor fixo. IR e INSS não mudam com esta reforma.",
+    "explicacao": "Não paga PIS nem Cofins sobre a comissão. ISS conforme o município, que pode cobrar valor fixo. As regras de IR e INSS não mudam com esta reforma.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -462,7 +594,7 @@
     "normas": [
       "fenacor-faq"
     ],
-    "explicacao": "Por fora, a comissão combinada fica inteira e a companhia paga o tributo além dela. Por dentro, o total é dividido por 1 mais a alíquota efetiva.",
+    "explicacao": "Por fora, a comissão ou o preço combinado fica inteiro, e a companhia paga o tributo além dele. Por dentro, o total é dividido por 1 mais a alíquota efetiva.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -473,22 +605,28 @@
   },
   {
     "id": "credito-de-quem-paga-comissao",
-    "titulo": "Crédito de quem paga a comissão",
+    "titulo": "O crédito da comissão é do segurado",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
-      "corretores"
+      "corretores",
+      "seguradoras"
     ],
     "normas": [
       "fenacor-faq",
-      "lc-214"
+      "lc-214",
+      "decreto-12955"
     ],
-    "explicacao": "No regime regular é o tributo destacado. No Simples é só a fatia de IBS e CBS do DAS. A conta reproduz os três valores publicados pela Fenacor para comissão de R$ 2.000.",
+    "explicacao": "O crédito da comissão é do segurado do regime regular identificado na nota. A companhia deduz a comissão e não credita. Se a corretora está no regime regular, o crédito é o tributo destacado. Se ela paga tudo no DAS, é só a fatia de IBS e CBS do DAS. A conta reproduz os três valores publicados pela Fenacor para comissão de R$ 2.000.",
     "codigo_oficial": null,
     "fontes": [
       {
         "nome": "Fenacor, perguntas e respostas",
         "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
+      },
+      {
+        "nome": "Decreto 12.955, arts. 280 e 325, § 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       }
     ]
   },
@@ -565,16 +703,17 @@
   {
     "id": "uma-nota-por-negocio",
     "titulo": "Uma nota por negócio",
-    "grau": "norma",
+    "grau": "orientacao",
     "selo": "contorno",
     "verticais": [
       "corretores"
     ],
     "normas": [
       "receita-perguntas",
-      "fenacor-faq"
+      "fenacor-faq",
+      "dere-manual"
     ],
-    "explicacao": "Companhia como tomadora, segurado como destinatário, valor cheio da comissão.",
+    "explicacao": "A Receita orienta uma nota por negócio: a companhia como tomadora, o segurado como destinatário e o valor cheio da comissão. O manual da DeRE aceita nota que junta várias apólices para a dedução da companhia. Só que, sem o segurado na nota, a empresa segurada perde o crédito da comissão.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -584,6 +723,10 @@
       {
         "nome": "Fenacor",
         "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
+      },
+      {
+        "nome": "Manual da DeRE, evento D-1121",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
       }
     ]
   },
@@ -597,9 +740,10 @@
     ],
     "normas": [
       "ato-conjunto-12",
-      "ato-conjunto-27"
+      "ato-conjunto-27",
+      "decreto-12955"
     ],
-    "explicacao": "Quem só intermedeia seguro ou resseguro emite a nota de serviço, e não a DeRE. A corretora do Simples usa o emissor nacional. Se ela paga tudo no DAS, a obrigação pelas regras novas começa em 1º de março de 2027. Esse prazo não alcança o híbrido. Fora do Simples, a obrigação começou em 1º de outubro de 2026.",
+    "explicacao": "Quem só intermedeia seguro ou resseguro emite a nota de serviço, e não a DeRE. A corretora do Simples usa o emissor nacional. Se ela paga tudo no DAS, a obrigação pelas regras novas começa em 1º de março de 2027. Esse prazo não alcança o híbrido. Empresa fora do Simples está obrigada desde 1º de outubro de 2026, e pessoa física, desde 1º de janeiro de 2027.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -613,6 +757,39 @@
       {
         "nome": "Ato Conjunto 4, art. 1º, III, d",
         "url": "https://www.cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf"
+      },
+      {
+        "nome": "Decreto 12.955, art. 115, § 3º, I",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "devolucao-da-comissao",
+    "titulo": "Prêmio devolvido, comissão devolvida",
+    "grau": "imprensa",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras"
+    ],
+    "normas": [
+      "cnsp-493"
+    ],
+    "explicacao": "Com prêmio devolvido ou apólice cancelada, a comissão deixa de ser devida e o corretor restitui a parte proporcional. A Resolução CNSP 493 mantém essa regra a partir de 17 de janeiro de 2027. A Fenacor discorda e diz que cancelar depois não desfaz o direito. O artigo foi lido em análise de escritório, e não no Diário Oficial.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "SUSEP, notícia de 22/07/2026",
+        "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/julho-1/resolucao-do-cnsp-dispoe-sobre-atuacao-de-corretores-de-seguros-e-entidades-autorreguladoras"
+      },
+      {
+        "nome": "Lefosse, Resolução CNSP 493, art. 21",
+        "url": "https://lefosse.com/noticias/alerta/cnsp-consolida-regras-sobre-corretores-de-seguros-entidades-autorreguladoras-e-instituicoes-de-ensino/"
+      },
+      {
+        "nome": "CQCS, 26/11/2026",
+        "url": "https://cqcs.com.br/noticia/comissao-de-apolice-cancelada-ainda-gera-conflito-de-normas"
       }
     ]
   },
@@ -626,14 +803,24 @@
       "seguradoras"
     ],
     "normas": [
-      "fenacor-faq"
+      "fenacor-faq",
+      "decreto-12955",
+      "lc-214"
     ],
-    "explicacao": "O tributo devido acompanha a comissão que ficou. Falta documento próprio para recuperar o excesso.",
+    "explicacao": "Desfazer o negócio depois da nota é devolução: pede documento no valor devolvido, com a alíquota da nota original, e o tributo devido acompanha a comissão que ficou. Aplicar essa regra geral ao desconto de comissão é leitura desta página. Falta modelo próprio para a nota de serviço.",
     "codigo_oficial": null,
     "fontes": [
       {
         "nome": "Fenacor, perguntas e respostas",
         "url": "https://www.fenacor.org.br/Servicos/ArtigosDetalhes?Slug=faq-reforma-tributaria"
+      },
+      {
+        "nome": "Decreto 12.955, arts. 18 e 57",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "LC 214, art. 47, §§ 8º e 12",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
       }
     ]
   },
@@ -679,7 +866,7 @@
     "normas": [
       "ato-conjunto-15"
     ],
-    "explicacao": "De janeiro a outubro de 2027, o saldo vence no segundo mês depois do mês apurado, e o valor estimado é pago no mês seguinte. O IBS de janeiro a março tem uma data só, no fim de abril. Quem paga o saldo inteiro no mês seguinte não precisa estimar, e é esse o caminho dos exemplos. O ato é anterior ao adiamento e pode ser ajustado.",
+    "explicacao": "O saldo de março a outubro de 2027 vence no segundo mês depois do mês apurado, e o valor estimado é pago no mês seguinte. De junho a outubro, o saldo vence no dia 15. O IBS de março tem uma data só, no fim de abril. Quem paga tudo no mês seguinte não precisa estimar, e é esse o caminho dos exemplos. O ato é anterior ao adiamento e pode ser ajustado.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -703,7 +890,8 @@
       "resseguradoras"
     ],
     "normas": [
-      "senado-61"
+      "senado-61",
+      "ato-conjunto-29"
     ],
     "explicacao": "O Senado fixou a alíquota da nota comum: 10,4% de CBS e 0,1% de IBS. Ela vale para oficina, peças, tecnologia e demais compras. O seguro tem alíquota própria, de 10,85%.",
     "codigo_oficial": null,
@@ -711,6 +899,10 @@
       {
         "nome": "Resolução do Senado 61",
         "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
+      },
+      {
+        "nome": "Ato Conjunto RFB/CGIBS 29, arts. 2º a 4º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
       },
       {
         "nome": "Cartilha da CBS",
@@ -740,6 +932,10 @@
       {
         "nome": "LC 214, arts. 302 e 303",
         "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+      },
+      {
+        "nome": "Decreto 12.955, art. 280",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       }
     ]
   },
@@ -756,7 +952,7 @@
       "decreto-12955",
       "lc-214"
     ],
-    "explicacao": "Deduz a indenização paga a segurado fora do regime regular, sem salvados e ressarcimentos. Seguro de uso pessoal, ou sem crédito por motivo identificável na contratação, recebe o mesmo tratamento.",
+    "explicacao": "Deduz a indenização paga a segurado fora do regime regular, sem salvados e ressarcimentos. Vale o cadastro do segurado no dia do pagamento. Seguro de uso pessoal, ou sem crédito por motivo identificável na contratação, recebe o mesmo tratamento.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -817,8 +1013,8 @@
   {
     "id": "estipulante",
     "titulo": "Serviço de estipulante",
-    "grau": "norma",
-    "selo": "contorno",
+    "grau": "interpretacao",
+    "selo": "dourado",
     "verticais": [
       "seguradoras"
     ],
@@ -826,7 +1022,7 @@
       "decreto-13194",
       "decreto-12955"
     ],
-    "explicacao": "Segue as normas gerais desde o Decreto 13.194. Que isso o tire da dedução de intermediação e abra crédito à companhia é interpretação desta página.",
+    "explicacao": "O serviço que o estipulante cobra segue as normas gerais desde o Decreto 13.194. Esta página lê que isso o tira da dedução de intermediação e abre crédito à companhia.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -868,7 +1064,7 @@
       "decreto-12955",
       "lc-214"
     ],
-    "explicacao": "Bem ou serviço dado a sócio, administrador ou empregado é uso pessoal e não gera crédito, com exceções listadas. O texto cita o seguro do veículo. O enquadramento do seguro de vida em grupo é interpretação.",
+    "explicacao": "Bem ou serviço dado a sócio, administrador ou empregado é uso pessoal e não gera crédito, com exceções listadas. Também é uso pessoal o que a empresa fornece de graça ou abaixo do preço de mercado. O texto cita o seguro do veículo.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -883,7 +1079,7 @@
   },
   {
     "id": "garantia-e-coletivo",
-    "titulo": "Garantia e apólice coletiva",
+    "titulo": "Tomador do seguro-garantia",
     "grau": "interpretacao",
     "selo": "dourado",
     "verticais": [
@@ -892,7 +1088,7 @@
     "normas": [
       "decreto-12955"
     ],
-    "explicacao": "O crédito é de quem adquire e é segurado. Tomador e estipulante pagam sem ser segurados. A leitura literal nega o crédito, e há artigos que defendem o contrário.",
+    "explicacao": "O crédito é de quem adquire e é segurado. No seguro-garantia, quem paga é o tomador, e o segurado é o credor da obrigação. A leitura literal nega o crédito ao tomador, e há artigos que defendem o contrário.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -951,6 +1147,63 @@
       {
         "nome": "LC 214, art. 223, § 4º",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      }
+    ]
+  },
+  {
+    "id": "resseguro-ao-exterior-hoje",
+    "titulo": "PIS e Cofins de importação no resseguro",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lei-10865",
+      "cosit-91"
+    ],
+    "explicacao": "Quem cede prêmio à resseguradora eventual, ou à admitida cujo escritório só dá apoio, paga hoje PIS e Cofins de importação: 9,25% sobre 15% do prêmio, ou 1,39% dele. Vale também na retrocessão. A Receita confirmou esses tributos até 28 de fevereiro de 2027. As contas dos seguros e da companhia inteira não incluem esse valor.",
+    "fontes": [
+      {
+        "nome": "Lei 10.865, arts. 5º, II, 7º, § 1º, e 8º, II",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/L10.865compilado.htm"
+      },
+      {
+        "nome": "Receita, Cosit 91/2018, cópia do IBET",
+        "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-91-de-02-de-agosto-de-2018/"
+      },
+      {
+        "nome": "Receita, Cosit 667/2017, cópia do IBET",
+        "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-667-de-27-de-dezembro-de-2017/"
+      },
+      {
+        "nome": "Receita e Comitê Gestor, 24/12",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "admitida-paga-como-local",
+    "titulo": "Quem paga PIS e Cofins hoje no resseguro",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "cosit-91",
+      "lc-126"
+    ],
+    "explicacao": "Para a Receita, a admitida que atua por representante com plenos poderes paga hoje 4,65% de PIS e Cofins, como a local. A eventual e a admitida cujo escritório só faz atividade acessória não pagam. Ali, quem paga é a cedente, na importação.",
+    "fontes": [
+      {
+        "nome": "Receita, Cosit 91/2018, cópia do IBET",
+        "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-91-de-02-de-agosto-de-2018/"
+      },
+      {
+        "nome": "LC 126, art. 4º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp126.htm"
       }
     ]
   },
@@ -1017,7 +1270,7 @@
     "normas": [
       "decreto-12955"
     ],
-    "explicacao": "A fórmula do regulamento parte do total cobrado, com tributo, e divide por 1,1085. Deduzir R$ 100 com o total já fechado reduz R$ 9,79. Se o preço acompanha, reduz R$ 10,85. O crédito é o tributo contido no valor pago.",
+    "explicacao": "A fórmula do regulamento parte do total cobrado, com o tributo dentro, tira as deduções e divide por 1,1085. Por isso cada R$ 100 deduzidos reduzem o tributo em R$ 9,79. O crédito de uma compra é o tributo contido no valor pago.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1055,14 +1308,19 @@
       "seguradoras"
     ],
     "normas": [
-      "ato-conjunto-14"
+      "ato-conjunto-14",
+      "lc-214"
     ],
-    "explicacao": "Na importação, a base é uma margem presumida de 42% da receita da companhia de fora. No seguro de vida com sobrevivência, a margem é outra. Os contratos de exemplo não têm seguro importado.",
+    "explicacao": "Na importação, a base é uma margem presumida de 42% da receita da companhia de fora. A alíquota é zero quando quem importa é do regime regular e teria crédito. Os contratos de exemplo não têm seguro importado.",
     "codigo_oficial": null,
     "fontes": [
       {
         "nome": "Ato Conjunto 14, art. 1º",
         "url": "https://www.cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf"
+      },
+      {
+        "nome": "LC 214, art. 231, § 1º, II",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art231"
       }
     ]
   },
@@ -1151,7 +1409,7 @@
       "lc-126",
       "lc-214"
     ],
-    "explicacao": "A conta só dá crédito de compras no Brasil à resseguradora local. Para as outras duas, não foi localizada orientação.",
+    "explicacao": "A conta só dá crédito de compras no Brasil à resseguradora local. Para a admitida e a eventual, não foi localizada orientação.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1173,13 +1431,15 @@
       "resseguradoras"
     ],
     "normas": [
+      "in-2121",
+      "lei-9701",
       "lei-9718"
     ],
-    "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado.",
+    "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado, pela competência. Saem da base a retrocessão, o sinistro pago e a parcela do prêmio destinada às provisões.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "Lei 9.701, art. 1º",
+        "nome": "Lei 9.701, art. 1º, IV",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
       },
       {
@@ -1187,8 +1447,8 @@
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
       },
       {
-        "nome": "IN RFB 1.911, arts. 672 a 674",
-        "url": "https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934"
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
       }
     ]
   },
@@ -1201,6 +1461,7 @@
       "resseguradoras"
     ],
     "normas": [
+      "in-2121",
       "lei-9718"
     ],
     "explicacao": "A conta não deduz intermediação de PIS e Cofins, porque não foi localizada previsão expressa para essas entidades.",
@@ -1211,8 +1472,8 @@
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
       },
       {
-        "nome": "IN RFB 1.911, arts. 672 a 674",
-        "url": "https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934"
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
       }
     ]
   },
@@ -1229,7 +1490,7 @@
       "susep-elenco",
       "susep-manual"
     ],
-    "explicacao": "O elenco marca as três contas só para seguradora. A página usa a 114461 também na resseguradora. Elas citam só a CBS, e aqui o IBS, de 0,10% em 2027 e 2028, vai junto. O manual imprime 212671 em algumas tabelas, e a página segue o elenco, 211671.",
+    "explicacao": "O elenco marca as três contas só para seguradora. A página usa a 114461 também na resseguradora. Elas citam só a CBS, e aqui o IBS, de 0,104% em 2027, vai junto. O manual imprime 212671 em algumas tabelas, e a página segue o elenco, 211671.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1265,7 +1526,7 @@
   },
   {
     "id": "divisao-ate-2028",
-    "titulo": "CBS e IBS separados só até 2028",
+    "titulo": "Quanto é CBS e quanto é IBS",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
@@ -1274,14 +1535,46 @@
       "resseguradoras"
     ],
     "normas": [
-      "lc-227",
-      "lc-214"
+      "ato-conjunto-29",
+      "lc-214",
+      "lc-227"
     ],
-    "explicacao": "A lei fixa a soma de cada ano. A divisão de 2029 em diante depende de ato que não foi localizado. A página mostra só a soma nesses anos.",
+    "explicacao": "A lei fixa a soma de cada ano, e um ato do governo divide essa soma. O de 2027 saiu em 29 de dezembro de 2026. Metade do IBS vai para o estado e metade para o município. De 2029 em diante a página mostra só a soma.",
     "codigo_oficial": null,
     "fontes": [
       {
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 5º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+      },
+      {
         "nome": "LC 214, art. 233, §§ 3º e 6º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+      }
+    ]
+  },
+  {
+    "id": "divisao-de-2028",
+    "titulo": "A divisão de 2028 ainda não saiu",
+    "grau": "estimativa",
+    "selo": "dourado",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "ato-conjunto-29",
+      "lc-214"
+    ],
+    "explicacao": "O Ato Conjunto 29 vale só para 2027. Em janeiro e fevereiro de 2028 a página repete a mesma divisão entre CBS e IBS. A soma dos dois, de 10,85%, já está na lei e não muda.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 8º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+      },
+      {
+        "nome": "LC 214, art. 233, § 3º",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
       }
     ]
@@ -1297,14 +1590,19 @@
       "resseguradoras"
     ],
     "normas": [
-      "ato-conjunto-9"
+      "ato-conjunto-9",
+      "ato-conjunto-28"
     ],
-    "explicacao": "Em 2027, quem segue uma leitura razoável e fundamentada não é multado por obrigação acessória, se a norma não resolvia o ponto e nada foi omitido. Entidades representativas e o CFC podem levar a dúvida à Receita e ao Comitê Gestor. O ato não trata do tributo em si.",
+    "explicacao": "Em 2027, quem segue uma leitura razoável e fundamentada não é multado por obrigação acessória, se a norma não resolvia o ponto e nada foi omitido. Entidades representativas e o CFC podem levar a dúvida à Receita e ao Comitê Gestor. Até 28 de fevereiro também valem as regras do programa de 2026. Os atos não tratam do tributo em si.",
     "codigo_oficial": null,
     "fontes": [
       {
         "nome": "Ato Conjunto 9, arts. 3º, 6º e 8º",
         "url": "https://www.cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf"
+      },
+      {
+        "nome": "Ato Conjunto 28, arts. 1º e 2º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf"
       }
     ]
   },
@@ -1373,7 +1671,7 @@
     "normas": [
       "lc-214"
     ],
-    "explicacao": "Condomínio, produtor rural pequeno, caminhoneiro autônomo e pessoa física de receita baixa não são contribuintes, e por isso não tomam crédito. A lei deixa que optem pelo regime regular.",
+    "explicacao": "Condomínio, produtor rural pequeno, caminhoneiro autônomo e autônomo de receita baixa da lista do MEI não são contribuintes, e por isso não tomam crédito. A lei deixa que optem pelo regime regular. O condomínio com outras receitas pode creditar em parte.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1432,7 +1730,7 @@
   },
   {
     "id": "iss-do-municipio",
-    "titulo": "ISS é do município do corretor",
+    "titulo": "ISS é da cidade de quem presta o serviço",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
@@ -1441,7 +1739,7 @@
     "normas": [
       "lc-116"
     ],
-    "explicacao": "O imposto é devido onde fica o estabelecimento de quem presta o serviço ou, na falta dele, o domicílio. A lei municipal escolhe a alíquota, de no mínimo 2% e no máximo 5%.",
+    "explicacao": "Na corretagem, na vistoria e na perícia, o imposto é devido onde fica o estabelecimento de quem presta o serviço ou, na falta dele, o domicílio. A lei municipal escolhe a alíquota, de no mínimo 2% e no máximo 5%.",
     "codigo_oficial": "Corretagem de seguros é o subitem 10.01 da lista e o código 10.01.02 da nota nacional.",
     "fontes": [
       {
@@ -1506,7 +1804,1789 @@
       "resseguradoras"
     ],
     "normas": [],
-    "explicacao": "Foram inventados em números redondos. Não são média de mercado nem dado de empresa. O prêmio sem tributo é igual nas duas regras, por hipótese.",
+    "explicacao": "Os contratos foram inventados em números redondos. Não são média de mercado nem dado de empresa. O cliente paga o mesmo prêmio nas duas regras, por hipótese, e na nova o tributo já está dentro dele. A companhia inteira tem outra origem, explicada na tela dela.",
+    "codigo_oficial": null,
+    "fontes": []
+  },
+  {
+    "id": "companhia-gcs",
+    "titulo": "A GCS Seguradora inteira",
+    "grau": "exemplo",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [],
+    "explicacao": "As contas partem de demonstrações publicadas de uma companhia, e cada uma foi alterada por um fator próprio. Depois os totais foram refeitos, para o balanço fechar. Nenhum valor é o publicado. A parte de cada tipo de cliente, a indenização e a comissão da PJ, os fornecedores regulares, o IR e a parte do rendimento que vem das reservas são hipóteses desta plataforma.",
+    "codigo_oficial": null,
+    "fontes": []
+  },
+  {
+    "id": "parcela-segue-o-recebimento",
+    "titulo": "A parcela segue a data em que foi recebida",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-6306",
+      "comunicado-24-12"
+    ],
+    "explicacao": "O IOF nasce quando a companhia recebe o prêmio (Decreto 6.306/2007, art. 18). O IBS e a CBS também seguem a data do recebimento (LC 214/2025, art. 223, I). Por isso a parcela recebida até 28 de fevereiro paga IOF, e a recebida desde 1º de março entra na base de IBS e CBS, mesmo em apólice antiga, endosso ou renovação. A exceção é o prêmio que já pagou PIS e Cofins.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 6.306/2007, art. 18",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm"
+      },
+      {
+        "nome": "SUSEP, relatório do grupo de trabalho",
+        "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file"
+      },
+      {
+        "nome": "Comunicado conjunto de 24/12/2026",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "premio-que-ja-pagou-pis-cofins",
+    "titulo": "Prêmio antigo que já pagou PIS e Cofins",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "receita-perguntas",
+      "dere-manual"
+    ],
+    "explicacao": "O prêmio que já pagou PIS e Cofins pela competência não paga CBS quando é recebido depois da virada (LC 214/2025, art. 408, § 1º). A Receita confirma a regra nos serviços financeiros e manda separar esse valor no balancete da DeRE. O IBS continua devido. A lei fala em 31 de dezembro de 2026, e o ajuste ao adiamento não foi localizado.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 408",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art408"
+      },
+      {
+        "nome": "Receita Federal, perguntas sobre a DeRE",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/sped/dere/dere/perguntas-especificas-setor-financeiro/a-corretora-de-seguros-esta"
+      },
+      {
+        "nome": "Manual da DeRE",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "quanto-ja-pagou-pis-cofins",
+    "titulo": "Quanto do prêmio já pagou PIS e Cofins",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "lei-9701"
+    ],
+    "explicacao": "A base de PIS e Cofins da companhia deixa de fora a parcela do prêmio destinada às provisões (Lei 9.701/1998, art. 1º, IV, c). Por isso a leitura desta página é que só a parte do risco já corrido pagou os dois, como a fatura de fevereiro recebida em março. A parte do risco que ainda vai correr paga CBS quando for recebida. Não foi localizada orientação da Receita sobre essa divisão no seguro.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Lei 9.701/1998, art. 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
+      },
+      {
+        "nome": "LC 214/2025, art. 408",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art408"
+      }
+    ]
+  },
+  {
+    "id": "provisao-antiga",
+    "titulo": "Prêmio que estava na provisão no fim de fevereiro",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "decreto-12955",
+      "lc-214",
+      "in-2121"
+    ],
+    "explicacao": "O prêmio recebido antes de março e guardado na provisão ainda não pagou PIS e Cofins, que acabam antes de ele ser ganho. A CBS alcança o que é recebido depois, e a provisão que diminui só entra na base se tiver sido deduzida dela. Por essa leitura, ele não pagaria nenhum dos três. A LC 214/2025, art. 223, § 3º, põe na base a provisão revertida que a companhia retém como receita própria, e o Decreto 12.955, art. 319, § 3º, limita isso ao seguro com resgate. Não foi localizada orientação da Receita. Esta página não conta com esse ganho.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Decreto 12.955/2026, arts. 273, § 1º, I, e 319, § 3º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "LC 214/2025, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+      }
+    ]
+  },
+  {
+    "id": "devolucao-de-premio-antigo",
+    "titulo": "Devolução de prêmio recebido antes de março",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "A devolução de prêmio reduz a base quando esse prêmio já tinha entrado como receita (LC 214/2025, art. 223, II, b). O prêmio recebido até 28 de fevereiro não entrou na base de IBS e CBS. Por isso a leitura desta página é que a devolução dele não reduz a base. Não foi localizada regra de transição para o IOF pago sobre esse prêmio.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      }
+    ]
+  },
+  {
+    "id": "sinistro-de-premio-antigo",
+    "titulo": "Sinistro de apólice paga antes de março",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955",
+      "receita-perguntas"
+    ],
+    "explicacao": "O sinistro é deduzido no mês em que é pago. A lei não exige que o prêmio daquele contrato tenha entrado na base de IBS e CBS, e não fixa limite. Em sentido contrário, o regulamento só admite dedução ligada à receita correspondente. Não foi localizada manifestação da Receita sobre apólice paga antes de março.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 223, II, a",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955, art. 319, § 6º, II, e art. 273, § 3º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "comissao-de-premio-antigo",
+    "titulo": "Comissão paga depois, sobre prêmio antigo",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "lc-214"
+    ],
+    "explicacao": "A comissão é deduzida no mês em que é paga. O manual da DeRE aceita a nota emitida antes do início e paga depois. No seguro de empresa que credita, a dedução fica presa ao registro do próprio prêmio. Para prêmio recebido antes de março, não foi localizada saída nesse caso.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, evento D-1121",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "LC 214, art. 223, II, c",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      }
+    ]
+  },
+  {
+    "id": "comissao-de-antes-recebida-depois",
+    "titulo": "Comissão de antes de março recebida depois",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "No regime de caixa, a comissão de serviço prestado antes da virada e recebida depois paga PIS e Cofins no recebimento. Sobre ela a CBS não é cobrada (LC 214/2025, art. 408, § 3º). Na competência, PIS e Cofins já foram pagos, e a CBS também não é cobrada (art. 408, § 1º). A lei fala em 31 de dezembro de 2026, e o ajuste ao adiamento não foi localizado.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 408",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art408"
+      }
+    ]
+  },
+  {
+    "id": "contrato-vigente",
+    "titulo": "Contrato em vigor não muda sozinho",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "susep-contratos"
+    ],
+    "explicacao": "Aumentar valor ou reduzir cobertura por causa do tributo depende de aceite expresso do segurado. No coletivo de pessoas, é preciso a concordância de três quartos do grupo. Pagar o boleto não vale como aceite. O boleto que vence depois da virada também não pode trazer o IOF, que deixou de existir. A SUSEP avisa que não interpreta a lei tributária.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "SUSEP, manifestação sobre contratos vigentes, item VIII",
+        "url": "https://www.gov.br/susep/pt-br/relatorio-complementar.pdf/@@display-file/file"
+      }
+    ]
+  },
+  {
+    "id": "cadastro-na-data-do-pagamento",
+    "titulo": "Vale o cadastro no dia do pagamento",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "receita-perguntas",
+      "lc-214"
+    ],
+    "explicacao": "Quando o segurado muda de regime no meio da apólice, vale a situação dele no dia de cada pagamento. As parcelas pagas depois passam a dar crédito, e o sinistro pago depois deixa de ser deduzido. Por isso a companhia confere o cadastro antes de receber e antes de pagar.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Receita Federal, segurado que muda de regime",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/sped/dere/dere/perguntas-especificas-setor-financeiro/se-um-segurado-pessoa-juridica-1"
+      },
+      {
+        "nome": "Receita Federal, mudança de cadastro do segurado",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/sped/dere/dere/perguntas-especificas-setor-financeiro/se-um-segurado-pessoa-juridica"
+      }
+    ]
+  },
+  {
+    "id": "comissao-deduzida-com-tributo",
+    "titulo": "A comissão é deduzida pelo total da nota",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "decreto-12955",
+      "lc-214"
+    ],
+    "explicacao": "A companhia deduz o que pagou, com o IBS e a CBS da nota da corretora. O teto é o valor total do documento. Em troca, o crédito dessa nota é estornado por inteiro. Quem credita o tributo da corretagem é o segurado do regime regular identificado na nota.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, evento D-1121",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "Decreto 12.955, arts. 280 e 319, II, c",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "LC 214, art. 303",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art303"
+      }
+    ]
+  },
+  {
+    "id": "bonus-sem-apolice",
+    "titulo": "Bônus e campanha sem apólice ligada",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "decreto-12955"
+    ],
+    "explicacao": "Bônus por meta não se liga a uma apólice. No seguro de empresa que credita, ele não é deduzido, e a companhia toma o crédito da nota do corretor. No seguro de quem não credita, a dedução é feita pelo total do mês, e o bônus entra nela.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, eventos D-1121 e D-2252",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "Decreto 12.955, art. 319, §§ 7º e 8º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "comissao-sem-nota",
+    "titulo": "Comissão a quem não emite nota",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "A companhia também deduz a comissão paga a quem é dispensado de emitir nota. A tabela da DeRE cita o nanoempreendedor e a pessoa física enquanto ela não for obrigada à emissão. O código não serve para quem é obrigado a emitir nota.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Tabelas da DeRE",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "sem-retencao-na-comissao",
+    "titulo": "A companhia não retém IBS nem CBS",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "A LC 214/2025, art. 27, lista as formas de quitar o tributo, e a retenção pela companhia não aparece nela. Por isso a comissão ou o serviço é pago com o IBS e a CBS da nota, e quem emitiu recolhe. O comprador pode escolher recolher no lugar do fornecedor, mas não é obrigado (art. 36). O ISS, o IR e o INSS seguem as próprias regras de retenção.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 27",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art27"
+      },
+      {
+        "nome": "LC 214/2025, art. 36",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art36"
+      }
+    ]
+  },
+  {
+    "id": "comissao-dividida",
+    "titulo": "Comissão dividida",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "Não foi localizada na LC 214 regra própria para comissão de seguro dividida. Esta página lê que cada corretora emite nota da parte que a companhia lhe paga. Se uma recebe tudo e repassa, a nota dela sai pelo total, e a parceira emite contra ela. Fora do DAS, quem repassa credita o tributo da nota da parceira.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 6",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art6"
+      },
+      {
+        "nome": "LC 214/2025, art. 47",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
+      }
+    ]
+  },
+  {
+    "id": "cosseguro-cada-um-a-sua-parte",
+    "titulo": "No cosseguro, cada companhia deduz a sua parte",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "decreto-12955"
+    ],
+    "explicacao": "O prêmio de cosseguro cedido reduz a base quando é repassado. No sinistro, cada companhia deduz só a proporção do risco que assumiu, seja líder ou não.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Decreto 12.955, art. 319, II, d, e § 9º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "recuperacao-de-resseguro",
+    "titulo": "Recuperação de resseguro e dedução do sinistro",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "A lei tira da indenização os salvados e os demais ressarcimentos, e não diz se a recuperação paga pela resseguradora é um deles. A página lê que não, porque o resseguro fica inteiro fora da base, e deduz o valor pago ao segurado. Não foi localizada orientação da Receita.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955, art. 319",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "estipulante-sem-credito",
+    "titulo": "Quem paga o coletivo não toma crédito",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "lc-214"
+    ],
+    "explicacao": "No coletivo pago só pela empresa, o estipulante vai no D-2251 como quem compra, mas sem direito a crédito, mesmo no regime regular, porque não é o segurado. Quando os segurados dividem o custo, a parcela de quem é do regime regular e tem crédito vai no D-2252, em nome dele.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 2.9.3.1",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "LC 214, art. 223, § 1º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      }
+    ]
+  },
+  {
+    "id": "juros-do-parcelamento",
+    "titulo": "Juro do parcelamento do prêmio",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "lc-214"
+    ],
+    "explicacao": "Os juros, as multas e os encargos que a companhia cobra do segurado entram na base, inclusive os de pagamento em atraso. O manual da DeRE os trata como parte do valor da operação. Ele não cita o adicional de fracionamento pelo nome.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, Capítulo I, item 5.2",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "LC 214, art. 12, § 1º, II",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art12"
+      }
+    ]
+  },
+  {
+    "id": "ativos-na-virada",
+    "titulo": "Reservas que já estavam aplicadas",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "decreto-12955",
+      "dere-manual"
+    ],
+    "explicacao": "Só conta o rendimento auferido a partir de 1º de janeiro de 2027. O ativo que já estava em carteira entra na DeRE com o valor contábil de 31/12/2026 como custo. No resgate, o ganho é multiplicado pelos dias em que garantiu provisão e dividido pelos dias em carteira. O texto é anterior ao adiamento da cobrança.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Decreto 12.955, art. 319, § 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "Manual da DeRE 1.4.0, D-1106, exemplo 4",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "cbs-na-emissao-ou-no-caixa",
+    "titulo": "CBS registrada no recebimento",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "susep-manual"
+    ],
+    "explicacao": "O manual da SUSEP traz dois textos. O item 3.1.1 soma a CBS ao prêmio a receber já na emissão. O capítulo 4 registra a CBS só no recebimento. A página segue o capítulo 4, porque ele trata só desse tributo e acompanha o regime de caixa da lei.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "SUSEP, manual, itens 3.1.1, 4.2 e 4.2.1.1",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
+      }
+    ]
+  },
+  {
+    "id": "sinistro-de-condominio-e-rural",
+    "titulo": "Sinistro de condomínio e de produtor rural",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "Condomínio edilício e produtor rural com receita abaixo de R$ 3.600.000 no ano não são contribuintes, salvo opção (LC 214/2025, arts. 26 e 164). Sem crédito do prêmio, a indenização paga a eles é deduzida da base. Se o segurado opta pelo regime regular e credita o prêmio, a companhia não deduz. O condomínio com taxas abaixo de 80% da receita credita em parte.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 26",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26"
+      },
+      {
+        "nome": "LC 214/2025, art. 164",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art164"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 319",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "sinistro-de-entidade-imune",
+    "titulo": "Sinistro de entidade imune",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "A entidade imune anula o crédito das compras ligado à receita imune (LC 214/2025, art. 51). Por isso a leitura desta página é que a companhia deduz a indenização paga a ela. O Decreto 12.955/2026, art. 319, § 6º, IV, aceita a dedução quando o contrato já mostra que não há crédito. Se a entidade também tem receita tributada, a parte com crédito não é deduzida.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 9",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art9"
+      },
+      {
+        "nome": "LC 214/2025, art. 51",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art51"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 319",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "dere-ja-comecou",
+    "titulo": "A DeRE não foi adiada",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "comunicado-24-12",
+      "cronograma"
+    ],
+    "explicacao": "O adiamento para março vale para a cobrança, e o calendário das declarações foi mantido (comunicado de 24/12/2026, item 3.1). O balancete de novembro venceu em 15/12/2026. Os eventos de prêmio por segurado são obrigatórios a partir de 1º de janeiro de 2027. A primeira lista de deduções, sobre janeiro, vence em 15/02/2027.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Comunicado conjunto de 24/12/2026",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      },
+      {
+        "nome": "Receita Federal, cronograma dos documentos",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma"
+      }
+    ]
+  },
+  {
+    "id": "dere-evento-do-segurado",
+    "titulo": "Em qual evento da DeRE vai cada segurado",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "O segurado com direito a crédito vai no D-2252, um evento para cada um, com a base já calculada pela companhia, e o débito nasce ali. Os demais vão no D-2251, que informa só quem pagou e quanto. O débito deles sai do balancete. No coletivo, o estipulante aparece como quem paga, e a lista de segurados só é exigida quando eles dividem o custo. Resseguro não vai em nenhum dos dois.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, itens 2.9 e 2.10",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "dere-codigos-do-seguro",
+    "titulo": "Código de tributação de cada conta",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "Cada conta contábil analítica recebe um código de nove dígitos, que diz se ela soma na base, reduz a base ou fica de fora. O grupo 111111 é do segurado que toma crédito. O grupo 111112 é do segurado que não toma.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 1.2.3",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "DeRE, Anexo I, Tabela 11",
+        "url": "https://cgibs.gov.br/declaracao-de-regimes-especificos-dere"
+      }
+    ]
+  },
+  {
+    "id": "dere-relacao-de-deducoes",
+    "titulo": "Relação de deduções, nota por nota",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "A nota de corretor ou de oficina que reduz a base é relacionada por chave no D-1121, no mês em que foi emitida e pelo valor total, com IBS e CBS dentro. Registro em outro mês fica sujeito a encargo. A soma deduzida não pode ser menor que a conta no balancete. No fechamento, essa nota perde o crédito inteiro. A parte não deduzida é pedida de volta no D-1122.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, itens 2.3 e 3.1 do Capítulo III",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "dere-balancete-pelo-caixa",
+    "titulo": "No balancete, só conta o que entrou no banco",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "No seguro, o valor apurado do prêmio sai da conta de prêmios a receber, pelo lado do crédito. A baixa por cancelamento, sem entrada de dinheiro, é retirada no campo vAjusteCred. O recebimento lançado como estorno de débito é somado no vAjusteDebt.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, D-1101, exemplo 2",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "dere-nao-e-o-fluxo-de-caixa",
+    "titulo": "A DeRE sai do balancete, não dos fluxos de caixa",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "A DeRE lê o balancete do mês, conta por conta. A baixa do prêmio a receber, quando o dinheiro entra, define o mês da receita. A conta de resultado, que segue a competência, só classifica e não forma base. O manual não cita a demonstração dos fluxos de caixa.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 2.1.3.3",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "tributo-dentro-do-premio",
+    "titulo": "O tributo que veio dentro do prêmio também é informado",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "susep-manual",
+      "decreto-12955"
+    ],
+    "explicacao": "A fórmula da base parte do total recebido, com IBS e CBS. O plano da SUSEP guarda o prêmio a receber já sem os dois, e essa conta sozinha informaria menos do que entrou. Esta página soma a diferença por uma conta auxiliar, de natureza 7, que o manual da DeRE admite. Não foi localizado exemplo oficial que junte os dois manuais.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 1.2.4.5",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "SUSEP, manual, item 4.2.1.1",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 274, § 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "dere-devolucao",
+    "titulo": "Prêmio devolvido depois de recebido",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "Usa a finalidade 31, com a chave do registro original, no mês da devolução. Não é preciso reabrir o mês antigo. A finalidade 41 serve para registro errado ou para operação desfeita antes de acontecer.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 4.2.3 do Capítulo II",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "dere-deducao-em-outro-mes",
+    "titulo": "Comissão ou cosseguro pago em outro mês",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "No contrato de quem toma crédito, a comissão ou o cosseguro pago depois do mês do prêmio vai no D-2252 com a finalidade 21, dedução extemporânea, e com a chave do prêmio original. A dedução vale no mês do pagamento.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 2.10",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "dere-fechar-confessa",
+    "titulo": "Fechar o mês confessa o débito",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "O fechamento (D-1199) é o último envio do mês e confessa o débito do balancete. O D-2252 confessa o dele já no envio, segurado por segurado. No fechamento, a companhia também diz como quer usar a base negativa acumulada.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, itens 2.4 e 2.5 do Capítulo III",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "correcao-da-dere",
+    "titulo": "Como corrigir uma DeRE já entregue",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "receita-perguntas"
+    ],
+    "explicacao": "A correção começa com a reabertura do mês, no evento D-1198, e termina com um novo fechamento. Ela vale para o mês corrigido, e a diferença de tributo tem acréscimos contados do vencimento original. Erro de mês anterior não entra como ajuste no balancete do mês corrente. Fora os cinco anos do controle de deduções, não foi localizado prazo final para corrigir.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "Receita Federal, perguntas sobre a DeRE",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/sped/dere/dere/perguntas-especificas-setor-financeiro/a-corretora-de-seguros-esta"
+      }
+    ]
+  },
+  {
+    "id": "guarda-de-documentos",
+    "titulo": "Por quanto tempo guardar os documentos",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "decreto-12955"
+    ],
+    "explicacao": "O manual da DeRE manda guardar os documentos de apoio pelo prazo decadencial da lei tributária. O controle das deduções fecha cinco anos depois do primeiro dia do exercício seguinte ao do registro. Depois disso não cabe nova dedução nem correção. O prazo de guarda da nota de serviço depende de ato conjunto que não foi localizado (Decreto 12.955/2026, art. 149).",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 149",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "entregas-da-resseguradora-e-da-corretora",
+    "titulo": "O que resseguradora e corretora entregam",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "cronograma"
+    ],
+    "explicacao": "A resseguradora que só faz resseguro e retrocessão envia da DeRE apenas o cadastro, o evento D-1001, exigido desde 1º de outubro de 2026. A dispensa dos outros eventos acaba se ela tiver outro serviço da lista da DeRE. A corretora que só faz corretagem não entrega DeRE e emite nota de serviço.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "Receita Federal, cronograma dos documentos",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma"
+      }
+    ]
+  },
+  {
+    "id": "prazo-de-ressarcimento",
+    "titulo": "Prazo para receber o saldo credor",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "O pedido é analisado em até 180 dias. São 60 dias quando o crédito vem de imobilizado ou quando o pedido não passa de 150% da média mensal do saldo credor. São 30 dias se, além disso, a empresa tem selo de conformidade. Sem resposta no prazo, o dinheiro sai nos 15 dias seguintes.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 39",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art39"
+      },
+      {
+        "nome": "LC 214, art. 40",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art40"
+      },
+      {
+        "nome": "Decreto 12.955, arts. 39 e 40",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "media-do-ressarcimento",
+    "titulo": "A média que define o limite de 150%",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "A média usa os 24 meses anteriores ao período e deixa de fora o crédito de imobilizado. Em 2027 e 2028 entram só os meses em que houve cobrança de CBS. A conta da CBS usa só CBS.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 40, § 1º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art40"
+      },
+      {
+        "nome": "Decreto 12.955, art. 40, §§ 1º e 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "pedido-de-ressarcimento",
+    "titulo": "Como pedir o saldo de volta",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "O pedido vai até o último dia útil do mês seguinte ao do saldo, pela matriz, inteiro ou em parte. A CBS é analisada pela Receita e o IBS pelo Comitê Gestor. O valor pedido não abate débito enquanto não houver resposta, e o que não for pedido fica guardado sem correção. O prazo foi lido no regulamento da CBS.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 39, §§ 1º e 2º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art39"
+      },
+      {
+        "nome": "Decreto 12.955, arts. 39, 42 e 53",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "correcao-do-ressarcimento",
+    "titulo": "Selic e fiscalização no ressarcimento",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "Há Selic quando o pagamento ocorre a partir do primeiro dia do segundo mês seguinte ao do pedido. Se o prazo da resposta for descumprido, a Selic conta desde o início dele. Fiscalização aberta antes do fim do prazo suspende a contagem e pode durar até 360 dias. O crédito reconhecido é pago em até 15 dias depois dela.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 39, §§ 5º a 11",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art39"
+      },
+      {
+        "nome": "Decreto 12.955, art. 39, §§ 11 a 17",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "saldo-credor-da-resseguradora",
+    "titulo": "Saldo a receber todo mês na resseguradora",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "Com alíquota zero na venda e crédito nas compras, a resseguradora fecha todo mês com saldo a receber. O pedido mensal tende a caber no prazo de 60 dias. O primeiro não tem média anterior, e não foi localizada regra para ele. Por isso esta página conta com 180 dias no primeiro pedido.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, arts. 39, 40 e 52",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art52"
+      },
+      {
+        "nome": "Decreto 12.955, arts. 39 e 40, § 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "comissao-a-cedente",
+    "titulo": "Comissão paga à cedente",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "susep-manual"
+    ],
+    "explicacao": "Não foi localizada regra própria de CBS e IBS para a comissão de resseguro. O manual da SUSEP a registra em conta redutora do prêmio de resseguro. Esta página a trata como parte do contrato, sem tributo destacado.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "SUSEP, manual de dezembro, comissão de resseguro",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
+      }
+    ]
+  },
+  {
+    "id": "corretagem-de-resseguro",
+    "titulo": "Comissão da corretora de resseguro",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "corretores",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "dere-manual"
+    ],
+    "explicacao": "A lei dá à corretagem a alíquota do serviço que ela intermedeia, e o resseguro tem alíquota zero. Por essa leitura, a corretagem de resseguro também fica em zero. O manual da DeRE usa o mesmo código para seguro e resseguro, e não foi localizada orientação que confirme. Até sair, vale combinar a leitura por escrito.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 228",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art228"
+      },
+      {
+        "nome": "LC 214/2025, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Tabelas da DeRE",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "iof-cambio-continua",
+    "titulo": "O IOF do câmbio não acabou",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "resseguradoras"
+    ],
+    "normas": [
+      "susep-relatorio"
+    ],
+    "explicacao": "A alíquota zero de CBS e IBS vale também para o prêmio cedido ao exterior. O IOF que acaba em março é o do seguro. O relatório da SUSEP lembra que o IOF sobre o câmbio da remessa continua, quando couber.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "SUSEP, relatório do grupo de trabalho, p. 13",
+        "url": "https://www.gov.br/susep/pt-br/assuntos/grupos-de-trabalho/gt-reforma-tributaria-do-consumo/relatorio-grupo-de-trabalho-reforma-tributaria-do-consumo.pdf/@@display-file/file"
+      }
+    ]
+  },
+  {
+    "id": "saldo-de-2026-nao-vale",
+    "titulo": "Saldo de 2026 não vira crédito",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "decreto-12955"
+    ],
+    "explicacao": "O saldo a recuperar que aparecer em 31 de dezembro de 2026 é desconsiderado. Ele não abate débito de 2027 e não pode ser ressarcido.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Decreto 12.955, art. 465",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "split-payment-em-2027",
+    "titulo": "Split payment em 2027",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955",
+      "comunicado-24-12"
+    ],
+    "explicacao": "O split payment separa o tributo na hora do pagamento. A lei manda implantar em etapas, por ato conjunto (LC 214/2025, art. 35, § 2º), e a primeira pode ser facultativa e só com comprador do regime regular (Decreto 12.955/2026, art. 33, § 1º). Em 1º de março ele ainda não estará completo, segundo o comunicado de 24/12/2026. Não foi localizada data para o seguro.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 35",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art35"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 33",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "Comunicado conjunto de 24/12/2026",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "recolhimento-pelo-comprador",
+    "titulo": "O comprador pode recolher o tributo",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "comunicado-24-12"
+    ],
+    "explicacao": "O comprador do regime regular pode pagar o IBS e a CBS da compra no lugar do fornecedor (LC 214/2025, art. 36). É uma opção, usada quando o meio de pagamento não separa o tributo. Com o pagamento, o débito fica extinto e o crédito nasce (arts. 27 e 47). A Receita recomenda esse caminho a partir de 1º de março para quem vai usar o crédito.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 36",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art36"
+      },
+      {
+        "nome": "LC 214/2025, art. 47",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
+      },
+      {
+        "nome": "Comunicado conjunto de 24/12/2026",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "destaque-antes-da-cobranca",
+    "titulo": "Janeiro e fevereiro: tributo na nota, sem cobrança",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "comunicado-24-12"
+    ],
+    "explicacao": "De 1º de janeiro a 28 de fevereiro de 2027, a nota destaca CBS e IBS pela alíquota real, e os dois tributos não são pagos. A empresa do Simples que paga tudo no DAS não precisa destacar nesse período. PIS, Cofins e IOF do seguro continuam até 28 de fevereiro.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Receita e Comitê Gestor, 24/12",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "janelas-do-hibrido",
+    "titulo": "Janelas do Simples híbrido",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-123",
+      "cgsn-190"
+    ],
+    "explicacao": "A empresa do Simples escolhe pagar IBS e CBS fora do DAS, ou renuncia a isso, de 1º a 31 de março, com efeito em 1º de julho, e de 1º a 30 de setembro, com efeito em 1º de janeiro. A escolha vale pelo semestre e continua se não houver renúncia. O cancelamento cabe até 31 de maio ou 30 de novembro. Para o primeiro semestre de 2027, ele terminou em 20 de dezembro de 2026.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 123, art. 13, §§ 9º e 10",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+      },
+      {
+        "nome": "Resolução CGSN 190, art. 40-D",
+        "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-190-de-4-de-agosto-de-2026-724454118"
+      },
+      {
+        "nome": "Receita, 15/12/2026",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/prazo-para-cancelamento-das-opcoes-pelo-simples-nacional-e-pelo-regime-regular-do-ibs-e-da-cbs-termina-em-20-de-dezembro"
+      }
+    ]
+  },
+  {
+    "id": "ressarcimento-prende-no-regular",
+    "titulo": "Quem recebeu ressarcimento não volta ao DAS",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "A empresa do Simples que paga IBS e CBS fora do DAS não pode voltar atrás se recebeu ressarcimento de crédito no ano ou no ano anterior. Basta ter recebido de um dos dois tributos.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 41, § 5º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art41"
+      },
+      {
+        "nome": "Decreto 12.955, art. 41, § 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "fim-do-regime-de-caixa",
+    "titulo": "Fim do regime de caixa no Simples",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "cgsn-196"
+    ],
+    "explicacao": "A empresa do Simples que usou o regime de caixa em 2026 soma à base de dezembro o que faturou e não recebeu até o dia 31, mesmo com parcela a vencer. O recebimento em 2027 não entra de novo. Em 2027 o regime de caixa acaba.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Resolução CGSN 196, art. 144-C",
+        "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+      }
+    ]
+  },
+  {
+    "id": "cancelamento-da-nota",
+    "titulo": "Nota errada se troca, negócio que não saiu se cancela",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "ato-conjunto-12"
+    ],
+    "explicacao": "Dado errado se corrige com nova DPS, e a nota substituta anula a original. O cancelamento só cabe quando o serviço não foi prestado. O limite nacional para cancelar, até o dia 5 do mês seguinte, passa a valer em 1º de janeiro de 2028.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Ato Conjunto 12, arts. 29, 39 e 208",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf"
+      }
+    ]
+  },
+  {
+    "id": "corretor-pf-e-contribuinte",
+    "titulo": "Corretor pessoa física é contribuinte desde o início",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-214",
+      "guia-cnpj-pf",
+      "cgsn-140",
+      "fenacor-faq"
+    ],
+    "explicacao": "A corretagem de seguros não está na lista do MEI. Por isso o corretor pessoa física entra em IBS e CBS a partir de 1º de março, qualquer que seja a receita. É leitura desta página a partir da lei e do guia da Receita, que não cita o corretor pelo nome. A Fenacor publicou outra leitura em novembro: quem recebe menos de R$ 55 mil por ano não seria contribuinte.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, arts. 21, I, c, e 26, IV",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art21"
+      },
+      {
+        "nome": "Receita, guia do CNPJ da pessoa física, perguntas 16, 17 e 20",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
+      },
+      {
+        "nome": "Resolução CGSN 140, Anexo XI",
+        "url": "http://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=54995"
+      },
+      {
+        "nome": "Fenacor, pergunta 31, em cópia do Sincor-GO",
+        "url": "https://www.sincorgo.com/post/faq-da-reforma-tributaria-para-corretores-e-corretoras-de-seguros"
+      }
+    ]
+  },
+  {
+    "id": "passou-do-limite-no-ano",
+    "titulo": "Passar do limite no meio do ano",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-214",
+      "guia-cnpj-pf"
+    ],
+    "explicacao": "A lei mede a receita bruta do ano, sem descontar despesa. Nem a LC 214 nem o guia da Receita dizem o que acontece com quem passa do limite no meio do ano. O produtor rural tem regra própria, e ela não foi estendida a outras pessoas.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 26, IV",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26"
+      },
+      {
+        "nome": "LC 214, art. 164, § 2º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art164"
+      },
+      {
+        "nome": "Receita, guia do CNPJ da pessoa física",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
+      }
+    ]
+  },
+  {
+    "id": "cnpj-da-pessoa-fisica",
+    "titulo": "CNPJ da pessoa física",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "decreto-12955",
+      "guia-cnpj-pf",
+      "comunicado-24-12"
+    ],
+    "explicacao": "A pessoa física contribuinte precisa de inscrição no CNPJ desde 1º de janeiro de 2027. A inscrição é gratuita, vale só para IBS e CBS e não cria empresa. O comunicado de 24/12 pede a regularização até 28 de fevereiro, para evitar penalidade.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Decreto 12.955, art. 105, §§ 4º e 4º-A",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "Receita, guia do CNPJ da pessoa física, perguntas 2 e 6",
+        "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
+      },
+      {
+        "nome": "Comunicado de 24/12",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "nota-da-pessoa-fisica",
+    "titulo": "Pessoa física contribuinte emite nota",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "decreto-12955",
+      "ato-conjunto-12",
+      "comunicado-24-12"
+    ],
+    "explicacao": "A nota de serviço é obrigatória para a pessoa física contribuinte desde 1º de janeiro de 2027. Até 28 de fevereiro, o destaque de CBS e IBS não gera pagamento. O emissor é o nacional ou o da cidade, conforme a escolha do município.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Decreto 12.955, art. 115, § 3º, I",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "Ato Conjunto 12, arts. 26 e 28",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf"
+      },
+      {
+        "nome": "Comunicado de 24/12",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+      }
+    ]
+  },
+  {
+    "id": "inss-retido-do-autonomo",
+    "titulo": "INSS de 11% descontado por quem paga",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lei-8212",
+      "portaria-inss-2026"
+    ],
+    "explicacao": "A empresa desconta 11% do que paga à pessoa física, até o teto do INSS. Quem recebe de outra pessoa física paga 20% por conta própria. Em 2026 o teto é de R$ 8.475,55, e o desconto máximo é de R$ 932,31. O teto de 2027 ainda não foi localizado, e a página usa o de 2026.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Receita, contribuições previdenciárias, item 1.5",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/tributos/contribuicoes-previdenciarias-pj"
+      },
+      {
+        "nome": "INSS, tabela de contribuição de 2026",
+        "url": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
+      },
+      {
+        "nome": "Lei 8.212, art. 21",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+      }
+    ]
+  },
+  {
+    "id": "inss-pago-pela-companhia",
+    "titulo": "INSS que a companhia paga sobre a comissão",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lei-8212",
+      "stj-sumula-458"
+    ],
+    "explicacao": "Sobre a comissão da pessoa física, a companhia paga 20% de INSS e mais 2,5%. O custo é dela e não reduz a comissão. A contribuição é cobrada no pagamento a pessoa física, e não a empresa.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Lei 8.212, art. 22, III e § 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+      },
+      {
+        "nome": "STJ, Súmula 458",
+        "url": "https://arquivocidadao.stj.jus.br/index.php/sumula-458-2"
+      }
+    ]
+  },
+  {
+    "id": "ir-mensal-2026",
+    "titulo": "IR do mês: zero até R$ 5.000",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lei-15270",
+      "receita-irpf-2026"
+    ],
+    "explicacao": "Na tabela de 2026, rendimento de até R$ 5.000 no mês não paga IR. Até R$ 7.350 há redução, e acima disso vale a tabela cheia, de até 27,5%. A tabela de 2027 não foi localizada, e a página usa a de 2026.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Receita, tributação de 2026",
+        "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
+      },
+      {
+        "nome": "Lei 9.250, art. 3º-A",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      }
+    ]
+  },
+  {
+    "id": "ir-retido-da-comissao",
+    "titulo": "O IR que a companhia desconta",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "receita-ir-na-fonte",
+      "receita-irpf-2026"
+    ],
+    "explicacao": "Antes de aplicar a tabela, a companhia tira da comissão o INSS, os dependentes e a pensão, ou o desconto simplificado de R$ 607,20. O ISS e as despesas do trabalho não estão na lista. Quem escritura o livro-caixa abate os dois na declaração do ano, e a diferença volta.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Receita, Mafon 2025, código 0588",
+        "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/irrf/mafon-2025.pdf"
+      },
+      {
+        "nome": "Receita, perguntas do IRPF 2026, 427 e 441",
+        "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf"
+      },
+      {
+        "nome": "Cosit 27/2017, em notícia do Guia Tributário",
+        "url": "https://guiatributario.net/2017/01/25/irpf-pagamento-de-iss-pode-ser-deduzido-no-livro-caixa/"
+      }
+    ]
+  },
+  {
+    "id": "salario-minimo-2027",
+    "titulo": "Salário mínimo de R$ 1.743 em 2027",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "decreto-13219"
+    ],
+    "explicacao": "O salário mínimo sobe de R$ 1.621 para R$ 1.743 em 1º de janeiro de 2027. Quem retira pró-labore de um salário mínimo passa a pagar R$ 191,73 de INSS, no lugar de R$ 178,31.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Decreto 13.219/2026",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm"
+      },
+      {
+        "nome": "INSS, tabela de contribuição de 2026",
+        "url": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
+      }
+    ]
+  },
+  {
+    "id": "lucro-sem-ir",
+    "titulo": "Lucro da empresa sem IR até R$ 50 mil por mês",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lei-15270",
+      "lc-123"
+    ],
+    "explicacao": "O lucro que a empresa distribui ao dono não paga IR até R$ 50 mil por mês. No Simples sem contabilidade completa, a isenção tem limite menor. O pró-labore não é lucro e segue a tabela do IR.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Lei 9.250, art. 6º-A",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+      },
+      {
+        "nome": "LC 123, art. 14",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+      }
+    ]
+  },
+  {
+    "id": "inss-da-empresa-no-das",
+    "titulo": "No Simples, o INSS da empresa já está no DAS",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-123",
+      "lei-8212"
+    ],
+    "explicacao": "A corretagem de seguros segue o Anexo III, que inclui o INSS da empresa. O dono paga só a parte dele, descontada do pró-labore. No lucro presumido, a empresa paga mais 20% sobre o pró-labore.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 123, art. 13, VI, e art. 18, § 5º-B, XVII",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+      },
+      {
+        "nome": "Lei 8.212, art. 22, III",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+      }
+    ]
+  },
+  {
+    "id": "presumido-ir-e-csll",
+    "titulo": "IR e CSLL no lucro presumido",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lei-9249"
+    ],
+    "explicacao": "No lucro presumido, 32% da comissão são tratados como lucro. Sobre essa parte vão 15% de IRPJ e 9% de CSLL, o que dá 7,68% da comissão. O lucro presumido acima de R$ 20 mil no mês paga mais 10% de IRPJ.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Lei 9.249, arts. 3º, 15, § 1º, III, e 20",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+      }
+    ]
+  },
+  {
+    "id": "comissao-so-ao-corretor",
+    "titulo": "A companhia só paga comissão ao corretor",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lei-4594"
+    ],
+    "explicacao": "A Lei 4.594 manda pagar a comissão ao corretor habilitado que assinou a proposta. O corretor escolhe os prepostos, e eles precisam de registro. A lei não diz se o preposto é autônomo ou empregado.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Lei 4.594, arts. 7º, 12 e 13",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l4594.htm"
+      }
+    ]
+  },
+  {
+    "id": "preposto-recebe-do-corretor",
+    "titulo": "O preposto recebe do corretor",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lei-4594",
+      "lc-214"
+    ],
+    "explicacao": "Como a companhia só paga o corretor, a parte do preposto vem do corretor. Preposto que trabalha por conta própria emite a nota para o corretor. Não foi localizada a alíquota dele: 8,85% se o serviço for intermediação de seguro, 10,5% se for serviço comum.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Lei 4.594, art. 13",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l4594.htm"
+      },
+      {
+        "nome": "LC 214, art. 228",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art228"
+      }
+    ]
+  },
+  {
+    "id": "salario-fora-do-imposto",
+    "titulo": "Salário não paga IBS nem CBS",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "O trabalho de empregado para o patrão fica fora de IBS e CBS. Quem tem carteira assinada não emite nota pelo salário nem pela comissão que recebe do patrão.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214, art. 6º, I",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art6"
+      }
+    ]
+  },
+  {
+    "id": "profissoes-com-reducao",
+    "titulo": "Redução de 30% para 18 profissões",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "A LC 214, art. 127, reduz em 30% o IBS e a CBS de 18 profissões fiscalizadas por conselho, como engenheiro, arquiteto, advogado, contador, economista, técnico industrial e técnico agrícola. Em 2027, a alíquota geral de 10,5% cai para 7,35%. O serviço precisa ser o da profissão. Corretor de seguros não está na lista.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 127",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art127"
+      }
+    ]
+  },
+  {
+    "id": "vistoria-regulacao-e-pericia",
+    "titulo": "Vistoria, regulação e perícia",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214"
+    ],
+    "explicacao": "Vistoriador, perito e regulador de sinistro não aparecem na lista da redução de 30%. Pagam a alíquota geral, a menos que o serviço seja de profissão da lista, como o engenheiro. A lista de deduções do seguro não traz esses serviços, e esta página lê que a companhia credita o tributo da nota.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 127",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art127"
+      },
+      {
+        "nome": "LC 214/2025, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "LC 214/2025, art. 47",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art47"
+      }
+    ]
+  },
+  {
+    "id": "codigo-da-vistoria",
+    "titulo": "Código da nota de vistoria e regulação",
+    "grau": "publicado",
+    "selo": "contorno",
+    "verticais": [
+      "corretores",
+      "seguradoras"
+    ],
+    "normas": [
+      "nfse-anexo8",
+      "lc-116"
+    ],
+    "explicacao": "Regulação de sinistro e avaliação de risco para seguro vão no item 18.01 da lista do ISS, com o NBS 1.0906.20.00 e a classificação 000001, da alíquota geral. Laudo e exame técnico em geral vão no item 17.09. Serviço de profissão com conselho usa a classificação 200052.",
+    "codigo_oficial": "Item 18.01, NBS 1.0906.20.00, código 000001, indicador 100301.",
+    "fontes": [
+      {
+        "nome": "Anexo VIII, versão 1.02",
+        "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx/@@download/file"
+      }
+    ]
+  },
+  {
+    "id": "pericia-no-simples",
+    "titulo": "Perícia e engenharia no Simples",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "lc-123"
+    ],
+    "explicacao": "Perícia, avaliação e engenharia seguem o Anexo V do Simples. Passam para o Anexo III quando a folha, com pró-labore, chega a 28% da receita.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 123, art. 18, §§ 5º-I, 5º-J e 24",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+      }
+    ]
+  },
+  {
+    "id": "conta-do-autonomo",
+    "titulo": "Como a comparação foi feita",
+    "grau": "estimativa",
+    "selo": "dourado",
+    "verticais": [
+      "corretores"
+    ],
+    "normas": [
+      "receita-irpf-2026",
+      "portaria-inss-2026"
+    ],
+    "explicacao": "A conta supõe a mesma receita todo mês. ISS, contador e pró-labore são trocados por quem consulta. IR e INSS de 2027 usam os valores de 2026, porque a tabela nova não foi localizada. IBS e CBS destacados ficam fora da base de IR e INSS, na leitura desta página.",
     "codigo_oficial": null,
     "fontes": []
   }

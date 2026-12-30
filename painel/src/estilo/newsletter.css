@@ -1,0 +1,253 @@
+/* Newsletter: a capa, o que saiu, as normas e o calendário. */
+.edicao-de {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e4);
+  align-items: center;
+  margin-bottom: var(--e2);
+  font-size: 0.94rem;
+  color: var(--apoio);
+}
+
+/* Três portas, uma por público, com o número que interessa a cada um */
+.portas {
+  display: grid;
+  gap: 1px;
+  margin-top: var(--e5);
+  padding: 1px;
+  border-radius: 8px;
+  background: var(--topo-fio);
+  overflow: clip;
+}
+.portas > li {
+  display: grid;
+  container-type: inline-size;
+}
+.portas a {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 6px;
+  padding: 16px;
+  background: var(--topo);
+  text-decoration: none;
+}
+.portas a:hover {
+  background: var(--topo-suave);
+}
+.portas a:focus-visible {
+  outline-offset: -5px;
+}
+.portas .nome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--topo-apoio);
+  font-weight: 650;
+}
+.portas .nome svg + svg,
+.portas .nome svg:last-child {
+  margin-left: auto;
+  color: var(--acao);
+}
+.portas b {
+  font-size: 1.12rem;
+  font-stretch: 92%;
+  line-height: 1.25;
+  max-width: 26ch;
+}
+.portas .numero {
+  align-self: end;
+  margin-top: 10px;
+  font-size: clamp(1.2rem, 8cqi, 1.7rem);
+  letter-spacing: -0.01em;
+}
+.portas small {
+  color: var(--topo-apoio);
+}
+@media (min-width: 860px) {
+  .portas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .portas a {
+    padding: 20px;
+  }
+}
+
+.capa {
+  display: grid;
+  gap: 0 var(--e7);
+}
+@media (min-width: 1240px) {
+  .capa {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .capa > .bloco > header:has(> .acoes) {
+    align-items: center;
+  }
+}
+.muda > li {
+  display: grid;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.muda > li:first-child {
+  padding-top: 0;
+}
+.muda p {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 0 12px;
+}
+.muda p > b {
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+.muda .antes {
+  color: var(--apoio);
+}
+.muda .antes > b {
+  font-weight: 600;
+}
+.muda .depois > b {
+  color: var(--nova);
+}
+.muda .regras {
+  margin-left: 88px;
+}
+
+.datas > li {
+  display: grid;
+  gap: 1px 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.datas > li:first-child {
+  padding-top: 0;
+}
+.datas b {
+  font-stretch: 86%;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 480px) {
+  .datas > li {
+    grid-template-columns: 116px minmax(0, 1fr);
+  }
+  .datas small {
+    grid-column: 2;
+  }
+}
+
+/* Publicações: data, notícia e ficha */
+.filtro {
+  margin-bottom: var(--e4);
+}
+.filtro .segmento {
+  max-width: 560px;
+}
+.saiu {
+  display: grid;
+  gap: 4px var(--e5);
+  padding: 18px 0;
+  border-top: 1px solid var(--linha);
+  scroll-margin-top: calc(var(--barra) + 12px);
+}
+.saiu time {
+  font-stretch: 86%;
+  font-weight: 750;
+  color: var(--apoio);
+}
+.saiu h3 {
+  margin-bottom: 4px;
+  font-size: 1.19rem;
+}
+.saiu p {
+  max-width: 66ch;
+}
+.saiu p + p {
+  margin-top: 8px;
+}
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--apoio);
+}
+.ficha .elo {
+  font-weight: 500;
+}
+.saiu + .dobra {
+  margin-top: var(--e5);
+}
+@media (min-width: 1240px) {
+  .saiu {
+    grid-template-columns: 64px minmax(0, 1fr) 250px;
+  }
+  .saiu .ficha {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    margin-top: 2px;
+  }
+}
+
+/* Linha do tempo */
+.tempo > li {
+  display: grid;
+  gap: 2px var(--e5);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.tempo > li:first-child {
+  padding-top: 0;
+}
+.tempo time {
+  font-stretch: 86%;
+  font-weight: 750;
+}
+.tempo p:not(.ficha) {
+  max-width: 62ch;
+}
+@media (min-width: 620px) {
+  .tempo > li {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
+.curva-e-tabela {
+  align-items: start;
+  margin-bottom: var(--e4);
+}
+
+/* Normas */
+.norma {
+  scroll-margin-top: calc(var(--barra) + 12px);
+}
+.norma h3,
+.em-aberto h3 {
+  margin: var(--e4) 0 6px;
+}
+.regras-da-norma > li,
+.em-aberto > li {
+  padding: 10px 0;
+  border-top: 1px solid var(--linha);
+}
+.em-aberto > li {
+  display: grid;
+  gap: 4px;
+}
+.em-aberto h3 {
+  margin: 0;
+}
+.regras-da-norma p,
+.em-aberto p,
+.ponto-de-partida {
+  max-width: 68ch;
+}
+.ponto-de-partida {
+  margin-bottom: var(--e4);
+}

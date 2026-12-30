@@ -1,0 +1,202 @@
+{
+  "selo": "dourado",
+  "aviso": "O ano soma as contas da GCS Seguradora. A divisão por mês, os cancelamentos, as notas de oficina, as aplicações e o granizo de novembro são hipóteses desta plataforma.",
+  "parte_ja_tributada": 0.1,
+  "cancelados": 0.03,
+  "restituidos": 0.015,
+  "pago_com_nota": 0.45,
+  "salvados": 0.7,
+  "meses": [
+    {
+      "mes": "2027-03",
+      "dias": 90,
+      "emissao": 80,
+      "ganho": 79,
+      "recebimento": 79,
+      "avisado_sem": 71,
+      "pago_sem": 72,
+      "avisado_com": 82,
+      "pago_com": 82,
+      "salvados": 80,
+      "fato": "Primeiro mês da regra nova. Parte do que entra já tinha pago PIS e Cofins."
+    },
+    {
+      "mes": "2027-04",
+      "dias": 120,
+      "emissao": 78,
+      "ganho": 80,
+      "recebimento": 80,
+      "avisado_sem": 70,
+      "pago_sem": 70,
+      "avisado_com": 81,
+      "pago_com": 82,
+      "salvados": 78,
+      "fato": null
+    },
+    {
+      "mes": "2027-05",
+      "dias": 151,
+      "emissao": 79,
+      "ganho": 81,
+      "recebimento": 79,
+      "avisado_sem": 72,
+      "pago_sem": 71,
+      "avisado_com": 84,
+      "pago_com": 83,
+      "salvados": 79,
+      "fato": null
+    },
+    {
+      "mes": "2027-06",
+      "dias": 181,
+      "emissao": 80,
+      "ganho": 81,
+      "recebimento": 80,
+      "avisado_sem": 69,
+      "pago_sem": 68,
+      "avisado_com": 83,
+      "pago_com": 83,
+      "salvados": 78,
+      "fato": null
+    },
+    {
+      "mes": "2027-07",
+      "dias": 212,
+      "emissao": 84,
+      "ganho": 82,
+      "recebimento": 82,
+      "avisado_sem": 71,
+      "pago_sem": 70,
+      "avisado_com": 85,
+      "pago_com": 84,
+      "salvados": 78,
+      "fato": "O título público paga o cupom do semestre. Só agora o rendimento entra na base."
+    },
+    {
+      "mes": "2027-08",
+      "dias": 243,
+      "emissao": 83,
+      "ganho": 83,
+      "recebimento": 83,
+      "avisado_sem": 70,
+      "pago_sem": 69,
+      "avisado_com": 82,
+      "pago_com": 83,
+      "salvados": 77,
+      "fato": null
+    },
+    {
+      "mes": "2027-09",
+      "dias": 273,
+      "emissao": 82,
+      "ganho": 83,
+      "recebimento": 83,
+      "avisado_sem": 72,
+      "pago_sem": 71,
+      "avisado_com": 84,
+      "pago_com": 83,
+      "salvados": 78,
+      "fato": null
+    },
+    {
+      "mes": "2027-10",
+      "dias": 304,
+      "emissao": 85,
+      "ganho": 84,
+      "recebimento": 84,
+      "avisado_sem": 74,
+      "pago_sem": 74,
+      "avisado_com": 83,
+      "pago_com": 84,
+      "salvados": 79,
+      "fato": null
+    },
+    {
+      "mes": "2027-11",
+      "dias": 334,
+      "emissao": 86,
+      "ganho": 85,
+      "recebimento": 85,
+      "avisado_sem": 226,
+      "pago_sem": 210,
+      "avisado_com": 88,
+      "pago_com": 86,
+      "salvados": 84,
+      "fato": "Granizo. Os sinistros pagos quase triplicam, e a base de quem não toma crédito fica negativa."
+    },
+    {
+      "mes": "2027-12",
+      "dias": 365,
+      "emissao": 92,
+      "ganho": 86,
+      "recebimento": 88,
+      "avisado_sem": 70,
+      "pago_sem": 85,
+      "avisado_com": 83,
+      "pago_com": 85,
+      "salvados": 120,
+      "fato": "A base negativa de novembro abate a de dezembro. O CDB vence e paga o rendimento do ano."
+    },
+    {
+      "mes": "2028-01",
+      "dias": 396,
+      "emissao": 88,
+      "ganho": 87,
+      "recebimento": 90,
+      "avisado_sem": 69,
+      "pago_sem": 72,
+      "avisado_com": 83,
+      "pago_com": 83,
+      "salvados": 95,
+      "fato": "As contas de resultado recomeçam do zero. O título público paga outro cupom."
+    },
+    {
+      "mes": "2028-02",
+      "dias": 425,
+      "emissao": 83,
+      "ganho": 89,
+      "recebimento": 87,
+      "avisado_sem": 66,
+      "pago_sem": 68,
+      "avisado_com": 82,
+      "pago_com": 82,
+      "salvados": 74,
+      "fato": null
+    }
+  ],
+  "aplicacoes": [
+    {
+      "conta": "aplic_titulo",
+      "parte": 0.4,
+      "dias_de_cobertura": null,
+      "vence": null,
+      "recebe": {
+        "2027-07": 0.5,
+        "2028-01": 0.5
+      }
+    },
+    {
+      "conta": "aplic_cdb",
+      "parte": 0.25,
+      "dias_de_cobertura": 292,
+      "vence": "2027-12",
+      "recebe": {
+        "2027-12": 1
+      }
+    },
+    {
+      "conta": "aplic_fundo",
+      "parte": 0.1,
+      "dias_de_cobertura": null,
+      "vence": null,
+      "recebe": null
+    },
+    {
+      "conta": "aplic_livre",
+      "parte": 0.25,
+      "dias_de_cobertura": 0,
+      "vence": null,
+      "recebe": null
+    }
+  ]
+}

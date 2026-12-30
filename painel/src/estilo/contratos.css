@@ -1,0 +1,240 @@
+/* Contratos: listas, etapas, corretagem, créditos e cálculo do mês. */
+
+/* Lista: nome, as duas linhas e os dois valores */
+.regua-da-lista {
+  padding-bottom: 8px;
+  color: var(--apoio);
+  font-size: 0.875rem;
+}
+.regua-da-lista > [aria-hidden] {
+  display: none;
+}
+.lista-de-contratos > li {
+  border-top: 1px solid var(--linha);
+}
+.lista-de-contratos > li:last-child {
+  border-bottom: 1px solid var(--linha);
+}
+.lista-de-contratos a {
+  display: grid;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 14px 0;
+  text-decoration: none;
+}
+.lista-de-contratos .nome {
+  display: grid;
+  gap: 1px;
+}
+.lista-de-contratos .nome b {
+  color: var(--acao);
+}
+.lista-de-contratos a:hover .nome b {
+  text-decoration: underline;
+}
+.lista-de-contratos .vai {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.lista-de-contratos .vai > :first-child {
+  color: var(--apoio);
+}
+.lista-de-contratos .vai b {
+  color: var(--texto);
+}
+.lista-de-contratos .vai small {
+  white-space: nowrap;
+}
+.vai .do-celular {
+  color: var(--apoio);
+  font-weight: 400;
+}
+.de-venda .vai {
+  justify-content: start;
+  gap: 6px;
+}
+@media (min-width: 760px) {
+  .regua-da-lista {
+    display: flex;
+    justify-content: space-between;
+  }
+  .regua-da-lista > [aria-hidden] {
+    display: inline;
+  }
+  .do-celular {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .lista-de-contratos a {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 176px;
+  }
+  /* Sempre na última coluna: sem barra (valores negativos), os números não saem do lugar. */
+  .lista-de-contratos .vai {
+    grid-column: -2 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: right;
+  }
+  .lista-de-contratos.de-venda a {
+    grid-template-columns: minmax(0, 1fr) 176px;
+  }
+  .de-venda .vai {
+    display: block;
+  }
+  .de-venda .vai > b {
+    display: block;
+  }
+}
+.ao-fim {
+  margin-top: var(--e5);
+  max-width: 68ch;
+}
+
+/* Linha do tempo do contrato */
+.etapas > li {
+  display: grid;
+  gap: 4px 24px;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--linha);
+}
+.etapas .quando {
+  color: var(--apoio);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.etapas .corpo > h3 + p {
+  margin-top: 4px;
+}
+.etapas .corpo > p {
+  max-width: 66ch;
+}
+.etapas .corpo > .tabela {
+  margin-top: var(--e3);
+}
+.etapas .corpo .regras {
+  display: inline-flex;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.etapas .corpo .selo {
+  min-height: 20px;
+  padding-block: 0;
+}
+.etapas .ate-aqui {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  align-content: start;
+  margin-top: 10px;
+  padding: 10px 12px 12px;
+  border-radius: var(--canto);
+  background: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+.etapas .ate-aqui.parado {
+  display: block;
+  margin-top: 4px;
+  padding: 0;
+  background: none;
+}
+.ate-aqui > small,
+.ate-aqui > .par {
+  grid-column: 1 / -1;
+}
+.ate-aqui p span {
+  color: var(--apoio);
+}
+@media (min-width: 760px) {
+  /* O acumulado fica ao lado do texto. A tabela e os lançamentos usam a largura toda. */
+  .etapas > li {
+    grid-template: auto auto 1fr / minmax(0, 1fr) 190px;
+  }
+  .etapas .corpo {
+    display: contents;
+  }
+  .etapas .corpo > * {
+    grid-column: 1;
+  }
+  .etapas .corpo > :is(.tabela, .dobra),
+  .etapas .corpo > .tabela ~ p {
+    grid-column: 1 / -1;
+  }
+  .etapas .ate-aqui {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    grid-template-columns: 1fr;
+    align-self: start;
+    margin-top: 0;
+  }
+  .ate-aqui p {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+.do-contrato > div {
+  padding-block: 4px;
+  border-top: 0;
+}
+.normas-do-contrato {
+  margin-top: var(--e4);
+  max-width: 78ch;
+}
+.normas-do-contrato .elo {
+  padding-block: 3px;
+}
+
+/* O que o gasto faz: reduz, credita, discute-se, nada */
+.efeito {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.efeito > i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--hoje-suave);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+.efeito.deduz > i {
+  background: var(--nova);
+  color: light-dark(#fff, #150f22);
+}
+.efeito.credita > i {
+  background: var(--texto);
+  color: var(--fundo);
+}
+.efeito.em_aberto > i {
+  background: var(--dourado);
+  color: #150f22;
+}
+.efeito small {
+  display: block;
+}
+.efeitos {
+  margin-block: var(--e5);
+}
+.efeitos .conta {
+  margin-top: 8px;
+}
+.de-onde {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  margin-top: 6px;
+}

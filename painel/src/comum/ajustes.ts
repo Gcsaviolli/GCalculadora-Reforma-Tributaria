@@ -17,14 +17,14 @@ type Molde = Pick<Controle, 'rotulo' | 'dica' | 'segue'> & { id: string; sobre?:
 
 const MOLDES: Record<Frente, Molde[]> = {
   seguradora: [
-    { id: 'premio', rotulo: 'Prêmio (R$)', dica: 'Resseguro, rendimento e devolução acompanham.', segue: ['restituicao', 'rendimento', 'resseguro'] },
-    { id: 'comissao', rotulo: 'Comissão (% do prêmio)', dica: 'Antes de alguma devolução.', segue: ['estorno_comissao'], sobre: 'premio' },
-    { id: 'sinistro', rotulo: 'Indenizações (R$)', dica: 'Zero mostra o contrato sem sinistro.', segue: ['salvados', 'recuperacao'] },
+    { id: 'premio', rotulo: 'Prêmio', dica: 'Resseguro, rendimento e devolução acompanham.', segue: ['restituicao', 'rendimento', 'resseguro'] },
+    { id: 'comissao', rotulo: 'Comissão', dica: 'Parte do prêmio, antes de alguma devolução.', segue: ['estorno_comissao'], sobre: 'premio' },
+    { id: 'sinistro', rotulo: 'Indenizações', dica: 'Zero mostra o contrato sem sinistro.', segue: ['salvados', 'recuperacao'] },
   ],
   resseguradora: [
-    { id: 'premio_aceito', rotulo: 'Prêmio aceito (R$)', dica: 'Comissão e retrocessão acompanham.', segue: ['retrocessao', 'comissao'] },
-    { id: 'sinistro', rotulo: 'Indenizações (R$)', dica: 'Pagas à cedente.', segue: [] },
-    { id: 'compra', rotulo: 'Compras com nota (R$)', dica: 'Fornecedores, já com o tributo.', segue: [] },
+    { id: 'premio_aceito', rotulo: 'Prêmio aceito', dica: 'Comissão e retrocessão acompanham.', segue: ['retrocessao', 'comissao'] },
+    { id: 'sinistro', rotulo: 'Indenizações', dica: 'Pagas à cedente.', segue: [] },
+    { id: 'compra', rotulo: 'Compras com nota', dica: 'Fornecedores, já com o tributo.', segue: [] },
   ],
 };
 /** Seguros em que tanto uma pessoa quanto uma empresa que credita podem ser o segurado. */
@@ -76,10 +76,7 @@ export interface Motivo {
 
 /** Do tributo de hoje ao novo, parcela por parcela. A soma dos motivos é a diferença do contrato. */
 export function motivosDaMudanca(frente: Frente, perfil: string, x: Vida): { motivos: Motivo[]; semEfeito: string[] } {
-  const motivos: Motivo[] = [
-    { nome: 'Sai o IOF', porque: 'Para no seguro em 1º de março de 2027', valor: r2(-x.iof) },
-    { nome: 'Saem PIS e Cofins', porque: 'Param em 1º de março de 2027', valor: r2(-x.pis_cofins) },
-  ];
+  const motivos: Motivo[] = [{ nome: 'Saem PIS e Cofins', porque: 'Param em 1º de março de 2027', valor: r2(-x.hoje) }];
   const porClasse = new Map<string, number>();
   for (const m of x.etapas.flatMap((e) => e.movimentos)) porClasse.set(m.classe, r2((porClasse.get(m.classe) ?? 0) + m.novo - m.credito));
   const semEfeito: string[] = [];
@@ -90,9 +87,3 @@ export function motivosDaMudanca(frente: Frente, perfil: string, x: Vida): { mot
   }
   return { motivos: motivos.filter((m) => m.valor), semEfeito };
 }
-
-/** O que mais aumenta e o que mais reduz o tributo do contrato. */
-export const extremos = (motivos: Motivo[]) => {
-  const ordem = [...motivos].sort((a, b) => a.valor - b.valor);
-  return { reduz: ordem[0]?.valor < 0 ? ordem[0] : undefined, aumenta: ordem.at(-1)! && ordem.at(-1)!.valor > 0 ? ordem.at(-1) : undefined };
-};

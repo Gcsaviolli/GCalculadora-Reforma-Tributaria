@@ -2,6 +2,64 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## A apuração sai da norma, e não da demonstração dos fluxos de caixa (30/12/2026)
+
+Gabriel Saviolli apontou que a base estava errada e que a comparação mostrava ganho onde a companhia paga mais. A conta foi refeita a partir do texto da lei, e o apontamento estava certo.
+
+- **O que estava errado.** A conta de hoje partia do prêmio recebido e não tirava a parte que vai para as provisões. O IOF, que é do segurado, entrava na carga da companhia. O lucro subia por uma hipótese de preço, mostrada como se fosse efeito da norma.
+- **Hoje, pela competência.** PIS e Cofins seguem o art. 736 da IN RFB 2.121: prêmio emitido, menos a parte das provisões, o cosseguro e o resseguro cedidos, os cancelamentos e a indenização paga.
+- **Regra nova, pelo caixa.** A base segue o art. 223 da LC 214: o que entrou, menos o que a lei deixa tirar quando é pago. Como o tributo já está dentro do prêmio, a soma é dividida por 1 mais a alíquota.
+- **Duas bases.** A DeRE separa quem não toma crédito, código 3020, de quem toma, código 3010. A base negativa de uma não reduz a outra, e só abate meses seguintes.
+- **Por que não usar a demonstração dos fluxos de caixa.** Ela junta valores que a lei separa. Não divide os clientes pelo crédito, soma o resseguro, que fica fora, e não mostra o prêmio que já pagou PIS e Cofins. A DeRE parte do balancete, com um código de tributação em cada conta.
+- **Doze meses, e não só um total.** De março de 2027 a fevereiro de 2028. Março mostra a transição do art. 408, e um granizo em novembro mostra a base negativa.
+- **Preço é hipótese.** A tela de impacto abre com o mesmo prêmio de hoje e mostra o reajuste que devolveria o lucro. A página não prevê o que o mercado vai fazer.
+- **O ganho duvidoso fica fora.** Pela leitura literal, o prêmio que estava na provisão no fim de fevereiro não paga nenhum dos tributos. A página conta essa leitura, diz o argumento contrário e não soma o valor em nenhum total.
+
+## A divisão oficial entre CBS e IBS (30/12/2026)
+
+O Ato Conjunto RFB/CGIBS 29 dividiu os 10,85% de 2027 em 10,746% de CBS e 0,104% de IBS. Antes dele a página seguia o exemplo do manual da DeRE, de 10,75% e 0,10%. A soma não mudou. O ato vale só para 2027. Em janeiro e fevereiro de 2028 a página repete a mesma divisão, com selo dourado, até sair a de 2028.
+
+## Três públicos no lugar de três tipos de empresa (27/12/2026)
+
+Pedido de Gabriel Saviolli: refazer o projeto inteiro em nível profissional, útil para colaboradores, executivos e autônomos. A DeRE entrou como sétima visão em 30/12/2026.
+
+- **Quem lê vem primeiro.** Depois da newsletter e da visão geral, o menu separa executivo, colaborador e autônomo. Seguradora, resseguradora e corretora viraram uma escolha dentro de cada visão. Os contratos ganharam uma visão própria, para quem quer ver a conta.
+- **Cada público leva algo pronto.** O executivo leva uma folha de uma página para a reunião. O colaborador leva as tarefas com prazo e um caso resolvido da área dele. O autônomo leva quanto sobra, a nota preenchida e a mensagem para o cliente.
+- **A resposta no título.** A tela abre com o resultado, e não com o nome do assunto. O detalhe vem depois, ou fica fechado até alguém pedir.
+- **O cenário vai no link.** O que a pessoa muda na tela entra no endereço, e quem recebe o link vê a mesma conta. Nada disso passa por servidor.
+- **Endereço antigo continua.** Os links já divulgados levam à tela que ficou no lugar.
+- **Valor em texto virou conta.** Com cem tarefas e dezenas de respostas, conferir valor escrito à mão não funciona. Um teste refaz cada um pelo motor.
+
+## Corretor pessoa física paga com qualquer receita (27/12/2026)
+
+A dispensa de IBS e CBS para quem recebe pouco depende de a ocupação estar na lista do MEI, e a corretagem não está. O guia da Receita diz que receber pouco não basta, sem citar o corretor pelo nome. A Fenacor publicou leitura contrária: abaixo de R$ 55 mil por ano, o corretor pessoa física não seria contribuinte. A página segue a lei e o guia, conta que a outra leitura existe e usa o selo dourado.
+
+## O IR do autônomo é o que a companhia desconta (27/12/2026)
+
+O manual da Receita sobre o IR na fonte deixa a companhia tirar da comissão o INSS, os dependentes e a pensão, ou o desconto simplificado. O ISS e as despesas do trabalho só entram na declaração do ano. Por isso "Quanto sobra no mês" usa o IR descontado e mostra à parte o que pode voltar. Dependentes, pensão e despesas ficam fora, porque mudam de pessoa para pessoa.
+
+## Comissão devolvida entra na conta do corretor (27/12/2026)
+
+Cancelamento é rotina na corretagem. A conta do mês passou a descontar a comissão devolvida, com o tributo dela, nos dois motores. Falta um modelo oficial de nota para o ajuste, e a tela diz isso.
+
+## Vistoriador, perito e regulador não são corretores (27/12/2026)
+
+Eles também vivem do seguro por conta própria, mas a alíquota é outra. A tela pergunta o serviço e usa a alíquota geral, com 30% a menos para as profissões do art. 127 da LC 214. A conta da corretagem não serve para eles.
+
+## Quatro tipos de resseguradora na conta de hoje (27/12/2026)
+
+A lei fala em local, admitida e eventual. A Solução de Consulta Cosit 91/2018 divide a admitida em duas. A que fecha contratos por representante paga PIS e Cofins como a local. Quando o escritório só dá apoio, ela não paga, como a eventual, e quem cede paga na importação. A regra nova tem alíquota zero nos quatro casos. A diferença aparece só na coluna de hoje, e sem ela o ganho de quem cede ao exterior ficaria escondido.
+
+## Uma seguradora inteira, com clientes PF e PJ (26/12/2026)
+
+Pedido de Gabriel Saviolli: dados completos de uma seguradora, tirados de um exemplo real e alterados por fator, com clientes PF e PJ para mostrar o crédito tomado e o concedido.
+
+- **Fator por conta.** Um fator único manteria todas as proporções, e bastaria dividir uma conta pela outra para procurar a empresa na base pública. Com um fator para cada conta, as proporções também mudam. Os totais são refeitos depois, e o balanço fecha.
+- **Um ano só.** A evolução de vários anos também identificaria a empresa.
+- **Três clientes.** Pessoa física, PJ sem crédito e PJ com crédito. São os que mudam a conta. Os 13 perfis continuam na visão geral.
+- **Fatores na tela.** A divisão dos clientes é hipótese, e por isso quem consulta pode mudar.
+- **Mesmas operações.** As duas regras usam o mesmo prêmio, sinistro e despesa. Só o tributo muda.
+
 ## Visão geral, crédito por perfil e ISS por município (26/12/2026)
 
 Pedido de Gabriel Saviolli: uma visão geral entre a newsletter e as áreas, a lista de ISS e o crédito de cada pessoa física ou jurídica em destaque.
@@ -38,7 +96,7 @@ A plataforma tinha sete visões e 37 telas, e quem entrava não sabia por onde c
 - **Escopo.** Seguradora, resseguradora, previdência aberta e corretor. Capitalização saiu.
 - **Exemplo.** Saíram a tabela de ramos, as demonstrações e a conferência de proposta. Entraram contratos com começo, meio e fim, em que a pessoa vê cada pagamento mudar o tributo.
 - **Tributo negativo.** Contrato com sinistro maior que o prêmio aparece com total negativo, porque reduz a base dos outros contratos da companhia. Isso vale para a base do mês e, depois, para os cinco anos seguintes.
-- **Mesmo preço.** O prêmio sem tributo é igual nas duas regras. A companhia pode reprecificar, e o exemplo não tenta prever isso.
+- **Mesmo preço.** O prêmio é igual nas duas regras. A companhia pode reprecificar, e o exemplo não tenta prever isso. Desde 30/12/2026, o prêmio igual é o que o cliente paga à companhia, com o tributo novo já dentro.
 
 ## Repositório novo e público desde o começo (23/12/2026)
 
@@ -49,6 +107,8 @@ O projeto recomeçou do zero, em um repositório aberto, para que qualquer pesso
 Nenhum tributarista assina esta página. Em vez disso, ela mostra a conta, a fonte e a dúvida, e pede a avaliação de quem conhece o assunto. Cada apontamento é público.
 
 ## Todos os números de exemplo são inventados (23/12/2026)
+
+Mudou em 26/12/2026 para a GCS Seguradora inteira, como está no alto desta página. Continua valendo para os contratos.
 
 Nenhum valor de empresa, produto ou carteira é real. Eles são coerentes entre si, porque nascem de lançamentos. São reais só a norma, as alíquotas, as tabelas legais e as datas.
 

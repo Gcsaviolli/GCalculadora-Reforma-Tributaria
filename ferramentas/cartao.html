@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cartão de compartilhamento, 1200 por 630</title>
+    <style>
+      @font-face {
+        font-family: "Archivo";
+        src: url("../painel/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2");
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        padding: 56px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #1b1130;
+        color: #f3f0fa;
+        font-family: "Archivo";
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 30px;
+        color: #c3b9da;
+      }
+      header svg {
+        width: 60px;
+      }
+      header b {
+        color: #f3f0fa;
+        font-stretch: 78%;
+        font-weight: 800;
+        font-size: 36px;
+      }
+      h1 {
+        font-stretch: 78%;
+        font-weight: 800;
+        font-size: 104px;
+        line-height: 1;
+        letter-spacing: -0.006em;
+      }
+      ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 0;
+        list-style: none;
+        border: 2px solid #43365f;
+        border-radius: 12px;
+        background: #2a1d47;
+      }
+      li {
+        padding: 24px 28px;
+        font-size: 34px;
+        font-stretch: 88%;
+        font-weight: 750;
+        line-height: 1.12;
+      }
+      li + li {
+        border-left: 2px solid #43365f;
+      }
+      li span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 28px;
+        font-weight: 600;
+        color: #b79dff;
+      }
+      li svg {
+        width: 32px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg viewBox="3 6 27 20">
+        <path d="M7 11h18" stroke="#aaa2bf" stroke-width="3" stroke-linecap="round" />
+        <path d="M7 21h11" stroke="#e2bb4a" stroke-width="3" stroke-linecap="round" />
+        <circle cx="25" cy="21" r="2.6" fill="#a98bff" />
+      </svg>
+      <p><b>GCalculadora</b> Reforma Tributária</p>
+    </header>
+    <h1>O seguro troca de tributo<br />em 1º de março de 2027</h1>
+    <ul>
+      <li>
+        <span><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V9M17 20V4" /></svg>Executivo</span>
+        Quanto muda no resultado?
+      </li>
+      <li>
+        <span><svg viewBox="0 0 24 24"><path d="M4 6l1.6 1.6L8.5 4.5M4 12.5l1.6 1.6 2.9-3.1M4 19l1.6 1.6 2.9-3.1M12 6h8M12 12.5h8M12 19h8" /></svg>Colaborador</span>
+        O que muda na rotina?
+      </li>
+      <li>
+        <span><svg viewBox="0 0 24 24"><path d="M12 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5zM4.5 20c0-3.6 3.4-5.5 7.5-5.5s7.5 1.9 7.5 5.5" /></svg>Autônomo</span>
+        Quanto sobra da comissão?
+      </li>
+    </ul>
+  </body>
+</html>

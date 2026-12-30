@@ -13,17 +13,18 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85, e o segurado credita R$ 7,76"
+            "vale": "R$ 9,79",
+            "detalhe": "o segurado credita R$ 7,76"
           },
           {
             "tipo": "credita",
             "texto": "Credita",
-            "detalhe": "R$ 7,76"
+            "vale": "R$ 7,76"
           }
         ]
       },
@@ -33,17 +34,18 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85, e o segurado credita R$ 1,75"
+            "vale": "R$ 9,79",
+            "detalhe": "o segurado credita R$ 1,75"
           },
           {
             "tipo": "credita",
             "texto": "Credita",
-            "detalhe": "R$ 1,75"
+            "vale": "R$ 1,75"
           }
         ]
       },
@@ -53,7 +55,7 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "sem_efeito",
@@ -71,17 +73,19 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "em_aberto",
             "texto": "Em discussão",
-            "detalhe": "crédito de até R$ 9,50"
+            "vale": "até R$ 9,50",
+            "detalhe": "se a compra der crédito"
           },
           {
             "tipo": "em_aberto",
             "texto": "Em discussão",
-            "detalhe": "crédito de até R$ 9,50"
+            "vale": "até R$ 9,50",
+            "detalhe": "se a compra der crédito"
           }
         ]
       },
@@ -91,17 +95,17 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "detalhe": "R$ 10,85"
+            "vale": "R$ 9,79"
           }
         ]
       },
@@ -123,22 +127,22 @@
         ]
       },
       {
-        "situacao": "Tecnologia, publicidade, consultoria",
+        "situacao": "Tecnologia, publicidade e consultoria",
         "destinos": [
           {
             "tipo": "credita",
             "texto": "Credita",
-            "detalhe": "até R$ 9,50"
+            "vale": "até R$ 9,50"
           },
           {
             "tipo": "credita",
             "texto": "Credita",
-            "detalhe": "até R$ 9,50"
+            "vale": "até R$ 9,50"
           },
           {
             "tipo": "credita",
             "texto": "Credita",
-            "detalhe": "até R$ 9,50"
+            "vale": "até R$ 9,50"
           }
         ]
       },
@@ -282,30 +286,34 @@
           ]
         },
         {
-          "situacao": "Corretor pessoa física dispensado de nota",
-          "detalhe": "Abaixo do limite de receita",
+          "situacao": "Corretor pessoa física",
+          "detalhe": "Nota com o CNPJ de cadastro",
           "destinos": [
             {
-              "tipo": "em_aberto",
-              "texto": "Em aberto"
+              "tipo": "deduz",
+              "texto": "Deduz"
             },
             {
-              "tipo": "sem_efeito",
-              "texto": "Não credita"
+              "tipo": "credita",
+              "texto": "Credita, se for empresa do regime regular"
             }
           ],
-          "regra": "A dedução pede documento fiscal idôneo emitido pelo intermediário. Não foi localizada regra que diga qual documento serve quando ele não é contribuinte.",
+          "regra": "A corretagem não está na lista do MEI, e por isso o corretor pessoa física paga IBS e CBS com qualquer receita. A nota dele vale como a de uma corretora do regime regular. É leitura desta página, porque o guia da Receita não cita o corretor pelo nome.",
           "graus": [
             "interpretacao"
           ],
           "fontes": [
             {
-              "nome": "Decreto 12.955, art. 319, II, c",
-              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+              "nome": "LC 214, art. 26, IV",
+              "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art26"
             },
             {
-              "nome": "LC 214, art. 26, IV",
-              "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+              "nome": "Receita, guia do CNPJ da pessoa física, pergunta 16",
+              "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
+            },
+            {
+              "nome": "Decreto 12.955, art. 319, II, c",
+              "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
             }
           ]
         },
@@ -1101,7 +1109,7 @@
     },
     {
       "titulo": "Mês negativo vale por cinco anos",
-      "texto": "O excesso de dedução abate meses seguintes, sem correção e sem devolução em dinheiro. Quem parou de vender e só paga sinistro pode perder o saldo.",
+      "texto": "O excesso de dedução abate meses seguintes da mesma base, sem correção e sem devolução em dinheiro. A de quem não toma crédito não reduz a de quem toma. Quem parou de vender e só paga sinistro pode perder o saldo.",
       "graus": [
         "norma"
       ],
@@ -1109,6 +1117,10 @@
         {
           "nome": "Decreto 12.955, art. 278",
           "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        },
+        {
+          "nome": "Manual da DeRE 1.4.0, item 4.1.5.1",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
         },
         {
           "nome": "SUSEP, relatório, 2.4.5",

@@ -11,15 +11,31 @@ CENTAVO = Decimal("0.01")
 Partida = list[Any]  # [conta, valor]
 
 
+def arredondar(valor: float | int | Decimal, casas: int) -> float:
+    """Arredonda para o número de casas pedido, com metade exata para o par (HALF_EVEN)."""
+    return float(Decimal(str(valor)).quantize(Decimal(1).scaleb(-casas), rounding=ROUND_HALF_EVEN)) + 0.0
+
+
 def r2(valor: float | int | Decimal) -> float:
-    """Arredonda para centavos, com metade exata para o par (HALF_EVEN)."""
-    return float(Decimal(str(valor)).quantize(CENTAVO, rounding=ROUND_HALF_EVEN)) + 0.0
+    """Arredonda para centavos."""
+    return arredondar(valor, 2)
 
 
 def tributo(valor: float, aliquota: float) -> float:
     """Valor em centavos vezes alíquota com até seis casas, em aritmética exata."""
     exato = Decimal(str(r2(valor))) * Decimal(str(aliquota)).quantize(Decimal("0.000001"))
     return float(exato.quantize(CENTAVO, rounding=ROUND_HALF_EVEN)) + 0.0
+
+
+def repartir(total: float, pesos: list[float]) -> list[float]:
+    """Divide o total pelos pesos. Os centavos que sobram ficam na maior parte."""
+    soma = sum(pesos)
+    if soma <= 0:
+        raise ValueError("Os pesos precisam somar mais que zero")
+    partes = [r2(total * p / soma) for p in pesos]
+    maior = pesos.index(max(pesos))
+    partes[maior] = r2(total - sum(p for i, p in enumerate(partes) if i != maior))
+    return partes
 
 
 def lancamento(evento: str, base: str, debitos: list[Partida], creditos: list[Partida]) -> dict[str, Any]:

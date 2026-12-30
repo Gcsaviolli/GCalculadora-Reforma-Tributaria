@@ -1,6 +1,6 @@
 # GCalculadora Reforma Tributária
 
-O que muda no seguro com **IBS e CBS**, com a conta aberta e a fonte de cada número.
+O que muda no seguro com **IBS e CBS**, para quem decide, para quem executa e para quem vende. Com a conta aberta e a fonte de cada número.
 
 **[Abrir a plataforma](https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/)** · [Metodologia](docs/METODOLOGIA.md) · [Fontes e pontos em aberto](docs/FONTES.md) · [Apontar um erro](https://github.com/Gcsaviolli/GCalculadora-Reforma-Tributaria/issues/new?template=apontamento.yml)
 
@@ -8,29 +8,38 @@ O que muda no seguro com **IBS e CBS**, com a conta aberta e a fonte de cada nú
 
 <a href="https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/contrato-escuro.png">
-    <img alt="Seguro de automóvel do início ao fim: tributo de hoje e da regra nova em cada etapa" src="docs/imagens/contrato-claro.png">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/capa-escuro.png">
+    <img alt="Capa da plataforma, com uma entrada para o executivo, uma para o colaborador e uma para o autônomo" src="docs/imagens/capa-claro.png">
   </picture>
 </a>
 
-Em 1º de março de 2027, IOF, PIS e Cofins saem do seguro. Entram IBS e CBS, cobrados sobre a margem da companhia e não sobre o prêmio. Esta plataforma acompanha contratos de seguro, resseguro e corretagem do início ao fim e mostra a norma por trás de cada número.
+Em 1º de março de 2027, IOF, PIS e Cofins saem do seguro. Entram IBS e CBS, e a apuração da companhia troca a competência pelo caixa, declarada na DeRE. Esta plataforma mostra o que isso muda no resultado, na rotina e na comissão, com contratos acompanhados do início ao fim e a norma por trás de cada número.
 
 > [!IMPORTANT]
-> Exemplo inventado, regra real. Pessoas, contratos e valores são **inventados**. Regras, alíquotas e datas vêm das fontes citadas. Não é parecer jurídico nem contábil.
+> Exemplo inventado, regra real. Pessoas, contratos e valores são **inventados**. A GCS Seguradora inteira parte de demonstrações publicadas, com cada conta alterada por um fator. Regras, alíquotas e datas vêm das fontes citadas. Não é parecer jurídico nem contábil.
 
-## O que tem
+## Por onde começar
 
-Tudo começa na newsletter, que pergunta onde você trabalha e mostra o que muda, o que preparar e por onde começar. A publicação cita a norma, a norma sustenta a regra, e a regra aparece em um contrato de exemplo.
+| Você é | A sua pergunta | O que leva daqui |
+|---|---|---|
+| **[Executivo](https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/#executivo)** | Quanto muda no resultado, no preço e no caixa? | O impacto com as suas hipóteses, as decisões com prazo e uma folha pronta para a reunião. |
+| **[Colaborador](https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/#colaborador)** | O que muda na minha rotina, e o que fazer até março? | Uma tela para cada uma das 19 áreas, com a rotina de hoje e a nova, as tarefas com prazo e um caso resolvido. |
+| **[Autônomo](https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/#autonomo)** | Quanto sobra da comissão, e vale abrir empresa? | A conta do mês com IR e INSS, pessoa física ao lado do Simples, a nota preenchida e a mensagem para o cliente. |
 
-| Visão | O que responde |
-|---|---|
-| **Newsletter** | O que saiu, a reforma em sete passos, as 36 normas que sustentam a plataforma e o calendário até 2033. |
-| **Visão geral** | O caminho do dinheiro em um contrato, quem toma crédito entre 13 perfis de pessoa física e empresa, e o ISS da corretagem em cada município. |
-| **Seguradora** | 12 seguros, da contratação ao encerramento, com o tributo de hoje e o novo em cada etapa. O que reduz a base e o que gera crédito. |
-| **Resseguradora** | 7 contratos, com alíquota zero para local, admitida e eventual, e o crédito que continua. |
-| **Corretora** | A comissão dos mesmos contratos, em cada regime, e a nota preenchida. |
+| Executivo | Colaborador | Autônomo |
+|:---:|:---:|:---:|
+| <img alt="Tela de impacto da seguradora: tributo, lucro, preço e caixa, hoje e na regra nova" src="docs/imagens/executivo.png" width="250"> | <img alt="Tela da área de Sinistros: o que muda na rotina e as tarefas até março" src="docs/imagens/colaborador.png" width="250"> | <img alt="Tela do autônomo: quanto sobra da comissão do mês depois de tributos, INSS e contador" src="docs/imagens/autonomo.png" width="250"> |
 
-Em cada contrato dá para mudar o prêmio, a comissão ou a indenização, ver parcela por parcela por que o tributo muda e percorrer uma etapa por vez. Também dá para calcular um mês inteiro. Toque em um selo, em uma palavra pontilhada ou no sinal ? de um campo para ver o que quer dizer.
+Em volta deles:
+
+- **[Newsletter](https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/#newsletter)** é a porta de entrada. Traz o que saiu, com a fonte e o efeito de cada publicação, as 59 normas que sustentam a plataforma e o calendário até 2033.
+- **[Visão geral](https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/#geral)** conta a reforma em sete passos, responde quem toma crédito em 13 perfis de pessoa física e empresa e mostra o ISS da corretagem em cada município.
+- **[Contratos](https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/#contratos)** acompanha 12 seguros, 7 contratos de resseguro e a comissão de cada venda, da contratação ao encerramento. Diz o que reduz a base e o que gera crédito, e calcula um mês inteiro.
+- **[DeRE](https://gcsaviolli.github.io/GCalculadora-Reforma-Tributaria/#dere)** monta a declaração da seguradora mês a mês, a partir do balancete. Cada conta tem o seu código de tributação, os clientes que tomam crédito ficam em uma base e os demais em outra, e o PIS e a Cofins do mesmo mês aparecem ao lado.
+
+<img alt="Tela da DeRE de março de 2027, com as duas bases, o crédito das compras e o valor a pagar" src="docs/imagens/dere.png">
+
+Quase tudo se mexe. Mude o prêmio, o cliente, o regime ou a cidade, e a conta responde na hora. O cenário vai no link: quem recebe vê os mesmos números. Toque em um selo, em uma palavra pontilhada ou no sinal ? de um campo para ver o que quer dizer.
 
 ## Como ler os selos
 
@@ -43,18 +52,19 @@ Se a lei não responde, a página diz que não responde.
 
 ## Por que dá para confiar na conta
 
-- **26 casos refeitos à mão.** A aritmética está escrita em [`testes/casos.json`](testes/casos.json), para conferir na calculadora.
-- **Dois motores.** A mesma regra está em Python e em TypeScript, e mais de 6 mil casos são comparados campo a campo.
-- **Passo a passo conferido.** Os passos mostrados na tela são refeitos só com os números escritos neles.
-- **Nada solto.** A conferência percorre a cadeia de norma, regra, movimento e etapa. Se faltar um elo, a mudança não entra.
-- **Partidas dobradas.** Todo lançamento de toda etapa fecha.
-- **28 telas abertas a cada mudança, com todos os produtos**, no computador e no celular, com regras de acessibilidade WCAG 2.1 AA.
+- **52 casos refeitos à mão.** A aritmética está escrita em [`testes/casos.json`](testes/casos.json), para conferir na calculadora.
+- **Dois motores.** A mesma regra está em Python e em TypeScript, e mais de 9 mil casos são comparados campo a campo.
+- **Número escrito também é conta.** O passo a passo da tela e cada valor citado nos textos das áreas são refeitos pelo motor.
+- **Nada solto.** São 144 regras, cada uma com a sua fonte. A conferência percorre a cadeia de norma, regra, movimento e etapa. Se faltar um elo, a mudança não entra.
+- **Partidas dobradas.** Todo lançamento de toda etapa fecha, e o balancete de cada mês da DeRE também.
+- **Dois caminhos para a DeRE.** Um parte do balancete e dos códigos de cada conta. O outro parte do dinheiro que entrou e saiu. Os doze meses dão o mesmo tributo nos dois.
+- **Todas as telas, a cada mudança.** Um robô percorre 190 endereços no computador e no celular, mexe nos campos, imprime a folha e confere a acessibilidade pelas regras WCAG 2.2 A e AA.
 
 Nada disso prova que a leitura da lei está certa. Para isso existem as [fontes](docs/FONTES.md), os pontos em aberto e o seu apontamento.
 
 ## Avaliar e contribuir
 
-Achou um erro ou lê a norma de outro jeito? Em qualquer tela há um botão **Apontar algo nesta tela**. O apontamento fica público e recebe resposta com a fonte. O guia está em [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Achou um erro ou lê a norma de outro jeito? No rodapé de qualquer tela há o link **Apontar um erro**, que já leva o endereço dela. O apontamento fica público e recebe resposta com a fonte. O guia está em [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Rodar no seu computador
 
@@ -76,11 +86,11 @@ python ferramentas/conferir_tudo.py
 
 ```text
 regras/        alíquotas, normas, fundamentos e créditos, em JSON
-dados/         contratos de exemplo, história e notícias
+dados/         notícias, textos de cada público e contratos de exemplo
 motor/         as contas em Python
 painel/        a página, em React, e as mesmas contas em TypeScript
-testes/        casos feitos à mão e conferências de regra, motor e agente
-ferramentas/   conferências
+testes/        casos feitos à mão e conferências de regra, motor, texto e agente
+ferramentas/   conferências, atualização do ISS e imagens
 agente/        coleta da newsletter, em pausa desde 24/12/2026
 docs/          metodologia, fontes, arquitetura, decisões e agente
 ```
@@ -89,7 +99,7 @@ docs/          metodologia, fontes, arquitetura, decisões e agente
 |---|---|
 | [Metodologia](docs/METODOLOGIA.md) | Cada conta em passos, com números e fonte. Escrita pelo próprio código. |
 | [Fontes e pontos em aberto](docs/FONTES.md) | O que foi lido, quando, e o que ainda não tem resposta. |
-| [Arquitetura](docs/ARQUITETURA.md) | Como as peças se encaixam e como mudar uma regra. |
+| [Arquitetura](docs/ARQUITETURA.md) | Como as peças se encaixam e como mudar uma regra, um texto ou uma tela. |
 | [Decisões](docs/DECISOES.md) | O que foi escolhido e por quê. |
 | [Agente da newsletter](docs/AGENTE.md) | Em pausa. Como a coleta funciona e como religar. |
 

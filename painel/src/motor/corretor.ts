@@ -1,10 +1,9 @@
 import { diario, lancamento, r2, tributo, type Lancamento, type Partida } from './base';
-import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, fracaoIss, seis } from './regras';
+import { ALIQUOTAS, aliquotaCorretagem, aliquotaDoServico, aliquotaFinanceira, fracaoIss, ibsForaDoDas, type Servico } from './regras';
 
 export const REGIMES = ['pf', 'simples', 'hibrido', 'presumido', 'real'] as const;
 export type Regime = (typeof REGIMES)[number];
 export type Modo = 'fora' | 'dentro';
-const FRACAO_ESTORNO = 0.02;
 
 export interface ResultadoSimples {
   faixa: number;
@@ -38,13 +37,21 @@ export interface EntradaCorretor {
   modo?: Modo;
   credito_compras?: number;
   credito_pis_cofins?: number;
+  /** Parte da comissão que voltou para a companhia no mês. */
+  estorno?: number;
+  /** Troca a alíquota de quem não vive de corretagem. Só vale fora do Simples e até 2027. */
+  servico?: Servico;
 }
+/** O mês da corretagem com todos os campos, para as telas que explicam a conta passo a passo. */
+export type MesDaCorretagem = Required<Omit<EntradaCorretor, 'servico'>>;
 
 export interface ResultadoCorretor {
   regime: Regime;
   ano: number;
   modo: Modo;
+  /** Comissão que ficou, sem o tributo. */
   valor: number;
+  estorno: number;
   destaque: number;
   cbs: number | null;
   ibs: number | null;
@@ -59,24 +66,25 @@ export interface ResultadoCorretor {
   faixa: number | null;
   aliquota_efetiva: number;
   iss_da_base: number;
-  nano: boolean;
-  duvida: boolean;
   lancamentos: Lancamento[];
 }
 
 /** Divide o tributo em CBS e IBS só quando a divisão está na norma. */
-function separar(valor: number, ano: number): [number | null, number | null] {
-  const a = aliquotaFinanceira(ano);
-  if (a.ibs === null) return [null, null];
-  const ibs = r2((valor * a.ibs) / aliquotaCorretagem(ano));
+function separar(valor: number, total: number, doIbs: number | null): [number | null, number | null] {
+  if (doIbs === null) return [null, null];
+  const ibs = r2(2 * r2((valor * doIbs) / 2 / total));
   return [r2(valor - ibs), ibs];
 }
 
-/** Um mês de comissão. ano=2026 representa a regra atual, que vale até fevereiro de 2027. */
-export function calcularCorretor({ comissao, regime = 'simples', ano = 2027, aliquota_iss = 0.05, modo = 'fora', credito_compras = 0, credito_pis_cofins = 0 }: EntradaCorretor): ResultadoCorretor | null {
-  if (comissao <= 0 || aliquota_iss < 0 || aliquota_iss > 0.05) throw new Error('Comissão deve ser positiva e ISS deve ficar entre 0 e 5%');
+/** Um mês de comissão, já sem o estorno. ano=2026 representa a regra atual, que vale até fevereiro de 2027. */
+export function calcularCorretor({ comissao: dasNotas, regime = 'simples', ano = 2027, aliquota_iss = 0.05, modo = 'fora', credito_compras = 0, credito_pis_cofins = 0, estorno = 0, servico = 'corretagem' }: EntradaCorretor): ResultadoCorretor | null {
+  if (dasNotas <= 0 || aliquota_iss < 0 || aliquota_iss > 0.05) throw new Error('Comissão deve ser positiva e ISS deve ficar entre 0 e 5%');
+  if (!(estorno >= 0 && estorno < dasNotas)) throw new Error('O estorno não pode ser negativo nem chegar à comissão do mês');
+  const comissao = r2(dasNotas - estorno);
   const atual = ano < 2027;
-  const aliq = atual ? 0 : aliquotaCorretagem(ano);
+  const noSimples = regime === 'simples' || regime === 'hibrido';
+  if (servico !== 'corretagem' && (noSimples || ano > 2027)) throw new Error('Fora da corretagem, a conta só existe fora do Simples e até 2027');
+  const [aliq, doIbs] = aliquotaDoServico(servico, Math.max(ano, 2027));
   const receita = 12 * comissao;
 
   let faixa: number | null = null;
@@ -85,11 +93,9 @@ export function calcularCorretor({ comissao, regime = 'simples', ano = 2027, ali
   let issDaBase = issFora;
   let guia = 0;
   let creditoDas = 0;
-  let nano = false;
-  let duvida = false;
   let destaca: boolean;
 
-  if (regime === 'simples' || regime === 'hibrido') {
+  if (noSimples) {
     const s = simplesNacional({ receita_anual: receita, ano });
     if (!s) return null;
     faixa = s.faixa;
@@ -99,16 +105,14 @@ export function calcularCorretor({ comissao, regime = 'simples', ano = 2027, ali
     guia = efetiva;
     if (!atual && regime === 'hibrido') guia = efetiva - s.aliquota_ibs_cbs;
     else if (!atual) {
-      const ibsExtra = s.iss_fora ? ALIQUOTAS.simples_anexo_iii.ibs_fora_sexta_faixa * (1 - issFora) : 0;
+      const ibsExtra = s.iss_fora ? ibsForaDoDas(ano) * (1 - issFora) : 0;
       guia = efetiva + ibsExtra;
       creditoDas = s.aliquota_ibs_cbs + ibsExtra;
     }
     destaca = !atual && regime === 'hibrido';
   } else if (regime === 'pf') {
-    const pf = ALIQUOTAS.pessoa_fisica;
-    nano = !atual && receita < pf.limite_condicionado;
-    duvida = nano && receita >= pf.limite_certo;
-    destaca = !atual && !nano;
+    // A dispensa por receita baixa só vale para ocupação da lista do MEI, e a corretagem não está nela.
+    destaca = !atual;
   } else {
     const r = ALIQUOTAS.regra_atual;
     if (atual) guia = (regime === 'real' ? r.pis_cofins_real : r.pis_cofins_presumido) * (1 - issFora);
@@ -116,21 +120,27 @@ export function calcularCorretor({ comissao, regime = 'simples', ano = 2027, ali
   }
 
   const fator = destaca ? aliq * (1 - issDaBase) : 0;
-  const dentro = destaca && modo === 'dentro';
-  const valor = r2(dentro ? comissao / (1 + fator) : comissao);
-  const destaque = r2(dentro ? comissao - valor : comissao * fator);
+  /** Comissão e tributo. Por dentro, o tributo sai do próprio total. */
+  const abrir = (total: number): [number, number] => {
+    if (!destaca || modo !== 'dentro') return [r2(total), r2(total * fator)];
+    const semTributo = r2(total / (1 + fator));
+    return [semTributo, r2(total - semTributo)];
+  };
+  const [valor, destaque] = abrir(comissao);
+  const [devolvido, tributoDevolvido] = abrir(estorno);
   const iss = r2(valor * issFora);
   let guiaValor = r2(valor * guia);
   if (atual && regime === 'real') guiaValor = r2(Math.max(0, guiaValor - credito_pis_cofins));
   const usado = destaca ? r2(Math.min(destaque, credito_compras)) : 0;
   const recolhe = r2(destaque - usado);
-  const [cbs, ibs] = destaca ? separar(destaque, ano) : [0, 0];
+  const [cbs, ibs] = destaca ? separar(destaque, aliq, doIbs) : [0, 0];
 
   const saida: ResultadoCorretor = {
     regime,
     ano,
     modo,
     valor,
+    estorno: devolvido,
     destaque,
     cbs,
     ibs,
@@ -146,36 +156,27 @@ export function calcularCorretor({ comissao, regime = 'simples', ano = 2027, ali
     faixa,
     aliquota_efetiva: efetiva,
     iss_da_base: issDaBase,
-    nano,
-    duvida,
     lancamentos: [],
   };
-  if (regime !== 'pf') saida.lancamentos = diarioCorretor(saida, credito_pis_cofins);
+  if (regime !== 'pf') saida.lancamentos = diarioCorretor(saida, tributoDevolvido, credito_pis_cofins !== 0);
   return saida;
 }
 
-/** Mês da corretora, com 2% das apólices canceladas como exemplo. */
-function diarioCorretor(x: ResultadoCorretor, creditoPisCofins: number): Lancamento[] {
+/** Mês da corretora. O resultado dos lançamentos é o que a conta do mês diz que fica, antes do crédito das compras. */
+function diarioCorretor(x: ResultadoCorretor, tributoDevolvido: number, comCreditoDePis: boolean): Lancamento[] {
   const atual = x.ano < 2027;
   const noSimples = x.regime === 'simples' || x.regime === 'hibrido';
-  const { valor, destaque, iss } = x;
+  const { valor, estorno: devolvido, destaque, iss, guia, credito_usado, total_pago: recebido } = x;
   const fracaoIbs = x.ibs === null || !destaque ? 0 : x.ibs / destaque;
   const partir = (v: number) => {
     const ibs = r2(v * fracaoIbs);
     return [ibs, r2(v - ibs)];
   };
   const [ibs, cbs] = partir(destaque);
-  const est = r2(valor * FRACAO_ESTORNO);
-  const estTrib = r2(destaque * FRACAO_ESTORNO);
-  const [estIbs, estCbs] = partir(estTrib);
-  const guia = r2(x.guia * (1 - FRACAO_ESTORNO));
-  const issMes = r2(iss * (1 - FRACAO_ESTORNO));
-  const credito = r2(Math.min(x.credito_usado, destaque - estTrib));
-  const [credIbs, credCbs] = partir(credito);
-  const aReceber = r2(valor + destaque);
-  const recebido = r2(aReceber - est - estTrib);
-  const pagarIbs = r2(ibs - estIbs - credIbs);
-  const pagarCbs = r2(cbs - estCbs - credCbs);
+  const [devIbs, devCbs] = partir(tributoDevolvido);
+  const [credIbs, credCbs] = partir(credito_usado);
+  const [pagarIbs, pagarCbs] = [r2(ibs - credIbs), r2(cbs - credCbs)];
+  const dasNotas = r2(valor + devolvido + destaque + tributoDevolvido);
 
   const nota = destaque
     ? 'Tributo destacado vai para o passivo e não é receita.'
@@ -184,17 +185,17 @@ function diarioCorretor(x: ResultadoCorretor, creditoPisCofins: number): Lancame
       : 'Receita pelo valor da nota.';
   const [contaDeducao, contaGuia] = noSimples ? ['ds', 'sn'] : ['dp', 'pc'];
   const eventoGuia = noSimples ? (x.regime === 'hibrido' && !atual ? 'DAS dos demais tributos' : 'DAS do mês') : 'PIS e Cofins do mês';
-  const baseGuia = creditoPisCofins && !noSimples ? 'Já sem os estornos e líquido de créditos.' : 'Já sem os estornos.';
+  const baseGuia = comCreditoDePis && !noSimples ? 'Já descontado o crédito do mês.' : 'Sobre a comissão que ficou.';
   const creditos: Partida[] = [['ri', credIbs], ['rc', credCbs]];
   return diario([
-    lancamento('Notas de comissão emitidas', nota, [['cr', aReceber]], [['sv', valor], ['ib', ibs], ['cb', cbs]]),
-    lancamento('Estorno de comissão', 'Exemplo: 2% das apólices canceladas. Reduz também o tributo destacado.', [['dv', est], ['ib', estIbs], ['cb', estCbs]], [['cr', r2(est + estTrib)]]),
+    lancamento('Notas de comissão emitidas', nota, [['cr', dasNotas]], [['sv', r2(valor + devolvido)], ['ib', r2(ibs + devIbs)], ['cb', r2(cbs + devCbs)]]),
+    lancamento('Estorno de comissão', 'Desconto no extrato. O tributo da nota volta junto.', [['dv', devolvido], ['ib', devIbs], ['cb', devCbs]], [['cr', r2(devolvido + tributoDevolvido)]]),
     lancamento(eventoGuia, baseGuia, [[contaDeducao, guia]], [[contaGuia, guia]]),
-    lancamento('ISS do mês', 'Continua até 2032.', [['di', issMes]], [['mu', issMes]]),
-    lancamento('Recebimento das companhias', 'Líquido dos estornos.', [['cx', recebido]], [['cr', recebido]]),
-    lancamento('Crédito nas compras', 'Tributo destacado pelo fornecedor, separado da despesa.', creditos, [['fo', credito]]),
+    lancamento('ISS do mês', 'Continua até 2032.', [['di', iss]], [['mu', iss]]),
+    lancamento('Recebimento das companhias', devolvido ? 'O total das notas, menos o que foi devolvido.' : 'O total das notas.', [['cx', recebido]], [['cr', recebido]]),
+    lancamento('Crédito nas compras', 'Tributo destacado pelo fornecedor, separado da despesa.', creditos, [['fo', credito_usado]]),
     lancamento('Compensação', 'Crédito abate o débito.', [['ib', credIbs], ['cb', credCbs]], creditos),
-    lancamento('Pagamento dos tributos', 'No mês seguinte.', [[contaGuia, guia], ['mu', issMes], ['ib', pagarIbs], ['cb', pagarCbs]], [['cx', r2(guia + issMes + pagarIbs + pagarCbs)]]),
+    lancamento('Pagamento dos tributos', 'No mês seguinte.', [[contaGuia, guia], ['mu', iss], ['ib', pagarIbs], ['cb', pagarCbs]], [['cx', r2(guia + iss + pagarIbs + pagarCbs)]]),
   ]);
 }
 
@@ -214,19 +215,23 @@ export interface ResultadoNota {
   base: number;
   cbs: number;
   ibs: number;
+  ibs_estadual: number;
+  ibs_municipal: number;
   total: number;
 }
 
 /** Uma nota de comissão, com cada tributo arredondado como no código da Receita. */
 export function calcularNota({ comissao, regime, ano = 2027, aliquota_iss = 0.05, modo = 'fora', iss_da_base = null, destaca = true }: EntradaNota): ResultadoNota {
   const a = aliquotaFinanceira(ano);
-  if (a.ibs === null) throw new Error('A nota pede CBS e IBS separados, e a divisão só foi localizada até 2028');
+  if (a.cbs_com_iss === null || a.ibs_com_iss === null) throw new Error('A nota pede CBS e IBS separados, e a divisão só vai até 2028');
   const fracao = iss_da_base === null ? aliquota_iss * fracaoIss(ano) : iss_da_base;
   const dentro = destaca && modo === 'dentro';
   const valor = r2(dentro ? comissao / (1 + aliquotaCorretagem(ano) * (1 - fracao)) : comissao);
   const iss = regime === 'simples' ? 0 : tributo(valor, fracao);
   const base = r2(valor - iss);
-  const ibs = destaca ? tributo(base, a.ibs) : 0;
-  const cbs = !destaca ? 0 : dentro ? r2(comissao - valor - ibs) : tributo(base, seis(aliquotaCorretagem(ano) - a.ibs));
-  return { valor, iss, base, cbs, ibs, total: r2(valor + cbs + ibs) };
+  // O IBS do estado e o do município ocupam campos próprios na nota, cada um com o seu arredondamento.
+  const metade = destaca ? tributo(base, a.ibs_com_iss / 2) : 0;
+  const ibs = r2(2 * metade);
+  const cbs = !destaca ? 0 : dentro ? r2(comissao - valor - ibs) : tributo(base, a.cbs_com_iss);
+  return { valor, iss, base, cbs, ibs, ibs_estadual: metade, ibs_municipal: metade, total: r2(valor + cbs + ibs) };
 }

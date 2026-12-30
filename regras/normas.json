@@ -52,6 +52,24 @@
     "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
   },
   {
+    "id": "ato-conjunto-29",
+    "nome": "Ato Conjunto RFB/CGIBS 29",
+    "tipo": "lei",
+    "situacao": "Em vigor em 2027",
+    "quando": "29/12/2026",
+    "define": "Divide a alíquota de 2027 entre CBS e IBS. No seguro, 10,746% e 0,104%. Na corretagem, 8,766% e 0,084%.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+  },
+  {
+    "id": "ato-conjunto-28",
+    "nome": "Ato Conjunto RFB/CGIBS 28",
+    "tipo": "lei",
+    "situacao": "Até 28/02/2027",
+    "quando": "29/12/2026",
+    "define": "Leva o programa de conformidade de 2026 até a véspera da cobrança.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf"
+  },
+  {
     "id": "ato-conjunto-23",
     "nome": "Ato Conjunto RFB/CGIBS 23",
     "tipo": "lei",
@@ -129,7 +147,7 @@
     "tipo": "orientacao",
     "situacao": "Orientação",
     "quando": "dezembro de 2026",
-    "define": "Confirma a alíquota do seguro em 2027: 10,75% de CBS e 0,10% de IBS. Mostra como declarar.",
+    "define": "Mostra como montar a base do mês a partir do balancete, conta por conta. O exemplo dele usa a divisão anterior ao Ato Conjunto 29: 10,75% de CBS e 0,10% de IBS.",
     "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
   },
   {
@@ -213,11 +231,27 @@
   },
   {
     "id": "lei-9718",
-    "nome": "Leis 9.701 e 9.718/1998",
+    "nome": "Lei 9.718/1998",
     "tipo": "hoje",
-    "situacao": "Param em 1º/03/2027",
-    "define": "Definem a base de PIS e Cofins de hoje na companhia e na resseguradora.",
+    "situacao": "Para em 1º/03/2027",
+    "define": "Define a base de PIS e Cofins de hoje na companhia e na resseguradora.",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
+  },
+  {
+    "id": "lei-10865",
+    "nome": "Lei 10.865/2004",
+    "tipo": "hoje",
+    "situacao": "Para em 1º/03/2027",
+    "define": "Cria o PIS e a Cofins de importação, que também incidem sobre o resseguro cedido ao exterior.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/L10.865compilado.htm"
+  },
+  {
+    "id": "cosit-91",
+    "nome": "Cosit 91/2018",
+    "tipo": "hoje",
+    "situacao": "Vincula o fisco",
+    "define": "Diz quando a resseguradora admitida paga PIS e Cofins como a local e quando quem cede paga na importação.",
+    "url": "https://www.ibet.com.br/solucao-de-consulta-cosit-no-91-de-02-de-agosto-de-2018/"
   },
   {
     "id": "stf-reservas",
@@ -246,10 +280,10 @@
   },
   {
     "id": "lc-123",
-    "nome": "LC 123/2006 e Resolução CGSN 196",
+    "nome": "LC 123/2006",
     "tipo": "hoje",
     "situacao": "Em vigor",
-    "define": "Trazem a tabela do Simples. A resolução acaba com o regime de caixa em 2027.",
+    "define": "Cria o Simples, com a tabela da guia única e a escolha de pagar IBS e CBS por fora dela.",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
   },
   {
@@ -310,5 +344,158 @@
     "situacao": "Vincula o fisco",
     "define": "Aplica PIS e Cofins de 9,25% à corretora no lucro real.",
     "url": "https://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=43349"
+  },
+  {
+    "id": "cgsn-190",
+    "nome": "Resolução CGSN 190/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "define": "Fixa as janelas de março e de setembro para a empresa do Simples pagar IBS e CBS fora do DAS.",
+    "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-190-de-4-de-agosto-de-2026-724454118"
+  },
+  {
+    "id": "cgsn-196",
+    "nome": "Resolução CGSN 196/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "define": "Traz a tabela do Simples para 2027 e as regras do fim do regime de caixa.",
+    "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+  },
+  {
+    "id": "cronograma",
+    "nome": "Cronograma dos documentos fiscais da reforma",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "define": "Mostra quando começa cada documento e cada evento da DeRE.",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma"
+  },
+  {
+    "id": "decreto-13219",
+    "nome": "Decreto 13.219/2026",
+    "tipo": "hoje",
+    "situacao": "Vale a partir de 1º/01/2027",
+    "define": "Fixa o salário mínimo de 2027 em R$ 1.743.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm"
+  },
+  {
+    "id": "guia-cnpj-pf",
+    "nome": "Receita, guia do CNPJ da pessoa física",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "define": "Diz quem precisa do CNPJ da pessoa física e que só fica fora de IBS e CBS quem tem ocupação da lista do MEI.",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
+  },
+  {
+    "id": "lc-238",
+    "nome": "LC 238/2026",
+    "tipo": "lei",
+    "situacao": "Em vigor",
+    "define": "Fixa em R$ 110.000 o limite do MEI em 2027 e condiciona o aumento à lei orçamentária.",
+    "url": "https://legis.senado.leg.br/norma/44276013/publicacao/44280206"
+  },
+  {
+    "id": "lei-15270",
+    "nome": "Lei 15.270/2025",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Zera o IR de rendimento até R$ 5.000 no mês, reduz até R$ 7.350 e retém 10% do lucro acima de R$ 50 mil no mês.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm"
+  },
+  {
+    "id": "lei-4594",
+    "nome": "Lei 4.594/1964",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Regula a profissão de corretor de seguros. Diz quem recebe a comissão e trata do preposto.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l4594.htm"
+  },
+  {
+    "id": "cnsp-493",
+    "nome": "Resolução CNSP 493/2026",
+    "tipo": "hoje",
+    "situacao": "Vale a partir de janeiro de 2027",
+    "define": "Regula o registro de corretores e prepostos. Diz quando a comissão deixa de ser devida e volta para a companhia.",
+    "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/julho-1/resolucao-do-cnsp-dispoe-sobre-atuacao-de-corretores-de-seguros-e-entidades-autorreguladoras"
+  },
+  {
+    "id": "lei-8212",
+    "nome": "Lei 8.212/1991",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Define o INSS do autônomo, do sócio e da empresa que paga pessoa física.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+  },
+  {
+    "id": "lei-9249",
+    "nome": "Lei 9.249/1995",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Traz os 32% do lucro presumido de serviços e a alíquota do IRPJ.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+  },
+  {
+    "id": "lei-9701",
+    "nome": "Lei 9.701/1998",
+    "tipo": "hoje",
+    "situacao": "Para em 1º/03/2027",
+    "define": "Lista o que a companhia tira da base de PIS e Cofins, como a parcela do prêmio destinada às provisões.",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
+  },
+  {
+    "id": "in-2121",
+    "nome": "IN RFB 2.121/2022",
+    "tipo": "hoje",
+    "situacao": "Para em 1º/03/2027",
+    "define": "Diz o que a seguradora tira da base de PIS e Cofins de hoje, no art. 736.",
+    "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+  },
+  {
+    "id": "cosit-229",
+    "nome": "Cosit 229/2026",
+    "tipo": "hoje",
+    "situacao": "Vincula o fisco",
+    "quando": "16/12/2026",
+    "define": "Diz que a provisão técnica que diminui volta para a base de PIS e Cofins. Trata de plano de saúde. Foi lida em notícia, e não no Diário Oficial.",
+    "url": "https://atlaspublico.com.br/noticias/receita-federal-veda-exclusao-de-reversao-de-provisoes-111385"
+  },
+  {
+    "id": "portaria-inss-2026",
+    "nome": "Portaria MPS/MF 13/2026",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Fixa o teto do INSS de 2026 em R$ 8.475,55.",
+    "url": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
+  },
+  {
+    "id": "receita-irpf-2026",
+    "nome": "Receita, tabela do IR de 2026",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Traz a tabela do mês, da Lei 15.191/2025, e o desconto simplificado de R$ 607,20.",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
+  },
+  {
+    "id": "receita-ir-na-fonte",
+    "nome": "Receita, manual do IR na fonte",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Lista o que quem paga pode tirar da comissão antes de descontar o IR.",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/irrf/mafon-2025.pdf"
+  },
+  {
+    "id": "stj-sumula-458",
+    "nome": "STJ, Súmula 458",
+    "tipo": "hoje",
+    "situacao": "Em vigor",
+    "define": "Diz que a contribuição previdenciária incide sobre a comissão paga ao corretor de seguros.",
+    "url": "https://arquivocidadao.stj.jus.br/index.php/sumula-458-2"
+  },
+  {
+    "id": "susep-contratos",
+    "nome": "SUSEP, diretrizes para contratos vigentes",
+    "tipo": "orientacao",
+    "situacao": "Orientação",
+    "define": "Veda à companhia mudar sozinha o preço de contrato em vigor e tira do boleto o tributo extinto.",
+    "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/dezembro/susep-divulga-manifestacao-complementar-sobre-impactos-da-reforma-tributaria-em-contratos-vigentes"
   }
 ]
