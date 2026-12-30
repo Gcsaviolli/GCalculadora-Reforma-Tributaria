@@ -34,7 +34,7 @@ A newsletter é a primeira aba porque tudo sai dela. Um teste confere cada elo: 
 4. **Número escrito também é conta.** O passo a passo da tela é refeito nos testes. Cada valor em reais ou em porcentagem citado nos textos das áreas, das decisões e das respostas precisa sair do motor, da regra ou do exemplo.
 5. **Quem lê vem primeiro.** As telas se dividem por quem consulta. Seguradora, resseguradora e corretora são uma escolha dentro delas.
 
-## As seis visões
+## As sete visões
 
 | Visão | Para quem | Abas |
 |---|---|---|
@@ -44,6 +44,7 @@ A newsletter é a primeira aba porque tudo sai dela. Um teste confere cada elo: 
 | `colaborador` | Quem executa | Seguradora, resseguradora e corretora, com uma tela para cada uma das 19 áreas |
 | `autonomo` | Quem vende ou presta serviço por conta própria | O seu caso, quanto sobra, pessoa física ou empresa, nota, falar com o cliente |
 | `contratos` | Quem quer ver a conta | Seguro, resseguro, corretagem, reduz ou credita, calcular um mês |
+| `dere` | Quem apura e declara | O mês, o ano, as contas |
 
 ## Onde fica cada coisa
 
@@ -58,6 +59,7 @@ A newsletter é a primeira aba porque tudo sai dela. Um teste confere cada elo: 
 | `regras/creditos.json` | O que deduz, o que credita e o que não faz nada |
 | `regras/quem_credita.json` | Os 13 perfis de quem toma ou não toma crédito, com a regra de cada resposta |
 | `regras/contas.json` | Os códigos do elenco da SUSEP usados nos lançamentos |
+| `regras/dere.json` | Os eventos da DeRE, as duas bases, os códigos de tributação e o plano de contas da seguradora de exemplo |
 | `regras/guias.json` | Ajuda de cada campo |
 | `regras/linha_do_tempo.json` | O calendário até 2033 |
 | `regras/termos.json` | O que cada palavra do setor quer dizer. A tela marca a palavra sozinha |
@@ -73,16 +75,39 @@ A newsletter é a primeira aba porque tudo sai dela. Um teste confere cada elo: 
 | `dados/perguntas.json` | As perguntas que servem a todos |
 | `dados/vidas.json` | Os 19 contratos de exemplo, etapa por etapa |
 | `dados/companhia.json` | As contas de um ano da GCS Seguradora, as premissas e os fatores de cliente |
+| `dados/dere.json` | Como o ano dela se divide em doze meses, as aplicações financeiras e a parte do prêmio que já pagou PIS e Cofins |
 | `dados/iss.json` | O ISS da corretagem por município, do cadastro nacional e, fora dele, da lei municipal lida |
 
 | Código | O que tem |
 |---|---|
-| `motor/` e `painel/src/motor/` | As 16 contas, com os mesmos nomes nos dois lados. A lista está em `registro` |
+| `motor/` e `painel/src/motor/` | As 22 contas, com os mesmos nomes nos dois lados. A lista está em `registro` |
 | `painel/src/comum/` | O que as telas compartilham: endereços, cenário, passos, formatos, catálogos |
 | `painel/src/componentes/` | Peças de tela: página, bloco, campos, selos, tabelas, gráficos |
 | `painel/src/visoes/` | Uma pasta por visão, baixada na primeira visita |
 | `painel/src/estilo/` | `base`, `casca` e `pecas` valem para todos. Cada visão tem um arquivo seu, e `impressao` cuida do papel |
 | `painel/src/documentacao/` | O texto da metodologia, que o código escreve com as próprias contas |
+
+## Como a seguradora é apurada
+
+```mermaid
+flowchart LR
+  F["Fatos do mês<br>prêmio, sinistro, comissão"] --> D["Livro diário<br>pela competência"]
+  D --> B["Balancete<br>saldo e movimento"]
+  B --> V["Valor apurado<br>de cada conta"]
+  C["Código de<br>tributação"] --> V
+  V --> S["Base 3020<br>não toma crédito"]
+  V --> Q["Base 3010<br>toma crédito"]
+  S --> A["CBS e IBS<br>do mês"]
+  Q --> A
+  K["Crédito<br>das compras"] --> A
+```
+
+- **`motor/apuracao`** faz a conta de um mês com os totais digitados: PIS e Cofins pela competência, IBS e CBS pelo caixa.
+- **`motor/dere`** chega ao mesmo tributo pelo caminho da declaração: escritura o mês, tira o balancete, lê o código de cada conta e soma nas duas bases. `dereDoAno` encadeia os doze meses e leva a base negativa de um para o outro.
+- **`motor/companhia`** refaz o ano inteiro nas duas regras, com resultado, balanço e caixa.
+- **A alíquota** está em `regras/aliquotas.json`. Em 2027 e 2028 ela se divide entre CBS e IBS, nos campos `cbs` e `ibs`, e nos campos `cbs_com_iss` e `ibs_com_iss` para o serviço que também paga ISS. De 2029 em diante a divisão ainda não saiu, e a tela mostra só a soma.
+
+A calculadora do mês e a DeRE são dois caminhos para a mesma conta. Um teste confere, nos doze meses, que os dois chegam ao mesmo tributo.
 
 ## Endereços
 
@@ -102,12 +127,20 @@ Cada tela tem link próprio, no formato `#visao/aba`, como `#autonomo/nota`. Um 
 5. Rode `npm --prefix painel run metodologia` para atualizar a metodologia.
 6. Rode `python ferramentas/conferir_tudo.py --tela`. Se um texto citava o número antigo, a conferência aponta qual.
 
+## Como atualizar a DeRE e a divisão entre CBS e IBS
+
+1. **Ato novo com a divisão da alíquota.** Mude `cronograma` em `regras/aliquotas.json` e troque a fonte. Se o ato alcançar 2028, retire o selo dourado da regra `divisao-de-2028`.
+2. **Versão nova do manual ou do Anexo I.** Confira em `regras/dere.json` os eventos, os prazos, as bases e o código de cada conta, e mude a versão em `regras/normas.json`.
+3. **Mês novo no exemplo.** O ritmo do ano fica em `dados/dere.json`. Os pesos são hipótese e levam o selo dourado. O total do ano vem sempre de `dados/companhia.json`.
+4. Siga os passos 3 a 6 de *Como mudar uma regra*.
+
 ## Como mudar um texto
 
 1. Ache o texto em `dados/` ou `regras/`. O que é fixo da tela fica no componente dela.
 2. Aponte a regra que sustenta a frase, em `regras`.
 3. Se o texto cita um valor em reais, escreva a conta dele em `CONTAS_DA_PROSA`, em `testes/test_textos.py`.
-4. Rode a conferência. Ela barra travessão, ponto e vírgula, valor sem origem e link para tela que não existe.
+4. Escreva `R$ 100` com espaço comum. A compilação põe o espaço que não quebra a linha, em `painel/vite.config.ts`.
+5. Rode a conferência. Ela barra travessão, ponto e vírgula, valor sem origem e link para tela que não existe.
 
 ## Como atualizar o ISS dos municípios
 

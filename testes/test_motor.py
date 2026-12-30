@@ -339,6 +339,25 @@ def test_premio_emitido_na_dere_so_muda_a_regra_de_hoje() -> None:
     assert x["apuracao"] == mes["apuracao"] and x["hoje"]["tributo"] < mes["hoje"]["tributo"]
 
 
+def test_dere_e_calculadora_do_mes_chegam_ao_mesmo_tributo() -> None:
+    """Dois caminhos: um escritura, tira o balancete e lê os códigos da DeRE. O outro parte dos totais de dinheiro do mês."""
+    for x in dere_do_ano(COMPANHIA["contas"], RITMO)["meses"]:
+        f, s, c = x["fatos"], x["fatos"]["sem"], x["fatos"]["com"]
+        recebido = s["recebido"] + c["recebido"]
+        y = calcular_seguradora(
+            recebido, premios_emitidos=s["emitido"] + c["emitido"] - s["cancelado"] - c["cancelado"], aumento_ppng=s["aumento_ppng"] + c["aumento_ppng"],
+            parte_com_credito=c["recebido"] / recebido, sinistros_sem_credito=s["pago"], sinistros_com_credito=c["pago"], salvados=s["salvados"] + s["ressarcimentos"],
+            comissoes=s["comissao_paga"] + c["comissao_paga"], restituicoes=s["restituido"] + c["restituido"], resseguro_cedido=f["resseguro"],
+            # Na conta de hoje, o salvado do sinistro de quem credita também abate a indenização.
+            recuperacao_resseguro=f["recuperacao"] + c["salvados"] + c["ressarcimentos"],
+            rendimento_reservas=x["rendimento"], base_negativa_anterior=x["negativas_iniciais"]["sem"]["cbs"], compras_pagas=f["compras"], fracao_regular=f["fracao_regular"],
+        )
+        for grupo, nome in (("sem", "sem_credito"), ("com", "com_credito")):
+            assert y[nome]["base_cbs"] == pytest.approx(x[grupo]["base_cbs"], abs=0.1), x["mes"]
+        assert y["a_recolher"] == pytest.approx(x["apuracao"]["a_recolher"], abs=0.05), x["mes"]
+        assert y["hoje"]["tributo"] == pytest.approx(x["hoje"]["tributo"], abs=0.05), x["mes"]
+
+
 def test_hipoteses_da_dere_combinam_com_as_da_companhia() -> None:
     """A parte das aplicações que cobre provisões é a mesma nas duas telas, e cada conta tem código da DeRE."""
     assert sum(a["parte"] for a in RITMO["aplicacoes"]) == pytest.approx(1)

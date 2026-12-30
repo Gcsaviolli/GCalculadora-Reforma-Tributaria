@@ -27,6 +27,7 @@ FOTOS = {
     "executivo": ("executivo/impacto/seguradora", CELULAR, "dark"),
     "colaborador": ("colaborador/seguradora/sinistros", CELULAR, "dark"),
     "autonomo": ("autonomo/quanto", CELULAR, "dark"),
+    "dere": ("dere/mes", COMPUTADOR, "light"),
 }
 
 

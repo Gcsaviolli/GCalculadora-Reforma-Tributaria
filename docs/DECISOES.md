@@ -2,9 +2,26 @@
 
 Registro curto do que foi escolhido e por quê. Decisão nova entra no topo.
 
+## A apuração sai da norma, e não da demonstração dos fluxos de caixa (30/12/2026)
+
+Gabriel Saviolli apontou que a base estava errada e que a comparação mostrava ganho onde a companhia paga mais. A conta foi refeita a partir do texto da lei, e o apontamento estava certo.
+
+- **O que estava errado.** A conta de hoje partia do prêmio recebido e não tirava a parte que vai para as provisões. O IOF, que é do segurado, entrava na carga da companhia. O lucro subia por uma hipótese de preço, mostrada como se fosse efeito da norma.
+- **Hoje, pela competência.** PIS e Cofins seguem o art. 736 da IN RFB 2.121: prêmio emitido, menos a parte das provisões, o cosseguro e o resseguro cedidos, os cancelamentos e a indenização paga.
+- **Regra nova, pelo caixa.** A base segue o art. 223 da LC 214: o que entrou, menos o que a lei deixa tirar quando é pago. Como o tributo já está dentro do prêmio, a soma é dividida por 1 mais a alíquota.
+- **Duas bases.** A DeRE separa quem não toma crédito, código 3020, de quem toma, código 3010. A base negativa de uma não reduz a outra, e só abate meses seguintes.
+- **Por que não usar a demonstração dos fluxos de caixa.** Ela junta valores que a lei separa. Não divide os clientes pelo crédito, soma o resseguro, que fica fora, e não mostra o prêmio que já pagou PIS e Cofins. A DeRE parte do balancete, com um código de tributação em cada conta.
+- **Doze meses, e não só um total.** De março de 2027 a fevereiro de 2028. Março mostra a transição do art. 408, e um granizo em novembro mostra a base negativa.
+- **Preço é hipótese.** A tela de impacto abre com o mesmo prêmio de hoje e mostra o reajuste que devolveria o lucro. A página não prevê o que o mercado vai fazer.
+- **O ganho duvidoso fica fora.** Pela leitura literal, o prêmio que estava na provisão no fim de fevereiro não paga nenhum dos tributos. A página conta essa leitura, diz o argumento contrário e não soma o valor em nenhum total.
+
+## A divisão oficial entre CBS e IBS (30/12/2026)
+
+O Ato Conjunto RFB/CGIBS 29 dividiu os 10,85% de 2027 em 10,746% de CBS e 0,104% de IBS. Antes dele a página seguia o exemplo do manual da DeRE, de 10,75% e 0,10%. A soma não mudou. O ato vale só para 2027. Em janeiro e fevereiro de 2028 a página repete a mesma divisão, com selo dourado, até sair a de 2028.
+
 ## Três públicos no lugar de três tipos de empresa (27/12/2026)
 
-Pedido de Gabriel Saviolli: refazer o projeto inteiro em nível profissional, útil para colaboradores, executivos e autônomos.
+Pedido de Gabriel Saviolli: refazer o projeto inteiro em nível profissional, útil para colaboradores, executivos e autônomos. A DeRE entrou como sétima visão em 30/12/2026.
 
 - **Quem lê vem primeiro.** Depois da newsletter e da visão geral, o menu separa executivo, colaborador e autônomo. Seguradora, resseguradora e corretora viraram uma escolha dentro de cada visão. Os contratos ganharam uma visão própria, para quem quer ver a conta.
 - **Cada público leva algo pronto.** O executivo leva uma folha de uma página para a reunião. O colaborador leva as tarefas com prazo e um caso resolvido da área dele. O autônomo leva quanto sobra, a nota preenchida e a mensagem para o cliente.
@@ -12,10 +29,6 @@ Pedido de Gabriel Saviolli: refazer o projeto inteiro em nível profissional, ú
 - **O cenário vai no link.** O que a pessoa muda na tela entra no endereço, e quem recebe o link vê a mesma conta. Nada disso passa por servidor.
 - **Endereço antigo continua.** Os links já divulgados levam à tela que ficou no lugar.
 - **Valor em texto virou conta.** Com cem tarefas e dezenas de respostas, conferir valor escrito à mão não funciona. Um teste refaz cada um pelo motor.
-
-## O ganho da companhia pode virar preço (27/12/2026)
-
-A tela de impacto abre com o mesmo prêmio de hoje e mostra até quanto ele pode baixar sem o lucro cair abaixo do atual. O resto é hipótese de quem consulta. A página não prevê o que o mercado vai fazer, e por isso o repasse começa em zero.
 
 ## Corretor pessoa física paga com qualquer receita (27/12/2026)
 
@@ -83,7 +96,7 @@ A plataforma tinha sete visões e 37 telas, e quem entrava não sabia por onde c
 - **Escopo.** Seguradora, resseguradora, previdência aberta e corretor. Capitalização saiu.
 - **Exemplo.** Saíram a tabela de ramos, as demonstrações e a conferência de proposta. Entraram contratos com começo, meio e fim, em que a pessoa vê cada pagamento mudar o tributo.
 - **Tributo negativo.** Contrato com sinistro maior que o prêmio aparece com total negativo, porque reduz a base dos outros contratos da companhia. Isso vale para a base do mês e, depois, para os cinco anos seguintes.
-- **Mesmo preço.** O prêmio sem tributo é igual nas duas regras. A companhia pode reprecificar, e o exemplo não tenta prever isso.
+- **Mesmo preço.** O prêmio é igual nas duas regras. A companhia pode reprecificar, e o exemplo não tenta prever isso. Desde 30/12/2026, o prêmio igual é o que o cliente paga à companhia, com o tributo novo já dentro.
 
 ## Repositório novo e público desde o começo (23/12/2026)
 
