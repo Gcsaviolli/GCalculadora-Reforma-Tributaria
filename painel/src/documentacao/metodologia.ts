@@ -10,6 +10,7 @@ import { escrever, fimDosParenteses, passosDaResseguradora, passosDaSeguradora, 
 import { textoPuro } from '../comum/tipografia';
 import { escolher, mesDaResseguradora, mesDaSeguradora, produtosDe, vidaDe, type Produto } from '../comum/vidas';
 import { AUTONOMO, CAMINHOS } from '../motor/autonomo';
+import { r2 } from '../motor/base';
 import { calcularNota, type MesDaCorretagem } from '../motor/corretor';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaDoServico, aliquotaFinanceira, ANOS, fracaoIss, seis } from '../motor/regras';
 import { MOVIMENTOS } from '../motor/vida';
@@ -87,6 +88,8 @@ function dere(): string {
     base('com'),
     `No cliente que toma crédito, a indenização de ${escrever(m.fatos.com.pago)} não reduz a base. Uma base negativa não reduz a outra, e só abate meses seguintes do mesmo código.`,
     fontesDe('duas-bases'),
+    `**A proporção do rendimento.** Prêmio, sinistro e comissão ficam na base do próprio segurado. Só o rendimento das reservas é dividido: o prêmio de quem não toma crédito, ${escrever(m.codigos['111112101'])}, sobre o prêmio de todos, ${escrever(r2(m.codigos['111112101'] + m.codigos['111111101']))}. Dá ${pct(Math.round((m.sem.aplicacoes / m.rendimento) * 1e4) / 1e4)} dos ${escrever(m.rendimento)} apurados no D-1106, ou ${escrever(m.sem.aplicacoes)}.`,
+    fontesDe('rendimento-das-reservas'),
     '**A guia do mês.** CBS só abate CBS, e IBS só abate IBS.',
     tabela(['Tributo', 'Base 3020', 'Base 3010', 'Crédito das compras', 'A pagar'], apuracao),
     fontesDe('cbs-so-abate-cbs'),

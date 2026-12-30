@@ -7,7 +7,7 @@ import { BaseLegal, Regras } from '../../componentes/Regras';
 import { Selo } from '../../componentes/Selos';
 import { useCenario } from '../../comum/cenario';
 import { AVISO_RITMO } from '../../comum/companhia';
-import { apuracaoPorTributo, BASES, baseApurada, CENARIO_DO_MES, dosDois, fatosNasDuas, ganhoDe, LIMITES_DO_MES, linhasDaBase, mesCom, mesDe, MESES, type CenarioDoMes, type GrupoDaBase, type MesDaDere } from '../../comum/dere';
+import { apuracaoPorTributo, BASES, baseApurada, CENARIO_DO_MES, CODIGOS, dosDois, fatosNasDuas, ganhoDe, LIMITES_DO_MES, linhasDaBase, mesCom, mesDe, MESES, type CenarioDoMes, type GrupoDaBase, type MesDaDere } from '../../comum/dere';
 import { milhares, num, pct, reais, taxa } from '../../comum/formato';
 import { baixarCsv } from '../../comum/levar';
 import type { Abrir } from '../../comum/rotas';
@@ -19,6 +19,7 @@ import { planilhaDaDere } from './planilha';
 const { total: SEGURO, cbs: CBS, ibs: IBS } = aliquotaFinanceira(2027);
 const DIVISOR = num(1 + SEGURO, 4);
 const PIS_COFINS = ALIQUOTAS.regra_atual.pis_cofins_companhia;
+const [APLICACAO, { dispositivo: DA_APLICACAO }] = Object.entries(CODIGOS).find(([, c]) => c.efeito === 'aplicacao')!;
 
 /** Os doze meses do exemplo, sempre à vista. */
 export const Meses = ({ atual, trocar }: { atual: string; trocar: (mes: string) => void }) => (
@@ -79,12 +80,12 @@ function Base({ m, g }: { m: MesDaDere; g: GrupoDaBase }) {
   const parteSem = m.rendimento ? b.aplicacoes / m.rendimento : 0;
   const linhas: (LinhaDaConta | false)[] = [
     ...linhasDaBase(m, g).map((l) => ({ nome: l.nome, valor: reais(l.valor), nota: `${l.codTrib}. ${l.dispositivo}${l.efeito === 'transicao' ? '. Só paga IBS' : ''}` })),
-    b.aplicacoes > 0 && { nome: 'Rendimento das reservas', valor: reais(b.aplicacoes), nota: `${pct(parteSem, 0)} de ${reais(m.rendimento)}, a parte do prêmio de quem não toma crédito` },
+    b.aplicacoes > 0 && { nome: 'Rendimento das reservas', valor: reais(b.aplicacoes), nota: `${APLICACAO}. ${DA_APLICACAO}. São ${pct(parteSem, 0)} de ${reais(m.rendimento)}: o prêmio de quem não toma crédito ÷ o prêmio de todos` },
     g === 'com' && { nome: 'Indenização paga', valor: 'Não reduz', nota: `${reais(m.fatos.com.pago)}. O segurado credita o tributo do prêmio` },
     { nome: 'Soma', valor: reais(b.margem), total: true },
     juntas && { nome: b.base_cbs < 0 ? 'Base negativa' : 'Base, sem o tributo de dentro', valor: reais(b.base_cbs), nota: b.base_cbs < 0 ? `Soma ÷ ${DIVISOR}. Espera os próximos meses, nesta mesma base` : `Soma ÷ ${DIVISOR}` },
-    !juntas && { nome: 'Base da CBS', valor: reais(b.base_cbs), nota: 'Sem a parte que já pagou PIS e Cofins' },
-    !juntas && { nome: 'Base do IBS', valor: reais(b.base_ibs), nota: 'Com essa parte' },
+    !juntas && { nome: 'Base da CBS', valor: reais(b.base_cbs), nota: `Sem a parte que já pagou PIS e Cofins, ÷ ${DIVISOR}` },
+    !juntas && { nome: 'Base do IBS', valor: reais(b.base_ibs), nota: `Mais essa parte ÷ ${num(1 + IBS!, 5)}` },
     usada > 0 && { nome: 'Base negativa do mês anterior', valor: reais(-usada) },
     usada > 0 && { nome: 'Base que paga', valor: reais(b.apurada_cbs) },
     { nome: 'CBS', valor: reais(b.cbs!), nota: `${taxa(CBS!, 3)} da base` },
@@ -157,7 +158,7 @@ export function Mes({ mes, trocar, abrir }: { mes: string; trocar: (mes: string)
           <Regras regras={['pis-cofins-de-hoje', 'premio-ganho', 'da-competencia-ao-caixa', 'resseguro-cedido']} />
         </Bloco>
 
-        <Bloco titulo="As duas bases" intro="O manual separa quem toma crédito de quem não toma. Se uma base fica negativa, ela não reduz a outra.">
+        <Bloco titulo="As duas bases" intro="O manual separa quem toma crédito de quem não toma. Prêmio, sinistro e comissão ficam na base do próprio segurado. Se uma base fica negativa, ela não reduz a outra.">
           <div className="duas"><Base m={m} g="sem" /><Base m={m} g="com" /></div>
           <Regras regras={['duas-bases', 'base-e-a-margem', 'sinistro-conforme-segurado', 'rendimento-das-reservas', 'base-negativa', ...(m.sem.transicao ? ['premio-que-ja-pagou-pis-cofins', 'quanto-ja-pagou-pis-cofins'] : [])]} />
         </Bloco>

@@ -146,7 +146,7 @@ São os pontos em que a lei não responde de forma expressa. Na página, a leitu
 5. **Vida em grupo.** Se é uso pessoal do empregado.
 6. **Prêmio antigo, evento novo.** A página deduz o sinistro e a comissão no mês em que são pagos, mesmo em contrato pago antes de março, e não deduz a devolução de prêmio que nunca entrou na base nova.
 7. **Quanto do prêmio já pagou PIS e Cofins.** Só essa parte fica livre da CBS quando é recebida depois da virada. A página lê que é a do risco já corrido.
-8. **Prêmio guardado na provisão no fim de fevereiro.** Ele não pagou PIS e Cofins, que acabam, e a CBS só alcança o que for recebido depois. Por essa leitura não paga nenhum dos três. Em sentido contrário, o art. 223, § 3º, da LC 214 põe na base a provisão revertida que a companhia retém como receita. A página não conta com esse ganho em nenhum total.
+8. **Prêmio guardado na provisão no fim de fevereiro.** Ele não pagou PIS e Cofins, que acabam, e a CBS só alcança o que for recebido depois. Por essa leitura não paga nenhum dos três. O art. 223, § 3º, da LC 214 põe na base a provisão revertida que a companhia retém como receita, e o Decreto 12.955, art. 319, § 3º, limita isso ao seguro com resgate. A página não conta com esse ganho em nenhum total.
 9. **Provisão que diminui, na conta de hoje.** A Receita disse que ela volta para a base no plano de saúde. A página aplica o mesmo ao seguro.
 10. **Tributo dentro do prêmio, na DeRE.** O elenco da SUSEP guarda o prêmio a receber já sem o tributo, e a fórmula parte do total recebido. A página informa a diferença em uma conta auxiliar, de natureza 7, que o manual da DeRE admite.
 11. **Recuperação de resseguro.** A página não a desconta da indenização que reduz a base, porque o resseguro fica inteiro fora dela.

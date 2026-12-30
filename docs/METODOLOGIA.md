@@ -202,6 +202,10 @@ No cliente que toma crédito, a indenização de R$ 3.449.014,66 não reduz a ba
 
 <sub>Orientação oficial: [Manual da DeRE 1.4.0, item 4.1.5.1](https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf), [DeRE, Anexo I, Tabela 12](https://cgibs.gov.br/declaracao-de-regimes-especificos-dere), [Decreto 12.955/2026, art. 278](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm)</sub>
 
+**A proporção do rendimento.** Prêmio, sinistro e comissão ficam na base do próprio segurado. Só o rendimento das reservas é dividido: o prêmio de quem não toma crédito, R$ 28.799.244,60, sobre o prêmio de todos, R$ 36.454.740,00. Dá 79% dos R$ 247.833,33 apurados no D-1106, ou R$ 195.788,33.
+
+<sub>Lei: [LC 214/2025, art. 223, I, b](https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223), [Decreto 12.955/2026, art. 319, I, b, e § 5º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm), [DeRE, Anexo I, Tabela 12, código 3020](https://cgibs.gov.br/declaracao-de-regimes-especificos-dere), [Ato Conjunto 23](https://www.cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf), [STF, reservas técnicas](https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/)</sub>
+
 **A guia do mês.** CBS só abate CBS, e IBS só abate IBS.
 
 | Tributo | Base 3020 | Base 3010 | Crédito das compras | A pagar |

@@ -224,25 +224,34 @@
       "seguradoras"
     ],
     "normas": [
-      "ato-conjunto-23",
-      "stf-reservas",
       "lc-214",
-      "decreto-12955"
+      "decreto-12955",
+      "dere-manual",
+      "ato-conjunto-23",
+      "stf-reservas"
     ],
-    "explicacao": "O rendimento dos ativos que garantem as provisões entra na base na liquidação ou no resgate, só pelo tempo em que serviu de garantia e só na proporção do prêmio de quem não toma crédito. Conta o rendimento obtido desde 1º de janeiro de 2027. Hoje ele está fora de PIS e Cofins por decisão do STF.",
+    "explicacao": "O rendimento dos ativos que garantem as provisões entra na base na liquidação ou no resgate, só pelo tempo em que serviu de garantia. A proporção é o prêmio recebido de quem não toma crédito sobre o prêmio recebido de todos. Conta o rendimento obtido desde 1º de janeiro de 2027. Hoje ele está fora de PIS e Cofins por decisão do STF.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "STF, reservas técnicas",
-        "url": "https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/"
+        "nome": "LC 214/2025, art. 223, I, b",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 319, I, b, e § 5º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "DeRE, Anexo I, Tabela 12, código 3020",
+        "url": "https://cgibs.gov.br/declaracao-de-regimes-especificos-dere"
       },
       {
         "nome": "Ato Conjunto 23",
         "url": "https://www.cgibs.gov.br/upload/arquivos/202612/22064510-ato-conjunto-rfb-cgibs-23-18-12-dou-1.pdf"
       },
       {
-        "nome": "Decreto 12.955, art. 319, § 5º, III",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        "nome": "STF, reservas técnicas",
+        "url": "https://noticias.stf.jus.br/postsnoticias/pis-cofins-nao-incidem-sobre-rendimentos-de-reservas-tecnicas-de-seguradoras-decide-stf/"
       }
     ]
   },
@@ -1914,11 +1923,11 @@
       "lc-214",
       "in-2121"
     ],
-    "explicacao": "O prêmio recebido antes de março e guardado na provisão ainda não pagou PIS e Cofins, que acabam antes de ele ser ganho. A CBS alcança o que é recebido depois, e a provisão que diminui só entra na base se tiver sido deduzida dela. Por essa leitura, ele não pagaria nenhum dos três. Em sentido contrário, a LC 214/2025, art. 223, § 3º, põe na base a provisão revertida que a companhia retém como receita própria. Não foi localizada orientação da Receita. Esta página não conta com esse ganho.",
+    "explicacao": "O prêmio recebido antes de março e guardado na provisão ainda não pagou PIS e Cofins, que acabam antes de ele ser ganho. A CBS alcança o que é recebido depois, e a provisão que diminui só entra na base se tiver sido deduzida dela. Por essa leitura, ele não pagaria nenhum dos três. A LC 214/2025, art. 223, § 3º, põe na base a provisão revertida que a companhia retém como receita própria, e o Decreto 12.955, art. 319, § 3º, limita isso ao seguro com resgate. Não foi localizada orientação da Receita. Esta página não conta com esse ganho.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "Decreto 12.955/2026, art. 273, § 1º, I",
+        "nome": "Decreto 12.955/2026, arts. 273, § 1º, I, e 319, § 3º",
         "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       },
       {
