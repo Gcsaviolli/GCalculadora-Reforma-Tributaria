@@ -79,7 +79,7 @@
   display: none;
 }
 
-/* Seis lugares fixos. A largura variável da fonte faz os seis nomes caberem em 320 px. */
+/* Sete lugares fixos. A largura variável da fonte faz os sete nomes caberem em 320 px. */
 .principal {
   position: fixed;
   inset: auto 0 0;

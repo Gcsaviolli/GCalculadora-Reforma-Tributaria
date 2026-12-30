@@ -24,18 +24,18 @@ const PRIMEIRAS_DATAS = 5;
 const porExtenso = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const emMilhoes = (x: number) => reais(x / 1e6, 1);
 
-const { hoje, a_recolher } = companhiaCom(CLIENTES_INICIAIS).apuracao;
+const { pis_cofins_hoje, a_recolher } = companhiaCom(CLIENTES_INICIAIS).apuracao;
 const sobra = (ano: 2026 | 2027) => compararMes(MES, ano, 'dentro').pf!.sobra;
 
 const PORTAS = [
-  { visao: 'executivo', nome: 'Executivo', para: 'executivo/impacto/seguradora', pergunta: 'Quanto muda no resultado, no preço e no caixa?', numero: `${emMilhoes(hoje)} para ${emMilhoes(a_recolher)}\u00a0mi`, nota: 'é o tributo por ano da GCS Seguradora, uma companhia fictícia, se vender igual' },
+  { visao: 'executivo', nome: 'Executivo', para: 'executivo/impacto/seguradora', pergunta: 'Quanto muda no resultado, no preço e no caixa?', numero: `${emMilhoes(pis_cofins_hoje)} para ${emMilhoes(a_recolher)}\u00a0mi`, nota: 'é o tributo por ano da GCS Seguradora, uma companhia fictícia, com o mesmo prêmio' },
   { visao: 'colaborador', nome: 'Colaborador', para: 'colaborador/seguradora', pergunta: 'O que muda na sua rotina, e o que fazer até março?', numero: `${__AREAS__} áreas`, nota: 'de seguradora, resseguradora e corretora, com tarefas, prazos e um caso resolvido' },
   { visao: 'autonomo', nome: 'Autônomo', para: 'autonomo/caso', pergunta: 'Quanto sobra da comissão, e vale abrir empresa?', numero: `${reais(sobra(2026), 0)} para ${reais(sobra(2027), 0)}`, nota: `é o que sobra de ${reais(MES.comissao, 0)} por mês, se a companhia não somar o tributo à comissão` },
 ] as const;
 
 /** A notícia principal em três linhas. É o que qualquer pessoa do mercado precisa saber. */
 const MUDA = [
-  { quem: 'Seguro', hoje: 'IOF de até 7,38% sobre o prêmio, mais 4,65% de PIS e Cofins.', nova: '10,85% sobre a margem, que é o prêmio menos a comissão e, para quem não toma crédito, menos a indenização.', regras: ['iof-de-hoje', 'pis-cofins-de-hoje', 'aliquota-do-seguro', 'base-e-a-margem', 'sinistro-conforme-segurado'] },
+  { quem: 'Seguro', hoje: 'A companhia paga 4,65% de PIS e Cofins pela competência, conforme o risco corre. O cliente paga IOF de até 7,38%.', nova: 'A companhia paga 10,85% pelo caixa: o prêmio que entra, menos a comissão e, para quem não toma crédito, menos o sinistro pago. O IOF acaba.', regras: ['pis-cofins-de-hoje', 'iof-de-hoje', 'da-competencia-ao-caixa', 'aliquota-do-seguro', 'sinistro-conforme-segurado'] },
   { quem: 'Corretagem', hoje: 'ISS, mais PIS e Cofins conforme o regime. No Simples, uma guia só.', nova: '8,85% sobre a comissão, mais o ISS, que acaba em 2033. No Simples, a guia continua do mesmo tamanho.', regras: ['pis-cofins-presumido', 'aliquota-da-corretagem', 'simples-aliquota', 'iss-diminui'] },
   { quem: 'Resseguro', hoje: '4,65% de PIS e Cofins na resseguradora. No risco que vai para fora, quem cede paga na importação.', nova: 'Alíquota zero, e a resseguradora local recebe de volta o tributo das compras.', regras: ['pis-cofins-supervisionadas', 'resseguro-ao-exterior-hoje', 'resseguro-aliquota-zero', 'resseguro-mantem-credito'] },
 ];
@@ -150,6 +150,7 @@ export function Edicao({ item, escolher, abrir }: { item?: string; escolher: (id
         abrir={abrir}
         passos={[
           { para: 'geral/resumo', texto: 'A história inteira, do prêmio ao crédito do cliente.' },
+          { para: 'dere/mes', texto: 'A apuração de um mês, conta por conta, até a CBS e o IBS.' },
           { para: 'newsletter/calendario', texto: 'Alíquotas e prazos, ano a ano.' },
           { para: 'newsletter/normas', texto: 'De onde vem cada regra usada aqui.' },
         ]}

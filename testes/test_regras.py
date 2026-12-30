@@ -36,6 +36,7 @@ NOTICIAS = ler("dados/noticias.json")["itens"]
 CREDITO = ler("regras/quem_credita.json")
 COLABORADOR = ler("dados/colaborador.json")
 AUTONOMO = ler("dados/autonomo.json")
+DERE, ANO_DA_DERE = ler("regras/dere.json"), ler("dados/dere.json")
 EXECUTIVO = ler("dados/executivo.json")
 #: O que a página conta para cada público. Tudo aqui cita regra, norma ou tela por identificador.
 CONTEUDO = {"colaborador": COLABORADOR, "autonomo": AUTONOMO, "executivo": EXECUTIVO, "perguntas": ler("dados/perguntas.json"), "historia": ler("dados/historia.json"), "quem_credita": CREDITO}
@@ -149,6 +150,7 @@ ITENS_DA_TELA: dict[str, set[str]] = {
     "contratos/corretagem": {p["id"] for p in VIDAS["seguradora"]},
     "contratos/resseguro": {p["id"] for p in VIDAS["resseguradora"]},
     "contratos/calcular": {*MERCADO, *(f"{f}.{p['id']}" for f in FRENTES for p in VIDAS[f])},
+    "dere/mes": {m["mes"] for m in ANO_DA_DERE["meses"]},
 }
 
 
@@ -161,7 +163,7 @@ def destino_existe(endereco: str) -> bool:
 
 def test_a_newsletter_abre_e_a_visao_geral_vem_em_seguida() -> None:
     codigo = (RAIZ / "painel/src/comum/rotas.ts").read_text(encoding="utf-8")
-    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "geral", "executivo", "colaborador", "autonomo", "contratos"]
+    assert re.findall(r"\n    id: '([a-z]+)'", codigo) == ["newsletter", "geral", "executivo", "colaborador", "autonomo", "contratos", "dere"]
 
 
 def test_todo_link_leva_a_uma_tela_que_existe() -> None:
@@ -334,7 +336,7 @@ def test_valores_escritos_nos_creditos_saem_das_aliquotas() -> None:
     permitidos = {
         f"{v:.2f}".replace(".", ",")
         for v in (
-            100 * regras["regime_financeiro"]["cronograma"]["2027"]["total"],
+            contido(regras["regime_financeiro"]["cronograma"]["2027"]["total"]),
             contido(aliquota_corretagem(2027) * (1 - iss)),
             100 * corretora["aliquota_ibs_cbs"],
             contido(regras["aliquota_geral"]["total"]),
@@ -358,23 +360,60 @@ def test_texto_segue_o_estilo_combinado(arquivo: Path) -> None:
         assert not re.search(r"\bseguradoras\b", prosa, re.I), f"{caminho}: {texto}"
 
 
+def test_plano_da_dere_usa_codigos_que_existem_e_formam_a_base_certa() -> None:
+    contas, codigos, bases = DERE["contas"], DERE["codigos"], DERE["bases"]
+    assert len({c["id"] for c in contas}) == len(contas) and {c["codTrib"] for c in contas} == codigos.keys()
+    for codigo, c in codigos.items():
+        assert re.fullmatch(r"\d{9}", codigo) and c["nome"], codigo
+        assert c["regra"] is None or c["regra"] in IDS["regras"], codigo
+        # O que muda a base vem da lei, e sempre com o artigo ao lado.
+        assert c["dispositivo"] or c["efeito"] in ("classifica", "fora"), codigo
+    efeito = {"receitas": "soma", "transicao": "transicao", "deducoes": "reduz", "aplicacoes": "aplicacao"}
+    for base in bases.values():
+        for campo, esperado in efeito.items():
+            if base[campo]:
+                assert {c["efeito"] for k, c in codigos.items() if k.startswith(base[campo])} <= {esperado, "fora"}, (base["nome"], campo)
+        assert base["debito"] in {e["codigo"] for e in DERE["eventos"]}
+    for c in contas:
+        # Conta de um cliente só leva código da base dele.
+        da_base = [b["grupo"] for b in bases.values() if any(b[k] and c["codTrib"].startswith(b[k]) for k in ("receitas", "transicao", "deducoes"))]
+        assert set(da_base) <= {c["grupo"]}, c["id"]
+        assert c["lado"] in ("D", "C") and c["nome"], c["id"]
+
+
+def test_o_ano_da_dere_divide_as_contas_sem_sobra() -> None:
+    meses, aplicacoes = ANO_DA_DERE["meses"], ANO_DA_DERE["aplicacoes"]
+    assert ANO_DA_DERE["selo"] == "dourado" and [m["mes"] for m in meses] == [f"2027-{m:02}" for m in range(3, 13)] + ["2028-01", "2028-02"]
+    # Dias em carteira no último dia de cada mês, de aplicações compradas no fim de 2026.
+    compra = date(2026, 12, 31)
+    for m in meses:
+        ultimo = (date.fromisoformat(f"{m['mes']}-01") + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+        assert m["dias"] == (ultimo - compra).days, m["mes"]
+    assert sum(a["parte"] for a in aplicacoes) == pytest.approx(1)
+    contas = {c["id"] for c in DERE["contas"]}
+    for a in aplicacoes:
+        assert a["conta"] in contas and (not a["recebe"] or sum(a["recebe"].values()) == pytest.approx(1)), a["conta"]
+
+
 def test_contas_usadas_pelo_motor_estao_no_plano() -> None:
-    from motor.registro import calcular_corretor, calcular_resseguradora, calcular_seguradora, calcular_vida
+    from motor.registro import calcular_corretor, calcular_resseguradora, calcular_vida, dere_do_ano
 
     plano = ler("regras/contas.json")
     for regime, ano in (("simples", 2026), ("hibrido", 2027), ("presumido", 2027), ("real", 2026)):
         for x in calcular_corretor(1000, regime, ano, credito_compras=10, credito_pis_cofins=5)["lancamentos"]:
             assert {c for c, _ in x["debitos"] + x["creditos"]} <= plano["corretor"].keys(), (regime, ano)
 
+    # A DeRE da companhia tem o próprio plano, com o código de tributação de cada conta.
+    da_dere = {c["id"] for c in DERE["contas"]}
+    for m in dere_do_ano(ler("dados/companhia.json")["contas"], ANO_DA_DERE, transicao=True)["meses"]:
+        assert {c for x in m["lancamentos"] for c, _ in x["debitos"] + x["creditos"]} <= da_dere, m["mes"]
+
     # Nas demais frentes, toda conta usada tem o código do elenco da SUSEP na coluna daquela frente.
-    diarios = [
-        ("seguradora", calcular_seguradora(1000, 100, 10, 5, 100, 5, 5, 5, 2, 3, compras_pagas=50)["lancamentos"]),
-        ("resseguradora", calcular_resseguradora(1000, 100, 100, 50, 50)["lancamentos"]),
-    ]
+    diarios = [("resseguradora", calcular_resseguradora(1000, 100, 100, 50, 50)["lancamentos"])]
     vidas = ler("dados/vidas.json")
     for frente in FRENTES:
         for p in vidas[frente]:
-            x = calcular_vida(frente, p["perfil"], p["etapas"], p.get("iof", 0), p.get("margem_estimada"))
+            x = calcular_vida(frente, p["perfil"], p["etapas"], p.get("iof", 0), p.get("margem_estimada", 1))
             diarios += [(frente, e["lancamentos"]) for e in x["etapas"]]
     for coluna, lancamentos in diarios:
         for chave in {c for x in lancamentos for c, _ in x["debitos"] + x["creditos"]}:

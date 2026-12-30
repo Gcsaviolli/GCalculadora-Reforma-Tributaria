@@ -58,6 +58,19 @@
       ]
     },
     {
+      "ano": 2026,
+      "quando": "29/12/2026",
+      "titulo": "Sai a divisão entre CBS e IBS de 2027",
+      "texto": "O Ato Conjunto 29 divide a soma que já estava na lei. No seguro, 10,746% e 0,104%. Na corretagem, 8,766% e 0,084%.",
+      "grau": "norma",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 29",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+        }
+      ]
+    },
+    {
       "ano": 2027,
       "quando": "Janeiro de 2027",
       "titulo": "Passa a valer o novo manual contábil da SUSEP",

@@ -1,11 +1,13 @@
 import contas from '@regras/contas.json';
 import { describe, expect, it } from 'vitest';
 import { calcularResseguradora, calcularSeguradora } from '../motor/apuracao';
+import { r2 } from '../motor/base';
 import { calcularCorretor, type Regime } from '../motor/corretor';
 import { ajustar, controlesDe, motivosDaMudanca, podeTrocarCliente } from './ajustes';
 import { FUNDAMENTOS, NORMAS, normasDe } from './catalogos';
 import { contratoPara, creditoDaCompra, creditoDaCorretagem, FATIA_DO_DAS, PERFIS } from './credito';
-import { demonstrar, planoDe } from './contabil';
+import { demonstrar } from './contabil';
+import { apuracaoPorTributo, CENARIO_DO_MES, CODIGOS, diaDoMesSeguinte, EVENTOS, EXEMPLOS_DO_MANUAL, fatosNasDuas, linhasDaBase, mesCom, MESES, PLANO_DA_DERE } from './dere';
 import { diasAte, escreverNumero, lerNumero, reais, taxa } from './formato';
 import { ehCapital, issPorAno, MUNICIPIOS, municipioDe, procurar } from './iss';
 import { HISTORIA, NOTICIAS } from './noticias';
@@ -25,10 +27,16 @@ describe('demonstrações tiradas dos lançamentos', () => {
       expect(d.totalAtivo).toBeCloseTo(d.totalPassivo, 2);
     }
   });
-  it('vale também para a companhia', () => {
-    const x = calcularSeguradora({ premios: 1e6, sinistros_sem_credito: 4.8e5, comissoes: 1.8e5, resseguro_cedido: 4e4, rendimento_reservas: 6e4, compras_pagas: 8e4 });
-    const d = demonstrar(x.lancamentos, planoDe('seguradora'));
-    expect(d.totalAtivo).toBeCloseTo(d.totalPassivo, 2);
+  it('o diário de cada mês da companhia fecha, e o balancete dele também', () => {
+    for (const { mes } of MESES) {
+      const { lancamentos, balancete } = mesCom(mes);
+      const somar = (partidas: [string, number][]) => r2(partidas.reduce((s, [, v]) => s + v, 0));
+      for (const l of lancamentos) {
+        expect(somar(l.debitos), `${mes} ${l.evento}`).toBe(somar(l.creditos));
+        for (const [conta] of [...l.debitos, ...l.creditos]) expect(PLANO_DA_DERE[conta], conta).toBeDefined();
+      }
+      expect(r2(balancete.reduce((s, x) => s + x.saldo_final, 0)), mes).toBe(0);
+    }
   });
 });
 
@@ -36,12 +44,14 @@ describe('vida dos contratos', () => {
   const vida = (frente: (typeof FRENTES)[number], id: string) => vidaDe(frente, escolher(produtosDe(frente), id));
 
   it('o que a página afirma sobre cada produto é o que o motor calcula', () => {
-    const cai = ['automovel', 'residencial', 'responsabilidade'];
-    const sobe = ['vida-em-grupo', 'prestamista', 'viagem', 'habitacional', 'garantia'];
-    for (const id of cai) expect(vida('seguradora', id).diferenca, id).toBeLessThan(0);
-    for (const id of sobe) expect(vida('seguradora', id).diferenca, id).toBeGreaterThan(0);
-    expect(vida('seguradora', 'agricola').base).toBeLessThan(0);
-    for (const p of produtosDe('resseguradora')) expect(vidaDe('resseguradora', p).novo, p.id).toBe(0);
+    // Com o mesmo prêmio, o tributo da companhia sobe. A exceção é o agrícola, em que a seca faz a indenização passar do prêmio.
+    for (const { id } of produtosDe('seguradora')) {
+      const x = vida('seguradora', id);
+      if (id === 'agricola') expect([x.base < 0, x.diferenca < 0]).toEqual([true, true]);
+      else expect(x.diferenca, id).toBeGreaterThan(0);
+    }
+    // No resseguro a alíquota é zero, e nenhum contrato piora.
+    for (const p of produtosDe('resseguradora')) expect([vidaDe('resseguradora', p).novo, vidaDe('resseguradora', p).diferenca <= 0], p.id).toEqual([0, true]);
   });
   it('contrato em um ano só dá o mesmo resultado na vida e na apuração do mês', () => {
     for (const p of produtosDe('seguradora')) {
@@ -50,13 +60,14 @@ describe('vida dos contratos', () => {
       if (v.base < 0) continue;
       const m = calcularSeguradora(mesDaSeguradora(p));
       // Cada etapa arredonda os próprios centavos, e o mês arredonda uma vez.
-      expect(m.base, p.id).toBeCloseTo(v.base, 2);
+      expect(Math.abs(m.sem_credito.base_cbs + m.com_credito.base_cbs - v.base), p.id).toBeLessThan(0.05);
       expect(Math.abs(m.tributo - v.novo), p.id).toBeLessThan(0.05);
-      expect(Math.abs(m.hoje - v.hoje), p.id).toBeLessThan(0.05);
+      expect(Math.abs(m.hoje.tributo - v.hoje), p.id).toBeLessThan(0.05);
     }
     for (const p of produtosDe('resseguradora')) {
       const m = calcularResseguradora(mesDaResseguradora(p));
-      expect([m.hoje, m.importacao_hoje, m.saldo_credor], p.id).toEqual([vidaDe('resseguradora', p).pis_cofins, vidaDe('resseguradora', p).importacao, vidaDe('resseguradora', p).credito]);
+      const v = vidaDe('resseguradora', p);
+      expect([m.hoje, m.importacao_hoje, m.saldo_credor], p.id).toEqual([v.hoje, v.importacao, v.credito]);
     }
   });
   it('quem toma crédito recupera o tributo inteiro da vida', () => {
@@ -120,7 +131,7 @@ describe('contrato que a pessoa ajusta', () => {
     for (const [frente, p] of todos)
       for (const c of controlesDe(frente, p)) {
         const x = vidaDe(frente, ajustar(frente, p, { [c.id]: 0 }));
-        expect([x.hoje, x.liquido, x.cobrado].every(Number.isFinite), `${p.id}, ${c.id}`).toBe(true);
+        expect([x.hoje, x.liquido, x.estimado].every(Number.isFinite), `${p.id}, ${c.id}`).toBe(true);
       }
   });
   it('os motivos somados levam do tributo de hoje ao novo', () => {
@@ -129,6 +140,61 @@ describe('contrato que a pessoa ajusta', () => {
       const { motivos } = motivosDaMudanca(frente, p.perfil, x);
       expect(motivos.reduce((s, m) => s + m.valor, 0), p.id).toBeCloseTo(x.diferenca, 2);
     }
+  });
+});
+
+describe('a DeRE de cada mês', () => {
+  const cenarios = [{}, { ganho: 0 }, { recebido: 30 }, { pago: 200 }, { comissao: 0 }, { credita: 0 }, { credita: 80, recebido: 150 }];
+  const todos = MESES.flatMap(({ mes }) => cenarios.map((c) => [mes, c, mesCom(mes, { ...CENARIO_DO_MES, ...c })] as const));
+
+  it('os fatos do mês somam a base de PIS e Cofins de um lado e a das duas bases da DeRE do outro', () => {
+    for (const [mes, c, m] of todos) {
+      const fatos = fatosNasDuas(m);
+      const somar = (lado: 'hoje' | 'nova') => r2(fatos.reduce((s, f) => s + (f[lado] ?? 0), 0));
+      const onde = `${mes} ${JSON.stringify(c)}`;
+      // Mês em que as exclusões passam do prêmio ganho não paga PIS e Cofins.
+      expect(Math.max(0, somar('hoje')), onde).toBeCloseTo(m.hoje.base, 2);
+      expect(somar('nova'), onde).toBeCloseTo(m.sem.margem + m.com.margem, 2);
+    }
+  });
+  it('os códigos de cada base somam a base, e só entra código que forma base', () => {
+    for (const [mes, c, m] of todos)
+      for (const g of ['sem', 'com'] as const) {
+        const linhas = linhasDaBase(m, g);
+        expect(r2(linhas.reduce((s, l) => s + l.valor, 0) + m[g].aplicacoes), `${mes} ${g} ${JSON.stringify(c)}`).toBeCloseTo(m[g].margem, 2);
+        for (const l of linhas) expect(['soma', 'reduz', 'transicao'], l.codTrib).toContain(CODIGOS[l.codTrib].efeito);
+      }
+  });
+  it('a guia fecha por tributo, e o crédito de um não paga o outro', () => {
+    for (const [mes, , m] of todos) {
+      const [cbs, ibs, total] = apuracaoPorTributo(m);
+      expect([total.a_pagar, total.credito], mes).toEqual([m.apuracao.a_recolher, m.apuracao.credito_usado]);
+      expect(r2(total.sem + total.com), mes).toBe(m.apuracao.tributo);
+      for (const l of [cbs, ibs]) expect(l.a_pagar, `${mes} ${l.nome}`).toBeGreaterThanOrEqual(0);
+    }
+  });
+  it('base negativa espera na própria base e não reduz a outra', () => {
+    const [novembro, dezembro] = ['2027-11', '2027-12'].map((mes) => mesCom(mes));
+    expect(novembro.sem.base_cbs).toBeLessThan(0);
+    expect(novembro.apuracao.tributo).toBe(novembro.com.tributo);
+    expect(dezembro.sem.usada_cbs).toBe(-novembro.sem.base_cbs);
+    expect(dezembro.com.usada_cbs).toBe(0);
+  });
+  it('o prêmio que ainda não foi ganho muda só hoje, e o que ainda não entrou muda só a regra nova', () => {
+    const [exemplo, ganho, recebido] = [{}, { ganho: 50 }, { recebido: 50 }].map((c) => mesCom('2027-06', { ...CENARIO_DO_MES, ...c }));
+    expect(ganho.hoje.tributo).toBeLessThan(exemplo.hoje.tributo);
+    expect(ganho.apuracao.a_recolher).toBe(exemplo.apuracao.a_recolher);
+    expect(recebido.hoje.tributo).toBe(exemplo.hoje.tributo);
+    expect(recebido.apuracao.a_recolher).toBeLessThan(exemplo.apuracao.a_recolher);
+  });
+  it('dá o mesmo valor que os exemplos resolvidos no manual', () => {
+    // Só a divisão entre CBS e IBS difere, porque o Ato Conjunto 29 saiu depois do manual.
+    for (const x of EXEMPLOS_DO_MANUAL) expect(r2(x.aqui - x.manual), x.nome).toBe(x.diferenca ? 0.02 : 0);
+  });
+  it('os prazos caem no mês seguinte, e o ano vira depois de dezembro', () => {
+    expect([diaDoMesSeguinte('2027-03', 15), diaDoMesSeguinte('2027-12', 6)]).toEqual(['15/04/2027', '06/01/2028']);
+    expect(MESES.map((m) => m.curto).join(' ')).toBe('mar abr mai jun jul ago set out nov dez jan fev');
+    expect(EVENTOS).toHaveLength(9);
   });
 });
 
@@ -174,18 +240,19 @@ describe('tudo deriva da newsletter', () => {
 });
 
 describe('quem toma crédito', () => {
-  // Feito à mão: base 1.000 menos 200 de comissão, a 10,85%, dá 86,80. Comissão sem ISS de 5% é 190, a 8,85%, dá 16,815.
+  // Feito à mão: 1.000 de prêmio menos 200 de comissão são 800. Sem o tributo de dentro, 800 ÷ 1,1085 = 721,70. CBS 77,55 e IBS 0,38 + 0,38 dão 78,31.
+  // Comissão de 200 sem ISS de 5% é 190. Na nota, CBS 16,66 e IBS 0,08 + 0,08 dão 16,82.
   it('a empresa recupera o tributo do prêmio e o da corretagem', () => {
     const x = contratoPara(true, { premio: 1000, comissao: 200 });
-    expect(x.tributo).toBe(86.8);
-    expect(x.corretagem).toBeCloseTo(16.815, 1);
-    expect(x.volta).toBeCloseTo(x.tributo + x.corretagem, 2);
+    expect(x).toMatchObject({ margem: 800, base: 721.7, tributo: 78.31, corretagem: 16.82, volta: 95.13 });
+    // Hoje, sem indenização, PIS e Cofins incidem sobre o prêmio inteiro: 4,65% de 1.000.
+    expect(x.hoje.tributo).toBe(46.5);
   });
-  // Base 1.000 menos 200 e menos 500 de indenização: 300 a 10,85% dá 32,55.
+  // 1.000 menos 200 e menos 500 de indenização são 300. 300 ÷ 1,1085 = 270,64. CBS 29,08 e IBS 0,14 + 0,14 dão 29,36. Hoje são 1.000 menos 100 de resseguro e 500: 400 a 4,65%.
   it('a pessoa física não recupera nada, e a indenização dela reduz a base', () => {
     const contrato = { premio: 1000, comissao: 200, resseguro: 100, indenizacao: 500 };
-    expect(contratoPara(false, contrato)).toMatchObject({ base: 300, tributo: 32.55, volta: 0 });
-    expect(contratoPara(true, contrato).tributo).toBe(86.8);
+    expect(contratoPara(false, contrato)).toMatchObject({ margem: 300, base: 270.64, tributo: 29.36, volta: 0, hoje: { base: 400, tributo: 18.6 } });
+    expect(contratoPara(true, contrato)).toMatchObject({ tributo: 78.31, hoje: { base: 400, tributo: 18.6 } });
   });
   it('fornecedor no DAS passa só a fatia de IBS e CBS da guia', () => {
     expect(FATIA_DO_DAS).toBeGreaterThan(0);
@@ -238,6 +305,7 @@ describe('endereços', () => {
       '#corretor/calcular/iss-2.5': '#contratos/calcular/corretora.iss-2.5',
       '#newsletter/normas/lc-214': '#newsletter/normas/lc-214',
       '#geral/iss/3550308': '#geral/iss/3550308',
+      '#dere/mes/2027-11': '#dere/mes/2027-11',
     };
     for (const [antigo, novo] of Object.entries(casos)) expect(escreverEndereco(lerEndereco(antigo)), antigo).toBe(novo);
   });
@@ -281,7 +349,7 @@ describe('conta passo a passo', () => {
   const conferir = (passos: Passo[]) => {
     expect(passos.length).toBeGreaterThan(0);
     for (const p of passos) {
-      const folga = p.formato === 'pct' ? 1e-6 : 0.0100001;
+      const folga = p.formato === 'pct' ? 1e-6 : (p.folga ?? 0.01) + 1e-7;
       expect(Math.abs(avaliar(p) - p.resultado), `${p.titulo}: ${avaliar(p)} e ${p.resultado}`).toBeLessThanOrEqual(folga);
     }
   };
@@ -290,12 +358,12 @@ describe('conta passo a passo', () => {
   it('seguro, em todos os produtos e anos', () => {
     for (const p of produtosDe('seguradora'))
       for (const ano of [2027, 2029, 2033])
-        for (const base_negativa_anterior of [0, 1234.56]) {
-          const e = { ...mesDaSeguradora(p), cosseguro_cedido: 100, base_negativa_anterior, fracao_regular: 0.73, ano };
+        for (const mudanca of [{}, { base_negativa_anterior: 1234.56, parte_com_credito: 0.35 }, { aumento_ppng: 300, restituicoes: 50 }, { aumento_ppng: -300, premios_emitidos: 0 }]) {
+          const e = { ...mesDaSeguradora(p), cosseguro_cedido: 100, fracao_regular: 0.73, ano, ...mudanca };
           const passos = passosDaSeguradora(e);
           const x = calcularSeguradora(e);
           conferir(passos);
-          expect([ultimo(passos, 'nova'), ultimo(passos, 'hoje')]).toEqual([x.a_recolher, x.hoje]);
+          expect([ultimo(passos, 'nova'), ultimo(passos, 'hoje')], `${p.id} ${JSON.stringify(mudanca)}`).toEqual([x.a_recolher, x.hoje.tributo]);
         }
   });
   it('resseguro, em todos os exemplos', () => {

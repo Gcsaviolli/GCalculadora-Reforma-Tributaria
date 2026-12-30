@@ -1,7 +1,7 @@
 import quemCreditaJson from '@regras/quem_credita.json';
 import { calcularSeguradora, creditoDeCompras } from '../motor/apuracao';
 import { r2 } from '../motor/base';
-import { calcularCorretor, simplesNacional, type Modo } from '../motor/corretor';
+import { calcularNota, simplesNacional, type Modo } from '../motor/corretor';
 import { ALIQUOTAS } from '../motor/regras';
 
 export type Resposta = 'sim' | 'nao' | 'depende';
@@ -31,9 +31,13 @@ export type Fornecedor = 'regular' | 'simples';
 /** Parte de IBS e CBS no DAS de um prestador do Anexo III, com a receita estimada em regras/aliquotas.json. */
 export const FATIA_DO_DAS = simplesNacional({ receita_anual: ALIQUOTAS.estimativas.receita_anual_corretora_simples, ano: 2027 })!.aliquota_ibs_cbs;
 
-/** Tributo que o corretor paga sobre a comissão, e que o segurado do regime regular credita. Em "dentro", a comissão já é o total da nota. */
-export const creditoDaCorretagem = (comissao: number, corretor: Fornecedor, modo: Modo = 'fora') =>
-  comissao <= 0 ? 0 : corretor === 'simples' ? r2(comissao * FATIA_DO_DAS) : calcularCorretor({ comissao, regime: 'presumido', modo })!.credito_cliente;
+/** Tributo destacado na nota do corretor, que o segurado do regime regular credita. Em "dentro", a comissão já é o total da nota. */
+export function creditoDaCorretagem(comissao: number, corretor: Fornecedor, modo: Modo = 'fora') {
+  if (comissao <= 0) return 0;
+  if (corretor === 'simples') return r2(comissao * FATIA_DO_DAS);
+  const { cbs, ibs } = calcularNota({ comissao, regime: 'presumido', modo });
+  return r2(cbs + ibs);
+}
 
 /** Crédito de quem compra um serviço ou produto comum. O valor pago já inclui o tributo. */
 export const creditoDaCompra = (pago: number, fornecedor: Fornecedor) => (fornecedor === 'simples' ? r2(pago * FATIA_DO_DAS) : creditoDeCompras({ compras_pagas: pago, fracao_regular: 1 }).total);
@@ -44,17 +48,17 @@ export interface Contrato {
   resseguro?: number;
   indenizacao?: number;
 }
-/** O mesmo contrato visto por quem não toma crédito e por quem toma. */
+/** O mesmo contrato visto por quem não toma crédito e por quem toma. O prêmio é o total pago na regra nova, com o tributo dentro. */
 export function contratoPara(credita: boolean, { premio, comissao, resseguro = 0, indenizacao = 0 }: Contrato, corretor: Fornecedor = 'regular') {
-  const x = calcularSeguradora({ premios: premio, comissoes: comissao, resseguro_cedido: resseguro, sinistros_sem_credito: credita ? 0 : indenizacao, sinistros_com_credito: credita ? indenizacao : 0 });
+  const x = calcularSeguradora({
+    premios_recebidos: premio,
+    parte_com_credito: credita ? 1 : 0,
+    comissoes: comissao,
+    resseguro_cedido: resseguro,
+    sinistros_sem_credito: credita ? 0 : indenizacao,
+    sinistros_com_credito: credita ? indenizacao : 0,
+  });
+  const { margem, base_cbs: base } = credita ? x.com_credito : x.sem_credito;
   const corretagem = creditoDaCorretagem(comissao, corretor);
-  return {
-    hoje: x.hoje,
-    iof: x.iof_hoje,
-    pisCofins: x.pis_cofins_hoje,
-    base: x.base,
-    tributo: x.tributo,
-    corretagem,
-    volta: credita ? r2(x.tributo + corretagem) : 0,
-  };
+  return { hoje: x.hoje, margem, base, tributo: x.tributo, corretagem, volta: credita ? r2(x.tributo + corretagem) : 0 };
 }

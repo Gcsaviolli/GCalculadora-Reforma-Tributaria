@@ -23,7 +23,7 @@ const DESCRICAO: Record<string, string> = {
   'newsletter/edicao': 'O que foi publicado e o que muda aqui',
   'newsletter/normas': 'As leis e orientações que sustentam a página',
   'newsletter/calendario': 'Alíquotas e prazos, ano a ano',
-  'geral/resumo': 'O caminho do dinheiro e os sete passos',
+  'geral/resumo': 'Da competência para o caixa, em sete passos',
   'geral/credito': 'Treze perfis de pessoa física e empresa',
   'geral/iss': 'Alíquota da corretagem em cada cidade',
   'geral/perguntas': 'Respostas curtas, com a fonte',
@@ -43,6 +43,9 @@ const DESCRICAO: Record<string, string> = {
   'contratos/corretagem': 'A comissão em cada contrato',
   'contratos/creditos': 'O que abate a base e o que gera crédito',
   'contratos/calcular': 'A conta do mês com os seus valores',
+  'dere/mes': 'Balancete, eventos, duas bases, CBS e IBS de um mês',
+  'dere/ano': 'Doze meses de apuração, hoje e na regra nova',
+  'dere/contas': 'Código de tributação de cada conta e prazo de cada evento',
 };
 
 type NoIndice = { achado: Achado; titulo: string; tudo: string };

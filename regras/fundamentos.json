@@ -33,19 +33,51 @@
       "seguradoras"
     ],
     "normas": [
+      "in-2121",
       "lei-9701",
       "lei-9718"
     ],
-    "explicacao": "São 4,65% sobre o prêmio retido menos o sinistro retido. Resseguro cedido e provisões ficam fora da base.",
+    "explicacao": "São 4,65% sobre o prêmio, pela competência. Saem da base o cosseguro e o resseguro cedidos, os cancelamentos, a parte do prêmio que vai para as provisões e o sinistro pago, já sem salvados, ressarcimentos e a parte do resseguro.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "Lei 9.701",
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+      },
+      {
+        "nome": "Lei 9.701, art. 1º, IV",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
       },
       {
         "nome": "Lei 10.684",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.684.htm"
+      }
+    ]
+  },
+  {
+    "id": "premio-ganho",
+    "titulo": "Hoje o prêmio conta mês a mês",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "in-2121",
+      "lei-9701",
+      "cosit-229"
+    ],
+    "explicacao": "A parte do prêmio que vai para a provisão sai da base de PIS e Cofins (IN RFB 2.121/2022, art. 736, III). Quando o risco corre, a provisão diminui e essa parte volta. A Receita disse isso para plano de saúde, em dezembro de 2026, e esta página aplica ao seguro. Por isso só conta o prêmio ganho.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+      },
+      {
+        "nome": "Cosit 229/2026, em notícia",
+        "url": "https://atlaspublico.com.br/noticias/receita-federal-veda-exclusao-de-reversao-de-provisoes-111385"
       }
     ]
   },
@@ -76,25 +108,84 @@
   },
   {
     "id": "base-e-a-margem",
-    "titulo": "Base de 2027: a margem",
+    "titulo": "A base é a margem do mês",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
       "seguradoras"
     ],
     "normas": [
-      "lc-214"
+      "lc-214",
+      "decreto-12955"
     ],
-    "explicacao": "Prêmio recebido mais rendimento dos ativos garantidores, na proporção do prêmio de quem não toma crédito, menos comissão, cosseguro cedido, devolução e, quando o segurado não toma crédito, sinistro pago. Margem negativa passa para os meses seguintes.",
+    "explicacao": "Prêmio recebido, com o tributo dentro, mais o rendimento das reservas, menos comissão, cosseguro cedido, devolução e, quando o segurado não toma crédito, o sinistro pago. O resultado é dividido por 1 mais a alíquota. Mês negativo abate os seguintes.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "LC 214, art. 223",
+        "nome": "LC 214/2025, art. 223",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 274, §§ 1º e 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       },
       {
         "nome": "LC 214, art. 301",
         "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+      }
+    ]
+  },
+  {
+    "id": "da-competencia-ao-caixa",
+    "titulo": "Da competência para o caixa",
+    "grau": "norma",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "lc-214",
+      "decreto-12955"
+    ],
+    "explicacao": "A receita conta na medida do efetivo recebimento, pelo regime de caixa, e a dedução conta quando é paga (LC 214/2025, art. 223). A parte do prêmio que vai para a provisão deixa de sair da base, salvo no seguro com resgate. Por isso o prêmio do ano inteiro é tributado no mês em que entra.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "LC 214/2025, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 319",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      }
+    ]
+  },
+  {
+    "id": "duas-bases",
+    "titulo": "Duas bases que não se misturam",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "decreto-12955"
+    ],
+    "explicacao": "A DeRE soma em bases separadas o segurado que toma crédito, código 3010, e o que não toma, código 3020. Se a dedução passa da receita, a base negativa só abate meses seguintes do mesmo código. Por isso um mês de muito sinistro não reduz o tributo dos contratos de empresa.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 4.1.5.1",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "DeRE, Anexo I, Tabela 12",
+        "url": "https://cgibs.gov.br/declaracao-de-regimes-especificos-dere"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 278",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       }
     ]
   },
@@ -109,9 +200,9 @@
     "normas": [
       "lc-227",
       "lc-214",
-      "dere-manual"
+      "ato-conjunto-29"
     ],
-    "explicacao": "Em 2027 e 2028 são 10,75% de CBS e 0,10% de IBS. Sobe até 12,50% em 2033. A redução de dois pontos vale onde há ISS, e seguro não paga ISS.",
+    "explicacao": "Em 2027 são 10,746% de CBS e 0,104% de IBS, metade do estado e metade do município. A soma sobe até 12,50% em 2033. A redução de dois pontos vale onde há ISS, e seguro não paga ISS.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -119,8 +210,8 @@
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
       },
       {
-        "nome": "Manual da DeRE 1.4.0",
-        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 5º, I",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
       }
     ]
   },
@@ -299,9 +390,10 @@
     ],
     "normas": [
       "lc-214",
-      "lc-227"
+      "lc-227",
+      "ato-conjunto-29"
     ],
-    "explicacao": "A corretagem segue a alíquota do seguro que intermedeia, com redução de dois pontos em 2027 e 2028. São 8,75% de CBS e 0,10% de IBS. A redução diminui a cada ano até acabar com o ISS em 2033.",
+    "explicacao": "A corretagem segue a alíquota do seguro que intermedeia, com redução de dois pontos em 2027 e 2028. Em 2027 são 8,766% de CBS e 0,084% de IBS. A redução diminui a cada ano até acabar com o ISS em 2033.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -311,6 +403,10 @@
       {
         "nome": "LC 214, art. 233, § 10",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+      },
+      {
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 5º, II",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
       }
     ]
   },
@@ -785,7 +881,8 @@
       "resseguradoras"
     ],
     "normas": [
-      "senado-61"
+      "senado-61",
+      "ato-conjunto-29"
     ],
     "explicacao": "O Senado fixou a alíquota da nota comum: 10,4% de CBS e 0,1% de IBS. Ela vale para oficina, peças, tecnologia e demais compras. O seguro tem alíquota própria, de 10,85%.",
     "codigo_oficial": null,
@@ -793,6 +890,10 @@
       {
         "nome": "Resolução do Senado 61",
         "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
+      },
+      {
+        "nome": "Ato Conjunto RFB/CGIBS 29, arts. 2º a 4º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
       },
       {
         "nome": "Cartilha da CBS",
@@ -1160,7 +1261,7 @@
     "normas": [
       "decreto-12955"
     ],
-    "explicacao": "A fórmula do regulamento parte do total cobrado, com tributo, e divide por 1,1085. Deduzir R$ 100 com o total já fechado reduz R$ 9,79. Se o preço acompanha, reduz R$ 10,85. O crédito é o tributo contido no valor pago.",
+    "explicacao": "A fórmula do regulamento parte do total cobrado, com o tributo dentro, tira as deduções e divide por 1,1085. Por isso cada R$ 100 deduzidos reduzem o tributo em R$ 9,79. O crédito de uma compra é o tributo contido no valor pago.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1321,14 +1422,15 @@
       "resseguradoras"
     ],
     "normas": [
+      "in-2121",
       "lei-9701",
       "lei-9718"
     ],
-    "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado. A Lei 9.701 lista o que sai da base, como o resseguro cedido, o sinistro e a parcela do prêmio destinada às provisões.",
+    "explicacao": "Alíquota de 4,65% para as entidades do mercado supervisionado, pela competência. Saem da base a retrocessão, o sinistro pago e a parcela do prêmio destinada às provisões.",
     "codigo_oficial": null,
     "fontes": [
       {
-        "nome": "Lei 9.701, art. 1º",
+        "nome": "Lei 9.701, art. 1º, IV",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
       },
       {
@@ -1336,8 +1438,8 @@
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
       },
       {
-        "nome": "IN RFB 1.911, arts. 672 a 674",
-        "url": "https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934"
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
       }
     ]
   },
@@ -1350,6 +1452,7 @@
       "resseguradoras"
     ],
     "normas": [
+      "in-2121",
       "lei-9718"
     ],
     "explicacao": "A conta não deduz intermediação de PIS e Cofins, porque não foi localizada previsão expressa para essas entidades.",
@@ -1360,8 +1463,8 @@
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
       },
       {
-        "nome": "IN RFB 1.911, arts. 672 a 674",
-        "url": "https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-1.911-de-11-de-outubro-de-2019-221810934"
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
       }
     ]
   },
@@ -1378,7 +1481,7 @@
       "susep-elenco",
       "susep-manual"
     ],
-    "explicacao": "O elenco marca as três contas só para seguradora. A página usa a 114461 também na resseguradora. Elas citam só a CBS, e aqui o IBS, de 0,10% em 2027 e 2028, vai junto. O manual imprime 212671 em algumas tabelas, e a página segue o elenco, 211671.",
+    "explicacao": "O elenco marca as três contas só para seguradora. A página usa a 114461 também na resseguradora. Elas citam só a CBS, e aqui o IBS, de 0,104% em 2027, vai junto. O manual imprime 212671 em algumas tabelas, e a página segue o elenco, 211671.",
     "codigo_oficial": null,
     "fontes": [
       {
@@ -1414,7 +1517,7 @@
   },
   {
     "id": "divisao-ate-2028",
-    "titulo": "CBS e IBS separados só até 2028",
+    "titulo": "Quanto é CBS e quanto é IBS",
     "grau": "norma",
     "selo": "contorno",
     "verticais": [
@@ -1423,14 +1526,46 @@
       "resseguradoras"
     ],
     "normas": [
-      "lc-227",
-      "lc-214"
+      "ato-conjunto-29",
+      "lc-214",
+      "lc-227"
     ],
-    "explicacao": "A lei fixa a soma de cada ano. A divisão de 2029 em diante depende de ato que não foi localizado. A página mostra só a soma nesses anos.",
+    "explicacao": "A lei fixa a soma de cada ano, e um ato do governo divide essa soma. O de 2027 saiu em 29 de dezembro de 2026. Metade do IBS vai para o estado e metade para o município. De 2029 em diante a página mostra só a soma.",
     "codigo_oficial": null,
     "fontes": [
       {
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 5º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+      },
+      {
         "nome": "LC 214, art. 233, §§ 3º e 6º",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
+      }
+    ]
+  },
+  {
+    "id": "divisao-de-2028",
+    "titulo": "A divisão de 2028 ainda não saiu",
+    "grau": "estimativa",
+    "selo": "dourado",
+    "verticais": [
+      "corretores",
+      "seguradoras",
+      "resseguradoras"
+    ],
+    "normas": [
+      "ato-conjunto-29",
+      "lc-214"
+    ],
+    "explicacao": "O Ato Conjunto 29 vale só para 2027. Em janeiro e fevereiro de 2028 a página repete a mesma divisão entre CBS e IBS. A soma dos dois, de 10,85%, já está na lei e não muda.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Ato Conjunto RFB/CGIBS 29, art. 8º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+      },
+      {
+        "nome": "LC 214, art. 233, § 3º",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art233"
       }
     ]
@@ -1446,14 +1581,19 @@
       "resseguradoras"
     ],
     "normas": [
-      "ato-conjunto-9"
+      "ato-conjunto-9",
+      "ato-conjunto-28"
     ],
-    "explicacao": "Em 2027, quem segue uma leitura razoável e fundamentada não é multado por obrigação acessória, se a norma não resolvia o ponto e nada foi omitido. Entidades representativas e o CFC podem levar a dúvida à Receita e ao Comitê Gestor. O ato não trata do tributo em si.",
+    "explicacao": "Em 2027, quem segue uma leitura razoável e fundamentada não é multado por obrigação acessória, se a norma não resolvia o ponto e nada foi omitido. Entidades representativas e o CFC podem levar a dúvida à Receita e ao Comitê Gestor. Até 28 de fevereiro também valem as regras do programa de 2026. Os atos não tratam do tributo em si.",
     "codigo_oficial": null,
     "fontes": [
       {
         "nome": "Ato Conjunto 9, arts. 3º, 6º e 8º",
         "url": "https://www.cgibs.gov.br/upload/arquivos/202612/01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf"
+      },
+      {
+        "nome": "Ato Conjunto 28, arts. 1º e 2º",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf"
       }
     ]
   },
@@ -1655,7 +1795,7 @@
       "resseguradoras"
     ],
     "normas": [],
-    "explicacao": "Os contratos foram inventados em números redondos. Não são média de mercado nem dado de empresa. O prêmio sem tributo é igual nas duas regras, por hipótese. A companhia inteira tem outra origem, explicada na tela dela.",
+    "explicacao": "Os contratos foram inventados em números redondos. Não são média de mercado nem dado de empresa. O cliente paga o mesmo prêmio nas duas regras, por hipótese, e na nova o tributo já está dentro dele. A companhia inteira tem outra origem, explicada na tela dela.",
     "codigo_oficial": null,
     "fontes": []
   },
@@ -1758,6 +1898,36 @@
       {
         "nome": "LC 214/2025, art. 408",
         "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art408"
+      }
+    ]
+  },
+  {
+    "id": "provisao-antiga",
+    "titulo": "Prêmio que estava na provisão no fim de fevereiro",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "decreto-12955",
+      "lc-214",
+      "in-2121"
+    ],
+    "explicacao": "O prêmio recebido antes de março e guardado na provisão ainda não pagou PIS e Cofins, que acabam antes de ele ser ganho. A CBS alcança o que é recebido depois, e a provisão que diminui só entra na base se tiver sido deduzida dela. Por essa leitura, ele não pagaria nenhum dos três. Não foi localizada orientação da Receita. Esta página não conta com esse ganho.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Decreto 12.955/2026, art. 273, § 1º, I",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+      },
+      {
+        "nome": "LC 214/2025, art. 223",
+        "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+      },
+      {
+        "nome": "IN RFB 2.121/2022, art. 736",
+        "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
       }
     ]
   },
@@ -2324,6 +2494,56 @@
       {
         "nome": "Manual da DeRE 1.4.0, D-1101, exemplo 2",
         "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "dere-nao-e-o-fluxo-de-caixa",
+    "titulo": "A DeRE sai do balancete, não dos fluxos de caixa",
+    "grau": "orientacao",
+    "selo": "contorno",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual"
+    ],
+    "explicacao": "A DeRE lê o balancete do mês, conta por conta. A baixa do prêmio a receber, quando o dinheiro entra, define o mês da receita. A conta de resultado, que segue a competência, só classifica e não forma base. O manual não cita a demonstração dos fluxos de caixa.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 2.1.3.3",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "tributo-dentro-do-premio",
+    "titulo": "O tributo que veio dentro do prêmio também é informado",
+    "grau": "interpretacao",
+    "selo": "dourado",
+    "verticais": [
+      "seguradoras"
+    ],
+    "normas": [
+      "dere-manual",
+      "susep-manual",
+      "decreto-12955"
+    ],
+    "explicacao": "A fórmula da base parte do total recebido, com IBS e CBS. O plano da SUSEP guarda o prêmio a receber já sem os dois, e essa conta sozinha informaria menos do que entrou. Esta página soma a diferença por uma conta auxiliar, de natureza 7, que o manual da DeRE admite. Não foi localizado exemplo oficial que junte os dois manuais.",
+    "codigo_oficial": null,
+    "fontes": [
+      {
+        "nome": "Manual da DeRE 1.4.0, item 1.2.4.5",
+        "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
+      },
+      {
+        "nome": "SUSEP, manual, item 4.2.1.1",
+        "url": "https://www.gov.br/susep/pt-br/arquivos/arquivos-regulacao-prudencial/manual_de_praticas_e_procedimentos_contabeis_do_mercado_supervisionado_versao_dezembro_2026.pdf/@@display-file/file"
+      },
+      {
+        "nome": "Decreto 12.955/2026, art. 274, § 2º",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
       }
     ]
   },

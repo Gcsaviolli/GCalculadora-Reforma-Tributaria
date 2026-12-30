@@ -4,10 +4,10 @@ import { demonstrar, planoDe } from './contabil';
 import { reais } from './formato';
 import { etapasDoCorretor, produtosDe, somar, vidaDe, type Produto } from './vidas';
 
-/** O que sobra do contrato para a companhia, antes de pessoal e IR. IBS e CBS não passam pelo resultado. */
+/** O que sobra do contrato para a companhia, antes de pessoal e IR. O tributo estimado a mais ou a menos volta para a conta dela. */
 export function sobraDe(frente: Frente, x: Vida) {
-  const nova = demonstrar(x.etapas.flatMap((e) => e.lancamentos), planoDe(frente)).lucro;
-  return { hoje: r2(nova - x.credito - x.pis_cofins), nova };
+  const nova = r2(demonstrar(x.etapas.flatMap((e) => e.lancamentos), planoDe(frente)).lucro + x.ajuste_da_estimativa);
+  return { hoje: r2(nova + x.diferenca), nova };
 }
 
 /** A resposta do contrato em uma frase. */
@@ -17,12 +17,12 @@ export function tituloDe(frente: Frente, nome: string, x: Vida): string {
     if (x.importacao > 0) return `${nome}: quem cede deixa de pagar ${reais(x.importacao)} na importação`;
     return x.hoje > 0 ? `${nome}: o tributo cai de ${reais(x.hoje)} para zero` : `${nome}: o prêmio não paga IBS nem CBS`;
   }
-  if (x.liquido < 0) return `${nome}: o contrato reduz em ${reais(-x.liquido)} o tributo dos outros`;
-  if (Math.abs(x.diferenca) < 0.005) return `${nome}: o tributo fica em ${reais(x.liquido)}`;
-  return `${nome}: o tributo ${x.diferenca < 0 ? 'cai' : 'sobe'} de ${reais(x.hoje)} para ${reais(x.liquido)}`;
+  if (x.liquido < 0) return `${nome}: o contrato reduz em ${reais(-x.liquido)} o tributo da companhia`;
+  if (Math.abs(x.diferenca) < 0.005) return `${nome}: o tributo da companhia fica em ${reais(x.liquido)}`;
+  return `${nome}: o tributo da companhia ${x.diferenca < 0 ? 'cai' : 'sobe'} de ${reais(x.hoje)} para ${reais(x.liquido)}`;
 }
 
-/** Um contrato na lista, com o tributo de cada regra por R$ 100 de prêmio, para comparar tamanhos diferentes. */
+/** Um contrato na lista, com o tributo da companhia em cada regra por R$ 100 de prêmio, para comparar tamanhos diferentes. */
 export interface NaLista {
   p: Produto;
   x: Vida;

@@ -103,9 +103,10 @@ export function ImpactoResseguradora({ troca, abrir }: { troca: ReactNode; abrir
 
         <Aviso titulo="O que esta conta deixa de fora">
           {credita && <p>O prazo para o dinheiro voltar. O primeiro pedido pode levar até 180 dias, e os seguintes tendem a sair em 60.</p>}
+          {!importa && <p>A provisão de prêmios. A conta supõe que ela não muda no mês. Se ela aumentar, PIS e Cofins de hoje diminuem, porque o prêmio só conta quando o risco corre.</p>}
           {!importa && <p>A retrocessão ao exterior. Hoje a resseguradora paga {pct(IMPORTACAO_NO_RESSEGURO, 2)} dela em PIS e Cofins de importação, e isso acaba em março.</p>}
           <p>A comissão paga à cedente. Ela entra como parte do contrato, porque não foi localizada regra própria.</p>
-          <Regras regras={[...(credita ? ['saldo-credor-da-resseguradora'] : []), ...(importa ? [] : ['resseguro-ao-exterior-hoje']), 'comissao-a-cedente']} />
+          <Regras regras={[...(credita ? ['saldo-credor-da-resseguradora'] : []), ...(importa ? [] : ['premio-ganho', 'resseguro-ao-exterior-hoje']), 'comissao-a-cedente']} />
         </Aviso>
       </div>
       <Seguir

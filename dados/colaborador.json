@@ -3,24 +3,26 @@
     {
       "id": "fiscal",
       "nome": "Fiscal e tributário",
-      "titulo": "A base vira a margem, e o fechamento da DeRE confessa o débito",
-      "resumo": "Saem o IOF por ramo e os 4,65% de PIS e Cofins. Entra uma apuração por mês, pelo caixa, separada entre o segurado que toma crédito e o que não toma. A guia nasce dos eventos da DeRE.",
+      "titulo": "A apuração sai da competência e vai para o caixa",
+      "resumo": "PIS e Cofins contam o prêmio ganho. IBS e CBS contam o que entrou e saiu do banco, em duas bases: a de quem toma crédito e a de quem não toma. A guia nasce dos eventos da DeRE.",
       "rotina": [
         {
           "assunto": "Base do tributo",
-          "hoje": "IOF sobre o prêmio. PIS e Cofins sobre o prêmio retido menos o sinistro retido.",
-          "nova": "Prêmio recebido e rendimento das reservas, menos sinistro, comissão com nota, cosseguro e devolução.",
+          "hoje": "PIS e Cofins de 4,65% sobre o prêmio ganho, menos resseguro cedido e sinistro pago. O IOF é do segurado.",
+          "nova": "Prêmio recebido e rendimento das reservas, menos sinistro, comissão com nota, cosseguro e devolução. A soma é dividida por 1,1085 e paga 10,85%.",
           "regras": [
-            "iof-de-hoje",
             "pis-cofins-de-hoje",
+            "premio-ganho",
+            "da-competencia-ao-caixa",
             "base-e-a-margem"
           ]
         },
         {
           "assunto": "Segurado que toma crédito",
           "hoje": "O regime dele não muda a conta.",
-          "nova": "Vai um a um no evento D-2252, sem deduzir o sinistro, até o dia 6 do mês seguinte.",
+          "nova": "Tem base própria, a 3010. Vai um a um no evento D-2252, sem deduzir o sinistro, até o dia 6 do mês seguinte.",
           "regras": [
+            "duas-bases",
             "dere-evento-do-segurado",
             "credito-do-segurado",
             "entregas-da-dere"
@@ -81,7 +83,7 @@
             "dere-relacao-de-deducoes",
             "dere-ja-comecou"
           ],
-          "tela": "newsletter/normas/dere-manual"
+          "tela": "dere/mes/2027-03"
         },
         {
           "id": "fiscal-codigos-do-plano",
@@ -92,12 +94,12 @@
           "regras": [
             "dere-codigos-do-seguro"
           ],
-          "tela": "newsletter/normas/dere-manual"
+          "tela": "dere/contas"
         },
         {
           "id": "fiscal-duas-colunas",
-          "fazer": "Apurar CBS e IBS em colunas separadas até o fim de 2028",
-          "como": "São 10,75% de CBS e 0,10% de IBS. Crédito de CBS só abate CBS, e crédito de IBS só abate IBS. Cada saldo segue na própria coluna.",
+          "fazer": "Apurar CBS e IBS em colunas separadas",
+          "como": "Em 2027 são 10,746% de CBS e 0,104% de IBS. Crédito de CBS só abate CBS, e crédito de IBS só abate IBS. Cada saldo segue na própria coluna.",
           "quando": "2027-03-01",
           "marco": "Antes de 1º de março",
           "regras": [
@@ -105,7 +107,7 @@
             "cbs-so-abate-cbs",
             "divisao-ate-2028"
           ],
-          "tela": "contratos/calcular/seguradora"
+          "tela": "dere/mes"
         },
         {
           "id": "fiscal-pedir-credito-de-volta",
@@ -121,37 +123,35 @@
         }
       ],
       "exemplo": {
-        "titulo": "Um mês de 2027 na GCS Seguradora",
-        "texto": "A companhia recebe R$ 1.000.000 em prêmios, 70% de quem não toma crédito. Paga R$ 550.000 em sinistros, dos quais R$ 150.000 a empresas que creditam.",
+        "titulo": "Um mês com duas bases",
+        "texto": "A companhia emite R$ 1.200.000 e recebe R$ 1.000.000, dos quais R$ 700.000 de quem não toma crédito. Paga R$ 400.000 de sinistro a esses clientes, R$ 150.000 a empresas que creditam e R$ 200.000 de comissão.",
         "passos": [
           {
-            "texto": "Prêmio recebido no mês, de todos os segurados",
-            "valor": "R$ 1.000.000,00"
+            "texto": "Base 3020: R$ 700.000 de prêmio e R$ 14.000 de rendimento, menos R$ 400.000 de sinistro e R$ 140.000 de comissão, dividido por 1,1085",
+            "valor": "R$ 156.968,88"
           },
           {
-            "texto": "Rendimento de R$ 20.000 das reservas, só os 70% de quem não toma crédito",
-            "valor": "R$ 14.000,00"
+            "texto": "Base 3010: R$ 300.000 de prêmio menos R$ 60.000 de comissão, dividido por 1,1085. O sinistro não reduz",
+            "valor": "R$ 216.508,80"
           },
           {
-            "texto": "Saem R$ 400.000 de sinistro de quem não toma crédito e R$ 200.000 de comissão com nota",
-            "valor": "R$ 600.000,00"
-          },
-          {
-            "texto": "Base de R$ 414.000 a 10,85%",
-            "valor": "R$ 44.919,00"
+            "texto": "CBS e IBS das duas bases, a 10,85%",
+            "valor": "R$ 40.522,32"
           },
           {
             "texto": "Crédito das compras de R$ 110.500 com nota",
             "valor": "R$ 10.500,00"
           }
         ],
-        "fim": "A guia fica em R$ 34.419. Pela regra de hoje, com IOF de 7,38%, o mesmo mês pagaria R$ 94.725.",
+        "fim": "A pagar: R$ 30.022,32. Pela regra de hoje, o prêmio ganho do mês é de R$ 900.000, e PIS e Cofins somam R$ 16.275.",
         "tela": "contratos/calcular/seguradora",
         "regras": [
+          "duas-bases",
           "base-e-a-margem",
           "sinistro-conforme-segurado",
           "rendimento-das-reservas",
-          "quando-nasce-o-credito"
+          "quando-nasce-o-credito",
+          "premio-ganho"
         ]
       },
       "erro": {
@@ -165,6 +165,16 @@
       },
       "perguntas": [
         {
+          "pergunta": "Posso montar a base pela demonstração dos fluxos de caixa?",
+          "resposta": "Não. A DeRE lê o balancete, conta por conta: a baixa do prêmio a receber e o pagamento do que se devia. Os fluxos de caixa juntam o prêmio de quem credita com o de quem não credita, e o manual não cita essa demonstração.",
+          "regras": [
+            "dere-nao-e-o-fluxo-de-caixa",
+            "dere-balancete-pelo-caixa",
+            "duas-bases"
+          ],
+          "tela": "dere/contas"
+        },
+        {
           "pergunta": "Parcela de apólice antiga recebida depois de 1º de março paga CBS?",
           "resposta": "Paga, em regra, porque vale a data do recebimento. A exceção é a parte que já pagou PIS e Cofins (LC 214, art. 408), que vai no código 111112401 e deve só o IBS. A página lê que essa parte é a do risco já corrido, como a fatura de fevereiro recebida em março.",
           "regras": [
@@ -175,13 +185,14 @@
           "tela": null
         },
         {
-          "pergunta": "A margem do mês ficou negativa. A dedução se perde?",
-          "resposta": "Não se perde. O excesso abate as bases positivas dos meses seguintes por até cinco anos, sem correção. No D-1199, a companhia informa como quer usar esse saldo.",
+          "pergunta": "A base do mês ficou negativa. A dedução se perde?",
+          "resposta": "Não se perde. O excesso abate os meses seguintes por até cinco anos, sem correção, mas só na mesma base. A negativa de quem não toma crédito não reduz a de quem toma. No D-1199, a companhia informa como quer usar esse saldo.",
           "regras": [
             "base-negativa",
+            "duas-bases",
             "dere-fechar-confessa"
           ],
-          "tela": "contratos/seguro/agricola"
+          "tela": "dere/mes/2027-11"
         },
         {
           "pergunta": "Achei erro depois do fechamento. Como corrigir?",
@@ -304,7 +315,7 @@
             "dere-codigos-do-seguro",
             "premio-que-ja-pagou-pis-cofins"
           ],
-          "tela": "newsletter/normas/dere-manual"
+          "tela": "dere/contas"
         },
         {
           "id": "contabil-criterio-da-estimativa",
@@ -319,6 +330,18 @@
           "tela": "newsletter/normas/susep-manual"
         },
         {
+          "id": "contabil-conta-auxiliar",
+          "fazer": "Criar a conta auxiliar que leva à DeRE o tributo de dentro do prêmio",
+          "como": "A 113111 guarda o prêmio já sem a CBS, e a base parte do total recebido. Uma conta de natureza 7, com o mesmo código de tributação, informa a diferença só no valor apurado.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "tributo-dentro-do-premio",
+            "dere-codigos-do-seguro"
+          ],
+          "tela": "dere/mes"
+        },
+        {
           "id": "contabil-ajuste-do-balancete",
           "fazer": "Tirar do balancete da DeRE a baixa de prêmio que não virou dinheiro",
           "como": "No D-1101, a baixa por cancelamento da 113111 entra no campo vAjusteCred. O recebimento lançado como estorno entra no vAjusteDebt.",
@@ -327,7 +350,7 @@
           "regras": [
             "dere-balancete-pelo-caixa"
           ],
-          "tela": null
+          "tela": "dere/mes"
         },
         {
           "id": "contabil-conferir-antes-de-pagar",
@@ -346,26 +369,26 @@
       ],
       "exemplo": {
         "titulo": "Responsabilidade civil, da estimativa à sobra",
-        "texto": "Uma clínica do Simples paga R$ 6.000 de prêmio em março de 2027. A reclamação do paciente só é paga em maio de 2029.",
+        "texto": "Uma clínica do Simples paga R$ 6.000 de prêmio em março de 2027, com o tributo dentro. A reclamação do paciente só é paga em maio de 2029.",
         "passos": [
           {
-            "texto": "Tributo estimado sobre 55% do prêmio, cobrado junto. Crédito na 211672",
-            "valor": "R$ 358,05"
+            "texto": "Tributo estimado sobre 55% do prêmio. Crédito na 211672, no recebimento",
+            "valor": "R$ 323,00"
           },
           {
-            "texto": "Prêmio menos comissão de R$ 1.200, mais rendimento de R$ 600, a 10,85%",
-            "valor": "R$ 585,90"
+            "texto": "Prêmio menos comissão de R$ 1.200, mais rendimento de R$ 600, dividido por 1,1085 e a 10,85%",
+            "valor": "R$ 528,55"
           },
           {
             "texto": "Acordo de R$ 2.100 pago em 2029 reduz, já a 11%",
-            "valor": "R$ 231,00"
+            "valor": "R$ 208,11"
           },
           {
             "texto": "Total que passou da 211672 para a 211671",
-            "valor": "R$ 354,90"
+            "valor": "R$ 320,44"
           }
         ],
-        "fim": "Sobram R$ 3,15 na 211672. O valor não vai ao resultado e reduz as próximas estimativas.",
+        "fim": "Sobram R$ 2,56 na 211672. O valor não vai ao resultado e reduz as próximas estimativas.",
         "tela": "contratos/seguro/responsabilidade",
         "regras": [
           "estimar-e-aferir",
@@ -391,7 +414,7 @@
         },
         {
           "pergunta": "Onde vai o IBS, se as contas novas citam só a CBS?",
-          "resposta": "Não há orientação da SUSEP. A página leva o IBS, de 0,10% em 2027 e 2028, nas mesmas três contas. Uma subconta para cada um ajuda, porque crédito de CBS não abate IBS.",
+          "resposta": "Não há orientação da SUSEP. A página leva o IBS, de 0,104% em 2027, nas mesmas três contas. Uma subconta para cada um ajuda, porque crédito de CBS não abate IBS.",
           "regras": [
             "leitura-das-contas",
             "cbs-so-abate-cbs"
@@ -440,7 +463,7 @@
         {
           "assunto": "Boleto do segurado",
           "hoje": "Prêmio mais IOF de 7,38%, de 0,38% ou zero, conforme o ramo.",
-          "nova": "Sem IOF para o que for pago a partir de 1º de março. No contrato novo entram IBS e CBS.",
+          "nova": "Sem IOF para o que for pago a partir de 1º de março. No contrato novo, IBS e CBS vêm dentro do prêmio.",
           "regras": [
             "iof-de-hoje",
             "inicio-em-marco",
@@ -512,6 +535,19 @@
           "tela": "newsletter/normas/susep-contratos"
         },
         {
+          "id": "financeiro-projetar-caixa",
+          "fazer": "Projetar o tributo mês a mês pelo caixa, com uma base para cada tipo de cliente",
+          "como": "Prêmio anual à vista paga tudo no mês em que entra. O sinistro só reduz quando é pago, e só na base de quem não toma crédito. Mês com base negativa não devolve dinheiro.",
+          "quando": "2027-03-01",
+          "marco": "Antes de 1º de março",
+          "regras": [
+            "da-competencia-ao-caixa",
+            "duas-bases",
+            "base-negativa"
+          ],
+          "tela": "dere/ano"
+        },
+        {
           "id": "financeiro-primeira-guia",
           "fazer": "Reservar caixa para o IBS de março e para a CBS estimada de março",
           "como": "As duas vencem em 30/04/2027, e o saldo da CBS em 31/05/2027. O ato que fixa as datas é anterior ao adiamento e pode ser ajustado.",
@@ -536,29 +572,30 @@
         }
       ],
       "exemplo": {
-        "titulo": "Residencial: cobra de um jeito, paga de outro",
+        "titulo": "Residencial: a estimativa é uma, o primeiro pagamento é outro",
         "texto": "Uma família paga R$ 650 de prêmio em março de 2027. A companhia estima o tributo sobre 46% do prêmio e não há sinistro.",
         "passos": [
           {
-            "texto": "IBS e CBS cobrados da família junto com o prêmio",
-            "valor": "R$ 32,44"
+            "texto": "Tributo estimado, dentro dos R$ 650",
+            "valor": "R$ 29,27"
           },
           {
             "texto": "Tributo apurado em março, ainda sem nada a deduzir",
-            "valor": "R$ 70,52"
+            "valor": "R$ 63,62"
           },
           {
             "texto": "Comissão de R$ 195 paga em abril reduz",
-            "valor": "R$ 21,16"
+            "valor": "R$ 19,09"
           },
           {
             "texto": "Rendimento de R$ 39 resgatado em fevereiro de 2028 soma",
-            "valor": "R$ 4,23"
+            "valor": "R$ 3,82"
           }
         ],
-        "fim": "O contrato paga R$ 53,59 e cobrou R$ 32,44. O primeiro mês pede o maior caixa, porque a comissão sai depois.",
+        "fim": "O contrato paga R$ 48,35, e a estimativa era de R$ 29,27. O primeiro mês pede o maior caixa, porque a comissão sai depois.",
         "tela": "contratos/seguro/residencial",
         "regras": [
+          "da-competencia-ao-caixa",
           "base-e-a-margem",
           "estimar-e-aferir",
           "rendimento-das-reservas"
@@ -568,8 +605,8 @@
         "erro": "Montar a guia pelo prêmio emitido.",
         "certo": "Usar prêmio recebido, comissão paga e sinistro pago no mês. A parcela em atraso só entra na base quando o dinheiro chega.",
         "regras": [
-          "base-e-a-margem",
-          "estimar-e-aferir"
+          "da-competencia-ao-caixa",
+          "base-e-a-margem"
         ]
       },
       "perguntas": [
@@ -638,14 +675,15 @@
       "id": "produtos",
       "nome": "Produtos e precificação",
       "titulo": "O preço passa a depender de quem compra, e não só do risco",
-      "resumo": "O IOF por ramo dá lugar a 10,85% sobre a margem. O tributo da proposta é estimado, porque o sinistro ainda não aconteceu. Para a empresa que toma crédito, o sinistro não entra na conta.",
+      "resumo": "O IOF por ramo acaba, e o tributo da companhia vem dentro do prêmio: 10,85% sobre a margem. O valor é estimado, porque o sinistro ainda não aconteceu. Para a empresa que toma crédito, o sinistro não entra na conta.",
       "rotina": [
         {
           "assunto": "Tributo na tarifa",
-          "hoje": "IOF do ramo sobre o prêmio: 7,38%, 0,38% ou zero.",
-          "nova": "10,85% sobre a margem estimada do produto, em 2027 e 2028.",
+          "hoje": "IOF do ramo por cima do prêmio: 7,38%, 0,38% ou zero. PIS e Cofins de 4,65% dentro dele.",
+          "nova": "Só o que vem dentro do prêmio: 10,85% sobre a margem estimada, já sem o tributo, em 2027 e 2028.",
           "regras": [
             "iof-de-hoje",
+            "pis-cofins-de-hoje",
             "aliquota-do-seguro",
             "base-e-a-margem"
           ]
@@ -708,7 +746,7 @@
         {
           "id": "produtos-ramos-sem-iof",
           "fazer": "Refazer a tarifa dos ramos com IOF zero ou de 0,38%",
-          "como": "Rural, garantia, habitacional do SFH, vida e acidentes têm pouco ou nenhum IOF para sair. Na garantia do exemplo, o tributo vai de R$ 325,50 para R$ 1.855,35.",
+          "como": "Rural, garantia, habitacional do SFH, vida e acidentes têm pouco ou nenhum IOF para sair. Na garantia do exemplo, o tributo da companhia vai de R$ 325,50 para R$ 1.673,75.",
           "quando": "2027-03-01",
           "marco": "Antes de 1º de março",
           "regras": [
@@ -741,27 +779,27 @@
         }
       ],
       "exemplo": {
-        "titulo": "Garantia: o ramo que perde o IOF zero",
+        "titulo": "Garantia: o ramo sem IOF para compensar",
         "texto": "A GCS Construções paga R$ 20.000 para garantir a entrega de uma escola ao município. A companhia cede 65% do risco em resseguro.",
         "passos": [
           {
-            "texto": "Preço final hoje, sem IOF",
+            "texto": "Preço para o cliente, hoje e em 2027, com o mesmo prêmio",
             "valor": "R$ 20.000,00"
           },
           {
-            "texto": "IBS e CBS somados ao prêmio em 2027, com margem estimada de 82%",
-            "valor": "R$ 1.779,40"
+            "texto": "PIS e Cofins da companhia hoje, já com o abatimento do resseguro",
+            "valor": "R$ 325,50"
           },
           {
-            "texto": "Preço final em 2027",
-            "valor": "R$ 21.779,40"
+            "texto": "IBS e CBS da companhia em 2027",
+            "valor": "R$ 1.673,75"
           },
           {
-            "texto": "Tributo do contrato inteiro na companhia, contra R$ 325,50 hoje",
-            "valor": "R$ 1.855,35"
+            "texto": "Reajuste que devolve o resultado, de 9,58%",
+            "valor": "R$ 1.916,07"
           }
         ],
-        "fim": "O cliente paga 8,9% a mais. O resseguro não reduz a base, e a leitura da página nega crédito ao tomador.",
+        "fim": "Não há IOF saindo da conta do cliente, então o reajuste aparece inteiro no preço. O resseguro não reduz a base, e a leitura da página nega crédito ao tomador.",
         "tela": "contratos/seguro/garantia",
         "regras": [
           "resseguro-cedido",
@@ -771,10 +809,11 @@
       },
       "erro": {
         "erro": "Trocar 7,38% por 10,85% na mesma linha da tarifa.",
-        "certo": "Aplicar 10,85% sobre a margem estimada. No residencial do exemplo, R$ 47,97 de IOF viram R$ 32,44 de IBS e CBS.",
+        "certo": "Aplicar 10,85% sobre a margem estimada, já sem o tributo. No residencial do exemplo, o cliente deixa de pagar R$ 47,97 de IOF, e o tributo da companhia vai de R$ 30,23 para R$ 48,35.",
         "regras": [
           "base-e-a-margem",
-          "iof-de-hoje"
+          "iof-de-hoje",
+          "pis-cofins-de-hoje"
         ]
       },
       "perguntas": [
@@ -797,11 +836,12 @@
         },
         {
           "pergunta": "O tributo vai por dentro ou por fora do preço?",
-          "resposta": "Por fora. A lei soma o tributo ao preço. Se a companhia fechar um valor total, com tributo dentro, a DeRE divide a base por 1,1085. Nesse caso, cada R$ 100 de sinistro ou comissão reduz R$ 9,79, e não R$ 10,85.",
+          "resposta": "O cliente paga um total, com o tributo dentro. A base não tem tributo: a DeRE soma o que entrou, tira as deduções e divide por 1,1085. Por isso cada R$ 100 de sinistro ou comissão reduz R$ 9,79, e não R$ 10,85.",
           "regras": [
+            "base-e-a-margem",
             "quanto-vale-deduzir"
           ],
-          "tela": null
+          "tela": "dere/mes"
         },
         {
           "pergunta": "Rural e garantia continuam sem tributo?",
@@ -837,7 +877,7 @@
       "rotina": [
         {
           "assunto": "Indenização paga",
-          "hoje": "A parte retida reduz PIS e Cofins em qualquer contrato.",
+          "hoje": "Reduz PIS e Cofins em qualquer contrato, sem a parte recuperada do resseguro.",
           "nova": "Reduz a base no mês do pagamento, só se o segurado não toma crédito.",
           "regras": [
             "pis-cofins-de-hoje",
@@ -948,19 +988,19 @@
         "passos": [
           {
             "texto": "Tributo sobre o prêmio recebido em abril",
-            "valor": "R$ 347,20"
+            "valor": "R$ 313,22"
           },
           {
             "texto": "Conserto de R$ 1.920 pago em agosto reduz",
-            "valor": "R$ 208,32"
+            "valor": "R$ 187,93"
           },
           {
             "texto": "Salvado de R$ 120 vendido em setembro soma",
-            "valor": "R$ 13,02"
+            "valor": "R$ 11,75"
           },
           {
             "texto": "Redução que o sinistro deixou, sobre R$ 1.800",
-            "valor": "R$ 195,30"
+            "valor": "R$ 176,18"
           }
         ],
         "fim": "Se o carro fosse de empresa que toma crédito, a redução seria zero, e o salvado também não entraria na conta.",
@@ -1172,15 +1212,15 @@
         "passos": [
           {
             "texto": "Comissão de R$ 2.400 reduz o tributo da companhia",
-            "valor": "R$ 260,40"
+            "valor": "R$ 234,91"
           },
           {
             "texto": "R$ 300 devolvidos voltam para a base",
-            "valor": "R$ 32,55"
+            "valor": "R$ 29,36"
           },
           {
             "texto": "Redução que ficou, sobre R$ 2.100",
-            "valor": "R$ 227,85"
+            "valor": "R$ 205,55"
           }
         ],
         "fim": "A dedução vale porque a apólice está no D-2252. O crédito da empresa sobre a corretagem depende do nome dela na nota.",
@@ -1282,7 +1322,7 @@
         {
           "assunto": "Preço para empresa",
           "hoje": "Prêmio mais IOF, que não volta.",
-          "nova": "Prêmio mais tributo, que a segurada do regime regular recupera.",
+          "nova": "Prêmio com o tributo dentro, que a segurada do regime regular recupera.",
           "regras": [
             "iof-de-hoje",
             "credito-do-segurado"
@@ -1347,7 +1387,7 @@
         },
         {
           "id": "comercial-linha-da-proposta",
-          "fazer": "Trocar a linha de IOF por IBS e CBS na proposta e no endosso",
+          "fazer": "Tirar a linha de IOF da proposta e do endosso e mostrar o IBS e a CBS de dentro do prêmio",
           "como": "Para quem não toma crédito, escrever que o valor é estimado. Para a empresa que toma, mostrar o tributo separado, porque é o crédito dela.",
           "quando": "2027-03-01",
           "marco": "Antes de 1º de março",
@@ -1382,19 +1422,19 @@
             "valor": "R$ 8.590,40"
           },
           {
-            "texto": "Valor cobrado em 2027, com IBS e CBS",
-            "valor": "R$ 8.642,32"
+            "texto": "Valor pago em 2027, com o mesmo prêmio e IBS e CBS dentro",
+            "valor": "R$ 8.000,00"
           },
           {
             "texto": "Crédito da loja sobre o prêmio",
-            "valor": "R$ 642,32"
+            "valor": "R$ 579,45"
           },
           {
             "texto": "Custo líquido em 2027",
-            "valor": "R$ 8.000,00"
+            "valor": "R$ 7.420,55"
           }
         ],
-        "fim": "A proposta parece maior, mas o custo cai R$ 590,40. Se a loja pagasse tudo no DAS do Simples, não teria crédito.",
+        "fim": "O custo da loja cai R$ 1.169,85. A companhia passa a pagar mais tributo e pode reajustar o prêmio. Se a loja pagasse tudo no DAS do Simples, não teria crédito.",
         "tela": "contratos/seguro/empresarial",
         "regras": [
           "credito-do-segurado",
@@ -1595,19 +1635,20 @@
           },
           {
             "texto": "A indenização de R$ 30.000 reduz o tributo pelo valor cheio",
-            "valor": "R$ 3.255,00"
+            "valor": "R$ 2.936,40"
           },
           {
             "texto": "A recuperação de R$ 18.000 da resseguradora soma ao tributo",
             "valor": "R$ 0,00"
           }
         ],
-        "fim": "O contrato fecha com base negativa de R$ 14.160, que abate outros contratos por até cinco anos.",
+        "fim": "O contrato fecha com base negativa de R$ 12.774,02. Ela abate outros contratos de quem não toma crédito, no mesmo mês ou nos seguintes.",
         "tela": "contratos/seguro/agricola",
         "regras": [
           "resseguro-cedido",
           "recuperacao-de-resseguro",
-          "base-negativa"
+          "base-negativa",
+          "duas-bases"
         ]
       },
       "erro": {
@@ -1877,7 +1918,7 @@
         {
           "assunto": "Tabela de alíquota",
           "hoje": "Uma alíquota de IOF por ramo.",
-          "nova": "Uma alíquota por ano de pagamento, com CBS e IBS separados até 2028.",
+          "nova": "Uma alíquota por ano de pagamento, dividida entre CBS, IBS do estado e IBS do município.",
           "regras": [
             "iof-de-hoje",
             "aliquota-do-seguro",
@@ -1926,7 +1967,7 @@
             "dere-ja-comecou",
             "entregas-da-dere"
           ],
-          "tela": null
+          "tela": "dere/contas"
         },
         {
           "id": "sistemas-gerar-d2252",
@@ -1939,7 +1980,7 @@
             "quanto-vale-deduzir",
             "entregas-da-dere"
           ],
-          "tela": null
+          "tela": "dere/mes"
         },
         {
           "id": "sistemas-guardar-chave",
@@ -1968,7 +2009,7 @@
         {
           "id": "sistemas-virada-do-iof",
           "fazer": "Programar a troca do IOF por IBS e CBS pela data do recebimento",
-          "como": "Recebido até 28/02/2027 leva IOF. De 1º de março em diante, 10,75% de CBS e 0,10% de IBS sobre a margem. Marcar à parte o prêmio que já pagou PIS e Cofins.",
+          "como": "Recebido até 28/02/2027 leva IOF. De 1º de março em diante, 10,746% de CBS e 0,104% de IBS sobre a margem. Marcar à parte o prêmio que já pagou PIS e Cofins.",
           "quando": "2027-03-01",
           "marco": "Antes de 1º de março",
           "regras": [
@@ -2002,7 +2043,7 @@
           },
           {
             "texto": "Tributo da vida inteira, que sai do balancete",
-            "valor": "R$ 26,04"
+            "valor": "R$ 23,48"
           }
         ],
         "fim": "O sistema precisa achar em 2028 a chave gravada em 2027. Sem ela, o registro da devolução não é aceito.",
@@ -2191,20 +2232,20 @@
         }
       ],
       "exemplo": {
-        "titulo": "Repassar o tributo à apólice da GCS Têxtil",
-        "texto": "A apólice de vida cobre 200 empregados, e a empresa paga o prêmio. A companhia quer somar IBS e CBS no meio da vigência.",
+        "titulo": "Reajustar a apólice da GCS Têxtil no meio da vigência",
+        "texto": "A apólice de vida cobre 200 empregados, e a empresa paga o prêmio. O tributo da companhia sobe, e ela quer reajustar antes da renovação.",
         "passos": [
           {
             "texto": "Custo do contrato para a empresa hoje, com IOF de 0,38%",
-            "valor": "R$ 119.251,44"
+            "valor": "R$ 119.954,10"
           },
           {
-            "texto": "Custo com IBS e CBS somados ao mesmo prêmio",
-            "valor": "R$ 123.440,33"
+            "texto": "Custo na regra nova, com o mesmo prêmio e sem IOF",
+            "valor": "R$ 119.500,00"
           },
           {
-            "texto": "Aumento que a companhia quer repassar",
-            "valor": "R$ 4.188,89"
+            "texto": "Reajuste que a companhia quer fazer, de 1,67%",
+            "valor": "R$ 1.997,49"
           },
           {
             "texto": "Aceites necessários: três quartos dos 200 segurados, ou 150 pessoas",
@@ -3099,7 +3140,7 @@
         {
           "assunto": "Tributo na nota",
           "hoje": "Só o ISS aparece como tributo do serviço.",
-          "nova": "Fora do DAS, 8,75% de CBS e 0,10% de IBS sobre a comissão menos o ISS.",
+          "nova": "Fora do DAS, 8,766% de CBS e 0,084% de IBS sobre a comissão menos o ISS.",
           "regras": [
             "aliquota-da-corretagem",
             "iss-fora-da-base"
@@ -3138,7 +3179,7 @@
         {
           "id": "gravar-codigo-010002",
           "fazer": "Gravar a classificação 010002 no cadastro do serviço 10.01",
-          "como": "No sistema de notas, trocar o código 000001, da alíquota geral de 10,5%, pelo 010002, da corretagem de 8,85%. Emitir uma nota e conferir se a CBS saiu a 8,75% e o IBS a 0,10%.",
+          "como": "No sistema de notas, trocar o código 000001, da alíquota geral de 10,5%, pelo 010002, da corretagem de 8,85%. Emitir uma nota e conferir se a CBS saiu a 8,766% e o IBS a 0,042% para o estado e 0,042% para o município.",
           "quando": "2027-01-01",
           "marco": "Na primeira nota de janeiro, para quem está fora do Simples",
           "regras": [
@@ -3208,12 +3249,12 @@
             "valor": "R$ 104,00"
           },
           {
-            "texto": "CBS de 8,75% sobre R$ 1.976",
-            "valor": "R$ 172,90"
+            "texto": "CBS de 8,766% sobre R$ 1.976",
+            "valor": "R$ 173,22"
           },
           {
-            "texto": "IBS de 0,10% sobre a mesma base",
-            "valor": "R$ 1,98"
+            "texto": "IBS de 0,042% para o estado e 0,042% para o município, sobre a mesma base",
+            "valor": "R$ 1,66"
           },
           {
             "texto": "Total que a companhia paga pela nota",
@@ -3347,7 +3388,7 @@
         {
           "id": "conferir-tributo-somado",
           "fazer": "Conferir em cada pagamento se a companhia somou o tributo à comissão",
-          "como": "Com ISS de 5%, a comissão de R$ 1.000 chega como R$ 1.084,07. Se chegou R$ 1.000, a comissão virou R$ 922,45 e o resto é tributo. Pedir a diferença antes de emitir a nota.",
+          "como": "Com ISS de 5%, a comissão de R$ 1.000 chega como R$ 1.084,08. Se chegou R$ 1.000, a comissão virou R$ 922,45 e o resto é tributo. Pedir a diferença antes de emitir a nota.",
           "quando": "2027-03-01",
           "marco": "Do primeiro extrato de março em diante",
           "regras": [
@@ -3452,8 +3493,8 @@
         ]
       },
       "erro": {
-        "erro": "Tratar os R$ 1.084,07 que entraram como comissão e gastar o dinheiro da guia.",
-        "certo": "Lançar R$ 1.000 em receita e R$ 84,07 em tributos a recolher. Esse valor só passa pela conta da corretora.",
+        "erro": "Tratar os R$ 1.084,08 que entraram como comissão e gastar o dinheiro da guia.",
+        "certo": "Lançar R$ 1.000 em receita e R$ 84,08 em tributos a recolher. Esse valor só passa pela conta da corretora.",
         "regras": [
           "somado-ou-contido",
           "aliquota-da-corretagem"
@@ -3488,7 +3529,7 @@
         },
         {
           "pergunta": "O tributo muda de uma cidade para outra?",
-          "resposta": "Muda pouco, por causa do ISS. Ele sai da base, então cidade com ISS menor tem CBS e IBS maiores. Na comissão de R$ 1.000, o tributo somado é de R$ 84,07 com ISS de 5% e de R$ 86,73 com ISS de 2%.",
+          "resposta": "Muda pouco, por causa do ISS. Ele sai da base, então cidade com ISS menor tem CBS e IBS maiores. Na comissão de R$ 1.000, o tributo somado é de R$ 84,08 com ISS de 5% e de R$ 86,73 com ISS de 2%.",
           "regras": [
             "iss-fora-da-base",
             "iss-do-municipio"
@@ -3520,7 +3561,7 @@
         {
           "assunto": "Imposto na proposta",
           "hoje": "IOF de 7,38% na regra geral e de 0,38% em vida e acidentes.",
-          "nova": "CBS e IBS de 10,85% sobre a margem da companhia, e não sobre o prêmio inteiro.",
+          "nova": "CBS e IBS dentro do prêmio, de 10,85% sobre a margem da companhia, e não sobre o prêmio inteiro.",
           "regras": [
             "iof-de-hoje",
             "aliquota-do-seguro",
@@ -3627,43 +3668,42 @@
         {
           "id": "resposta-para-vida-em-grupo",
           "fazer": "Preparar a conversa de vida em grupo, em que a conta tende a subir",
-          "como": "O IOF de hoje é de só 0,38%, e o tributo novo incide sobre a margem. No exemplo de 200 empregados, o total vai de R$ 119.251,44 para R$ 123.440,33, com o prêmio igual.",
+          "como": "O IOF de hoje é de só 0,38%, e o fim dele quase não aparece. No exemplo de 200 empregados, a companhia passa a pagar R$ 1.351,48 a mais por ano e tende a pedir reajuste.",
           "quando": "2027-03-01",
           "marco": "Antes de 1º de março",
           "regras": [
             "iof-de-hoje",
-            "base-e-a-margem",
-            "exemplos-ficticios"
+            "base-e-a-margem"
           ],
           "tela": "contratos/seguro/vida-em-grupo"
         }
       ],
       "exemplo": {
         "titulo": "Quanto a GCS Móveis paga pelo seguro da loja",
-        "texto": "A empresa está no regime regular e o prêmio sem tributo é de R$ 8.000, antes e depois de março. A corretora está no lucro presumido.",
+        "texto": "A empresa está no regime regular e o prêmio é de R$ 8.000, antes e depois de março. A corretora está no lucro presumido.",
         "passos": [
           {
             "texto": "Hoje: prêmio mais IOF de 7,38%",
             "valor": "R$ 8.590,40"
           },
           {
-            "texto": "De março em diante: prêmio mais CBS e IBS",
-            "valor": "R$ 8.642,32"
+            "texto": "De março em diante: o mesmo prêmio, com CBS e IBS dentro",
+            "valor": "R$ 8.000,00"
           },
           {
             "texto": "Crédito que a empresa toma do prêmio",
-            "valor": "R$ 642,32"
+            "valor": "R$ 579,45"
           },
           {
             "texto": "Custo do seguro depois desse crédito",
-            "valor": "R$ 8.000,00"
+            "valor": "R$ 7.420,55"
           },
           {
             "texto": "Crédito da corretagem, pela nota da corretora",
             "valor": "R$ 174,88"
           }
         ],
-        "fim": "O boleto sobe R$ 51,92 e o custo cai R$ 590,40. Quem olha só o boleto acha que o seguro ficou mais caro.",
+        "fim": "O custo cai R$ 1.169,85 se a companhia mantiver o prêmio. O tributo dela sobe, então o reajuste pode vir na renovação.",
         "tela": "contratos/seguro/empresarial",
         "regras": [
           "iof-de-hoje",
@@ -3685,7 +3725,7 @@
       "perguntas": [
         {
           "pergunta": "O seguro da pessoa física vai ficar mais barato?",
-          "resposta": "Depende do ramo e do preço da companhia. No automóvel de exemplo, com o prêmio igual, o total cai de R$ 3.436,16 para R$ 3.290,27. Em vida em grupo ele sobe, porque o IOF de hoje é de só 0,38%. Sem a cotação de março, não dá para prometer queda.",
+          "resposta": "Depende do ramo e do preço da companhia. No automóvel de exemplo, com o prêmio igual, o total cai de R$ 3.436,16 para R$ 3.200, porque o IOF acaba. A companhia passa a pagar mais tributo e pode reajustar. Em vida, o IOF já era de só 0,38%. Sem a cotação de março, não dá para prometer queda.",
           "regras": [
             "iof-de-hoje",
             "base-e-a-margem",
@@ -3827,7 +3867,7 @@
         {
           "id": "contas-com-o-contador",
           "fazer": "Combinar com o contador as contas de CBS e IBS",
-          "como": "Três pontos: tributo da nota no passivo, crédito de compra fora da despesa e CBS separada de IBS, porque um não abate o outro. A nota de R$ 1.084,07 é receita de R$ 1.000.",
+          "como": "Três pontos: tributo da nota no passivo, crédito de compra fora da despesa e CBS separada de IBS, porque um não abate o outro. A nota de R$ 1.084,08 é receita de R$ 1.000.",
           "quando": "2027-03-01",
           "marco": "Antes de 1º de março",
           "regras": [

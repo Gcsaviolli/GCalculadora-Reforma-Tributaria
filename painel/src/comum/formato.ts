@@ -9,8 +9,8 @@ const sinal = (x: number, texto: string) => (x < 0 && /[1-9]/.test(texto) ? `−
 export const reais = (x: number, casas = 2) => sinal(x, `R$${NB}${num(Math.abs(x), casas)}`);
 export const milhares = (x: number) => sinal(x, num(Math.abs(x) / 1000));
 export const pct = (x: number, casas = 1) => `${num(x * 100, casas)}%`;
-/** Alíquota só com as casas que ela tem: 5%, 2,5%, 10,85%. */
-export const taxa = (x: number) => `${(x * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`;
+/** Alíquota só com as casas que ela tem: 5%, 2,5%, 10,85%. Separadas, CBS e IBS têm três: 10,746% e 0,052%. */
+export const taxa = (x: number, casas = 2) => `${(x * 100).toLocaleString('pt-BR', { maximumFractionDigits: casas })}%`;
 export const comSinal = (x: number, f: (v: number) => string = reais) => (x < 0 ? `−${NB}` : x > 0 ? `+${NB}` : '') + f(Math.abs(x));
 export const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 

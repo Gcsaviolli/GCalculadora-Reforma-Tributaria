@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from motor.base import diario, lancamento, r2, tributo
-from motor.regras import aliquota_corretagem, aliquota_do_servico, aliquota_financeira, carregar_aliquotas, fracao_iss
+from motor.regras import aliquota_corretagem, aliquota_do_servico, aliquota_financeira, carregar_aliquotas, fracao_iss, ibs_fora_do_das
 
 REGIMES = ("pf", "simples", "hibrido", "presumido", "real")
 MODOS = ("fora", "dentro")
@@ -34,10 +34,10 @@ def simples_nacional(receita_anual: float, ano: int) -> dict[str, Any] | None:
 
 
 def _separar(valor: float, total: float, do_ibs: float | None) -> tuple[float | None, float | None]:
-    """Divide o tributo em CBS e IBS só quando a divisão está na norma."""
+    """Divide o tributo em CBS e IBS só quando a divisão está na norma. O IBS são duas metades iguais, do estado e do município."""
     if do_ibs is None:
         return None, None
-    ibs = r2(valor * do_ibs / total)
+    ibs = r2(2 * r2(valor * do_ibs / 2 / total))
     return r2(valor - ibs), ibs
 
 
@@ -95,7 +95,7 @@ def calcular_corretor(
         if not atual and regime == "hibrido":
             guia = efetiva - s["aliquota_ibs_cbs"]
         elif not atual:
-            ibs_extra = regras["simples_anexo_iii"]["ibs_fora_sexta_faixa"] * (1 - iss_fora) if s["iss_fora"] else 0.0
+            ibs_extra = ibs_fora_do_das(ano) * (1 - iss_fora) if s["iss_fora"] else 0.0
             guia = efetiva + ibs_extra
             credito_das = s["aliquota_ibs_cbs"] + ibs_extra
         destaca = not atual and regime == "hibrido"
@@ -198,20 +198,21 @@ def _diario_corretor(x: dict[str, Any], tributo_devolvido: float, com_credito_de
 def calcular_nota(comissao: float, regime: str, ano: int = 2027, aliquota_iss: float = 0.05, modo: str = "fora", iss_da_base: float | None = None, destaca: bool = True) -> dict[str, float]:
     """Uma nota de comissão, com cada tributo arredondado como no código da Receita."""
     a = aliquota_financeira(ano)
-    if a["ibs"] is None:
-        raise ValueError("A nota pede CBS e IBS separados, e a divisão só foi localizada até 2028")
+    if a["ibs_com_iss"] is None:
+        raise ValueError("A nota pede CBS e IBS separados, e a divisão só vai até 2028")
     fracao = aliquota_iss * fracao_iss(ano) if iss_da_base is None else iss_da_base
-    aliq_cbs = round(aliquota_corretagem(ano) - a["ibs"], 6)
     valor = r2(comissao)
     if destaca and modo == "dentro":
         valor = r2(comissao / (1 + aliquota_corretagem(ano) * (1 - fracao)))
     iss = 0.0 if regime == "simples" else tributo(valor, fracao)
     base = r2(valor - iss)
-    ibs = tributo(base, a["ibs"]) if destaca else 0.0
+    # O IBS do estado e o do município ocupam campos próprios na nota, cada um com o seu arredondamento.
+    metade = tributo(base, a["ibs_com_iss"] / 2) if destaca else 0.0
+    ibs = r2(2 * metade)
     if not destaca:
         cbs = 0.0
     elif modo == "dentro":
         cbs = r2(comissao - valor - ibs)
     else:
-        cbs = tributo(base, aliq_cbs)
-    return {"valor": valor, "iss": iss, "base": base, "cbs": cbs, "ibs": ibs, "total": r2(valor + cbs + ibs)}
+        cbs = tributo(base, a["cbs_com_iss"])
+    return {"valor": valor, "iss": iss, "base": base, "cbs": cbs, "ibs": ibs, "ibs_estadual": metade, "ibs_municipal": metade, "total": r2(valor + cbs + ibs)}

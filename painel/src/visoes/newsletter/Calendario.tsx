@@ -5,13 +5,14 @@ import { Bloco, BotaoAgenda, BotaoCompartilhar, BotaoImprimir, Dobra, Pagina, Se
 import { BaseLegal } from '../../componentes/Regras';
 import { Fontes, Selo } from '../../componentes/Selos';
 import type { Grau } from '../../comum/catalogos';
-import { num, pct } from '../../comum/formato';
+import { num, pct, taxa } from '../../comum/formato';
 import { agendaDasDatas } from '../../comum/noticias';
 import type { Abrir } from '../../comum/rotas';
 import { aliquotaCorretagem, aliquotaFinanceira, ANOS, fracaoIss } from '../../motor/regras';
 
 type Evento = (typeof tempo.eventos)[number];
 const LINHAS = ANOS.map((ano) => ({ ano, seguro: aliquotaFinanceira(ano).total, corretagem: aliquotaCorretagem(ano), iss: fracaoIss(ano) }));
+const DE_2027 = aliquotaFinanceira(2027);
 const emPontos = (x: number) => Math.round(x * 10_000) / 100;
 const doAno = (ano: number) => tempo.eventos.filter((e) => e.ano === ano);
 
@@ -63,7 +64,7 @@ export function Calendario({ abrir }: { abrir: Abrir }) {
             ]}
           />
         </div>
-        <p className="apoio">Em 2027 a cobrança começa em março. A divisão entre CBS e IBS só está definida para 2027 e 2028: no seguro, 10,75% e 0,10%. <BaseLegal regras={['aliquota-do-seguro', 'aliquota-da-corretagem', 'iss-diminui', 'divisao-ate-2028']} /></p>
+        <p className="apoio">Em 2027 a cobrança começa em março. A divisão entre CBS e IBS sai por ato, ano a ano. A de 2027 é de {taxa(DE_2027.cbs!, 3)} e {taxa(DE_2027.ibs!, 3)} no seguro, e de {taxa(DE_2027.cbs_com_iss!, 3)} e {taxa(DE_2027.ibs_com_iss!, 3)} na corretagem. <BaseLegal regras={['aliquota-do-seguro', 'aliquota-da-corretagem', 'iss-diminui', 'divisao-ate-2028', 'divisao-de-2028']} /></p>
       </Bloco>
       <Bloco titulo="2027, prazo por prazo" intro="É o ano com mais datas. As que vencem até março pedem ação agora."><Eventos itens={doAno(2027)} /></Bloco>
       <Bloco titulo="De 2028 a 2033"><Eventos itens={ANOS.filter((a) => a > 2027).flatMap(doAno)} /></Bloco>

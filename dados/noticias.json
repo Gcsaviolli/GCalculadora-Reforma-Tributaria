@@ -1,6 +1,6 @@
 {
   "edicao": 0,
-  "atualizado_em": "2026-12-27",
+  "atualizado_em": "2026-12-30",
   "proximas_datas": [
     {
       "data": "2026-12-31",
@@ -89,6 +89,69 @@
     }
   ],
   "itens": [
+    {
+      "id": "ed0-ato-29",
+      "data": "2026-12-29",
+      "data_texto": "29/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 29",
+      "tier": 1,
+      "titulo": "Sai a divisão oficial de 2027: no seguro, 10,746% de CBS e 0,104% de IBS",
+      "resumo": "A soma de 10,85% já estava na lei e não muda. O ato diz quanto vai para cada tributo. Na corretagem, que também paga ISS, são 8,766% de CBS e 0,084% de IBS. Metade do IBS é do estado e metade é do município.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 29",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras"
+      ],
+      "situacao": "Vale de 1º de janeiro a 31 de dezembro de 2027",
+      "efeito_pagina": "A DeRE, as contas e a nota da comissão já usam a divisão nova. O total muda só em centavos, pelo arredondamento de cada parte.",
+      "aba": "dere/mes",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-29"
+      ]
+    },
+    {
+      "id": "ed0-ato-28",
+      "data": "2026-12-29",
+      "data_texto": "29/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Ato Conjunto RFB/CGIBS 28",
+      "tier": 1,
+      "titulo": "Programa de conformidade de 2026 segue até 28 de fevereiro",
+      "resumo": "As regras do programa de 2026 passam a cobrir janeiro e fevereiro de 2027, enquanto valer o adiamento homologado pelo STF. Quem for avisado de inconsistência nos dados pode corrigir até 28 de fevereiro.",
+      "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf",
+      "fontes": [
+        {
+          "nome": "Ato Conjunto RFB/CGIBS 28",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf"
+        }
+      ],
+      "grau": "norma",
+      "grupo": "lei",
+      "verticais": [
+        "corretores",
+        "seguradoras",
+        "resseguradoras"
+      ],
+      "situacao": "Vale até 28/02/2027",
+      "efeito_pagina": "Nenhuma conta muda. A cobrança continua marcada para 1º de março.",
+      "aba": "newsletter/calendario",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "ato-conjunto-28"
+      ]
+    },
     {
       "id": "ed0-susep-manual",
       "data": "2026-12-24",
@@ -408,8 +471,8 @@
         "seguradoras"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "O rendimento aparece como etapa própria e soma na base do seguro.",
-      "aba": "contratos/seguro/residencial",
+      "efeito_pagina": "O rendimento soma na base de cada mês, contado pelos dias em que o ativo garantiu provisões.",
+      "aba": "dere/mes",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -480,6 +543,41 @@
       "checagem_manual": false,
       "normas": [
         "receita-perguntas"
+      ]
+    },
+    {
+      "id": "ed0-cosit-229",
+      "titulo": "Receita: provisão que diminui volta para a base de PIS e Cofins",
+      "data": "2026-12-16",
+      "data_texto": "16/12",
+      "fonte_id": "curadoria",
+      "fonte_nome": "Atlas Público",
+      "tier": 2,
+      "resumo": "A Solução de Consulta Cosit 229 trata de operadora de plano de saúde. A reversão da provisão técnica não sai da base, porque o valor já tinha sido retirado quando a provisão foi constituída.",
+      "url": "https://atlaspublico.com.br/noticias/receita-federal-veda-exclusao-de-reversao-de-provisoes-111385",
+      "fontes": [
+        {
+          "nome": "Atlas Público",
+          "url": "https://atlaspublico.com.br/noticias/receita-federal-veda-exclusao-de-reversao-de-provisoes-111385"
+        },
+        {
+          "nome": "Contadores.cnt",
+          "url": "https://www.contadores.cnt.br/noticias/tecnicas/2026/12/17/receita-decide-que-reversao-de-provisoes-tecnicas-de-operadora-de-planos-de-saude-nao-pode-ser-excluida-da-base-de-calculo-de-pis-pasep-e-cofins.html"
+        }
+      ],
+      "grau": "imprensa",
+      "grupo": "imprensa",
+      "verticais": [
+        "seguradoras"
+      ],
+      "situacao": "Lida em notícia",
+      "efeito_pagina": "Reforça a conta de hoje: o prêmio paga PIS e Cofins à medida que a provisão diminui. Levar a mesma lógica ao seguro é leitura desta página.",
+      "aba": "geral/resumo",
+      "selo": "contorno",
+      "checagem_manual": false,
+      "normas": [
+        "cosit-229",
+        "lei-9718"
       ]
     },
     {
@@ -574,8 +672,8 @@
         "resseguradoras"
       ],
       "situacao": "Em vigor",
-      "efeito_pagina": "Nenhuma conta muda. É a DeRE que comprova as deduções usadas nos exemplos.",
-      "aba": "contratos/creditos",
+      "efeito_pagina": "A visão DeRE lista cada evento com o prazo e o que ele leva.",
+      "aba": "dere/contas",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [
@@ -720,8 +818,8 @@
       "fonte_id": "curadoria",
       "fonte_nome": "Manual da DeRE 1.4.0",
       "tier": 1,
-      "titulo": "Manual da DeRE 1.4.0 traz a alíquota do seguro",
-      "resumo": "O manual da declaração mensal dos regimes específicos confirma 10,85% em 2027: 10,75% de CBS e 0,10% de IBS.",
+      "titulo": "Manual da DeRE 1.4.0 mostra como montar a base do seguro",
+      "resumo": "O manual dá um código de tributação a cada conta do balancete e separa quem toma crédito de quem não toma. O prêmio conta na baixa do recebimento, e a soma é dividida por 1 mais a alíquota. Em 2027 são 10,85%.",
       "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf",
       "fontes": [
         {
@@ -736,8 +834,8 @@
         "resseguradoras"
       ],
       "situacao": "Orientação",
-      "efeito_pagina": "Confirma a alíquota usada em todas as etapas de 2027.",
-      "aba": "contratos/seguro/habitacional",
+      "efeito_pagina": "A visão DeRE monta o balancete e os eventos de doze meses, de março de 2027 a fevereiro de 2028.",
+      "aba": "dere/mes",
       "selo": "contorno",
       "checagem_manual": false,
       "normas": [

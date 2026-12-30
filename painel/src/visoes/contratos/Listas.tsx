@@ -9,12 +9,11 @@ import type { Frente } from '../../motor/vida';
 const SEGUROS = listaDe('seguradora');
 const RESSEGUROS = listaDe('resseguradora');
 const VENDAS = vendasPorTipo();
-const juntar = (nomes: string[]) => (nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}` : nomes.join(''));
 
 function Lista({ frente, itens, teto, abrir }: { frente: Frente; itens: NaLista[]; teto: number; abrir: Abrir }) {
   return (
     <>
-      <p className="regua-da-lista"><span aria-hidden="true">Contrato</span><span>Tributo por R$&nbsp;100 de prêmio, hoje e na regra nova</span></p>
+      <p className="regua-da-lista"><span aria-hidden="true">Contrato</span><span>Tributo da {frente} por R$&nbsp;100 de prêmio, hoje e na regra nova</span></p>
       <ul className="lista-de-contratos">
         {itens.map(({ p, hoje, nova }) => (
           <li key={p.id}>
@@ -33,22 +32,22 @@ function Lista({ frente, itens, teto, abrir }: { frente: Frente; itens: NaLista[
 const tetoDe = (l: NaLista[]) => Math.max(...l.flatMap((x) => [x.hoje, x.nova]));
 
 export function Seguros({ abrir }: { abrir: Abrir }) {
-  const porDiferenca = [...SEGUROS].sort((a, b) => a.nova - a.hoje - (b.nova - b.hoje));
-  const cai = porDiferenca.filter((l) => l.x.diferenca < 0);
-  const sobe = porDiferenca.filter((l) => l.x.diferenca >= 0).reverse();
-  const recuperam = sobe.filter((l) => l.x.credito_do_cliente > 0).map((l) => l.p.nome.toLowerCase());
+  const porDiferenca = [...SEGUROS].sort((a, b) => b.nova - b.hoje - (a.nova - a.hoje));
+  const credita = porDiferenca.filter((l) => l.p.perfil === 'com_credito');
+  const naoCredita = porDiferenca.filter((l) => l.p.perfil !== 'com_credito');
+  const sobem = SEGUROS.filter((l) => l.x.diferenca > 0).length;
   const teto = tetoDe(SEGUROS);
   return (
-    <Pagina titulo={`Em ${cai.length} de ${SEGUROS.length} seguros, o contrato paga menos tributo`} guia="Cada contrato vai da proposta ao último pagamento, pela regra de hoje e pela nova. Abra um deles para ver etapa por etapa, com os lançamentos, e troque os valores pelos seus.">
-      <Bloco titulo={`O tributo cai em ${cai.length}`} intro="Acaba o IOF de 7,38%, ou a indenização foi maior que o prêmio. Nesse último caso, o valor fica negativo e reduz o tributo dos outros contratos."><Lista frente="seguradora" itens={cai} teto={teto} abrir={abrir} /></Bloco>
-      <Bloco titulo={`O tributo sobe em ${sobe.length}`} intro={`Hoje o IOF é baixo ou zero, ou o resseguro leva o risco e deixa de reduzir a base. Em ${juntar(recuperam)}, a empresa segurada recupera o tributo como crédito.`}><Lista frente="seguradora" itens={sobe} teto={teto} abrir={abrir} /></Bloco>
+    <Pagina titulo={`Em ${sobem} de ${SEGUROS.length} seguros, o tributo da companhia sobe`} guia="Cada contrato vai da proposta ao último pagamento, pela regra de hoje e pela nova. Abra um deles para ver etapa por etapa, com os lançamentos, e troque os valores pelos seus. O IOF, que é do cliente, aparece dentro de cada contrato.">
+      <Bloco titulo="Cliente que não toma crédito" intro="A indenização paga reduz a base, e por isso o contrato sem sinistro paga mais. No agrícola a indenização passou do prêmio: o valor fica negativo e reduz a base de outros contratos do mesmo tipo de cliente."><Lista frente="seguradora" itens={naoCredita} teto={teto} abrir={abrir} /></Bloco>
+      <Bloco titulo="Cliente que toma crédito" intro="A indenização não reduz a base, e o tributo da companhia sobe mais. Em troca, a empresa segurada recupera esse tributo."><Lista frente="seguradora" itens={credita} teto={teto} abrir={abrir} /></Bloco>
       <p className="apoio ao-fim">{AVISO}</p>
       <Seguir
         abrir={abrir}
         passos={[
+          { para: 'dere/mes', texto: 'Todos os contratos de um mês juntos, como a lei manda apurar.' },
           { para: 'contratos/creditos', texto: 'Gasto por gasto, o que abate a base e o que vira crédito.' },
           { para: 'executivo/impacto/seguradora', nome: 'A companhia inteira', texto: 'O efeito da carteira toda em tributo, lucro, preço e caixa.' },
-          { para: 'contratos/calcular/seguradora', nome: 'Calcular um mês', texto: 'A apuração do mês com os seus números.' },
         ]}
       />
     </Pagina>

@@ -25,6 +25,7 @@ const PRINCIPAIS: CampoDoMes<keyof Entrada>[] = [
 ];
 const OUTROS: CampoDoMes<keyof Entrada>[] = [
   { id: 'retrocessao', nome: 'Retrocessão', dica: 'Repassada a outra resseguradora.', onde: ['resseguradora', 'Prêmio aceito e retrocessão'] },
+  { id: 'aumento_ppng', nome: 'Parte que foi para a provisão', dica: 'O risco que ainda vai correr.', onde: ['resseguradora', 'Parte que foi para a provisão'] },
   { id: 'comissoes', nome: 'Comissão às cedentes', dica: 'Prevista no contrato.' },
   { id: 'fracao_regular', nome: 'Fornecedores do regime regular', dica: 'São os que dão crédito cheio.', onde: ['resseguradora', 'Fornecedores no regime regular'], unidade: '%' },
 ];
@@ -65,7 +66,7 @@ export function CalcularResseguradora({ exemplo, comecarPor, troca, abrir }: Pro
             <Lista rotulo="Tipo de resseguradora" dica="Está no cadastro da SUSEP." valor={valores.tipo} mudar={(tipo) => mudar({ tipo })} opcoes={TIPOS.map(([, nome], i) => [i, nome] as const)} />
           </div>
           <Campos lista={PRINCIPAIS} valores={valores} mudar={mudar} />
-          <Dobra titulo="Mais campos" nota="Retrocessão, comissão e fornecedores"><Campos lista={OUTROS} valores={valores} mudar={mudar} /></Dobra>
+          <Dobra titulo="Mais campos" nota="Retrocessão, provisão, comissão e fornecedores"><Campos lista={OUTROS} valores={valores} mudar={mudar} /></Dobra>
         </Painel>
         <Bloco titulo="A conta do mês" intro={credita ? 'A alíquota zero não é isenção. A diferença é que o crédito das compras continua valendo.' : 'O prêmio fica com alíquota zero. O crédito das compras fica fora, porque não foi localizada orientação para este tipo.'}>
           <DuasContas contas={contas} tituloNovo="Pela regra nova" />
@@ -76,7 +77,7 @@ export function CalcularResseguradora({ exemplo, comecarPor, troca, abrir }: Pro
           notaDosLancamentos="Com os códigos do elenco da SUSEP"
           plano={PLANO}
           baixar={baixar}
-          regras={['resseguro-aliquota-zero', 'resseguro-mantem-credito', 'resseguro-sem-credito-ao-comprador', 'tipos-de-resseguradora', 'pis-cofins-supervisionadas', 'admitida-paga-como-local', 'resseguro-ao-exterior-hoje', 'intermediacao-hoje', 'comissao-a-cedente', 'aliquota-geral', 'quando-nasce-o-credito', 'saldo-credor-da-resseguradora', 'contas-da-cbs', 'leitura-das-contas', 'exemplos-ficticios']}
+          regras={['resseguro-aliquota-zero', 'resseguro-mantem-credito', 'resseguro-sem-credito-ao-comprador', 'tipos-de-resseguradora', 'pis-cofins-supervisionadas', 'premio-ganho', 'admitida-paga-como-local', 'resseguro-ao-exterior-hoje', 'intermediacao-hoje', 'comissao-a-cedente', 'aliquota-geral', 'quando-nasce-o-credito', 'saldo-credor-da-resseguradora', 'contas-da-cbs', 'leitura-das-contas', 'exemplos-ficticios']}
         />
       </div>
       <Seguir

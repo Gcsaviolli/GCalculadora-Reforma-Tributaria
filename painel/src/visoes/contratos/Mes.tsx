@@ -72,9 +72,9 @@ export function DuasContas({ contas: [hoje, nova], tituloNovo }: { contas: Conta
 }
 
 /** Para quem confere e lança: a conta aberta, os lançamentos e o efeito no resultado. */
-export function ParaConferir({ passos, lancamentos, notaDosLancamentos, plano, regras, baixar }: { passos: Passo[]; lancamentos: Lancamento[]; notaDosLancamentos: string; plano: Record<string, ContaDoPlano>; regras: string[]; baixar: () => void }) {
+export function ParaConferir({ passos, lancamentos, notaDosLancamentos, plano, regras, baixar }: { passos: Passo[]; lancamentos: Lancamento[]; notaDosLancamentos?: string; plano: Record<string, ContaDoPlano>; regras: string[]; baixar: () => void }) {
   return (
-    <Bloco titulo="Para conferir e lançar" acoes={<button type="button" className="botao leve" onClick={baixar}><Icone nome="baixar" />Baixar a conta</button>}>
+    <Bloco titulo={lancamentos.length ? 'Para conferir e lançar' : 'Para conferir'} acoes={<button type="button" className="botao leve" onClick={baixar}><Icone nome="baixar" />Baixar a conta</button>}>
       <Dobra titulo="A conta passo a passo" nota="Cada número, o motivo e a regra"><PassoAPasso passos={passos} /></Dobra>
       {lancamentos.length > 0 && (
         <>

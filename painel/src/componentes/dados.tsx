@@ -128,15 +128,15 @@ export interface Lado {
   texto: string;
   nota?: string;
 }
-/** Quem desce para a esquerda, quem sobe para a direita, na mesma régua. */
-export function Divergente({ itens, titulo, desce, sobe }: { itens: Lado[]; titulo: string; desce: string; sobe: string }) {
+/** Quem desce para a esquerda, quem sobe para a direita, na mesma régua. Em preço e tributo, subir é ruim. Em ganho, é bom. */
+export function Divergente({ itens, titulo, desce, sobe, subirEBom = false }: { itens: Lado[]; titulo: string; desce: string; sobe: string; subirEBom?: boolean }) {
   const teto = Math.max(...itens.map((x) => Math.abs(x.valor)), 1e-9);
   return (
     <div className="divergente" role="group" aria-label={titulo}>
       <p className="eixo" aria-hidden="true"><span>{desce}</span><span>{sobe}</span></p>
       <ul>
         {itens.map((x) => (
-          <li key={x.id} className={x.valor > 0 ? 'ruim' : 'bom'}>
+          <li key={x.id} className={x.valor > 0 === subirEBom ? 'bom' : 'ruim'}>
             <span className="nome">{x.nome}{x.nota && <small>{x.nota}</small>}</span>
             <span className="pista" aria-hidden="true"><i style={estilo(x.valor > 0 ? { left: '50%', width: `${(x.valor / teto) * 50}%` } : { right: '50%', width: `${(-x.valor / teto) * 50}%` })} /></span>
             <b>{x.texto}</b>

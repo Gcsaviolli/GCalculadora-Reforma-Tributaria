@@ -22,12 +22,19 @@ from motor.corretor import REGIMES  # noqa: E402
 from motor.vida import carregar_movimentos  # noqa: E402
 
 TOLERANCIA = 1e-9
+COMPANHIA = json.loads((RAIZ / "dados/companhia.json").read_text(encoding="utf-8"))["contas"]
+RITMO = json.loads((RAIZ / "dados/dere.json").read_text(encoding="utf-8"))
 #: Entradas que os dois motores precisam recusar.
 INVALIDAS: list[tuple[str, dict[str, Any]]] = [
     *(("calcular_corretor", {"comissao": 100, **x}) for x in ({"comissao": 0}, {"aliquota_iss": 0.06}, {"aliquota_iss": -0.01}, {"estorno": 100}, {"estorno": -1}, {"ano": 2034}, {"servico": "comum"}, {"regime": "pf", "ano": 2028, "servico": "comum"})),
     *(("comparar_autonomo", {"comissao": 5000, **x}) for x in ({"comissao": 0}, {"ano": 2028}, {"pro_labore": -1}, {"contador": -1})),
     ("calcular_nota", {"comissao": 100, "regime": "pf", "ano": 2029}),
-    *(("calcular_carteira", {"premios": 100, "sinistros": 50, "comissoes": 10, **x}) for x in ({"participacao_pj": 1.1}, {"pj_com_credito": -0.1}, {"indenizacao_pj": 0}, {"comissao_pj": 0})),
+    *(("calcular_carteira", {"premios": 100, "sinistros": 50, "comissoes": 10, **x}) for x in ({"participacao_pj": 1.1}, {"pj_com_credito": -0.1}, {"indenizacao_pj": 0}, {"comissao_pj": 0}, {"reajuste": -1})),
+    *(("valor_apurado", x) for x in ({"lado": "X", "debito": 1, "credito": 1}, {"lado": "D", "debito": 10, "credito": 0, "ajuste_debito": 11}, {"lado": "C", "debito": 0, "credito": 10, "ajuste_credito": 11})),
+    *(("rendimento_apurado", {"recebido": 1, "resgatado": 1, **x}) for x in ({"dias_em_cobertura": 31, "dias_em_carteira": 30}, {"dias_em_cobertura": 0, "dias_em_carteira": 0}, {"dias_em_cobertura": -1, "dias_em_carteira": 30})),
+    ("fechar_base", {"receitas": 100, "deducoes": 0, "ano": 2029, "transicao": 10}),
+    *(("calcular_seguradora", {"premios_recebidos": 100, "parte_com_credito": x}) for x in (1.1, -0.1)),
+    ("calcular_vida", {"frente": "seguradora", "perfil": "sem_credito", "etapas": [{"ano": 2027, "corrido": [2, 1], "movimentos": [["premio", 10]]}]}),
 ]
 
 
@@ -67,23 +74,36 @@ def montar_casos() -> list[dict[str, Any]]:
         p, ano = reais(5e6), sorteio.choice(ANOS)
         compras = {"compras_pagas": reais(p * 0.1), "fracao_regular": round(sorteio.random(), 2)}
         caso("credito_de_compras", **compras)
-        caso("calcular_seguradora", premios=p, sinistros_sem_credito=reais(p * 0.9), sinistros_com_credito=reais(p * 0.1), salvados=reais(p * 0.05), comissoes=reais(p * 0.3), restituicoes=reais(p * 0.05), cosseguro_cedido=reais(p * 0.05), resseguro_cedido=reais(p * 0.2), recuperacao_resseguro=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), fracao_sem_credito=round(sorteio.random(), 2), base_negativa_anterior=reais(p * 0.05), ano=ano, **compras)
-        caso("calcular_resseguradora", premios_aceitos=p, retrocessao=reais(p * 1.1), sinistros=reais(p), comissoes=reais(p * 0.3), tipo=sorteio.choice(tipos), **compras)
+        caso("calcular_seguradora", premios_recebidos=p, premios_emitidos=sorteio.choice([None, reais(p * 2)]), aumento_ppng=round(sorteio.uniform(-0.3, 0.6) * p, 2), parte_com_credito=sorteio.choice([0, 1, round(sorteio.random(), 2)]), sinistros_sem_credito=reais(p * 0.9), sinistros_com_credito=reais(p * 0.1), salvados=reais(p * 0.05), comissoes=reais(p * 0.3), restituicoes=reais(p * 0.05), cosseguro_cedido=reais(p * 0.05), resseguro_cedido=reais(p * 0.2), recuperacao_resseguro=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), base_negativa_anterior=reais(p * 0.05), ano=ano, **compras)
+        caso("fechar_base", receitas=p, deducoes=reais(p * 1.4), ano=ano, transicao=sorteio.choice([0, reais(p * 0.2)]) if ano < 2029 else 0, aplicacoes=reais(p * 0.1), negativa_ibs=reais(p * 0.2), negativa_cbs=reais(p * 0.2))
+        caso("pis_cofins_do_mes", emitidos=p, aumento_ppng=round(sorteio.uniform(-0.3, 0.8) * p, 2), indenizacoes=reais(p * 0.7), cedidos=reais(p * 0.2))
+        caso("valor_apurado", lado=sorteio.choice("DC"), debito=(d := reais(p)), credito=(c := reais(p)), ajuste_debito=reais(d), ajuste_credito=reais(c))
+        caso("rendimento_apurado", recebido=reais(9000), resgatado=reais(9000), dias_em_carteira=(dias := sorteio.randint(1, 400)), dias_em_cobertura=sorteio.randint(0, dias))
+        caso("calcular_resseguradora", premios_aceitos=p, retrocessao=reais(p * 1.1), sinistros=reais(p), comissoes=reais(p * 0.3), tipo=sorteio.choice(tipos), aumento_ppng=round(sorteio.uniform(-0.3, 0.6) * p, 2), **compras)
 
-    # A companhia inteira e a carteira por cliente, com fatores sorteados e nos extremos.
-    companhia = json.loads((RAIZ / "dados/companhia.json").read_text(encoding="utf-8"))
-    for i in range(300):
+    # A companhia inteira, a DeRE de cada mês e a carteira por cliente, com fatores sorteados e nos extremos.
+    for i in range(120):
         extremo = i < 40
-        fatores = {
+        clientes = {
             "participacao_pj": sorteio.choice([0, 1]) if extremo else round(sorteio.random(), 2), "pj_com_credito": sorteio.choice([0, 1]) if extremo else round(sorteio.random(), 2),
-            "indenizacao_pj": round(sorteio.uniform(0.01, 3), 2), "comissao_pj": round(sorteio.uniform(0.01, 3), 2), "iof": sorteio.choice([0, 0.0038, 0.0738]), "ano": sorteio.choice(ANOS),
+            "indenizacao_pj": round(sorteio.uniform(0.01, 3), 2), "comissao_pj": round(sorteio.uniform(0.01, 3), 2),
         }
+        ano, regular, iof = sorteio.choice(ANOS), round(sorteio.random(), 2), sorteio.choice([0, 0.0038, 0.0738])
         p = reais(5e6)
-        caso("calcular_carteira", premios=p, sinistros=reais(p * 1.2), comissoes=reais(p * 0.4), salvados=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), **fatores)
-        contas = companhia["contas"] if i % 2 else {k: r2(v * sorteio.uniform(0.3, 1.7)) for k, v in companhia["contas"].items()}
-        premissas = {"fracao_regular": round(sorteio.random(), 2), "fracao_do_rendimento": round(sorteio.random(), 2), "ir_efetivo": 0.35}
-        caso("calcular_companhia", contas=contas, reducao_do_premio=sorteio.choice([0, 0.05, -0.03]), **premissas, **fatores)
-        caso("calcular_repasse", contas=contas, repasse=sorteio.choice([0, 0.25, 1]), **premissas, **fatores)
+        caso("calcular_carteira", premios=p, sinistros=reais(p * 1.2), comissoes=reais(p * 0.4), salvados=reais(p * 0.1), rendimento_reservas=reais(p * 0.1), reajuste=sorteio.choice([0, 0.03, -0.02]), iof=iof, ano=ano, **clientes)
+        contas = COMPANHIA if i % 2 else {k: r2(v * sorteio.uniform(0.3, 1.7)) for k, v in COMPANHIA.items()}
+        caso("calcular_companhia", contas=contas, ritmo=RITMO, reajuste=sorteio.choice([0, 0.05, -0.03]), ir_efetivo=0.35, fracao_regular=regular, iof=iof, ano=ano, **clientes)
+        if i % 4 == 0:
+            caso("dere_do_ano", contas=contas, ritmo=RITMO, fracao_regular=regular, ano=(ano_da_dere := sorteio.choice(ANOS)), transicao=ano_da_dere < 2029, **clientes)
+            caso("calcular_reajuste", contas=contas, ritmo=RITMO, reajuste=sorteio.choice([0, 0.0294, 0.0738]), fracao_regular=regular, iof=iof, ano=ano, **clientes)
+
+    # Um mês mexido à mão, como na tela da DeRE: partindo do mês do exemplo, cada fato sobe, desce ou some.
+    for x in FUNCOES["dere_do_ano"](COMPANHIA, RITMO, transicao=True)["meses"]:
+        for _ in range(8):
+            fatos = json.loads(json.dumps(x["fatos"]))
+            for g in ("sem", "com"):
+                fatos[g] = {k: v if k == "taxa" else r2(v * sorteio.choice([0, 0.5, 1, 1, 2.35])) for k, v in fatos[g].items()} | {"cosseguro": reais(1e6)}
+            caso("dere_do_mes", fatos=fatos, saldos=x["saldos_iniciais"], ano=2027, negativas=x["negativas_iniciais"], credito_anterior=x["credito_inicial"])
 
     # Quem vive de comissão: os degraus da tabela do IR e valores sorteados nos quatro caminhos.
     for v in (0.01, 1743, 2428.8, 3036, 5000, 5000.01, 7350, 7350.01, 8475.55, 20000, 62500, 62500.01, 90000):
@@ -104,12 +124,16 @@ def montar_casos() -> list[dict[str, Any]]:
         if not isinstance(regra, dict):
             continue
         for p in vidas[frente]:
-            etapas = [{"ano": e["ano"], "movimentos": e["movimentos"]} for e in p["etapas"]]
-            caso("calcular_vida", frente=frente, perfil=p["perfil"], etapas=etapas, iof=p.get("iof", 0), margem_estimada=p.get("margem_estimada"))
-        classes = list(regra["movimentos"])
-        for perfil, estimada in itertools.product(regra["perfis"], (None, 0, 0.37)):
+            etapas = [{k: e[k] for k in ("ano", "corrido", "movimentos") if k in e} for e in p["etapas"]]
+            caso("calcular_vida", frente=frente, perfil=p["perfil"], etapas=etapas, iof=p.get("iof", 0), margem_estimada=p.get("margem_estimada", 1))
+        # A vigência não é movimento digitado: o motor a tira de "corrido".
+        classes = [c for c in regra["movimentos"] if c != "vigencia"]
+        for perfil, estimada in itertools.product(regra["perfis"], (1, 0, 0.37)):
             for _ in range(60):
-                etapas = [{"ano": ano, "movimentos": [[c, reais(9000)] for c in sorteio.sample(classes, sorteio.randint(0, 4))]} for ano in sorted(sorteio.choices(ANOS, k=sorteio.randint(1, 6)))]
+                etapas = [
+                    {"ano": ano, "corrido": sorteio.choice([[0, 1], [12, 12], [5, 7], [1, 3]]), "movimentos": [[c, reais(9000)] for c in sorteio.sample(classes, sorteio.randint(0, 4))]}
+                    for ano in sorted(sorteio.choices(ANOS, k=sorteio.randint(1, 6)))
+                ]
                 caso("calcular_vida", frente=frente, perfil=perfil, etapas=etapas, iof=sorteio.choice([0, 0.0038, 0.0738]), margem_estimada=estimada)
     for regime, receita in itertools.product(REGIMES, (3000, 50000, 400000, 400000.01)):
         for _ in range(12):

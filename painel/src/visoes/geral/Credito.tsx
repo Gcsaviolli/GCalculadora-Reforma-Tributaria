@@ -7,7 +7,7 @@ import { BaseLegal, Regras } from '../../componentes/Regras';
 import { useCenario, type Limites } from '../../comum/cenario';
 import { CONDICOES, contratoPara, creditoDaCompra, FATIA_DO_DAS, PERFIS, type Perfil, type Repasse, type Resposta } from '../../comum/credito';
 import { nomeDoDestino } from '../../comum/destino';
-import { pct, reais } from '../../comum/formato';
+import { num, pct, reais } from '../../comum/formato';
 import type { Abrir } from '../../comum/rotas';
 import { r2 } from '../../motor/base';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira } from '../../motor/regras';
@@ -24,7 +24,7 @@ function NoExemplo({ p }: { p: Perfil }) {
   return (
     <p className="no-exemplo">
       <b className="numero">{reais(x.volta)}</b>
-      <span>voltam em um seguro de {reais(EXEMPLO.premio, 0)} com {reais(EXEMPLO.comissao, 0)} de comissão. {x.volta > 0 ? `São ${reais(x.tributo)} do prêmio e ${reais(x.corretagem)} da corretagem, com corretor fora do DAS.` : 'O tributo fica no custo do seguro.'}</span>
+      <span>voltam em um seguro de {reais(EXEMPLO.premio, 0)}, com {reais(EXEMPLO.comissao, 0)} de comissão. {x.volta > 0 ? `São ${reais(x.tributo)} do prêmio e ${reais(x.corretagem)} da corretagem, com corretor fora do DAS.` : 'O tributo fica no custo do seguro.'}</span>
     </p>
   );
 }
@@ -84,7 +84,7 @@ function QuantoVolta() {
           <div><Escolher titulo="O que você comprou" valor={v.compra} mudar={(compra) => mudar({ compra })} opcoes={[[0, 'Um seguro'], [1, 'Outra compra']]} /></div>
           {seguro ? (
             <>
-              <div><Digitar rotulo="Prêmio sem tributo" dica="Está na apólice ou na proposta." valor={v.premio} max={1e9} mudar={(premio) => mudar({ premio })} /></div>
+              <div><Digitar rotulo="Prêmio pago" dica="O total, com IBS e CBS dentro. Está no boleto." valor={v.premio} max={1e9} mudar={(premio) => mudar({ premio })} /></div>
               <div><Digitar rotulo="Comissão do corretor" dica="Parte do prêmio. Pergunte ao corretor." unidade="%" valor={v.comissao} max={100} mudar={(comissao) => mudar({ comissao })} /></div>
             </>
           ) : <div><Digitar rotulo="Valor pago" dica="O total da nota, com o tributo." valor={v.pago} max={1e9} mudar={(pago) => mudar({ pago })} /></div>}
@@ -94,7 +94,7 @@ function QuantoVolta() {
           <p className="frase-do-topo"><b className="numero">{seguro ? '' : 'até '}{reais(volta)}</b> é o crédito de quem está no regime regular. Pessoa física, MEI e empresa no DAS não recuperam nada.</p>
           <Conta
             linhas={[
-              seguro && { nome: 'Tributo do prêmio', valor: reais(x.tributo), nota: `${pct(aliquotaFinanceira(2027).total, 2)} sobre ${reais(x.base)}, que é o prêmio menos a comissão` },
+              seguro && { nome: 'Tributo do prêmio', valor: reais(x.tributo), nota: `${pct(aliquotaFinanceira(2027).total, 2)} sobre ${reais(x.base)}, que é o prêmio menos a comissão, dividido por ${num(1 + aliquotaFinanceira(2027).total, 4)}` },
               seguro && { nome: 'Tributo da corretagem', valor: reais(x.corretagem), nota: `${taxaDaCorretagem}, se a nota trouxer você como segurado` },
               !seguro && { nome: 'Tributo contido na nota', valor: reais(volta), nota: v.das ? `${pct(FATIA_DO_DAS, 2)} do valor, em prestador do Anexo III com ${RECEITA_SIMPLES}` : `alíquota geral de ${pct(ALIQUOTAS.aliquota_geral.total)}. ICMS ou ISS dentro do preço diminuem o crédito` },
               { nome: 'Crédito', valor: reais(volta), total: true },

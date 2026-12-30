@@ -1,9 +1,10 @@
 import { ANTES_DE } from './comissao';
 import { reais } from './formato';
-import { calcularResseguradora, calcularSeguradora, TIPOS_RESSEGURADORA, type EntradaResseguradora, type EntradaSeguradora } from '../motor/apuracao';
+import { calcularResseguradora, calcularSeguradora, TIPOS_RESSEGURADORA, type BaseFechada, type EntradaResseguradora } from '../motor/apuracao';
 import { r2 } from '../motor/base';
 import { calcularCorretor, simplesNacional, type MesDaCorretagem } from '../motor/corretor';
-import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, fracaoIss } from '../motor/regras';
+import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira, fracaoIss, ibsForaDoDas } from '../motor/regras';
+import type { MesDaCompanhia } from './vidas';
 
 /** Uma parcela da conta. A conta é lida da esquerda para a direita, sem precedência. */
 export interface Termo {
@@ -21,8 +22,10 @@ export interface Passo {
   termos: Termo[];
   resultado: number;
   formato?: 'reais' | 'pct';
-  /** Resultado negativo vira zero. O saldo abate meses seguintes. */
+  /** Resultado negativo conta como zero. */
   piso?: boolean;
+  /** Centavos que o arredondamento de cada parte pode somar. Sem ele, um centavo. */
+  folga?: number;
   /** Identificador em regras/fundamentos.json, onde estão a fonte e o grau dela. */
   fundamento: string;
 }
@@ -61,113 +64,119 @@ const semZeros = (termos: Termo[]) => {
   return cheios.length ? cheios : termos.slice(0, 1);
 };
 
-interface Margem {
-  receitas: number;
-  deducoes: number;
-  base: number;
-  tributo: number;
-  credito_compras: number;
-  credito_usado: number;
-  a_recolher: number;
-}
+/** Soma o valor com o sinal dele, para a conta nunca mostrar "menos um valor negativo". */
+const comSinalDe = (valor: number, nome: string, seNegativo = nome) => (valor < 0 ? menos(-valor, seNegativo) : mais(valor, nome));
 
-/** Da receita ao recolhimento. */
-function passosDaMargem(x: Margem, o: { ano: number; receitas: Termo[]; deducoes: Termo[]; anterior?: number; compras: number; regulares: number; artigo: string; fundamento: string; explicaReceita: string; explicaDeducao: string }): Passo[] {
-  const geral = ALIQUOTAS.aliquota_geral.total;
+/** Uma das duas bases da DeRE: o que entrou menos o que a lei deixa deduzir, sem o tributo que veio dentro. */
+function passosDaBase(b: BaseFechada, o: { titulo: string; explica: string; entra: Termo[]; reduz: Termo[]; ano: number }): Passo[] {
+  const divisor = por(1 + aliquotaFinanceira(o.ano).total, '1 mais a alíquota');
+  const [entrou, reduziu] = [r2(b.receitas + b.aplicacoes), b.deducoes];
   const passos: Passo[] = [
-    { regra: 'nova', titulo: 'Some o que entra na base', explica: o.explicaReceita, termos: semZeros(o.receitas), resultado: x.receitas, fundamento: o.fundamento },
-    { regra: 'nova', titulo: 'Some o que a lei deixa deduzir', explica: o.explicaDeducao, termos: semZeros(o.deducoes), resultado: x.deducoes, fundamento: o.fundamento },
+    { regra: 'nova', titulo: o.titulo, explica: o.explica, termos: semZeros(o.entra), resultado: entrou, fundamento: 'da-competencia-ao-caixa' },
+    { regra: 'nova', titulo: 'Some o que a lei deixa deduzir', explica: 'Só reduz a base o que foi pago no mês, com nota ou recibo. Aviso de sinistro, provisão e despesa administrativa ficam fora.', termos: semZeros(o.reduz), resultado: reduziu, fundamento: 'sinistro-conforme-segurado' },
     {
       regra: 'nova',
-      titulo: 'Tire as deduções e chegue à margem',
-      explica: `É sobre a margem que IBS e CBS incidem, conforme o ${o.artigo} da LC 214. Despesa administrativa não entra na conta.`,
-      termos: semZeros([mais(x.receitas, 'entra na base'), menos(x.deducoes, 'deduções'), menos(o.anterior ?? 0, 'base negativa anterior')]),
-      resultado: x.base,
-      piso: true,
-      fundamento: o.fundamento,
-    },
-    {
-      regra: 'nova',
-      titulo: 'Aplique a alíquota do ano',
-      explica: `A soma de IBS e CBS de ${o.ano} está no art. 233 da LC 214. O tributo é cobrado por fora: ele se soma ao preço e não entra na receita.`,
-      termos: [mais(x.base, 'margem'), vezes(aliquotaFinanceira(o.ano).total, `alíquota de ${o.ano}`)],
-      resultado: x.tributo,
-      fundamento: 'aliquota-do-seguro',
+      titulo: 'Tire o tributo que veio dentro',
+      explica: b.base_cbs < 0
+        ? 'As deduções passaram do que entrou. A base negativa não vira crédito nem desconta a outra base. Ela espera os meses seguintes, por até cinco anos.'
+        : 'O cliente pagou o prêmio com IBS e CBS dentro. Dividir por 1 mais a alíquota separa a base do tributo.',
+      termos: semZeros([mais(entrou, 'entrou'), menos(reduziu, 'deduções'), divisor]),
+      resultado: b.base_cbs,
+      fundamento: 'base-e-a-margem',
     },
   ];
-  if (x.credito_compras > 0)
-    passos.push(
-      {
-        regra: 'nova',
-        titulo: 'Separe o crédito das compras',
-        explica: 'O valor pago ao fornecedor já traz o tributo dentro. Por isso a conta multiplica por 10,5% e divide por 1,105. Só vale a parte comprada de fornecedor no regime regular.',
-        termos: [mais(o.compras, 'compras pagas'), vezes(o.regulares, 'fornecedores regulares'), vezes(geral, 'alíquota geral'), por(1 + geral, '1 mais a alíquota geral')],
-        resultado: x.credito_compras,
-        fundamento: 'aliquota-geral',
-      },
-      {
-        regra: 'nova',
-        titulo: 'Abata o crédito e recolha a diferença',
-        explica: 'Crédito de CBS só abate CBS, e crédito de IBS só abate IBS. O que não couber fica como saldo para os meses seguintes.',
-        termos: [mais(x.tributo, 'tributo do mês'), menos(x.credito_usado, 'crédito usado')],
-        resultado: x.a_recolher,
-        fundamento: 'cbs-so-abate-cbs',
-      },
-    );
+  if (b.usada_cbs > 0) passos.push({ regra: 'nova', titulo: 'Abata a base negativa que sobrou', explica: 'O que passou da receita em meses anteriores reduz a base deste mês.', termos: [mais(b.base_cbs, 'base do mês'), menos(b.usada_cbs, 'base negativa anterior')], resultado: b.apurada_cbs, fundamento: 'base-negativa' });
   return passos;
 }
 
-const PIS_COFINS = ALIQUOTAS.regra_atual.pis_cofins_companhia;
-
-const sinistroRetidoDe = (e: Required<EntradaSeguradora>) => r2(Math.max(0, e.sinistros_sem_credito + e.sinistros_com_credito - e.salvados - e.recuperacao_resseguro));
-/** Base de PIS e Cofins da companhia: o prêmio que ficou, menos o sinistro que ela pagou por conta própria. */
-export const baseDeHoje = (e: Required<EntradaSeguradora>) => Math.max(0, r2(e.premios - e.restituicoes - e.cosseguro_cedido - e.resseguro_cedido - sinistroRetidoDe(e)));
-
-export function passosDaSeguradora(e: Required<EntradaSeguradora>): Passo[] {
+/** Um mês da companhia: pela regra nova, o que passou pelo caixa. Pela regra de hoje, o prêmio ganho. */
+export function passosDaSeguradora(e: MesDaCompanhia): Passo[] {
   const x = calcularSeguradora(e);
-  const sinistroRetido = sinistroRetidoDe(e);
-  const baseHoje = baseDeHoje(e);
-  return [
-    ...passosDaMargem(x, {
-      ano: e.ano,
-      receitas: [mais(e.premios, 'prêmios recebidos'), mais(x.rendimento_tributavel, 'rendimento das reservas')],
-      deducoes: [mais(x.sinistro_dedutivel, 'sinistros dedutíveis'), mais(e.comissoes, 'comissões'), mais(e.restituicoes, 'prêmios devolvidos'), mais(e.cosseguro_cedido, 'cosseguro cedido')],
-      anterior: e.base_negativa_anterior,
-      compras: e.compras_pagas,
-      regulares: e.fracao_regular,
-      artigo: 'art. 223',
-      fundamento: 'base-e-a-margem',
-      explicaReceita: 'Entram os prêmios recebidos no mês e a parte do rendimento das reservas ligada a quem não toma crédito.',
-      explicaDeducao: 'O sinistro só deduz quando o segurado não toma crédito, e já sem salvados. A comissão precisa de nota do corretor.',
-    }),
+  const [sem, com, hoje] = [x.sem_credito, x.com_credito, x.hoje];
+  const a = aliquotaFinanceira(e.ano);
+  // Comissão, devolução e cosseguro seguem a parte do prêmio de cada cliente.
+  const parte = r2(r2(e.comissoes + e.restituicoes + e.cosseguro_cedido) * e.parte_com_credito);
+  const nomes = [e.comissoes && 'comissões', e.restituicoes && 'devoluções', e.cosseguro_cedido && 'cosseguro'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1') || 'comissões';
+  const temSem = sem.receitas + sem.aplicacoes + sem.deducoes > 0 || !com.receitas;
+  const temCom = com.receitas + com.deducoes > 0;
+  const bases = semZeros([mais(sem.apurada_cbs, 'base de quem não credita'), mais(com.apurada_cbs, 'base de quem credita')]);
+  const passos: Passo[] = [
+    ...(temSem
+      ? passosDaBase(sem, {
+          ano: e.ano,
+          titulo: 'Some o que entrou de quem não toma crédito',
+          explica: 'Conta o dia em que o dinheiro entra, e não o da apólice. Na DeRE, é a base de código 3020.',
+          entra: [mais(r2(sem.receitas - e.salvados), 'prêmios recebidos'), mais(e.salvados, 'salvados vendidos'), mais(sem.aplicacoes, 'rendimento das reservas')],
+          reduz: [mais(e.sinistros_sem_credito, 'indenizações pagas'), mais(r2(sem.deducoes - e.sinistros_sem_credito), nomes)],
+        })
+      : []),
+    ...(temCom
+      ? passosDaBase(com, {
+          ano: e.ano,
+          titulo: 'Some o que entrou de quem toma crédito',
+          explica: 'É outra base, a de código 3010. Uma não desconta a outra. A indenização não reduz esta, porque o segurado recupera o tributo do prêmio.',
+          entra: [mais(com.receitas, 'prêmios recebidos')],
+          reduz: [mais(parte, nomes)],
+        })
+      : []),
+  ];
+  if (x.cbs === null || x.ibs === null)
+    passos.push({ regra: 'nova', titulo: 'Aplique a alíquota do ano', explica: `A soma de IBS e CBS de ${e.ano} está no art. 233 da LC 214. A divisão entre os dois ainda não saiu.`, termos: [...bases, vezes(a.total, `alíquota de ${e.ano}`)], resultado: x.tributo, fundamento: 'aliquota-do-seguro' });
+  else
+    passos.push(
+      { regra: 'nova', titulo: 'Calcule a CBS', explica: `A alíquota da CBS no seguro é de ${escrever(a.cbs!, 'pct')} em ${e.ano}. Vai para a União.`, termos: [...bases, vezes(a.cbs!, 'CBS')], resultado: x.cbs, fundamento: 'aliquota-do-seguro' },
+      { regra: 'nova', titulo: 'Calcule o IBS', explica: 'Metade vai para o estado e metade para o município do segurado. Cada metade arredonda os próprios centavos.', termos: [...bases, vezes(a.ibs!, 'IBS')], resultado: x.ibs, folga: 0.02, fundamento: 'divisao-ate-2028' },
+    );
+  if (x.credito_compras > 0) {
+    const geral = ALIQUOTAS.aliquota_geral.total;
+    passos.push({
+      regra: 'nova',
+      titulo: 'Separe o crédito das compras',
+      explica: 'O valor pago ao fornecedor já traz o tributo dentro. Por isso a conta multiplica por 10,5% e divide por 1,105. Só vale a parte comprada de fornecedor no regime regular.',
+      termos: [mais(e.compras_pagas, 'compras pagas'), vezes(e.fracao_regular, 'fornecedores regulares'), vezes(geral, 'alíquota geral'), por(1 + geral, '1 mais a alíquota geral')],
+      resultado: x.credito_compras,
+      fundamento: 'aliquota-geral',
+    });
+  }
+  const devido = x.cbs === null || x.ibs === null ? [mais(x.tributo, 'IBS e CBS')] : [mais(x.cbs, 'CBS'), mais(x.ibs, 'IBS')];
+  passos.push({
+    regra: 'nova',
+    titulo: x.credito_compras > 0 ? 'Abata o crédito e recolha a diferença' : 'Some e recolha',
+    explica: x.credito_compras > 0 ? 'Crédito de CBS só abate CBS, e crédito de IBS só abate IBS. O que não couber fica como saldo para os meses seguintes.' : 'É o débito que a DeRE confessa no fechamento do mês.',
+    termos: semZeros([...devido, menos(x.credito_usado, 'crédito usado')]),
+    resultado: x.a_recolher,
+    fundamento: x.credito_compras > 0 ? 'cbs-so-abate-cbs' : 'dere-fechar-confessa',
+  });
+  const ganho = r2(hoje.emitidos - hoje.aumento_ppng);
+  passos.push(
     {
       regra: 'hoje',
-      titulo: 'Calcule o IOF',
-      explica: 'O IOF incide sobre o prêmio inteiro, sem dedução. Em 1º de março ele acaba para seguros.',
-      termos: semZeros([mais(e.premios, 'prêmios recebidos'), menos(e.restituicoes, 'prêmios devolvidos'), vezes(e.iof, 'alíquota do ramo')]),
-      resultado: x.iof_hoje,
-      piso: true,
-      fundamento: 'iof-de-hoje',
+      titulo: 'Comece pelo prêmio ganho',
+      explica: 'Conta a apólice emitida, mesmo sem receber. A parte que foi para a provisão sai da base e volta quando o risco corre.',
+      termos: semZeros([mais(e.premios_emitidos, 'prêmios emitidos'), menos(e.restituicoes, 'prêmios devolvidos'), e.aumento_ppng < 0 ? mais(-e.aumento_ppng, 'voltou da provisão') : menos(e.aumento_ppng, 'foi para a provisão')]),
+      resultado: ganho,
+      fundamento: 'premio-ganho',
     },
     {
       regra: 'hoje',
-      titulo: 'Ache a base de PIS e Cofins',
-      explica: 'É o prêmio que ficou com a companhia menos o sinistro que ela pagou por conta própria. A comissão não deduz, pela leitura da Receita.',
-      termos: semZeros([mais(e.premios, 'prêmios recebidos'), menos(e.restituicoes, 'prêmios devolvidos'), menos(e.cosseguro_cedido, 'cosseguro cedido'), menos(e.resseguro_cedido, 'resseguro cedido'), menos(sinistroRetido, 'sinistro retido')]),
-      resultado: baseHoje,
+      titulo: 'Tire o que a lei exclui',
+      explica: 'Saem o cosseguro e o resseguro cedidos e a indenização paga, já sem salvados e sem a parte do resseguro. A comissão não reduz, pela leitura da Receita.',
+      termos: semZeros([comSinalDe(ganho, 'prêmio ganho'), menos(e.cosseguro_cedido, 'cosseguro cedido'), menos(e.resseguro_cedido, 'resseguro cedido'), comSinalDe(-hoje.indenizacoes, 'salvados acima das indenizações', 'indenizações')]),
+      resultado: hoje.base,
       piso: true,
       fundamento: 'pis-cofins-de-hoje',
     },
-    { regra: 'hoje', titulo: 'Aplique PIS e Cofins', explica: 'São 0,65% de PIS e 4% de Cofins.', termos: [mais(baseHoje, 'base de hoje'), vezes(PIS_COFINS, 'PIS e Cofins')], resultado: x.pis_cofins_hoje, fundamento: 'pis-cofins-de-hoje' },
-    { regra: 'hoje', titulo: 'Some os dois', explica: 'É o tributo do mês pela regra que vale até fevereiro de 2027.', termos: [mais(x.iof_hoje, 'IOF'), mais(x.pis_cofins_hoje, 'PIS e Cofins')], resultado: x.hoje, fundamento: 'iof-de-hoje' },
-  ];
+    { regra: 'hoje', titulo: 'Aplique PIS e Cofins', explica: 'São 0,65% de PIS e 4% de Cofins. O IOF não entra: ele é do segurado e só passa pela companhia.', termos: [mais(hoje.base, 'base de hoje'), vezes(ALIQUOTAS.regra_atual.pis_cofins_companhia, 'PIS e Cofins')], resultado: hoje.tributo, fundamento: 'pis-cofins-de-hoje' },
+  );
+  return passos;
 }
 
 export function passosDaResseguradora(e: Required<EntradaResseguradora>): Passo[] {
   const x = calcularResseguradora(e);
   const cfg = TIPOS_RESSEGURADORA[e.tipo];
   const geral = ALIQUOTAS.aliquota_geral.total;
-  const base = Math.max(0, r2(x.premio_retido - e.sinistros));
+  const ganho = r2(x.premio_retido - e.aumento_ppng);
+  const base = Math.max(0, r2(ganho - e.sinistros));
   const passos: Passo[] = [
     { regra: 'nova', titulo: 'Aplique a alíquota zero', explica: 'Resseguro e retrocessão ficam sujeitos a IBS e CBS com alíquota zero, inclusive quando o prêmio vai ao exterior.', termos: [mais(e.premios_aceitos, 'prêmio aceito'), vezes(0, 'alíquota zero')], resultado: 0, fundamento: 'resseguro-aliquota-zero' },
   ];
@@ -180,7 +189,8 @@ export function passosDaResseguradora(e: Required<EntradaResseguradora>): Passo[
   }
   passos.push(
     { regra: 'hoje', titulo: 'Ache o que ficou com a resseguradora', explica: 'É o prêmio aceito menos o que foi repassado em retrocessão.', termos: semZeros([mais(e.premios_aceitos, 'prêmio aceito'), menos(e.retrocessao, 'retrocessão')]), resultado: x.premio_retido, piso: true, fundamento: 'pis-cofins-supervisionadas' },
-    { regra: 'hoje', titulo: 'Tire os sinistros e aplique PIS e Cofins', explica: 'A comissão à cedente não deduz nesta leitura.', termos: [mais(base, 'retido menos sinistros'), vezes(cfg.pis_cofins, 'PIS e Cofins')], resultado: x.hoje, fundamento: 'intermediacao-hoje' },
+    { regra: 'hoje', titulo: 'Tire a provisão e os sinistros', explica: 'A parte que foi para a provisão só conta quando o risco corre. A comissão à cedente não deduz nesta leitura.', termos: semZeros([mais(x.premio_retido, 'prêmio retido'), e.aumento_ppng < 0 ? mais(-e.aumento_ppng, 'voltou da provisão') : menos(e.aumento_ppng, 'foi para a provisão'), menos(e.sinistros, 'indenizações')]), resultado: base, piso: true, fundamento: 'premio-ganho' },
+    { regra: 'hoje', titulo: 'Aplique PIS e Cofins', explica: 'São 0,65% de PIS e 4% de Cofins, como na seguradora.', termos: [mais(base, 'base de hoje'), vezes(cfg.pis_cofins, 'PIS e Cofins')], resultado: x.hoje, fundamento: 'intermediacao-hoje' },
   );
   return passos;
 }
@@ -213,9 +223,9 @@ export function passosDoCorretor(e: MesDaCorretagem): Passo[] {
       const receita = r2(12 * comissao);
       passos.push({ regra, titulo: 'Ache a alíquota efetiva do Simples', explica: `A receita de doze meses fica na faixa ${s.faixa} do Anexo III. A parcela a deduzir evita o salto entre faixas.`, termos: semZeros([mais(receita, 'receita de 12 meses'), vezes(nominal, 'alíquota da faixa'), menos(faixa.deducao, 'parcela a deduzir'), { ...por(receita, 'receita de 12 meses'), formato: 'reais' }]), resultado: s.aliquota_efetiva, formato: 'pct', fundamento: 'simples-aliquota' });
       const doDas = ano >= 2027 && e.regime === 'hibrido' ? s.aliquota_efetiva - s.aliquota_ibs_cbs : s.aliquota_efetiva;
-      const extra = ano >= 2027 && e.regime === 'simples' && s.iss_fora ? ALIQUOTAS.simples_anexo_iii.ibs_fora_sexta_faixa * (1 - issFora) : 0;
+      const extra = ano >= 2027 && e.regime === 'simples' && s.iss_fora ? ibsForaDoDas(ano) * (1 - issFora) : 0;
       if (doDas !== s.aliquota_efetiva) passos.push({ regra, titulo: 'Tire IBS e CBS da guia', explica: 'No híbrido, os dois saem do DAS e são pagos pela regra geral.', termos: [{ ...mais(s.aliquota_efetiva, 'alíquota efetiva'), formato: 'pct' }, { ...menos(s.aliquota_ibs_cbs, 'fatia de IBS e CBS'), formato: 'pct' }], resultado: doDas, formato: 'pct', fundamento: 'simples-aliquota' });
-      passos.push({ regra, titulo: extra ? 'Calcule o DAS e o IBS pago fora dele' : 'Calcule o DAS do mês', explica: extra ? 'Na sexta faixa, o IBS de 0,1% é pago por fora.' : 'A guia única do Simples já reúne os tributos da empresa.', termos: [mais(x.valor, 'comissão'), vezes(doDas + extra, extra ? 'alíquota efetiva mais o IBS' : 'alíquota da guia')], resultado: x.guia, fundamento: 'simples-aliquota' });
+      passos.push({ regra, titulo: extra ? 'Calcule o DAS e o IBS pago fora dele' : 'Calcule o DAS do mês', explica: extra ? `Na sexta faixa, o IBS de ${escrever(ibsForaDoDas(ano), 'pct')} é pago fora do DAS.` : 'A guia única do Simples já reúne os tributos da empresa.', termos: [mais(x.valor, 'comissão'), vezes(doDas + extra, extra ? 'alíquota efetiva mais o IBS' : 'alíquota da guia')], resultado: x.guia, fundamento: 'simples-aliquota' });
       if (ano >= 2027 && e.regime === 'simples') passos.push({ regra, titulo: 'Veja o crédito que vai na nota', explica: 'O segurado do regime regular, identificado na nota, recupera só a fatia de IBS e CBS que está no DAS.', termos: [mais(x.valor, 'comissão'), vezes(s.aliquota_ibs_cbs + extra, 'fatia de IBS e CBS')], resultado: x.credito_cliente, fundamento: 'credito-de-quem-paga-comissao' });
     } else if (ano < 2027 && e.regime !== 'pf') {
       const pc = ALIQUOTAS.regra_atual[`pis_cofins_${e.regime as 'presumido' | 'real'}`];

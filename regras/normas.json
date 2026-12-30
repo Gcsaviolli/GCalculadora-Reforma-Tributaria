@@ -52,6 +52,24 @@
     "url": "https://legis.senado.leg.br/norma/44612226/publicacao/44616287"
   },
   {
+    "id": "ato-conjunto-29",
+    "nome": "Ato Conjunto RFB/CGIBS 29",
+    "tipo": "lei",
+    "situacao": "Em vigor em 2027",
+    "quando": "29/12/2026",
+    "define": "Divide a alíquota de 2027 entre CBS e IBS. No seguro, 10,746% e 0,104%. Na corretagem, 8,766% e 0,084%.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230730-ato-conjunto-rfb-cgibs-29-29-12-dou.pdf"
+  },
+  {
+    "id": "ato-conjunto-28",
+    "nome": "Ato Conjunto RFB/CGIBS 28",
+    "tipo": "lei",
+    "situacao": "Até 28/02/2027",
+    "quando": "29/12/2026",
+    "define": "Leva o programa de conformidade de 2026 até a véspera da cobrança.",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/29230731-ato-conjunto-rfb-cgibs-28-29-12-dou.pdf"
+  },
+  {
     "id": "ato-conjunto-23",
     "nome": "Ato Conjunto RFB/CGIBS 23",
     "tipo": "lei",
@@ -129,7 +147,7 @@
     "tipo": "orientacao",
     "situacao": "Orientação",
     "quando": "dezembro de 2026",
-    "define": "Confirma a alíquota do seguro em 2027: 10,75% de CBS e 0,10% de IBS. Mostra como declarar.",
+    "define": "Mostra como montar a base do mês a partir do balancete, conta por conta. O exemplo dele usa a divisão anterior ao Ato Conjunto 29: 10,75% de CBS e 0,10% de IBS.",
     "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
   },
   {
@@ -422,6 +440,23 @@
     "situacao": "Para em 1º/03/2027",
     "define": "Lista o que a companhia tira da base de PIS e Cofins, como a parcela do prêmio destinada às provisões.",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9701.htm"
+  },
+  {
+    "id": "in-2121",
+    "nome": "IN RFB 2.121/2022",
+    "tipo": "hoje",
+    "situacao": "Para em 1º/03/2027",
+    "define": "Diz o que a seguradora tira da base de PIS e Cofins de hoje, no art. 736.",
+    "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+  },
+  {
+    "id": "cosit-229",
+    "nome": "Cosit 229/2026",
+    "tipo": "hoje",
+    "situacao": "Vincula o fisco",
+    "quando": "16/12/2026",
+    "define": "Diz que a provisão técnica que diminui volta para a base de PIS e Cofins. Trata de plano de saúde. Foi lida em notícia, e não no Diário Oficial.",
+    "url": "https://atlaspublico.com.br/noticias/receita-federal-veda-exclusao-de-reversao-de-provisoes-111385"
   },
   {
     "id": "portaria-inss-2026",

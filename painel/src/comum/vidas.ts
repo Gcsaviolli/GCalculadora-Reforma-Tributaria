@@ -55,30 +55,35 @@ export function somar(p: Produto) {
   return (classe: string) => s[classe] ?? 0;
 }
 
-export function mesDaSeguradora(p: Produto): Required<EntradaSeguradora> {
+/** Um mês da companhia com todos os campos preenchidos. */
+export type MesDaCompanhia = Record<keyof EntradaSeguradora, number>;
+/** O contrato inteiro em um mês só: o prêmio entrou e o risco já correu, então ele conta nas duas regras. */
+export function mesDaSeguradora(p: Produto): MesDaCompanhia {
   const v = somar(p);
-  const semCredito = p.perfil === 'sem_credito';
+  const credita = p.perfil === 'com_credito';
   return {
-    premios: v('premio'),
-    sinistros_sem_credito: semCredito ? v('sinistro') : 0,
-    sinistros_com_credito: semCredito ? 0 : v('sinistro'),
-    salvados: v('salvados'),
+    premios_recebidos: v('premio'),
+    premios_emitidos: v('premio'),
+    aumento_ppng: 0,
+    parte_com_credito: credita ? 1 : 0,
+    sinistros_sem_credito: credita ? 0 : v('sinistro'),
+    sinistros_com_credito: credita ? v('sinistro') : 0,
+    salvados: credita ? 0 : v('salvados'),
     comissoes: r2(v('comissao') - v('estorno_comissao')),
     restituicoes: v('restituicao'),
     cosseguro_cedido: 0,
     resseguro_cedido: v('resseguro'),
-    recuperacao_resseguro: v('recuperacao'),
+    // O salvado de quem toma crédito só entra na conta de hoje, como a parte do resseguro.
+    recuperacao_resseguro: r2(v('recuperacao') + (credita ? v('salvados') : 0)),
     rendimento_reservas: v('rendimento'),
-    fracao_sem_credito: semCredito ? 1 : 0,
     base_negativa_anterior: 0,
     compras_pagas: v('compra'),
     fracao_regular: 1,
-    iof: p.iof ?? 0,
     ano: 2027,
   };
 }
 
 export function mesDaResseguradora(p: Produto): Required<EntradaResseguradora> {
   const v = somar(p);
-  return { premios_aceitos: v('premio_aceito'), retrocessao: v('retrocessao'), sinistros: v('sinistro'), comissoes: v('comissao'), compras_pagas: v('compra'), fracao_regular: 1, tipo: p.perfil as TipoResseguradora };
+  return { premios_aceitos: v('premio_aceito'), retrocessao: v('retrocessao'), sinistros: v('sinistro'), comissoes: v('comissao'), compras_pagas: v('compra'), fracao_regular: 1, tipo: p.perfil as TipoResseguradora, aumento_ppng: 0 };
 }

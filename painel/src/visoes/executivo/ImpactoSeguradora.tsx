@@ -1,20 +1,41 @@
-import type { ReactNode } from 'react';
+import { memo, useDeferredValue, type ReactNode } from 'react';
 import { Controle, Escolher } from '../../componentes/controles';
-import { Cascata, Dif, Divergente, Divisao, emMi, mi, milhoes, Numeros, Tabela, tomDe } from '../../componentes/dados';
+import { Cascata, Dif, Divergente, emMi, mi, milhoes, Numeros, Tabela, tomDe } from '../../componentes/dados';
 import { Icone } from '../../componentes/Icone';
 import { Aviso, Bloco, BotaoCompartilhar, Dobra, Ir, Pagina, Seguir } from '../../componentes/pagina';
+import { Painel } from '../../componentes/Painel';
 import { Regras } from '../../componentes/Regras';
 import { useCenario } from '../../comum/cenario';
-import { AVISO_COMPANHIA, LINHAS_ATIVO, LINHAS_DRE, LINHAS_PASSIVO, NOMES_GRUPO, PREMISSAS } from '../../comum/companhia';
-import { custoPor100, DIFERENCA_POR_PRODUTO, IMPORTACAO_NO_RESSEGURO, LIMITES_SEGURADORA, numerosDaSeguradora, SEGURADORA, seguradoraCom } from '../../comum/executivo';
-import { comSinal, milhares, pct, reais } from '../../comum/formato';
+import { AVISO_COMPANHIA, LINHAS_ATIVO, LINHAS_DRE, LINHAS_PASSIVO, NOMES_GRUPO, PREMISSAS, VENDAS_DO_ANO } from '../../comum/companhia';
+import { custoPor100, ESPACO_POR_PRODUTO, IMPORTACAO_NO_RESSEGURO, LIMITES_SEGURADORA, motivosDoTributo, numerosDaSeguradora, REAJUSTE_MAXIMO, SEGURADORA, seguradoraCom, type CenarioSeguradora } from '../../comum/executivo';
+import { comSinal, milhares, pct, reais, taxa } from '../../comum/formato';
 import { baixarCsv } from '../../comum/levar';
 import { telaDoContrato, type Abrir } from '../../comum/rotas';
-import { aliquotaFinanceira, ANOS } from '../../motor/regras';
-import { Painel } from '../../componentes/Painel';
+import { r2 } from '../../motor/base';
+import { ALIQUOTAS, aliquotaFinanceira, ANOS } from '../../motor/regras';
 
 const porcento = (v: number) => `${v}%`;
+const doPremio = (v: number) => taxa(v / 100);
 const soma = (l: Record<string, number>) => Object.values(l).reduce((s, v) => s + v, 0);
+
+/** Sete anos são sete companhias inteiras. A tabela espera a pessoa parar de arrastar. */
+const AnoAAno = memo(function AnoAAno({ c }: { c: CenarioSeguradora }) {
+  const anos = ANOS.map((ano) => ({ ano, r: seguradoraCom({ ...c, reajuste: 0, ano }) }));
+  return (
+    <Tabela
+      empilha={false}
+      linhas={anos}
+      chave={(l) => String(l.ano)}
+      total={(l) => l.ano === c.ano}
+      colunas={[
+        { nome: 'Ano', valor: (l) => l.ano },
+        { nome: 'Alíquota', numero: true, valor: (l) => pct(aliquotaFinanceira(l.ano).total, 2) },
+        { nome: 'Tributo do ano', numero: true, valor: (l) => mi(l.r.companhia.apuracao.a_recolher) },
+        { nome: 'Reajuste que mantém o lucro', numero: true, valor: (l) => (l.r.reajuste_neutro === null ? 'Não há' : pct(l.r.reajuste_neutro)) },
+      ]}
+    />
+  );
+});
 
 export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: Abrir }) {
   const { valores: c, mudar, mudou, voltar } = useCenario('seguradora', { visao: 'executivo', aba: 'impacto' }, SEGURADORA, LIMITES_SEGURADORA);
@@ -22,32 +43,36 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
   const x = r.companhia;
   const [hoje, nova] = [x.hoje.dre, x.nova.dre];
   const a = x.apuracao;
-  const [pf, , comCredito] = x.carteira.grupos;
-  const preco = custoPor100(pf);
-  const anos = ANOS.map((ano) => ({ ano, r: ano === c.ano ? r : seguradoraCom({ ...c, ano }) }));
-  const direcao = a.a_recolher < a.hoje ? 'cai' : 'sobe';
-  const ganho = r.ganho_dos_clientes + r.ganho_da_companhia + r.aumento_do_ir;
   const clientes = x.carteira.grupos.map((g) => ({ ...g, ...custoPor100(g) }));
-  const totalPremio = x.carteira.grupos.reduce((s, g) => s + g.premio, 0);
+  const [pf, , comCredito] = clientes;
+  const totalPremio = clientes.reduce((s, g) => s + g.premio, 0);
+  const motivos = motivosDoTributo(c, r);
+  const neutro = r.reajuste_neutro === null ? null : r2(r.reajuste_neutro * 100);
+  const cabe = neutro !== null && neutro > 0 && neutro < REAJUSTE_MAXIMO;
+  const direcao = a.a_recolher < a.pis_cofins_hoje ? 'cai' : 'sobe';
+  const { pis_cofins_companhia } = ALIQUOTAS.regra_atual;
   const comissoes = numerosDaSeguradora(c, r).tributo_das_comissoes.valor;
+  const adiada = useDeferredValue(c);
 
   const planilha = () =>
     baixarCsv('gcs-seguradora-hoje-e-regra-nova', [
       ['GCS Seguradora, exemplo fictício. Hoje e na regra nova', String(c.ano)],
       ['Linha', 'Hoje', 'Regra nova', 'Diferença'],
-      ['Tributo do ano', a.hoje, a.a_recolher, a.a_recolher - a.hoje],
-      ['Caixa gerado no ano', x.hoje.caixa_do_ano, x.nova.caixa_do_ano, x.nova.caixa_do_ano - x.hoje.caixa_do_ano],
-      ...LINHAS_DRE.map(([k, nome]) => [nome, hoje[k], nova[k], nova[k] - hoje[k]]),
-      ...LINHAS_ATIVO.map(([k, nome]) => [`Ativo: ${nome}`, x.hoje.balanco.ativo[k], x.nova.balanco.ativo[k], x.nova.balanco.ativo[k] - x.hoje.balanco.ativo[k]]),
-      ...LINHAS_PASSIVO.map(([k, nome]) => [`Passivo: ${nome}`, x.hoje.balanco.passivo[k], x.nova.balanco.passivo[k], x.nova.balanco.passivo[k] - x.hoje.balanco.passivo[k]]),
-      ...clientes.map((g) => [`Preço por R$ 100 de prêmio: ${NOMES_GRUPO[g.grupo][0]}`, g.hoje, g.novo, g.novo - g.hoje]),
+      ['Tributo da companhia no ano', a.pis_cofins_hoje, a.a_recolher, r2(a.a_recolher - a.pis_cofins_hoje)],
+      ...motivos.map((m) => [`Motivo: ${m.nome}`, '', '', m.valor]),
+      ['IOF pago pelos clientes', a.iof_hoje, 0, -a.iof_hoje],
+      ['Caixa gerado no ano', x.hoje.caixa_do_ano, x.nova.caixa_do_ano, r2(x.nova.caixa_do_ano - x.hoje.caixa_do_ano)],
+      ...LINHAS_DRE.map(([k, nome]) => [nome, hoje[k], nova[k], r2(nova[k] - hoje[k])]),
+      ...LINHAS_ATIVO.map(([k, nome]) => [`Ativo: ${nome}`, x.hoje.balanco.ativo[k], x.nova.balanco.ativo[k], r2(x.nova.balanco.ativo[k] - x.hoje.balanco.ativo[k])]),
+      ...LINHAS_PASSIVO.map(([k, nome]) => [`Passivo: ${nome}`, x.hoje.balanco.passivo[k], x.nova.balanco.passivo[k], r2(x.nova.balanco.passivo[k] - x.hoje.balanco.passivo[k])]),
+      ...clientes.map((g) => [`Preço por R$ 100 de prêmio: ${NOMES_GRUPO[g.grupo][0]}`, r2(g.hoje), r2(g.novo), r2(g.novo - g.hoje)]),
     ]);
 
   return (
     <Pagina
       troca={troca}
-      titulo={`O tributo do ano ${direcao} de ${reais(a.hoje / 1e6, 1)} para ${milhoes(a.a_recolher)}`}
-      guia={`A GCS Seguradora é fictícia e vende ${milhoes(453_030_000, 0)} de seguro por ano. Mude as hipóteses e veja o efeito em tributo, lucro, preço e caixa.`}
+      titulo={`O tributo da companhia ${direcao} de ${reais(a.pis_cofins_hoje / 1e6, 1)} para ${milhoes(a.a_recolher)} por ano`}
+      guia={`A GCS Seguradora é fictícia e vende ${milhoes(VENDAS_DO_ANO, 0)} de seguro por ano. Mude o preço e a carteira e veja o efeito em tributo, lucro, cliente e caixa.`}
       acoes={
         <>
           <Ir para="executivo/resumo/seguradora" abrir={abrir} className="botao">Levar para a reunião</Ir>
@@ -58,18 +83,23 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
     >
       <Numeros
         itens={[
-          { rotulo: 'Tributo do ano', antes: a.hoje, depois: a.a_recolher, formato: emMi, tom: tomDe(a.a_recolher - a.hoje), nota: 'IOF, PIS e Cofins hoje. IBS e CBS na regra nova.' },
+          { rotulo: 'Tributo da companhia', antes: a.pis_cofins_hoje, depois: a.a_recolher, formato: emMi, tom: tomDe(a.a_recolher - a.pis_cofins_hoje), nota: 'PIS e Cofins hoje. IBS e CBS na regra nova, já sem o crédito das compras.' },
           { rotulo: 'Lucro do ano', antes: hoje.lucro, depois: nova.lucro, formato: emMi, tom: tomDe(nova.lucro - hoje.lucro, false), nota: 'Depois do imposto de renda.' },
-          { rotulo: 'Preço para quem não credita', antes: preco.hoje, depois: preco.novo, formato: reais, tom: tomDe(preco.novo - preco.hoje), nota: 'Pessoa física, por R$\u00a0100 de prêmio de hoje, com o tributo.' },
+          { rotulo: 'Preço para quem não credita', antes: pf.hoje, depois: pf.novo, formato: reais, tom: tomDe(pf.novo - pf.hoje), nota: 'Por R$\u00a0100 de prêmio de hoje. O IOF é do cliente e acaba.' },
           { rotulo: 'Caixa gerado no ano', antes: x.hoje.caixa_do_ano, depois: x.nova.caixa_do_ano, formato: emMi, tom: tomDe(x.nova.caixa_do_ano - x.hoje.caixa_do_ano, false), nota: 'Tudo o que entra menos tudo o que sai.' },
         ]}
       />
       <div className="mesa">
-        <Painel mudou={mudou} voltar={voltar} aoVivo={[['Tributo', mi(a.a_recolher)], ['Lucro', mi(nova.lucro)], ['Preço PF', reais(preco.novo)]]}>
+        <Painel mudou={mudou} voltar={voltar} aoVivo={[['Tributo', mi(a.a_recolher)], ['Lucro', mi(nova.lucro)], ['Preço PF', reais(pf.novo)]]}>
           <div>
+            <Escolher
+              titulo="O que fica igual a hoje" valor={c.reajuste} mudar={(reajuste) => mudar({ reajuste })}
+              opcoes={[[0, 'O prêmio'], ...(cabe ? [[neutro, 'O lucro'] as const] : []), [REAJUSTE_MAXIMO, 'O que o cliente paga']]}
+            />
             <Controle
-              rotulo="Parte do ganho que vira desconto" valor={c.repasse} max={100} passo={5} formato={porcento} mudar={(repasse) => mudar({ repasse })}
-              dica={c.repasse ? `O prêmio cai ${pct(r.reducao_do_premio)}. Em 100%, o lucro volta ao de hoje.` : `O prêmio não muda. O desconto máximo sem perder lucro é de ${pct(r.reducao_limite)}.`}
+              rotulo="Reajuste do prêmio" valor={c.reajuste} max={REAJUSTE_MAXIMO} passo={0.01} formato={doPremio} mudar={(reajuste) => mudar({ reajuste })}
+              marca={cabe ? { valor: neutro, nome: 'lucro igual' } : undefined}
+              dica={cabe ? `Com ${doPremio(neutro)}, o lucro volta ao de hoje. Com ${doPremio(REAJUSTE_MAXIMO)}, quem não credita paga o mesmo que paga com IOF.` : `Com ${doPremio(REAJUSTE_MAXIMO)}, quem não credita paga o mesmo que paga hoje com IOF.`}
             />
           </div>
           <div><Escolher className="anos" titulo="Ano" valor={c.ano} opcoes={ANOS.map((ano) => [ano, String(ano)] as const)} mudar={(ano) => mudar({ ano })} /></div>
@@ -83,76 +113,88 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
           </Dobra>
         </Painel>
 
-        <Bloco titulo="Quem fica com o ganho" intro={`São ${milhoes(ganho)} por ano. Vêm do tributo menor e do crédito de ${milhoes(x.carteira.credito_concedido)} que as empresas seguradas recuperam.`}>
-          <Divisao
-            titulo="Divisão do ganho no cenário escolhido"
-            formato={milhoes}
-            fatias={[
-              { nome: 'Clientes', valor: r.ganho_dos_clientes, nota: 'Pagam menos, já contado o crédito das empresas', cor: 'nova' },
-              { nome: 'Companhia', valor: r.ganho_da_companhia, nota: 'Lucro a mais, depois do imposto de renda', cor: 'nova-suave' },
-              { nome: 'Imposto de renda e contribuição social', valor: r.aumento_do_ir, nota: 'Lucro maior paga mais IR', cor: 'hoje' },
-            ]}
-          />
-          {r.queda_da_comissao > 0 && <p className="apoio">A comissão é uma porcentagem do prêmio. Com esse desconto, os corretores recebem {milhoes(r.queda_da_comissao)} a menos por ano.</p>}
-          <Regras regras={['iof-de-hoje', 'pis-cofins-de-hoje', 'base-e-a-margem', 'aliquota-geral']} />
-        </Bloco>
-
-        <Bloco titulo="Do lucro de hoje ao lucro novo" intro="PIS e Cofins saem da despesa e as compras passam a dar crédito. O IOF não aparece aqui, porque hoje ele é cobrado do cliente e não passa pelo resultado.">
+        <Bloco titulo={`Por que o tributo ${direcao}`} intro={`A apuração passa da competência para o caixa, e a alíquota passa de ${taxa(pis_cofins_companhia)} para ${taxa(aliquotaFinanceira(c.ano).total)}. O IOF não entra nesta conta, porque é do cliente.`}>
           <Cascata
-            titulo="Degraus entre o lucro de hoje e o da regra nova"
+            titulo="Degraus entre o PIS e a Cofins de hoje e o IBS e a CBS do ano"
             formato={mi}
             degraus={[
-              { nome: 'Lucro de hoje', valor: hoje.lucro, tipo: 'total' },
-              { nome: 'PIS e Cofins acabam', valor: a.pis_cofins_hoje },
-              { nome: 'Compras com crédito', nota: `${pct(PREMISSAS.fracao_regular, 0)} das compras vêm do regime regular`, valor: a.credito_compras },
-              ...(c.repasse ? [{ nome: 'Desconto no prêmio', valor: nova.premios_ganhos - hoje.premios_ganhos }, { nome: 'Comissão sobre prêmio menor', valor: nova.comissoes - hoje.comissoes }] : []),
-              { nome: 'Imposto de renda e contribuição social', valor: nova.ir - hoje.ir },
-              { nome: 'Lucro na regra nova', valor: nova.lucro, tipo: 'total' },
+              { nome: 'PIS e Cofins de hoje', valor: a.pis_cofins_hoje, tipo: 'total' },
+              ...motivos.map((m) => ({ ...m, tom: tomDe(m.valor) })),
+              { nome: 'IBS e CBS do ano', valor: a.a_recolher, tipo: 'total' },
             ]}
           />
+          <p><Ir para="dere/mes" abrir={abrir} className="elo">Ver a mesma conta mês a mês, na DeRE</Ir></p>
+          <Regras regras={['pis-cofins-de-hoje', 'da-competencia-ao-caixa', 'base-e-a-margem', 'sinistro-conforme-segurado', 'rendimento-das-reservas', 'aliquota-geral']} />
         </Bloco>
 
-        <Bloco titulo="O preço para cada cliente" intro={`Quanto cada um paga por R$ 100 de prêmio de hoje, com o tributo e já sem o crédito que recupera, em ${c.ano}.`}>
+        <Bloco titulo="Quem ganha e quem perde com esse preço" intro={`O cliente deixa de pagar ${milhoes(a.iof_hoje)} de IOF, que a companhia só repassava. O preço decide quem fica com essa diferença.`}>
+          <Divergente
+            subirEBom
+            titulo="Efeito do ano para clientes e companhia"
+            desce="Perde"
+            sobe="Ganha"
+            itens={[
+              { id: 'clientes', nome: 'Clientes', nota: 'O que deixam de pagar, já contado o crédito das empresas', valor: r.ganho_dos_clientes, texto: comSinal(r.ganho_dos_clientes, mi) },
+              { id: 'companhia', nome: 'Companhia', nota: 'Lucro depois do imposto de renda', valor: r.ganho_da_companhia, texto: comSinal(r.ganho_da_companhia, mi) },
+            ]}
+          />
           <Tabela
+            titulo={`O que cada cliente paga por R$ 100 de prêmio de hoje, em ${c.ano}`}
             linhas={clientes}
             chave={(g) => g.grupo}
             colunas={[
               { nome: 'Cliente', valor: (g) => <>{NOMES_GRUPO[g.grupo][0]}<small>{NOMES_GRUPO[g.grupo][1]}</small></> },
               { nome: 'Parte do prêmio', numero: true, valor: (g) => pct(g.premio / totalPremio, 0) },
-              { nome: 'Paga hoje', numero: true, valor: (g) => reais(g.hoje) },
-              { nome: 'Regra nova', numero: true, valor: (g) => <b>{reais(g.novo)}</b> },
+              { nome: 'Hoje, com IOF', numero: true, valor: (g) => reais(g.hoje) },
+              { nome: 'Regra nova, sem o crédito', numero: true, valor: (g) => <b>{reais(g.novo)}</b> },
               { nome: 'Diferença', numero: true, valor: (g) => <Dif valor={g.novo - g.hoje} tom={tomDe(g.novo - g.hoje)} /> },
             ]}
           />
-          <Regras regras={['sinistro-conforme-segurado', 'credito-do-segurado', 'regime-regular-credita']} />
+          <Regras regras={['iof-de-hoje', 'credito-do-segurado', 'regime-regular-credita']} />
         </Bloco>
 
-        <Bloco titulo="O efeito muda com o produto" intro="Diferença no que o cliente paga por R$ 100 de prêmio, já sem o crédito que ele recupera, em 12 contratos completos. Quem paga 7,38% de IOF hoje tende a pagar menos. Quem não paga IOF tende a pagar mais. Toque no nome para ver o contrato.">
-          <Divergente
-            titulo="Diferença do preço por produto"
-            desce="Fica mais barato"
-            sobe="Fica mais caro"
-            itens={DIFERENCA_POR_PRODUTO.map((p) => ({ id: p.id, nome: <Ir para={telaDoContrato('seguradora', p.id)} abrir={abrir}>{p.nome}</Ir>, nota: p.credita ? 'cliente toma crédito' : undefined, valor: p.diferenca, texto: comSinal(p.diferenca) }))}
-          />
-        </Bloco>
-
-        <Bloco titulo="Ano a ano até 2033" intro="A alíquota do seguro sobe a partir de 2029. As outras hipóteses ficam iguais.">
+        <Bloco titulo="Onde cabe reajuste" intro="Quem paga 7,38% de IOF ganha espaço no preço quando ele acaba. Quem paga 0,38% ou nada sente o reajuste inteiro. O tributo da companhia está por R$ 100 de prêmio em cada contrato de exemplo.">
           <Tabela
+            linhas={ESPACO_POR_PRODUTO}
+            chave={(p) => p.id}
             empilha={false}
-            linhas={anos}
-            chave={(l) => String(l.ano)}
-            total={(l) => l.ano === c.ano}
             colunas={[
-              { nome: 'Ano', valor: (l) => l.ano },
-              { nome: 'Alíquota', numero: true, valor: (l) => pct(aliquotaFinanceira(l.ano).total, 2) },
-              { nome: 'Tributo do ano', numero: true, valor: (l) => mi(l.r.companhia.apuracao.a_recolher) },
-              { nome: 'Preço PF', numero: true, valor: (l) => reais(custoPor100(l.r.companhia.carteira.grupos[0]).novo) },
+              { nome: 'Produto', valor: (p) => <><Ir para={telaDoContrato('seguradora', p.id)} abrir={abrir}>{p.nome}</Ir>{p.nova < 0 && <small>Sinistro maior que o prêmio</small>}</> },
+              { nome: 'IOF que acaba', numero: true, valor: (p) => (p.iof ? taxa(p.iof) : 'Não paga') },
+              { nome: 'Hoje', numero: true, valor: (p) => reais(p.hoje) },
+              { nome: 'Regra nova', numero: true, valor: (p) => <b>{reais(p.nova)}</b> },
             ]}
           />
         </Bloco>
 
+        <Bloco titulo="Ano a ano até 2033" intro="A alíquota do seguro sobe a partir de 2029. A tabela mantém o prêmio de hoje e mostra o reajuste que devolveria o lucro em cada ano.">
+          <AnoAAno c={adiada} />
+        </Bloco>
+
         <Bloco titulo="As contas por trás">
+          <Dobra titulo="Do lucro de hoje ao lucro novo" nota="Degrau por degrau, até o imposto de renda">
+            <Cascata
+              titulo="Degraus entre o lucro de hoje e o da regra nova"
+              formato={mi}
+              degraus={[
+                { nome: 'Lucro de hoje', valor: hoje.lucro, tipo: 'total' },
+                { nome: 'PIS e Cofins acabam', valor: a.pis_cofins_hoje },
+                { nome: 'IBS e CBS sobre o que entrou', valor: -a.tributo },
+                { nome: 'Compras com crédito', nota: `${pct(PREMISSAS.fracao_regular, 0)} das compras vêm do regime regular`, valor: a.credito_compras },
+                { nome: 'Tributo que espera na provisão', nota: 'Chega ao resultado quando o risco correr', valor: x.nova.tributo_na_provisao },
+                ...(c.reajuste
+                  ? [
+                      { nome: 'Prêmio reajustado', valor: nova.premios_ganhos - hoje.premios_ganhos + a.tributo - x.nova.tributo_na_provisao },
+                      { nome: 'Comissão sobre o reajuste', valor: nova.comissoes - hoje.comissoes },
+                    ]
+                  : []),
+                { nome: 'Imposto de renda e contribuição social', valor: nova.ir - hoje.ir },
+                { nome: 'Lucro na regra nova', valor: nova.lucro, tipo: 'total' },
+              ]}
+            />
+          </Dobra>
           <Dobra titulo="Demonstração do resultado" nota="Em R$ mil, hoje e na regra nova">
+            <p>Na regra nova, IBS e CBS saem do prêmio antes de ele virar receita. Por isso os prêmios ganhos diminuem, e a linha de tributos também.</p>
             <Tabela
               linhas={[...LINHAS_DRE]}
               chave={([k]) => k}
@@ -195,10 +237,11 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
               <li>{AVISO_COMPANHIA}</li>
               <li>As vendas ficam iguais. A conta não supõe cliente novo nem perdido por causa do preço.</li>
               <li>Todo o prêmio paga IOF de {pct(PREMISSAS.iof, 2)} hoje, como no automóvel.</li>
+              <li>A comissão é uma porcentagem do prêmio e sobe junto com o reajuste.</li>
               <li>IR e contribuição social levam {pct(PREMISSAS.ir_efetivo, 0)} do lucro. Os fornecedores do regime regular são {pct(PREMISSAS.fracao_regular, 0)} das compras.</li>
-              <li>Doze meses completos na regra nova. Em 2027 a cobrança começa em março.</li>
+              <li>Doze meses completos na regra nova, sem prêmio antigo. Em 2027 a cobrança começa em março, e a DeRE mês a mês mostra essa virada.</li>
             </ul>
-            <Regras regras={['companhia-gcs', 'exemplos-ficticios']} />
+            <Regras regras={['companhia-gcs', 'exemplos-ficticios', 'premio-ganho']} />
           </Dobra>
         </Bloco>
 
@@ -211,8 +254,8 @@ export function ImpactoSeguradora({ troca, abrir }: { troca: ReactNode; abrir: A
       <Seguir
         abrir={abrir}
         passos={[
+          { para: 'dere/mes', texto: 'Doze balancetes, com a base de cada mês, a CBS e o IBS.' },
           { para: 'executivo/decisoes/seguradora', texto: 'Sete escolhas que mudam estes números, com prazo e responsável.' },
-          { para: 'colaborador/seguradora', nome: 'O que cada área precisa fazer', texto: 'Onze áreas, com tarefa, prazo e exemplo resolvido.' },
           { para: 'contratos/seguro', nome: 'Um contrato do início ao fim', texto: 'Doze seguros, da proposta ao último sinistro.' },
         ]}
       />

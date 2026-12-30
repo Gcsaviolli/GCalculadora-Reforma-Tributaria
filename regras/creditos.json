@@ -13,12 +13,12 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85",
+            "vale": "R$ 9,79",
             "detalhe": "o segurado credita R$ 7,76"
           },
           {
@@ -34,12 +34,12 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85",
+            "vale": "R$ 9,79",
             "detalhe": "o segurado credita R$ 1,75"
           },
           {
@@ -55,7 +55,7 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "sem_efeito",
@@ -73,7 +73,7 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "em_aberto",
@@ -95,17 +95,17 @@
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85"
+            "vale": "R$ 9,79"
           },
           {
             "tipo": "deduz",
             "texto": "Deduz",
-            "vale": "R$ 10,85"
+            "vale": "R$ 9,79"
           }
         ]
       },
@@ -1109,7 +1109,7 @@
     },
     {
       "titulo": "Mês negativo vale por cinco anos",
-      "texto": "O excesso de dedução abate meses seguintes, sem correção e sem devolução em dinheiro. Quem parou de vender e só paga sinistro pode perder o saldo.",
+      "texto": "O excesso de dedução abate meses seguintes da mesma base, sem correção e sem devolução em dinheiro. A de quem não toma crédito não reduz a de quem toma. Quem parou de vender e só paga sinistro pode perder o saldo.",
       "graus": [
         "norma"
       ],
@@ -1117,6 +1117,10 @@
         {
           "nome": "Decreto 12.955, art. 278",
           "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+        },
+        {
+          "nome": "Manual da DeRE 1.4.0, item 4.1.5.1",
+          "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
         },
         {
           "nome": "SUSEP, relatório, 2.4.5",

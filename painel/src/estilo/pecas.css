@@ -133,7 +133,7 @@
   min-height: 24px;
   font-size: 0.875rem;
 }
-.hipoteses > div > .controle + .controle,
+.hipoteses > div > :is(.escolher, .controle) + .controle,
 .hipoteses .dentro > .controle + .controle {
   margin-top: var(--e4);
 }
@@ -462,6 +462,18 @@ button.selo:hover {
   }
 }
 
+/* Nota que fecha um bloco, e o que não entra na conta */
+.ao-pe {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--e3);
+  max-width: 68ch;
+}
+.fora-da-conta {
+  color: var(--apoio);
+  font-size: 0.94rem;
+}
+
 /* Número à esquerda, o que ele quer dizer à direita */
 .contas-lado {
   border-top: 1px solid var(--linha);
@@ -729,8 +741,8 @@ button.selo:hover {
   display: block;
   font-weight: 400;
 }
-.tabela + :is(p, .regras),
-.dobra + :is(p, .regras) {
+.divergente + .tabela,
+:is(.tabela, .dobra, .degraus, .divergente) + :is(p, .regras) {
   margin-top: var(--e4);
 }
 .tabela .n {

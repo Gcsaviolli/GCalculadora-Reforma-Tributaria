@@ -5,24 +5,25 @@ import { CAMINHOS } from '../motor/autonomo';
 import { r2 } from '../motor/base';
 import { calcularCorretor, type Regime } from '../motor/corretor';
 import { agendaDoPerfil, CONTA_DO_PERFIL, CONTEUDO, DEPOIS_DO_PERFIL } from './autonomo';
-import { contasDaResseguradora, contasDaSeguradora, linhasDoCorretor, mesDaCompanhia, mesDaGcsResseguradora, planilhaDoMes, sobraDoMes } from './calculo';
+import { contasDaResseguradora, contasDaSeguradora, linhasDoCorretor, mesDaCompanhia, mesDaGcsResseguradora, planilhaDoMes, sobraDoMes, type LinhaDoMes } from './calculo';
 import { agendaDe, COLABORADOR, porPrazo, tarefasDe } from './colaborador';
 import { CLIENTES_INICIAIS, companhiaCom } from './companhia';
 import { listaDe, sobraDe, tituloDe, vendasPorTipo } from './contratos';
 import { demonstrar, planoDe } from './contabil';
-import { CENARIOS, CONTRATOS_DE_RESSEGURO, custoPor100, DIFERENCA_POR_PRODUTO, EXECUTIVO, folhaDe, numerosDe, pautaDe, RESSEGURADORA, SEGURADORA, seguradoraCom } from './executivo';
+import { CENARIOS, CONTRATOS_DE_RESSEGURO, custoPor100, ESPACO_POR_PRODUTO, EXECUTIVO, folhaDe, motivosDoTributo, numerosDe, pautaDe, RESSEGURADORA, SEGURADORA, seguradoraCom, type CenarioSeguradora } from './executivo';
 import { altaDoInss, compararMes, hojeDe, linhasDoMes, MES, servicoDe, viradaDoMes } from './mes';
 import { DUVIDAS, filtrar, GERAIS } from './perguntas';
 import { FRENTES_DO_MERCADO } from './rotas';
 import { arrumar, semQuebra, textoPuro } from './tipografia';
-import { FRENTES, mesDaSeguradora, produtosDe, vidaDe } from './vidas';
+import { FRENTES, mesDaSeguradora, produtosDe, somar as somarContrato, vidaDe } from './vidas';
 
 const REGIMES: Regime[] = ['pf', 'simples', 'hibrido', 'presumido', 'real'];
 const somar = (lista: number[]) => r2(lista.reduce((s, x) => s + x, 0));
-/** Toda conta da tela é uma lista de parcelas e um total. As parcelas até o total somam o próprio total. */
-const conferirTotais = (linhas: { nome: string; valor: number; total?: boolean }[], ate: string) => {
-  const fim = linhas.findIndex((l) => l.nome === ate);
-  expect(somar(linhas.slice(0, fim).filter((l) => !l.total).map((l) => l.valor)), ate).toBeCloseTo(linhas[fim].valor, 2);
+/** Toda conta da tela é uma lista de parcelas e totais. As parcelas desde o total anterior somam o próprio total. */
+const conferirTotal = (linhas: LinhaDoMes[], nome: string, piso = -Infinity) => {
+  const fim = linhas.findIndex((l) => l.total && l.nome === nome);
+  const inicio = linhas.slice(0, fim).map((l) => !!l.total).lastIndexOf(true) + 1;
+  expect(Math.max(piso, somar(linhas.slice(inicio, fim).map((l) => l.valor))), nome).toBeCloseTo(linhas[fim].valor, 2);
 };
 
 describe('Calcular um mês', () => {
@@ -31,16 +32,22 @@ describe('Calcular um mês', () => {
     const mes = calcularSeguradora(e);
     const { apuracao } = companhiaCom(CLIENTES_INICIAIS);
     // Cada valor do mês foi arredondado ao milhar, e o tributo é cerca de um décimo da base.
-    for (const k of ['base', 'tributo', 'a_recolher', 'hoje'] as const) expect(Math.abs(mes[k] - apuracao[k] / 12), k).toBeLessThan(5000);
+    for (const k of ['tributo', 'credito_usado', 'a_recolher'] as const) expect(Math.abs(mes[k] - apuracao[k] / 12), k).toBeLessThan(500);
+    expect(Math.abs(mes.hoje.tributo - apuracao.pis_cofins_hoje / 12)).toBeLessThan(500);
   });
-  it('as parcelas da companhia somam a margem e o que ela recolhe', () => {
-    for (const e of [mesDaCompanhia(), ...produtosDe('seguradora').map(mesDaSeguradora), { ...mesDaCompanhia(), base_negativa_anterior: 1e6, restituicoes: 2e5, cosseguro_cedido: 3e5, ano: 2030 }]) {
+  it('as parcelas da companhia somam cada base e o que ela recolhe', () => {
+    const mes = mesDaCompanhia();
+    const mudancas = [{}, { base_negativa_anterior: 1e6, restituicoes: 2e5, cosseguro_cedido: 3e5, ano: 2030 }, { parte_com_credito: 0 }, { parte_com_credito: 1 }, { sinistros_sem_credito: 4e7 }, { aumento_ppng: -2e6 }, { compras_pagas: 9e7 }];
+    for (const e of [...mudancas.map((m) => ({ ...mes, ...m })), ...produtosDe('seguradora').map(mesDaSeguradora)]) {
       const x = calcularSeguradora(e);
       const [hoje, nova] = contasDaSeguradora(e, x);
-      conferirTotais(hoje, 'A recolher');
-      if (x.margem > 0) conferirTotais(nova, 'Margem tributada');
+      conferirTotal(hoje, 'Base de PIS e Cofins', 0);
+      expect([hoje.at(-1)!.nome, hoje.at(-1)!.valor]).toEqual(['A recolher', x.hoje.tributo]);
+      for (const base of nova.filter((l) => l.total && l.nome.startsWith('Base de'))) conferirTotal(nova, base.nome);
+      conferirTotal(nova, 'A recolher');
       expect(nova.find((l) => l.nome === 'A recolher')!.valor).toBe(x.a_recolher);
-      expect(r2(x.tributo - x.credito_usado)).toBe(x.a_recolher);
+      // Quem não aparece na conta não tem valor nenhum no mês.
+      expect(nova.filter((l) => l.total && l.nome.startsWith('Base de')).length).toBe(e.parte_com_credito === 0 || (e.parte_com_credito === 1 && !x.sem_credito.receitas) ? 1 : 2);
     }
   });
   it('a pauta da reunião não fala em crédito para quem não tem crédito', () => {
@@ -80,14 +87,14 @@ describe('Calcular um mês', () => {
               if (regime !== 'pf') expect(demonstrar(x.lancamentos, contas.corretor).lucro, onde).toBeCloseTo(x.liquido - x.credito_usado, 2);
             }
   });
-  it('a sobra do mês é a mesma dos lançamentos, e a planilha fecha débito com crédito', () => {
-    const e = mesDaCompanhia();
-    const x = calcularSeguradora(e);
-    const plano = planoDe('seguradora');
-    const sobra = sobraDoMes(x.lancamentos, plano, x.credito_compras, x.pis_cofins_hoje);
+  it('a sobra da resseguradora é a dos lançamentos, e a planilha fecha débito com crédito', () => {
+    const e = mesDaGcsResseguradora();
+    const x = calcularResseguradora(e);
+    const plano = planoDe('resseguradora');
+    const sobra = sobraDoMes(x.lancamentos, plano, x.credito_compras, x.hoje);
     expect(sobra.nova).toBe(demonstrar(x.lancamentos, plano).lucro);
-    expect(r2(sobra.nova - sobra.hoje)).toBe(r2(x.credito_compras + x.pis_cofins_hoje));
-    const linhas = planilhaDoMes([['Prêmios', e.premios]], contasDaSeguradora(e, x), x.lancamentos, plano);
+    expect(r2(sobra.nova - sobra.hoje)).toBe(r2(x.credito_compras + x.hoje));
+    const linhas = planilhaDoMes([['Prêmios', e.premios_aceitos]], contasDaResseguradora(e, x), x.lancamentos, plano);
     const inicio = linhas.findIndex((l) => l[0] === 'Lançamento') + 1;
     const coluna = (i: number) => somar(linhas.slice(inicio).map((l) => Number(l[i]) || 0));
     expect(coluna(3)).toBeGreaterThan(0);
@@ -96,12 +103,16 @@ describe('Calcular um mês', () => {
 });
 
 describe('Contratos', () => {
-  it('a sobra do contrato muda só pelo fim de PIS e Cofins e pelo crédito das compras', () => {
+  it('a sobra do contrato muda só pelo tributo da companhia', () => {
     for (const f of FRENTES)
       for (const p of produtosDe(f)) {
         const x = vidaDe(f, p);
         const { hoje, nova } = sobraDe(f, x);
-        expect(r2(nova - hoje), p.id).toBeCloseTo(x.pis_cofins + x.credito, 2);
+        // Feito à mão: o que entrou menos o que saiu. O tributo estimado sai do prêmio, e o ajuste volta no fim.
+        const v = somarContrato(p);
+        const antes = f === 'seguradora' ? v('premio') + v('salvados') + v('rendimento') + v('recuperacao') + v('estorno_comissao') - v('restituicao') - v('comissao') - v('sinistro') - v('resseguro') - v('compra') : v('premio_aceito') - v('retrocessao') - v('comissao') - v('sinistro') - v('compra');
+        expect(nova, p.id).toBeCloseTo(antes - x.liquido, 2);
+        expect(hoje, p.id).toBeCloseTo(antes - x.hoje, 2);
       }
   });
   it('o título diz o lado certo da mudança', () => {
@@ -141,29 +152,52 @@ describe('Executivo', () => {
         const f = folhaDe(frente, c);
         expect(JSON.stringify(f), JSON.stringify(c)).not.toMatch(/NaN|undefined|null|Infinity/);
         if (frente !== 'seguradora') continue;
-        const { a_recolher, hoje } = seguradoraCom(c as typeof SEGURADORA).companhia.apuracao;
-        expect(f.titulo).toContain(a_recolher < hoje ? 'cai para' : 'sobe para');
+        const { a_recolher, pis_cofins_hoje } = seguradoraCom(c as CenarioSeguradora).companhia.apuracao;
+        expect(f.titulo).toContain(a_recolher < pis_cofins_hoje ? 'cai para' : 'sobe para');
       }
   });
-  it('sem repasse, a empresa que credita paga o prêmio sem imposto, e as outras pagam a diferença', () => {
+  it('com o mesmo prêmio, o tributo da companhia sobe em todo cenário da tela, e o lucro cai', () => {
+    for (const c of cenarios('seguradora') as CenarioSeguradora[]) {
+      const { apuracao: a, hoje, nova } = seguradoraCom({ ...c, reajuste: 0 }).companhia;
+      expect(a.a_recolher, JSON.stringify(c)).toBeGreaterThan(a.pis_cofins_hoje);
+      expect(nova.dre.lucro, JSON.stringify(c)).toBeLessThan(hoje.dre.lucro);
+    }
+  });
+  it('o reajuste neutro devolve o lucro de hoje, em todo cenário da tela', () => {
+    for (const c of cenarios('seguradora') as CenarioSeguradora[]) {
+      const neutro = seguradoraCom(c).reajuste_neutro!;
+      const { hoje, nova } = seguradoraCom({ ...c, reajuste: neutro * 100 }).companhia;
+      // Sobram os centavos de doze apurações.
+      expect(Math.abs(nova.dre.lucro - hoje.dre.lucro), JSON.stringify(c)).toBeLessThan(1);
+    }
+  });
+  it('os motivos somam a diferença do tributo em todo cenário da tela', () => {
+    for (const c of cenarios('seguradora') as CenarioSeguradora[]) {
+      const r = seguradoraCom(c);
+      const { a_recolher, pis_cofins_hoje } = r.companhia.apuracao;
+      expect(somar(motivosDoTributo(c, r).map((m) => m.valor)), JSON.stringify(c)).toBeCloseTo(a_recolher - pis_cofins_hoje, 2);
+    }
+  });
+  it('sem reajuste, o IOF sai do preço de todos, e a empresa que credita ainda recupera o tributo de dentro', () => {
     const { grupos } = seguradoraCom(SEGURADORA).companhia.carteira;
     const [pf, sem, com] = grupos.map(custoPor100);
-    expect(com.novo).toBeCloseTo(100, 6);
-    for (const g of [pf, sem]) expect(g.novo).toBeGreaterThan(100);
+    for (const g of [pf, sem, com]) expect(g.hoje).toBeCloseTo(107.38, 6);
+    for (const g of [pf, sem]) expect(g.novo).toBeCloseTo(100, 6);
+    // Comissão de 85% da média: a base dela é 7.856.730 menos 1.565.130 no mês, e 9,79% disso voltam como crédito.
+    expect(com.novo).toBeCloseTo(91.96, 2);
+    // No reajuste máximo, quem não credita volta a pagar o que paga hoje.
+    const [noMaximo] = seguradoraCom({ ...SEGURADORA, reajuste: 7.38 }).companhia.carteira.grupos.map(custoPor100);
+    expect(noMaximo.novo).toBeCloseTo(107.38, 6);
   });
-  it('a diferença por produto é a do preço que o cliente paga, na ordem do que mais desce ao que mais sobe', () => {
-    const d = DIFERENCA_POR_PRODUTO.map((p) => p.diferenca);
-    expect(d).toEqual([...d].sort((a, b) => a - b));
-    const de = (id: string) => DIFERENCA_POR_PRODUTO.find((p) => p.id === id)!.diferenca;
-    // Quem toma crédito recupera o tributo inteiro: a diferença é o IOF de hoje.
-    for (const p of DIFERENCA_POR_PRODUTO.filter((x) => x.credita)) expect(p.diferenca, p.id).toBeCloseTo(-7.38, 1);
-    // Automóvel: 3.200 de prêmio, 3.436,16 com IOF hoje e 3.290,27 na regra nova.
-    expect(de('automovel')).toBeCloseTo((3290.27 - 3436.16) / 32, 2);
-    // Agrícola: o tributo do contrato cai, porque houve sinistro, e o produtor paga mais, porque hoje não paga IOF.
-    const agricola = produtosDe('seguradora').find((p) => p.id === 'agricola')!;
-    expect(vidaDe('seguradora', agricola).diferenca).toBeLessThan(0);
-    expect(de('agricola')).toBeGreaterThan(0);
-    for (const c of CONTRATOS_DE_RESSEGURO) expect(Math.min(c.hoje, c.credito), c.id).toBeGreaterThanOrEqual(0);
+  it('os contratos saem na ordem do IOF, com o tributo da companhia por R$ 100 de prêmio', () => {
+    const iof = ESPACO_POR_PRODUTO.map((p) => p.iof);
+    expect(iof).toEqual([...iof].sort((a, b) => b - a));
+    const de = (id: string) => ESPACO_POR_PRODUTO.find((p) => p.id === id)!;
+    // Automóvel: 3.200 de prêmio, 65,10 de PIS e Cofins e 82,50 de IBS e CBS.
+    expect(de('automovel')).toMatchObject({ iof: 0.0738, credita: false, hoje: r2(65.1 / 32), nova: r2(82.5 / 32) });
+    // Só o agrícola cai, porque a indenização passou do prêmio.
+    expect(ESPACO_POR_PRODUTO.filter((p) => p.nova < p.hoje).map((p) => p.id)).toEqual(['agricola']);
+    for (const c of CONTRATOS_DE_RESSEGURO) expect(Math.min(c.hoje, c.importacao, c.credito), c.id).toBeGreaterThanOrEqual(0);
   });
 });
 

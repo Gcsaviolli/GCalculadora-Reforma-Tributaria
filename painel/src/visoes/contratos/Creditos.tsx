@@ -68,8 +68,7 @@ const financeira = aliquotaFinanceira(2027).total;
 const geral = ALIQUOTAS.aliquota_geral.total;
 /** As contas por trás dos valores a cada R$ 100. */
 const VALORES = [
-  { nome: 'Deduzir, com o preço acompanhando', valor: r2(100 * financeira), nota: `${pct(financeira, 2)} de R$\u00a0100` },
-  { nome: 'Deduzir, com o total do cliente já fechado', valor: r2((100 * financeira) / (1 + financeira)), nota: `o tributo está dentro do total, e a conta divide por ${num(1 + financeira, 4)}` },
+  { nome: 'Reduzir a base com sinistro, comissão ou cosseguro', valor: r2((100 * financeira) / (1 + financeira)), nota: `${pct(financeira, 2)}, com o tributo dentro do que o cliente pagou. A conta divide por ${num(1 + financeira, 4)}` },
   { nome: 'Creditar a compra de um fornecedor do regime regular', valor: creditoDaCompra(100, 'regular'), nota: `alíquota geral de ${pct(geral)}, dentro do valor pago. ICMS e ISS no preço diminuem o crédito` },
   { nome: 'Crédito da comissão, corretor fora do DAS', valor: creditoDaCorretagem(100, 'regular', 'dentro'), nota: `${pct(aliquotaCorretagem(2027), 2)} sobre a comissão sem o ISS de 5%` },
   { nome: 'Crédito da comissão, corretor no DAS', valor: creditoDaCorretagem(100, 'simples'), nota: `só a parte de IBS e CBS da guia, em corretora de ${reais(ALIQUOTAS.estimativas.receita_anual_corretora_simples / 1000, 0)} mil por ano` },
@@ -91,7 +90,7 @@ export function Creditos({ abrir }: { abrir: Abrir }) {
         </div>
         <Dobra titulo="Comparar os três segurados" nota="A mesma lista, lado a lado"><Tabela empilha="texto" linhas={MATRIZ.linhas} chave={chave} colunas={colunasDe(MATRIZ.colunas, false)} /></Dobra>
       </Bloco>
-      <Bloco titulo="De onde saem os valores" intro="Deduzir e creditar valem quase o mesmo. O que muda é a alíquota e se o tributo já está dentro do valor.">
+      <Bloco titulo="De onde saem os valores" intro="Deduzir e creditar valem quase o mesmo. Nos dois casos o tributo já está dentro do valor pago, e o que muda é a alíquota.">
         <Conta linhas={VALORES.map((v) => ({ nome: v.nome, nota: v.nota, valor: reais(v.valor) }))} />
         <Regras regras={['quanto-vale-deduzir', 'aliquota-do-seguro', 'aliquota-geral', 'credito-de-quem-paga-comissao']} />
       </Bloco>
@@ -112,6 +111,7 @@ export function Creditos({ abrir }: { abrir: Abrir }) {
       <Seguir
         abrir={abrir}
         passos={[
+          { para: 'dere/mes', nome: 'Ver os gastos na DeRE', texto: 'Em que conta e com que código cada um entra na declaração do mês.' },
           { para: 'contratos/calcular/seguradora', nome: 'Calcular um mês', texto: 'Some as deduções e os créditos do mês com os seus números.' },
           { para: 'geral/credito', texto: 'Do lado do segurado: quem recupera o tributo do seguro.' },
           { para: 'colaborador/seguradora', nome: 'O que cada área precisa fazer', texto: 'Compras, sinistros e comercial, com as tarefas e os prazos.' },

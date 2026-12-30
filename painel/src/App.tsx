@@ -18,6 +18,7 @@ const TELAS: Record<VisaoId, ComponentType<PropsVisao> | LazyExoticComponent<Com
   colaborador: lazy(() => import('./visoes/colaborador').then((m) => ({ default: m.Colaborador }))),
   autonomo: lazy(() => import('./visoes/autonomo').then((m) => ({ default: m.Autonomo }))),
   contratos: lazy(() => import('./visoes/contratos').then((m) => ({ default: m.Contratos }))),
+  dere: lazy(() => import('./visoes/dere').then((m) => ({ default: m.Dere }))),
 };
 const Busca = lazy(() => import('./componentes/Busca').then((m) => ({ default: m.Busca })));
 

@@ -10,12 +10,11 @@ from typing import Any
 
 import pytest
 
-from motor.apuracao import calcular_seguradora, credito_de_compras
+from motor.apuracao import calcular_seguradora, credito_de_compras, importacao_no_resseguro
 from motor.autonomo import carregar_autonomo, comparar_autonomo, virada_autonomo
 from motor.base import r2, tributo
-from motor.companhia import calcular_repasse
 from motor.corretor import calcular_corretor, calcular_nota, simples_nacional
-from motor.regras import ANOS, aliquota_corretagem, carregar_aliquotas
+from motor.regras import ANOS, aliquota_corretagem, aliquota_financeira, carregar_aliquotas
 from motor.vida import calcular_vida
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -28,7 +27,7 @@ def ler(caminho: str) -> Any:
 
 VIDAS = ler("dados/vidas.json")
 COLABORADOR = ler("dados/colaborador.json")
-CONTRATOS = {p["id"]: calcular_vida(f, p["perfil"], p["etapas"], p.get("iof", 0), p.get("margem_estimada")) for f in FRENTE_DO_CONTRATO for p in VIDAS[f]}
+CONTRATOS = {p["id"]: calcular_vida(f, p["perfil"], p["etapas"], p.get("iof", 0), p.get("margem_estimada", 1)) for f in FRENTE_DO_CONTRATO for p in VIDAS[f]}
 
 
 def movimentos(contrato: str, classe: str, campo: str = "valor") -> list[float]:
@@ -59,7 +58,10 @@ def textos(x: Any, caminho: str = "") -> Iterator[tuple[str, str]]:
 
 # ---------- Os casos resolvidos do Colaborador, um por área. Fora os valores digitados, tudo sai do motor.
 
-MES = calcular_seguradora(1_000_000, 400_000, 150_000, comissoes=200_000, rendimento_reservas=20_000, fracao_sem_credito=0.7, compras_pagas=110_500, fracao_regular=1)
+MES = calcular_seguradora(
+    1_000_000, premios_emitidos=1_200_000, aumento_ppng=300_000, parte_com_credito=0.3, sinistros_sem_credito=400_000, sinistros_com_credito=150_000,
+    comissoes=200_000, rendimento_reservas=20_000, compras_pagas=110_500, fracao_regular=1,
+)
 DAS = simples_nacional(600_000, 2027)
 NOTA = calcular_nota(2080, "presumido")
 REGIME = {r: calcular_corretor(50_000, r, 2027) for r in ("simples", "hibrido", "presumido")}
@@ -71,26 +73,38 @@ def caso(contrato: str, *campos: str) -> list[float]:
     return [CONTRATOS[contrato][c] for c in campos]
 
 
+def reajuste(contrato: str) -> float:
+    """Quanto o prêmio precisa subir, em reais, para a companhia ficar como hoje."""
+    return r2(CONTRATOS[contrato]["reajuste_neutro"] * CONTRATOS[contrato]["entradas"])
+
+
+def saldo(contrato: str, menos: str, mais: str) -> float:
+    """O que um pagamento reduziu do tributo, depois de voltar uma parte."""
+    return r2(sum(movimentos(contrato, menos, "novo")) - sum(movimentos(contrato, mais, "novo")))
+
+
+#: Custo do seguro da loja depois do crédito do prêmio.
+LOJA = r2(CONTRATOS["empresarial"]["cliente_novo"] - CONTRATOS["empresarial"]["credito_do_cliente"])
 CASOS: dict[str, tuple[list[float], list[float]]] = {
     # área: (valores dos passos, valores do fecho)
-    "seguradora/fiscal": ([1_000_000, MES["rendimento_tributavel"], MES["deducoes"], MES["tributo"], MES["credito_usado"]], [MES["a_recolher"], MES["hoje"]]),
-    "seguradora/contabilidade": ([*caso("responsabilidade", "cobrado"), CONTRATOS["responsabilidade"]["etapas"][2]["acumulado_novo"], *movimentos("responsabilidade", "sinistro", "novo"), *caso("responsabilidade", "novo")], caso("responsabilidade", "ajuste_da_estimativa")),
-    "seguradora/financeiro": ([*caso("residencial", "cobrado"), *movimentos("residencial", "premio", "novo"), *movimentos("residencial", "comissao", "novo"), *movimentos("residencial", "rendimento", "novo")], caso("residencial", "novo", "cobrado")),
-    "seguradora/produtos": (caso("garantia", "cliente_hoje", "cobrado", "cliente_novo", "novo"), []),
-    "seguradora/sinistros": ([*movimentos("automovel", "premio", "novo"), *movimentos("automovel", "sinistro", "novo"), *movimentos("automovel", "salvados", "novo"), tributo(1920 - 120, 0.1085)], []),
-    "seguradora/comissoes": ([*movimentos("transporte", "comissao", "novo"), *movimentos("transporte", "estorno_comissao", "novo"), tributo(2400 - 300, 0.1085)], []),
-    "seguradora/comercial": ([*caso("empresarial", "cliente_hoje", "cliente_novo", "credito_do_cliente"), 8000], [r2(CONTRATOS["empresarial"]["cliente_hoje"] - 8000)]),
-    "seguradora/resseguro": ([*movimentos("agricola", "resseguro", "pis_cofins"), *movimentos("agricola", "resseguro", "novo"), *movimentos("agricola", "sinistro", "novo"), *movimentos("agricola", "recuperacao", "novo")], [-CONTRATOS["agricola"]["base"]]),
+    "seguradora/fiscal": ([MES["sem_credito"]["base_cbs"], MES["com_credito"]["base_cbs"], MES["tributo"], MES["credito_usado"]], [MES["a_recolher"], MES["hoje"]["emitidos"] - MES["hoje"]["aumento_ppng"], MES["hoje"]["tributo"]]),
+    "seguradora/contabilidade": ([*caso("responsabilidade", "estimado"), CONTRATOS["responsabilidade"]["etapas"][2]["acumulado_novo"], *movimentos("responsabilidade", "sinistro", "novo"), *caso("responsabilidade", "novo")], caso("responsabilidade", "ajuste_da_estimativa")),
+    "seguradora/financeiro": ([*caso("residencial", "estimado"), *movimentos("residencial", "premio", "novo"), *movimentos("residencial", "comissao", "novo"), *movimentos("residencial", "rendimento", "novo")], caso("residencial", "novo", "estimado")),
+    "seguradora/produtos": ([*caso("garantia", "cliente_hoje", "hoje", "novo"), reajuste("garantia")], []),
+    "seguradora/sinistros": ([*movimentos("automovel", "premio", "novo"), *movimentos("automovel", "sinistro", "novo"), *movimentos("automovel", "salvados", "novo"), saldo("automovel", "sinistro", "salvados")], []),
+    "seguradora/comissoes": ([*movimentos("transporte", "comissao", "novo"), *movimentos("transporte", "estorno_comissao", "novo"), saldo("transporte", "comissao", "estorno_comissao")], []),
+    "seguradora/comercial": ([*caso("empresarial", "cliente_hoje", "cliente_novo", "credito_do_cliente"), LOJA], [r2(CONTRATOS["empresarial"]["cliente_hoje"] - LOJA)]),
+    "seguradora/resseguro": ([*movimentos("agricola", "resseguro", "hoje"), *movimentos("agricola", "resseguro", "novo"), *movimentos("agricola", "sinistro", "novo"), *movimentos("agricola", "recuperacao", "novo")], [-CONTRATOS["agricola"]["base"]]),
     "seguradora/compras": ([110_500, credito_de_compras(110_500, 1)["total"], 104_000, r2(104_000 * DAS["aliquota_ibs_cbs"])], [100_000, r2(104_000 * (1 - DAS["aliquota_ibs_cbs"]))]),
     "seguradora/sistemas": ([*movimentos("prestamista", "premio"), *movimentos("prestamista", "comissao"), *movimentos("prestamista", "restituicao"), *movimentos("prestamista", "estorno_comissao"), *caso("prestamista", "novo")], []),
-    "seguradora/juridico": ([*caso("vida-em-grupo", "cliente_hoje", "cliente_novo"), r2(CONTRATOS["vida-em-grupo"]["cliente_novo"] - CONTRATOS["vida-em-grupo"]["cliente_hoje"])], []),
+    "seguradora/juridico": ([*caso("vida-em-grupo", "cliente_hoje", "cliente_novo"), reajuste("vida-em-grupo")], []),
     "resseguradora/contratos": ([*movimentos("quota-parte", "premio_aceito"), *movimentos("quota-parte", "retrocessao"), *caso("quota-parte", "hoje", "credito")], [CONTRATOS["quota-parte"]["hoje"], CONTRATOS["quota-parte"]["credito"], -CONTRATOS["quota-parte"]["diferenca"]]),
     "resseguradora/fiscal": ([(m := credito_de_compras(110_500, 1)["cbs"]), 1.5 * m, (s := credito_de_compras(331_500, 1)["cbs"]), 1.5 * m, s - 1.5 * m], [s]),
     "resseguradora/contabilidade": ([33_150, 33_150 - (c := credito_de_compras(33_150, 1))["total"], c["cbs"], c["ibs"]], [c["total"]]),
     "resseguradora/financeiro": ([*caso("excedente", "credito"), *caso("stop-loss", "credito"), CONTRATOS["excedente"]["credito"] + CONTRATOS["stop-loss"]["credito"]], []),
     "corretora/emissao": ([NOTA["valor"], NOTA["iss"], NOTA["cbs"], NOTA["ibs"], NOTA["total"]], [r2(NOTA["cbs"] + NOTA["ibs"])]),
     "corretora/financeiro": ([320, PRESTAMISTA[0], 186.67, PRESTAMISTA[1], r2(PRESTAMISTA[0] - PRESTAMISTA[1])], [r2(320 - 186.67), PRESTAMISTA[1]]),
-    "corretora/comercial": ([*caso("empresarial", "cliente_hoje", "cliente_novo", "credito_do_cliente"), 8000, r2(NOTA["cbs"] + NOTA["ibs"])], [r2(CONTRATOS["empresarial"]["cliente_novo"] - CONTRATOS["empresarial"]["cliente_hoje"]), r2(CONTRATOS["empresarial"]["cliente_hoje"] - 8000)]),
+    "corretora/comercial": ([*caso("empresarial", "cliente_hoje", "cliente_novo", "credito_do_cliente"), LOJA, r2(NOTA["cbs"] + NOTA["ibs"])], [r2(CONTRATOS["empresarial"]["cliente_hoje"] - LOJA)]),
     "corretora/gestao": ([REGIME["simples"]["guia"], REGIME["simples"]["liquido"], REGIME["hibrido"]["guia"], REGIME["hibrido"]["liquido"], HIBRIDO_POR_DENTRO["liquido"]], [r2(REGIME["hibrido"]["liquido"] - REGIME["simples"]["liquido"]), r2(REGIME["simples"]["liquido"] - HIBRIDO_POR_DENTRO["liquido"])]),
 }
 
@@ -123,6 +137,7 @@ def test_datas_do_ressarcimento() -> None:
 
 PARAMETROS = carregar_autonomo()
 HOJE = carregar_aliquotas()["regra_atual"]
+SEGURO = aliquota_financeira(2027)["total"]
 IR, INSS, MINIMO = PARAMETROS["irpf"], PARAMETROS["inss"], PARAMETROS["salario_minimo"]
 MIL = {iss: calcular_nota(1000, "presumido", aliquota_iss=iss) for iss in (0.02, 0.05)}
 OITO = {modo: comparar_autonomo(8000, 2027, modo=modo, contador=300) for modo in ("fora", "dentro")}
@@ -143,13 +158,12 @@ LEI_EM_REAIS = {
 DO_EXEMPLO = {100, 300, 500, 1000, 1105, 2080, 3000, 5000, 6000, 8000, 22_100, 50_000, 110_500, 180_000}
 CONTAS_DA_PROSA = {
     # companhia
-    tributo(100, 0.1085), r2(100 * 0.1085 / 1.1085), tributo(1000, 0.0465), tributo(650, 0.0738), *caso("residencial", "cobrado"), *caso("garantia", "hoje", "novo"),
-    *caso("vida-em-grupo", "cliente_hoje", "cliente_novo"), *caso("automovel", "cliente_hoje", "cliente_novo"),
+    tributo(100, SEGURO), r2(100 * SEGURO / (1 + SEGURO)), tributo(1000, HOJE["pis_cofins_companhia"]), importacao_no_resseguro(1000),
+    *caso("residencial", "iof", "hoje", "novo"), *caso("garantia", "hoje", "novo"), *caso("vida-em-grupo", "diferenca"), *caso("automovel", "cliente_hoje", "cliente_novo"),
     # compras
     *(credito_de_compras(v, 1)["total"] for v in (1105, 22_100, 110_500)), credito_de_compras(22_100, 0.8)["total"], credito_de_compras(1105, 1)["cbs"], 100_000,
     6 * credito_de_compras(110_500, 1)["total"], 2 * credito_de_compras(110_500, 1)["total"],
     # resseguradora e corretora
-    1000 * HOJE["pis_cofins_importacao"] * HOJE["base_do_resseguro_no_exterior"],
     *caso("quota-parte", "hoje"), MIL[0.05]["total"], *(r2(x["cbs"] + x["ibs"]) for x in MIL.values()), calcular_nota(1000, "presumido", modo="dentro")["valor"],
     REGIME["simples"]["guia"], REGIME["presumido"]["destaque"], REGIME["presumido"]["liquido"], calcular_corretor(50_000, "presumido", 2026)["liquido"], calcular_corretor(50_000, "presumido", 2027, modo="dentro")["liquido"],
     r2(REGIME["simples"]["liquido"] - HIBRIDO_POR_DENTRO["liquido"]), r2(NOTA["cbs"] + NOTA["ibs"]), do_das(2080, 50_000),
@@ -184,7 +198,9 @@ def folhas(x: Any) -> Iterator[float]:
 def test_toda_porcentagem_da_prosa_tem_origem() -> None:
     regras = carregar_aliquotas()
     da_regra = {round(100 * v, 4) for v in (*folhas(regras), *folhas(PARAMETROS)) if v <= 1}
-    da_regra |= {round(100 * aliquota_corretagem(ano), 4) for ano in ANOS} | {8.75}  # 8,85% menos 0,10% de IBS
+    da_regra |= {round(100 * aliquota_corretagem(ano), 4) for ano in ANOS}
+    da_regra |= {round(50 * regras["regime_financeiro"]["cronograma"]["2027"][k], 4) for k in ("ibs", "ibs_com_iss")}  # metade do estado, metade do município
+    da_regra |= {10.75}  # exemplo do manual da DeRE, anterior ao Ato Conjunto 29
     da_regra |= {30, 7.35}  # LC 214, art. 127: 30% a menos sobre 10,5%
     da_regra |= {30, 40}  # queda do ISS em 2031 e 2032
     da_regra |= {150, 28, 2.5}  # média do ressarcimento, fator R do Simples e adicional de INSS da companhia

@@ -577,7 +577,7 @@
     },
     {
       "campo": "CBS e IBS",
-      "por": "8,75% de CBS e 0,10% de IBS sobre a comissão sem o ISS. Com tudo no DAS, não se soma nada",
+      "por": "8,766% de CBS e 0,084% de IBS sobre a comissão sem o ISS. Com tudo no DAS, não se soma nada",
       "por_que": "O segurado que toma crédito recupera esse valor. A companhia não, porque já desconta a nota inteira da base dela.",
       "regras": [
         "aliquota-da-corretagem",

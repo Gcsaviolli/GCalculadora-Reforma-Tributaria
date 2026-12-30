@@ -109,12 +109,28 @@
         "seguradora": "211671"
       }
     },
+    "ppng": {
+      "nome": "Provisão de prêmios não ganhos",
+      "tipo": "passivo",
+      "codigos": {
+        "seguradora": "21611",
+        "resseguradora": "21641"
+      }
+    },
     "premios": {
       "nome": "Prêmios",
       "tipo": "resultado",
       "codigos": {
         "seguradora": "3111111",
         "resseguradora": "32111"
+      }
+    },
+    "variacao_ppng": {
+      "nome": "Variação da provisão de prêmios",
+      "tipo": "resultado",
+      "codigos": {
+        "seguradora": "3118111",
+        "resseguradora": "32121"
       }
     },
     "financeiro": {

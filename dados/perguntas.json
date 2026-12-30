@@ -9,7 +9,7 @@
   },
   {
     "pergunta": "O seguro vai ficar mais caro?",
-    "resposta": "Depende do produto. Onde o IOF é de 7,38%, o tributo tende a cair ou a ficar parecido. Onde ele é baixo ou zero, como em vida, habitacional e garantia, tende a subir. Quem decide quanto disso chega ao preço é a companhia.",
+    "resposta": "Depende do produto e da companhia. O IOF, que o cliente paga por cima do prêmio, acaba. O tributo da companhia sobe em quase todos os ramos, e ela decide quanto disso põe no preço. Onde o IOF era baixo ou zero, como em vida, habitacional e garantia, sobra pouco espaço para compensar.",
     "regras": [
       "iof-de-hoje",
       "base-e-a-margem"

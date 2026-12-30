@@ -6,7 +6,7 @@ import { Painel } from '../../componentes/Painel';
 import { BaseLegal, Regras } from '../../componentes/Regras';
 import { CONTEUDO } from '../../comum/autonomo';
 import { caminhoDe, NOMES_CAMINHO } from '../../comum/mes';
-import { num, pct, plural, reais } from '../../comum/formato';
+import { num, pct, plural, reais, taxa } from '../../comum/formato';
 import { baixarCsv, copiar } from '../../comum/levar';
 import { useMemoria } from '../../comum/memoria';
 import type { Abrir } from '../../comum/rotas';
@@ -14,7 +14,7 @@ import { escolher as contratoDe, produtosDe } from '../../comum/vidas';
 import { CAMINHOS } from '../../motor/autonomo';
 import { r2 } from '../../motor/base';
 import { calcularCorretor, calcularNota } from '../../motor/corretor';
-import { aliquotaCorretagem, aliquotaFinanceira, seis } from '../../motor/regras';
+import { aliquotaFinanceira } from '../../motor/regras';
 import { inteiro, useMes } from './Hipoteses';
 
 interface Linha {
@@ -28,7 +28,8 @@ const doContrato = (id: string) => {
 };
 const INICIAIS: Linha[] = ['automovel', 'residencial', 'responsabilidade', 'viagem'].map((id, i) => ({ id: i, ...doContrato(id) }));
 const { nota_fiscal: CODIGOS } = corretores.parametros;
-const COLUNAS = [['iss', 'ISS'], ['base', 'Base'], ['cbs', 'CBS'], ['ibs', 'IBS'], ['total', 'Total da nota']] as const;
+const COLUNAS = [['iss', 'ISS'], ['base', 'Base'], ['cbs', 'CBS'], ['ibs_estadual', 'IBS do estado'], ['ibs_municipal', 'IBS do município'], ['total', 'Total da nota']] as const;
+const { cbs_com_iss: CBS, ibs_com_iss: IBS } = aliquotaFinanceira(2027);
 
 export function Nota({ abrir }: { abrir: Abrir }) {
   const { valores: m, mudar, mudou, voltar } = useMes('nota');
@@ -42,8 +43,6 @@ export function Nota({ abrir }: { abrir: Abrir }) {
   const notas = linhas.map((l) => ({ ...l, nota: notaDe(l.comissao) }));
   const atual = notas.find((n) => n.id === aberta) ?? notas[0];
   const soma = (k: (typeof COLUNAS)[number][0]) => r2(notas.reduce((s, n) => s + n.nota[k], 0));
-  const ibs = aliquotaFinanceira(2027).ibs!;
-  const cbs = seis(aliquotaCorretagem(2027) - ibs);
   const credito = r2((atual.nota.valor * mes.credito_cliente) / mes.valor);
 
   /** O valor de cada campo na nota aberta. Campo sem conta usa o texto do catálogo. */
@@ -55,7 +54,7 @@ export function Nota({ abrir }: { abrir: Abrir }) {
     'Classificação tributária': noDas ? 'Informar o crédito, sem destacar tributo' : `${CODIGOS.classificacao_adotada}, serviços financeiros`,
     'Valor do serviço': reais(atual.nota.valor),
     ISS: noDas || caminho === 'hibrido' ? 'Pago no DAS' : `${reais(atual.nota.iss)}, alíquota de ${pct(m.iss / 100, m.iss % 1 ? 1 : 0)}`,
-    'CBS e IBS': noDas ? `Nada a somar. Crédito informado: ${reais(credito)}` : `${reais(atual.nota.cbs)} de CBS (${pct(cbs, 2)}) e ${reais(atual.nota.ibs)} de IBS (${pct(ibs, 2)}), sobre ${reais(atual.nota.base)}`,
+    'CBS e IBS': noDas ? `Nada a somar. Crédito informado: ${reais(credito)}` : `${reais(atual.nota.cbs)} de CBS (${taxa(CBS!, 3)}), ${reais(atual.nota.ibs_estadual)} de IBS do estado e ${reais(atual.nota.ibs_municipal)} de IBS do município (${taxa(IBS! / 2, 3)} cada), sobre ${reais(atual.nota.base)}`,
   };
   const editar = (id: number, parte: Partial<Linha>) => setLinhas(linhas.map((l) => (l.id === id ? { ...l, ...parte } : l)));
   const incluir = () => {
@@ -88,7 +87,7 @@ export function Nota({ abrir }: { abrir: Abrir }) {
           </ul>
           <div className="soma-do-extrato">
             <button type="button" className="botao leve" onClick={incluir}>Incluir negócio</button>
-            <p>{plural(notas.length, 'nota', 'notas')}, total de <b>{reais(soma('total'))}</b>{noDas ? '' : <>, com <b>{reais(r2(soma('cbs') + soma('ibs')))}</b> de CBS e IBS</>}.</p>
+            <p>{plural(notas.length, 'nota', 'notas')}, total de <b>{reais(soma('total'))}</b>{noDas ? '' : <>, com <b>{reais(r2(soma('cbs') + soma('ibs_estadual') + soma('ibs_municipal')))}</b> de CBS e IBS</>}.</p>
           </div>
         </Bloco>
         <Bloco titulo={`A nota: ${atual.nome}`} acoes={<button type="button" className="botao leve" onClick={() => copiar(CONTEUDO.nota.map((c) => `${c.campo}: ${valores[c.campo] ?? c.por}`).join('\n'), 'Campos copiados')}><Icone nome="copiar" />Copiar os campos</button>}>

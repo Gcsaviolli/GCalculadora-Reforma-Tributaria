@@ -138,8 +138,8 @@
     "campos": [
       {
         "titulo": "Prêmios recebidos",
-        "o_que_e": "É o prêmio comercial que entrou no caixa no mês, sem IOF nem CBS.",
-        "como_decidir": "No relatório de cobrança. Prêmio emitido e não pago fica fora.",
+        "o_que_e": "É o que os segurados pagaram no mês, com IBS e CBS dentro. Conta o dia em que o dinheiro entrou, e não a data da apólice.",
+        "como_decidir": "No relatório de cobrança, pelas baixas do mês. Prêmio emitido e não pago fica fora.",
         "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
@@ -148,6 +148,25 @@
           {
             "nome": "LC 214, art. 223, I, a",
             "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+          }
+        ]
+      },
+      {
+        "titulo": "Prêmio de quem toma crédito",
+        "o_que_e": "É a parte do prêmio recebido que veio de empresa no regime regular. Ela forma outra base, de código 3010 na DeRE, em que a indenização não reduz.",
+        "como_decidir": "No relatório de cobrança, cruzado com o regime do segurado no dia do pagamento.",
+        "valor_inicial": "21% no mês da GCS Seguradora, por hipótese. Nos contratos de exemplo, zero ou 100%.",
+        "graus": [
+          "estimativa"
+        ],
+        "fontes": [
+          {
+            "nome": "LC 214, art. 223, II, a",
+            "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+          },
+          {
+            "nome": "Manual da DeRE 1.4.0, item 4.1.5.1",
+            "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
           }
         ]
       },
@@ -168,8 +187,8 @@
       },
       {
         "titulo": "Sinistros de quem toma crédito",
-        "o_que_e": "É a indenização paga a empresa no regime regular. Não deduz da base nova.",
-        "como_decidir": "Mesmo relatório. O campo existe para a conta de hoje, que deduz todos.",
+        "o_que_e": "É a indenização paga a empresa no regime regular. Não reduz a base nova.",
+        "como_decidir": "No mesmo relatório. O campo existe para a conta de hoje, que reduz com todas.",
         "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
           "exemplo"
@@ -197,8 +216,38 @@
         ]
       },
       {
+        "titulo": "Prêmios emitidos",
+        "o_que_e": "É o prêmio das apólices emitidas no mês, mesmo sem receber. Só entra na conta de hoje, porque PIS e Cofins seguem a competência.",
+        "como_decidir": "No balancete, na conta de prêmios emitidos, já sem os cancelados.",
+        "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
+        "graus": [
+          "exemplo"
+        ],
+        "fontes": [
+          {
+            "nome": "IN RFB 2.121/2022, art. 736",
+            "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+          }
+        ]
+      },
+      {
+        "titulo": "Parte que foi para a provisão",
+        "o_que_e": "É quanto a provisão de prêmios não ganhos aumentou no mês. Hoje essa parte sai da base de PIS e Cofins. Na regra nova ela não muda a base.",
+        "como_decidir": "No balancete, na variação da provisão de prêmios não ganhos. Se a provisão diminuiu, some a queda aos prêmios emitidos e deixe zero aqui.",
+        "valor_inicial": "Zero nos contratos de exemplo, porque o risco deles já correu.",
+        "graus": [
+          "exemplo"
+        ],
+        "fontes": [
+          {
+            "nome": "IN RFB 2.121/2022, art. 736",
+            "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
+          }
+        ]
+      },
+      {
         "titulo": "Rendimento das reservas",
-        "o_que_e": "É o rendimento realizado dos ativos que garantem provisões. Só entra a parte ligada a segurados sem crédito.",
+        "o_que_e": "É o rendimento realizado dos ativos que garantem provisões. A conta usa só a parte de quem não toma crédito.",
         "como_decidir": "Na carteira de ativos garantidores, no mês da liquidação ou do resgate.",
         "valor_inicial": "A soma do contrato de exemplo escolhido, como se fosse um mês só.",
         "graus": [
@@ -213,8 +262,8 @@
       },
       {
         "titulo": "Base negativa de meses anteriores",
-        "o_que_e": "É a sobra de deduções que ainda não foi usada. Vale por cinco anos, sem correção.",
-        "como_decidir": "Na apuração anterior.",
+        "o_que_e": "É a sobra de deduções que ainda não foi usada, na base de quem não toma crédito. Vale por cinco anos, sem correção, e só abate essa mesma base.",
+        "como_decidir": "Na DeRE do mês anterior, no evento D-9199.",
         "valor_inicial": "Zero.",
         "graus": [
           "estimativa"
@@ -223,6 +272,10 @@
           {
             "nome": "Decreto 12.955, art. 278",
             "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm"
+          },
+          {
+            "nome": "Manual da DeRE 1.4.0, item 4.1.5.1",
+            "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf"
           }
         ]
       },
@@ -249,7 +302,7 @@
         "titulo": "Fornecedores no regime regular",
         "o_que_e": "É a parte dessas compras que traz IBS e CBS cheios na nota. Fornecedor no Simples, com tudo no DAS, passa um crédito bem menor, que esta conta não soma.",
         "como_decidir": "Some as notas com IBS e CBS destacados e divida pelo total de compras.",
-        "valor_inicial": "100%, hipótese da página.",
+        "valor_inicial": "80% no mês da GCS Seguradora e 100% nos contratos de exemplo. São hipóteses da página.",
         "graus": [
           "estimativa"
         ],
@@ -312,6 +365,21 @@
           {
             "nome": "LC 214, art. 223, § 4º",
             "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214!art223"
+          }
+        ]
+      },
+      {
+        "titulo": "Parte que foi para a provisão",
+        "o_que_e": "É quanto a provisão de prêmios não ganhos aumentou no mês. Hoje essa parte sai da base de PIS e Cofins. Na regra nova o prêmio tem alíquota zero.",
+        "como_decidir": "No balancete, na variação da provisão de prêmios não ganhos, já sem a retrocessão. Se a provisão diminuiu, some a queda ao prêmio aceito e deixe zero aqui.",
+        "valor_inicial": "Zero, porque nos contratos de exemplo o risco já correu.",
+        "graus": [
+          "exemplo"
+        ],
+        "fontes": [
+          {
+            "nome": "IN RFB 2.121/2022, art. 736",
+            "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.121-de-15-de-dezembro-de-2022-452045866"
           }
         ]
       },

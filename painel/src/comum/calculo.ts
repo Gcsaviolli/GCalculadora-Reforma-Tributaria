@@ -1,5 +1,5 @@
 import companhiaJson from '@dados/companhia.json';
-import { calcularSeguradora, TIPOS_RESSEGURADORA, type calcularResseguradora, type EntradaResseguradora, type EntradaSeguradora } from '../motor/apuracao';
+import { TIPOS_RESSEGURADORA, type BaseFechada, type calcularResseguradora, type EntradaResseguradora, type MesDaSeguradora } from '../motor/apuracao';
 import { r2, type Lancamento } from '../motor/base';
 import type { ResultadoCorretor } from '../motor/corretor';
 import { ALIQUOTAS, aliquotaCorretagem, aliquotaFinanceira } from '../motor/regras';
@@ -7,8 +7,8 @@ import { ANTES_DE, FAIXAS, noSimples } from './comissao';
 import { CLIENTES_INICIAIS, companhiaCom, PREMISSAS } from './companhia';
 import { demonstrar, type ContaDoPlano } from './contabil';
 import { RESSEGURADORA, resseguradoraCom } from './executivo';
-import { reais, taxa } from './formato';
-import { baseDeHoje } from './passos';
+import { num, reais, taxa } from './formato';
+import type { MesDaCompanhia } from './vidas';
 
 /** Uma linha da conta do mês. O valor fica em número, para servir à tela e à planilha. */
 export interface LinhaDoMes {
@@ -23,12 +23,15 @@ type Plano = Record<string, ContaDoPlano>;
 const aoMilhar = (ano: number) => Math.round(ano / 12 / 1000) * 1000;
 
 /** Um mês médio da GCS Seguradora: o ano dividido por 12, arredondado ao milhar. */
-export function mesDaCompanhia(): Required<EntradaSeguradora> {
+export function mesDaCompanhia(): MesDaCompanhia {
   const { contas } = companhiaJson;
-  const { carteira } = companhiaCom(CLIENTES_INICIAIS);
+  const { carteira, apuracao } = companhiaCom(CLIENTES_INICIAIS);
   const [pf, sem, com] = carteira.grupos;
   return {
-    premios: aoMilhar(pf.premio + sem.premio + com.premio),
+    premios_recebidos: aoMilhar(apuracao.recebido),
+    premios_emitidos: aoMilhar(contas.premios_emitidos),
+    aumento_ppng: aoMilhar(contas.aumento_ppng),
+    parte_com_credito: r2(CLIENTES_INICIAIS.participacao_pj * CLIENTES_INICIAIS.pj_com_credito),
     sinistros_sem_credito: aoMilhar(pf.sinistro + sem.sinistro),
     sinistros_com_credito: aoMilhar(com.sinistro),
     salvados: aoMilhar(pf.salvados + sem.salvados),
@@ -37,12 +40,10 @@ export function mesDaCompanhia(): Required<EntradaSeguradora> {
     cosseguro_cedido: 0,
     resseguro_cedido: aoMilhar(contas.resseguro_cedido),
     recuperacao_resseguro: aoMilhar(contas.recuperacao_resseguro + com.salvados),
-    rendimento_reservas: aoMilhar(pf.rendimento + sem.rendimento + com.rendimento),
-    fracao_sem_credito: 1 - CLIENTES_INICIAIS.participacao_pj * CLIENTES_INICIAIS.pj_com_credito,
+    rendimento_reservas: aoMilhar(apuracao.rendimento),
     base_negativa_anterior: 0,
     compras_pagas: aoMilhar(contas.servicos_de_terceiros + contas.instalacoes + contas.publicidade),
     fracao_regular: PREMISSAS.fracao_regular,
-    iof: PREMISSAS.iof,
     ano: 2027,
   };
 }
@@ -50,7 +51,7 @@ export function mesDaCompanhia(): Required<EntradaSeguradora> {
 /** O mês da GCS Resseguradora que abre a tela de Impacto. */
 export function mesDaGcsResseguradora(): Required<EntradaResseguradora> {
   const { premios_aceitos, retrocessao, sinistros, compras, tipo } = resseguradoraCom(RESSEGURADORA);
-  return { premios_aceitos, retrocessao, sinistros, comissoes: 0, compras_pagas: compras, fracao_regular: RESSEGURADORA.regulares / 100, tipo };
+  return { premios_aceitos, retrocessao, sinistros, comissoes: 0, compras_pagas: compras, fracao_regular: RESSEGURADORA.regulares / 100, tipo, aumento_ppng: 0 };
 }
 
 /** O que sobra no mês antes de pessoal, outras despesas e IR. Hoje o crédito não existe, e PIS e Cofins são despesa. */
@@ -60,25 +61,57 @@ export function sobraDoMes(lancamentos: Lancamento[], plano: Plano, credito: num
 }
 
 const semZeros = (linhas: (LinhaDoMes | false)[]) => linhas.filter((l): l is LinhaDoMes => l !== false && (l.total || l.valor !== 0));
+const linhaDaProvisao = (aumento: number): LinhaDoMes => ({ nome: aumento < 0 ? 'Parte que voltou da provisão' : 'Parte que foi para a provisão', valor: -aumento, nota: 'só conta quando o risco corre' });
 
-export function contasDaSeguradora(e: Required<EntradaSeguradora>, x: ReturnType<typeof calcularSeguradora>): Contas {
-  const { total } = aliquotaFinanceira(e.ano);
+/** Uma das duas bases do mês, do que entrou até o valor sobre o qual a alíquota incide. */
+function linhasDaBase(b: BaseFechada, quem: string, somam: LinhaDoMes[], ano: number): LinhaDoMes[] {
+  const divisor = num(1 + aliquotaFinanceira(ano).total, 4);
   return [
-    [
-      { nome: 'IOF', valor: x.iof_hoje, nota: `${taxa(e.iof)} do prêmio${e.restituicoes ? ', menos o que foi devolvido' : ''}, pago pelo cliente` },
-      { nome: 'PIS e Cofins', valor: x.pis_cofins_hoje, nota: `${taxa(ALIQUOTAS.regra_atual.pis_cofins_companhia)} sobre ${reais(baseDeHoje(e))}, que é o prêmio retido menos o sinistro retido. A comissão não reduz` },
-      { nome: 'A recolher', valor: x.hoje, total: true },
-    ],
+    ...somam,
+    { nome: 'Tributo que veio dentro', valor: r2(b.base_cbs - b.margem), nota: `${reais(b.margem)} ÷ ${divisor}` },
+    { nome: 'Base negativa de meses anteriores', valor: -b.usada_cbs },
+    { nome: `Base de ${quem}`, valor: b.base_cbs < 0 ? b.base_cbs : b.apurada_cbs, total: true, nota: b.base_cbs < 0 ? 'negativa. Reduz só esta mesma base, nos meses seguintes, por até cinco anos' : undefined },
+  ];
+}
+
+export function contasDaSeguradora(e: MesDaCompanhia, x: MesDaSeguradora): Contas {
+  const { sem_credito: sem, com_credito: com, hoje } = x;
+  const a = aliquotaFinanceira(e.ano);
+  const outras = (b: BaseFechada, sinistros: number) => ({ nome: 'Comissões, devoluções e cosseguro', valor: -r2(b.deducoes - sinistros), nota: e.parte_com_credito > 0 && e.parte_com_credito < 1 ? 'a parte destes clientes, pelo total da nota' : 'pelo total da nota' });
+  const temSem = sem.receitas || sem.aplicacoes || sem.deducoes;
+  const temCom = com.receitas || com.deducoes;
+  return [
     semZeros([
-      { nome: 'Prêmios recebidos', valor: e.premios },
-      { nome: 'Rendimento das reservas', valor: x.rendimento_tributavel, nota: `${taxa(e.fracao_sem_credito)} do rendimento, a parte de quem não toma crédito` },
-      { nome: 'Indenizações, menos salvados', valor: -x.sinistro_dedutivel, nota: 'só as pagas a quem não toma crédito' },
-      { nome: 'Comissões', valor: -e.comissoes, nota: 'pelo total da nota' },
+      { nome: 'Prêmios emitidos', valor: e.premios_emitidos, nota: 'mesmo sem receber' },
       { nome: 'Prêmios devolvidos', valor: -e.restituicoes },
-      { nome: 'Cosseguro cedido', valor: -e.cosseguro_cedido },
-      { nome: 'Base negativa de meses anteriores', valor: -e.base_negativa_anterior },
-      { nome: 'Margem tributada', valor: x.base, total: true, nota: x.margem < 0 ? `ficou negativa em ${reais(-x.margem)}, que reduz a base dos próximos cinco anos` : undefined },
-      { nome: 'IBS e CBS', valor: x.tributo, nota: `${taxa(total)} da margem${x.cbs !== null && x.tributo ? `: CBS de ${reais(x.cbs)} e IBS de ${reais(x.ibs!)}` : ''}` },
+      linhaDaProvisao(e.aumento_ppng),
+      { nome: 'Cosseguro e resseguro cedidos', valor: -hoje.cedidos },
+      { nome: 'Indenizações, menos salvados e resseguro', valor: -hoje.indenizacoes, nota: 'de qualquer cliente' },
+      { nome: 'Base de PIS e Cofins', valor: hoje.base, total: true, nota: 'a comissão não reduz' },
+      { nome: 'A recolher', valor: hoje.tributo, total: true, nota: `${taxa(ALIQUOTAS.regra_atual.pis_cofins_companhia)} da base. O IOF fica fora, porque é do segurado` },
+    ]),
+    semZeros([
+      ...(temSem || !temCom
+        ? linhasDaBase(sem, 'quem não toma crédito', [
+            { nome: 'Prêmios de quem não toma crédito', valor: r2(sem.receitas - e.salvados), nota: 'o que entrou no banco' },
+            { nome: 'Salvados vendidos', valor: e.salvados },
+            { nome: 'Rendimento das reservas', valor: sem.aplicacoes, nota: `${taxa(1 - e.parte_com_credito)} do rendimento, a parte destes clientes` },
+            { nome: 'Indenizações a quem não toma crédito', valor: -e.sinistros_sem_credito },
+            outras(sem, e.sinistros_sem_credito),
+          ], e.ano)
+        : []),
+      ...(temCom
+        ? linhasDaBase(com, 'quem toma crédito', [
+            { nome: 'Prêmios de quem toma crédito', valor: com.receitas, nota: e.sinistros_com_credito ? `a indenização de ${reais(e.sinistros_com_credito)} não reduz` : 'o que entrou no banco' },
+            outras(com, 0),
+          ], e.ano)
+        : []),
+      ...(x.cbs === null || x.ibs === null
+        ? [{ nome: 'IBS e CBS', valor: x.tributo, nota: `${taxa(a.total)} das bases. A divisão deste ano ainda não saiu` }]
+        : [
+            { nome: 'CBS', valor: x.cbs, nota: `${taxa(a.cbs!, 3)} das bases` },
+            { nome: 'IBS', valor: x.ibs, nota: `${taxa(a.ibs!, 3)}, metade do estado e metade do município` },
+          ]),
       { nome: 'Crédito das compras', valor: -x.credito_usado, nota: x.saldo_credor ? `de ${reais(x.credito_compras)} no mês` : `tributo contido em ${reais(r2(e.compras_pagas * e.fracao_regular))} de compras` },
       { nome: 'A recolher', valor: x.a_recolher, total: true },
       { nome: 'Crédito que sobra para os próximos meses', valor: x.saldo_credor },
@@ -99,6 +132,7 @@ export function contasDaResseguradora(e: Required<EntradaResseguradora>, x: Retu
       : semZeros([
           { nome: 'Prêmio aceito', valor: e.premios_aceitos },
           { nome: 'Retrocessão', valor: -e.retrocessao },
+          linhaDaProvisao(e.aumento_ppng),
           { nome: 'Indenizações', valor: -e.sinistros },
           { nome: 'PIS e Cofins', valor: x.hoje, total: true, nota: `${taxa(pis_cofins_companhia)} sobre o que resta. A comissão à cedente não reduz` },
         ]),

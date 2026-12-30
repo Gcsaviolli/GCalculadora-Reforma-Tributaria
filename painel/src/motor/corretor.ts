@@ -1,5 +1,5 @@
 import { diario, lancamento, r2, tributo, type Lancamento, type Partida } from './base';
-import { ALIQUOTAS, aliquotaCorretagem, aliquotaDoServico, aliquotaFinanceira, fracaoIss, seis, type Servico } from './regras';
+import { ALIQUOTAS, aliquotaCorretagem, aliquotaDoServico, aliquotaFinanceira, fracaoIss, ibsForaDoDas, type Servico } from './regras';
 
 export const REGIMES = ['pf', 'simples', 'hibrido', 'presumido', 'real'] as const;
 export type Regime = (typeof REGIMES)[number];
@@ -72,7 +72,7 @@ export interface ResultadoCorretor {
 /** Divide o tributo em CBS e IBS só quando a divisão está na norma. */
 function separar(valor: number, total: number, doIbs: number | null): [number | null, number | null] {
   if (doIbs === null) return [null, null];
-  const ibs = r2((valor * doIbs) / total);
+  const ibs = r2(2 * r2((valor * doIbs) / 2 / total));
   return [r2(valor - ibs), ibs];
 }
 
@@ -105,7 +105,7 @@ export function calcularCorretor({ comissao: dasNotas, regime = 'simples', ano =
     guia = efetiva;
     if (!atual && regime === 'hibrido') guia = efetiva - s.aliquota_ibs_cbs;
     else if (!atual) {
-      const ibsExtra = s.iss_fora ? ALIQUOTAS.simples_anexo_iii.ibs_fora_sexta_faixa * (1 - issFora) : 0;
+      const ibsExtra = s.iss_fora ? ibsForaDoDas(ano) * (1 - issFora) : 0;
       guia = efetiva + ibsExtra;
       creditoDas = s.aliquota_ibs_cbs + ibsExtra;
     }
@@ -215,19 +215,23 @@ export interface ResultadoNota {
   base: number;
   cbs: number;
   ibs: number;
+  ibs_estadual: number;
+  ibs_municipal: number;
   total: number;
 }
 
 /** Uma nota de comissão, com cada tributo arredondado como no código da Receita. */
 export function calcularNota({ comissao, regime, ano = 2027, aliquota_iss = 0.05, modo = 'fora', iss_da_base = null, destaca = true }: EntradaNota): ResultadoNota {
   const a = aliquotaFinanceira(ano);
-  if (a.ibs === null) throw new Error('A nota pede CBS e IBS separados, e a divisão só foi localizada até 2028');
+  if (a.cbs_com_iss === null || a.ibs_com_iss === null) throw new Error('A nota pede CBS e IBS separados, e a divisão só vai até 2028');
   const fracao = iss_da_base === null ? aliquota_iss * fracaoIss(ano) : iss_da_base;
   const dentro = destaca && modo === 'dentro';
   const valor = r2(dentro ? comissao / (1 + aliquotaCorretagem(ano) * (1 - fracao)) : comissao);
   const iss = regime === 'simples' ? 0 : tributo(valor, fracao);
   const base = r2(valor - iss);
-  const ibs = destaca ? tributo(base, a.ibs) : 0;
-  const cbs = !destaca ? 0 : dentro ? r2(comissao - valor - ibs) : tributo(base, seis(aliquotaCorretagem(ano) - a.ibs));
-  return { valor, iss, base, cbs, ibs, total: r2(valor + cbs + ibs) };
+  // O IBS do estado e o do município ocupam campos próprios na nota, cada um com o seu arredondamento.
+  const metade = destaca ? tributo(base, a.ibs_com_iss / 2) : 0;
+  const ibs = r2(2 * metade);
+  const cbs = !destaca ? 0 : dentro ? r2(comissao - valor - ibs) : tributo(base, a.cbs_com_iss);
+  return { valor, iss, base, cbs, ibs, ibs_estadual: metade, ibs_municipal: metade, total: r2(valor + cbs + ibs) };
 }

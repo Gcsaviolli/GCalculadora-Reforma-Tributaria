@@ -59,6 +59,15 @@ export const VISOES = [
       ['calcular', 'Calcular um mês'],
     ],
   },
+  {
+    id: 'dere',
+    nome: 'DeRE',
+    abas: [
+      ['mes', 'O mês'],
+      ['ano', 'O ano'],
+      ['contas', 'As contas'],
+    ],
+  },
 ] as const;
 
 export type VisaoId = (typeof VISOES)[number]['id'];

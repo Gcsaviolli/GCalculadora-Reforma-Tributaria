@@ -1,5 +1,5 @@
 {
-  "nota": "O que cada movimento faz na base, em cada regra. 1 soma, -1 reduz e 0 não entra. Os dois motores leem este arquivo.",
+  "nota": "O que cada movimento faz na base, em cada regra. 1 soma, -1 reduz e 0 não entra. entrada é o prêmio que entra ou sai, e preco diz se o valor acompanha o preço do seguro. Os dois motores leem este arquivo.",
   "seguradora": {
     "perfis": {
       "sem_credito": "Segurado que não toma crédito",
@@ -9,41 +9,54 @@
       "premio": {
         "nome": "Prêmio recebido",
         "nova": 1,
-        "hoje": 1,
-        "iof": 1,
+        "hoje": 0,
         "entrada": 1,
         "compra": false,
         "debito": "bancos",
         "credito": "premios",
-        "porque": "Soma na base quando entra no caixa",
+        "porque": "Soma na base quando entra no caixa, inteiro e com o tributo dentro",
         "regra": "base-e-a-margem",
-        "regra_hoje": "iof-de-hoje"
+        "regra_hoje": "premio-ganho",
+        "preco": 1
+      },
+      "vigencia": {
+        "nome": "Prêmio ganho com o passar do tempo",
+        "nova": 0,
+        "hoje": 1,
+        "entrada": 0,
+        "compra": false,
+        "debito": "ppng",
+        "credito": "variacao_ppng",
+        "porque": "Não muda a conta nova, que já contou o prêmio no recebimento. É aqui que PIS e Cofins contam hoje",
+        "regra": "premio-ganho",
+        "regra_hoje": "premio-ganho",
+        "preco": 0
       },
       "comissao": {
         "nome": "Comissão ao corretor",
         "nova": -1,
         "hoje": 0,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "comissoes",
         "credito": "bancos",
         "porque": "Reduz a base, com nota do corretor",
         "regra": "base-e-a-margem",
-        "regra_hoje": "comissao-nao-reduz-pis-cofins"
+        "regra_hoje": "comissao-nao-reduz-pis-cofins",
+        "preco": -1
       },
       "estorno_comissao": {
         "nome": "Comissão devolvida pelo corretor",
         "nova": 1,
         "hoje": 0,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "bancos",
         "credito": "comissoes",
         "porque": "Volta para a base, porque tinha reduzido",
         "regra": "estorno-de-comissao",
-        "regra_hoje": "comissao-nao-reduz-pis-cofins"
+        "regra_hoje": "comissao-nao-reduz-pis-cofins",
+        "preco": 1
       },
       "sinistro": {
         "nome": "Indenização paga",
@@ -52,7 +65,6 @@
           "com_credito": 0
         },
         "hoje": -1,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "sinistros",
@@ -62,7 +74,8 @@
           "com_credito": "Não reduz, porque o segurado recupera o tributo do prêmio"
         },
         "regra": "sinistro-conforme-segurado",
-        "regra_hoje": "pis-cofins-de-hoje"
+        "regra_hoje": "pis-cofins-de-hoje",
+        "preco": 0
       },
       "salvados": {
         "nome": "Venda do salvado",
@@ -71,7 +84,6 @@
           "com_credito": 0
         },
         "hoje": 1,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "bancos",
@@ -81,7 +93,8 @@
           "com_credito": "Sem efeito, porque a indenização também não reduz"
         },
         "regra": "salvados",
-        "regra_hoje": "pis-cofins-de-hoje"
+        "regra_hoje": "pis-cofins-de-hoje",
+        "preco": 0
       },
       "rendimento": {
         "nome": "Rendimento das reservas",
@@ -90,7 +103,6 @@
           "com_credito": 0
         },
         "hoje": 0,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "bancos",
@@ -100,58 +112,59 @@
           "com_credito": "Fica fora, porque o segurado toma crédito"
         },
         "regra": "rendimento-das-reservas",
-        "regra_hoje": "rendimento-das-reservas"
+        "regra_hoje": "rendimento-das-reservas",
+        "preco": 0
       },
       "restituicao": {
         "nome": "Prêmio devolvido ao segurado",
         "nova": -1,
-        "hoje": -1,
-        "iof": -1,
+        "hoje": 0,
         "entrada": -1,
         "compra": false,
         "debito": "premios",
         "credito": "bancos",
         "porque": "Reduz a base, porque o prêmio tinha somado",
         "regra": "base-e-a-margem",
-        "regra_hoje": "iof-de-hoje"
+        "regra_hoje": "premio-ganho",
+        "preco": -1
       },
       "resseguro": {
         "nome": "Prêmio cedido em resseguro",
         "nova": 0,
         "hoje": -1,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "cedido",
         "credito": "bancos",
         "porque": "Não reduz a base e não gera crédito",
         "regra": "resseguro-cedido",
-        "regra_hoje": "pis-cofins-de-hoje"
+        "regra_hoje": "pis-cofins-de-hoje",
+        "preco": 0
       },
       "recuperacao": {
         "nome": "Parte do resseguro na indenização",
         "nova": 0,
         "hoje": 1,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "bancos",
         "credito": "recuperacao",
         "porque": "Não entra na base",
         "regra": "resseguro-cedido",
-        "regra_hoje": "pis-cofins-de-hoje"
+        "regra_hoje": "pis-cofins-de-hoje",
+        "preco": 0
       },
       "compra": {
         "nome": "Compra de fornecedor",
         "nova": 0,
         "hoje": 0,
-        "iof": 0,
         "entrada": 0,
         "compra": true,
         "debito": "despesas",
         "credito": "bancos",
         "porque": "Não reduz a base. Gera crédito de 10,5% contido no preço",
-        "regra": "deduzir-ou-creditar"
+        "regra": "deduzir-ou-creditar",
+        "preco": 0
       }
     }
   },
@@ -166,8 +179,7 @@
       "premio_aceito": {
         "nome": "Prêmio aceito",
         "nova": 0,
-        "hoje": 1,
-        "iof": 0,
+        "hoje": 0,
         "entrada": 1,
         "compra": false,
         "debito": "bancos",
@@ -179,52 +191,70 @@
           "eventual": "Alíquota zero. Hoje, quem cede paga PIS e Cofins de importação"
         },
         "regra": "resseguro-aliquota-zero",
-        "regra_hoje": "pis-cofins-supervisionadas"
+        "regra_hoje": "premio-ganho",
+        "preco": 1
+      },
+      "vigencia": {
+        "nome": "Prêmio ganho com o passar do tempo",
+        "nova": 0,
+        "hoje": 1,
+        "entrada": 0,
+        "compra": false,
+        "debito": "ppng",
+        "credito": "variacao_ppng",
+        "porque": {
+          "local": "Não muda nada na regra nova. É aqui que PIS e Cofins contam o prêmio hoje",
+          "admitida": "Não muda nada na regra nova. É aqui que PIS e Cofins contam o prêmio hoje",
+          "admitida_apoio": "Não muda nada. Esta resseguradora não paga PIS e Cofins sobre o prêmio",
+          "eventual": "Não muda nada. Esta resseguradora não paga PIS e Cofins sobre o prêmio"
+        },
+        "regra": "premio-ganho",
+        "regra_hoje": "premio-ganho",
+        "preco": 0
       },
       "retrocessao": {
         "nome": "Retrocessão",
         "nova": 0,
         "hoje": -1,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "cedido",
         "credito": "bancos",
         "porque": "Alíquota zero também na retrocessão",
         "regra": "resseguro-aliquota-zero",
-        "regra_hoje": "pis-cofins-supervisionadas"
+        "regra_hoje": "pis-cofins-supervisionadas",
+        "preco": 0
       },
       "comissao": {
         "nome": "Comissão à cedente",
         "nova": 0,
         "hoje": 0,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "comissoes",
         "credito": "bancos",
         "porque": "Sem tributo e sem dedução",
         "regra": "resseguro-aliquota-zero",
-        "regra_hoje": "intermediacao-hoje"
+        "regra_hoje": "intermediacao-hoje",
+        "preco": -1
       },
       "sinistro": {
         "nome": "Indenização paga à cedente",
         "nova": 0,
         "hoje": -1,
-        "iof": 0,
         "entrada": 0,
         "compra": false,
         "debito": "sinistros",
         "credito": "bancos",
         "porque": "Não muda nada: a alíquota é zero",
         "regra": "resseguro-aliquota-zero",
-        "regra_hoje": "pis-cofins-supervisionadas"
+        "regra_hoje": "pis-cofins-supervisionadas",
+        "preco": 0
       },
       "compra": {
         "nome": "Compra de fornecedor",
         "nova": 0,
         "hoje": 0,
-        "iof": 0,
         "entrada": 0,
         "compra": true,
         "debito": "despesas",
@@ -235,7 +265,8 @@
           "admitida_apoio": "A conta não dá crédito a este tipo, por falta de orientação",
           "eventual": "A conta não dá crédito a este tipo, por falta de orientação"
         },
-        "regra": "resseguro-mantem-credito"
+        "regra": "resseguro-mantem-credito",
+        "preco": 0
       }
     }
   }

@@ -1,12 +1,14 @@
 import companhiaJson from '@dados/companhia.json';
 import dados from '@dados/executivo.json';
 import { calcularResseguradora, creditoDeCompras, TIPOS_RESSEGURADORA, type TipoResseguradora } from '../motor/apuracao';
+import { r2 } from '../motor/base';
 import { calcularCorretor, type Modo, type Regime } from '../motor/corretor';
-import { aliquotaCorretagem, ALIQUOTAS } from '../motor/regras';
+import { aliquotaCorretagem, aliquotaFinanceira, ALIQUOTAS } from '../motor/regras';
 import type { Limites } from './cenario';
 import { NOMES_REGIME } from './comissao';
-import { CLIENTES_INICIAIS, PREMISSAS, repasseCom } from './companhia';
-import { comSinal, pct, reais } from './formato';
+import { CLIENTES_INICIAIS, PREMISSAS, reajusteCom } from './companhia';
+import { listaDe } from './contratos';
+import { comSinal, pct, reais, taxa } from './formato';
 import type { FrenteId } from './rotas';
 import { produtosDe, vidaDe } from './vidas';
 
@@ -46,8 +48,10 @@ const cem = (x: number) => Math.round(x * 100);
 
 // ---------- Seguradora
 
+/** O reajuste vai até o IOF de hoje. Nesse ponto, o cliente que não credita paga o mesmo de antes. Em pontos percentuais. */
+export const REAJUSTE_MAXIMO = r2(PREMISSAS.iof * 100);
 export const SEGURADORA = {
-  repasse: 0,
+  reajuste: 0,
   pj: cem(CLIENTES_INICIAIS.participacao_pj),
   credita: cem(CLIENTES_INICIAIS.pj_com_credito),
   ano: 2027,
@@ -56,10 +60,10 @@ export const SEGURADORA = {
 };
 export type CenarioSeguradora = typeof SEGURADORA;
 /** Os três tipos de cliente sempre têm algum prêmio, senão não há preço a mostrar. */
-export const LIMITES_SEGURADORA: Limites<CenarioSeguradora> = { repasse: [0, 100], pj: [5, 95], credita: [5, 95], ano: [2027, 2033, 1], indenizacao: [50, 200], comissao: [50, 150] };
+export const LIMITES_SEGURADORA: Limites<CenarioSeguradora> = { reajuste: [0, REAJUSTE_MAXIMO], pj: [5, 95], credita: [5, 95], ano: [2027, 2033, 1], indenizacao: [50, 200], comissao: [50, 150] };
 
 export const seguradoraCom = (c: CenarioSeguradora) =>
-  repasseCom({ participacao_pj: c.pj / 100, pj_com_credito: c.credita / 100, indenizacao_pj: c.indenizacao / 100, comissao_pj: c.comissao / 100 }, c.repasse / 100, c.ano);
+  reajusteCom({ participacao_pj: c.pj / 100, pj_com_credito: c.credita / 100, indenizacao_pj: c.indenizacao / 100, comissao_pj: c.comissao / 100 }, c.reajuste / 100, c.ano);
 export type ResultadoSeguradora = ReturnType<typeof seguradoraCom>;
 
 /** Quanto o cliente paga por R$ 100 de prêmio de hoje, já com tributo e já sem o crédito que recupera. */
@@ -68,17 +72,56 @@ export function custoPor100(g: { custo_hoje: number; custo_novo: number }) {
   return { hoje: (g.custo_hoje / premio) * 100, novo: (g.custo_novo / premio) * 100 };
 }
 
+/** Quem toma crédito, na carteira de exemplo e com o prêmio de hoje. Serve também à conversa da corretora com o cliente. */
+const EMPRESA_QUE_CREDITA = custoPor100(seguradoraCom(SEGURADORA).companhia.carteira.grupos[2]);
+
+export interface MotivoDoTributo {
+  nome: string;
+  nota: string;
+  valor: number;
+}
 /**
- * O que o cliente paga a mais ou a menos por R$ 100 de prêmio em cada contrato de exemplo, já sem o crédito que recupera.
- * É o preço, e não o tributo do contrato: o agrícola paga menos tributo porque teve sinistro, e mesmo assim custa mais ao produtor.
+ * Do PIS e da Cofins de hoje ao IBS e à CBS do ano, um motivo por vez. A soma dos motivos é a diferença do ano.
+ * Cada um usa a alíquota nova já contida no que entra: 10,85 em cada 110,85 em 2027.
  */
-export const DIFERENCA_POR_PRODUTO = produtosDe('seguradora')
-  .map((p) => {
-    const { cliente_hoje, cliente_novo, credito_do_cliente } = vidaDe('seguradora', p);
-    const premio = cliente_hoje / (1 + (p.iof ?? 0));
-    return { id: p.id, nome: p.nome, credita: p.perfil !== 'sem_credito', diferenca: ((cliente_novo - credito_do_cliente - cliente_hoje) / premio) * 100 };
-  })
-  .sort((a, b) => a.diferenca - b.diferenca);
+export function motivosDoTributo(c: CenarioSeguradora, r: ResultadoSeguradora): MotivoDoTributo[] {
+  const semReajuste = c.reajuste ? seguradoraCom({ ...c, reajuste: 0 }) : r;
+  const { apuracao: a, carteira } = semReajuste.companhia;
+  const { total } = aliquotaFinanceira(c.ano);
+  const contida = total / (1 + total);
+  const { pis_cofins_companhia } = ALIQUOTAS.regra_atual;
+  const [pf, sem, com] = carteira.grupos;
+  const ganhos = CONTAS.premios_emitidos - CONTAS.aumento_ppng;
+  const cedido = CONTAS.resseguro_cedido - CONTAS.recuperacao_resseguro;
+  const [indenizacoes, deQuemCredita] = [[pf, sem, com], [com]].map((l) => l.reduce((s, g) => s + g.sinistro - g.salvados, 0));
+  const rendimento = pf.rendimento + sem.rendimento;
+  const base = ganhos - cedido - indenizacoes;
+  const motivos: MotivoDoTributo[] = [
+    { nome: 'A alíquota é maior', nota: `De ${taxa(pis_cofins_companhia)} para ${taxa(contida)} sobre ${compacto(base)}. São ${taxa(total)} já dentro do prêmio`, valor: (contida - pis_cofins_companhia) * base },
+    { nome: 'O prêmio conta quando entra', nota: `Entraram ${compacto(a.recebido - ganhos)} que ainda não são prêmio ganho`, valor: contida * (a.recebido - ganhos) },
+    { nome: 'A indenização de quem credita não reduz', nota: `${compacto(deQuemCredita)} por ano, já sem salvados`, valor: contida * deQuemCredita },
+    { nome: 'O rendimento das reservas entra', nota: `${compacto(rendimento)}, a parte de quem não credita`, valor: contida * rendimento },
+    { nome: 'O resseguro cedido não reduz', nota: `${compacto(cedido)}, já sem o que a resseguradora devolveu`, valor: contida * cedido },
+    { nome: 'A comissão passa a reduzir', nota: `${compacto(CONTAS.comissoes)}, com a nota do corretor`, valor: -contida * CONTAS.comissoes },
+    { nome: 'As compras dão crédito', nota: 'Serviços, instalações e publicidade', valor: -a.credito_usado },
+    ...(c.reajuste ? [{ nome: 'O prêmio reajustado paga mais', nota: `Reajuste de ${taxa(c.reajuste / 100)}, já sem a comissão sobre ele`, valor: r.companhia.apuracao.a_recolher - a.a_recolher }] : []),
+  ].map((m) => ({ ...m, valor: r2(m.valor) }));
+  // Cada mês arredonda a própria base. Os centavos vão para a alíquota, e um resto maior vem de mês com base negativa.
+  const resto = r2(r.companhia.apuracao.a_recolher - a.pis_cofins_hoje - motivos.reduce((s, m) => s + m.valor, 0));
+  if (Math.abs(resto) < 1000) motivos[0].valor = r2(motivos[0].valor + resto);
+  else motivos.push({ nome: 'O mês negativo passa a descontar', nota: 'Vira base negativa e reduz os meses seguintes. Para hoje, não foi localizada regra igual', valor: resto });
+  return motivos;
+}
+
+/**
+ * Os contratos de exemplo pelo IOF que o cliente deixa de pagar. É o espaço que o preço ganha em março.
+ * O tributo da companhia vem por R$ 100 de prêmio, para comparar contratos de tamanhos diferentes.
+ */
+export const ESPACO_POR_PRODUTO = listaDe('seguradora')
+  .map(({ p, hoje, nova }) => ({ id: p.id, nome: p.nome, credita: p.perfil !== 'sem_credito', iof: p.iof ?? 0, hoje, nova }))
+  .sort((a, b) => b.iof - a.iof);
+/** Abaixo disso, o fim do IOF quase não aparece no preço. */
+const semEspaco = ESPACO_POR_PRODUTO.filter((p) => p.iof < 0.01);
 
 const ISS_DE_REFERENCIA = 0.05;
 
@@ -132,12 +175,11 @@ const compacto = (x: number) => (Math.abs(x) >= 1e6 ? `${reais(x / 1e6, 1)}\u00a
 
 export function numerosDaSeguradora(c: CenarioSeguradora, x: ResultadoSeguradora): Record<string, NumeroDaDecisao> {
   const [, , comCredito] = x.companhia.carteira.grupos;
-  const sobem = DIFERENCA_POR_PRODUTO.filter((p) => p.diferenca > 0.005).length;
   const tributo = CONTAS.comissoes * aliquotaCorretagem(c.ano) * (1 - ISS_DE_REFERENCIA);
   return {
-    limite_do_preco: { valor: pct(x.reducao_limite), nome: 'é o maior desconto no prêmio sem o lucro cair abaixo do de hoje' },
-    produtos_que_sobem: { valor: `${sobem} de ${DIFERENCA_POR_PRODUTO.length}`, nome: 'contratos de exemplo ficam mais caros' },
-    indenizacao_sem_deducao: { valor: compacto(comCredito.sinistro), nome: 'de indenização por ano a empresas que creditam, sem reduzir a base' },
+    ...(x.reajuste_neutro !== null && { reajuste_neutro: { valor: pct(x.reajuste_neutro), nome: 'de reajuste no prêmio devolve o lucro de hoje' } }),
+    produtos_sem_espaco: { valor: `${semEspaco.length} de ${ESPACO_POR_PRODUTO.length}`, nome: 'contratos de exemplo pagam menos de 1% de IOF, e o reajuste aparece inteiro no preço' },
+    indenizacao_sem_deducao: { valor: compacto(comCredito.sinistro - comCredito.salvados), nome: 'de indenização por ano a empresas que creditam, já sem salvados. Ela não reduz a base' },
     tributo_das_comissoes: { valor: compacto(tributo), nome: 'por ano, se a companhia somar o tributo a todas as comissões' },
     perda_na_cessao: { valor: compacto(Math.max(0, CONTAS.resseguro_cedido - CONTAS.recuperacao_resseguro) * ALIQUOTAS.regra_atual.pis_cofins_companhia), nome: 'por ano, que a cessão deixa de reduzir em PIS e Cofins' },
     premios_a_receber: { valor: compacto(CONTAS.premios_a_receber), nome: 'em parcelas a receber no começo do ano' },
@@ -159,7 +201,7 @@ export function numerosDaCorretora(c: CenarioCorretora): Record<string, NumeroDa
   return {
     ...(das && hibrido && { diferenca_do_hibrido: { valor: comSinal(hibrido.liquido - das.liquido, compacto), nome: `por mês no híbrido, com o tributo ${c.dentro ? 'dentro do total de hoje' : 'somado à comissão'}` } }),
     ...(fora && { tributo_da_comissao: { valor: compacto(fora.destaque), nome: 'por mês de IBS e CBS sobre a comissão, fora do DAS' } }),
-    custo_da_pj: { valor: reais(100), nome: `por R$ 100 de prêmio, para a empresa que credita. Hoje são ${reais(100 * (1 + PREMISSAS.iof))}` },
+    custo_da_pj: { valor: reais(EMPRESA_QUE_CREDITA.novo), nome: `por R$ 100 de prêmio, para a empresa que credita, se a companhia mantiver o preço. Hoje são ${reais(EMPRESA_QUE_CREDITA.hoje)}` },
   };
 }
 
@@ -202,21 +244,20 @@ export function folhaDe(frente: FrenteId, valores: Valores): Folha {
     const r = seguradoraCom(c);
     const { hoje, nova, apuracao: a, carteira } = r.companhia;
     const [pf, , credita] = carteira.grupos.map(custoPor100);
-    const sobem = DIFERENCA_POR_PRODUTO.filter((p) => p.diferenca > 0.005);
-    const [segundo, primeiro] = sobem.slice(-2);
+    const neutro = r.reajuste_neutro === null ? '' : ` Um reajuste de ${pct(r.reajuste_neutro)} devolve o lucro de hoje.`;
     return {
-      titulo: `O tributo do ano ${verbo(a.hoje, a.a_recolher)} ${compacto(a.a_recolher)}`,
+      titulo: `O tributo da companhia ${verbo(a.pis_cofins_hoje, a.a_recolher)} ${compacto(a.a_recolher)} por ano`,
       numeros: [
-        ['Tributo do ano', compacto(a.hoje), compacto(a.a_recolher)],
+        ['Tributo da companhia no ano', compacto(a.pis_cofins_hoje), compacto(a.a_recolher)],
         ['Lucro do ano', compacto(hoje.dre.lucro), compacto(nova.dre.lucro)],
         ['Preço para quem não credita, por R$ 100 de prêmio', reais(pf.hoje), reais(pf.novo)],
         ['Caixa gerado no ano', compacto(hoje.caixa_do_ano), compacto(nova.caixa_do_ano)],
       ],
       frases: [
-        `IOF, PIS e Cofins acabam. No lugar entram IBS e CBS sobre a margem, e as compras passam a dar crédito.`,
-        `A empresa que credita passa a pagar ${reais(credita.novo)} por R$ 100 de prêmio de hoje. Com IOF, são ${reais(credita.hoje)}.`,
-        c.repasse ? `O cenário usa ${c.repasse}% do ganho para baixar o prêmio em ${pct(r.reducao_do_premio)}.` : `O prêmio não muda neste cenário. Há espaço para baixar até ${pct(r.reducao_limite)} sem o lucro cair abaixo do de hoje.`,
-        `${sobem.length} dos ${DIFERENCA_POR_PRODUTO.length} contratos de exemplo ficam mais caros. Os que mais sobem são ${primeiro.nome.toLowerCase()} e ${segundo.nome.toLowerCase()}.`,
+        `PIS e Cofins contam o prêmio aos poucos, conforme o risco corre. IBS e CBS contam o prêmio inteiro quando o dinheiro entra, com ${taxa(aliquotaFinanceira(c.ano).total)} no lugar de ${taxa(ALIQUOTAS.regra_atual.pis_cofins_companhia)}.`,
+        c.reajuste ? `Neste cenário o prêmio sobe ${taxa(c.reajuste / 100)}.${neutro}` : `Neste cenário o prêmio não muda.${neutro}`,
+        `O IOF era do cliente e acaba. A empresa que credita passa a pagar ${reais(credita.novo)} por R$ 100 de prêmio de hoje. Com IOF, são ${reais(credita.hoje)}.`,
+        `${semEspaco.length} dos ${ESPACO_POR_PRODUTO.length} contratos de exemplo pagam menos de 1% de IOF. Neles, o reajuste aparece inteiro no preço.`,
       ],
       hipoteses: [`Ano de ${c.ano}, com doze meses na regra nova e as mesmas vendas.`, `${c.pj}% do prêmio vem de empresas, e ${c.credita}% dele de empresas que creditam.`, 'O tributo da comissão não está somado.'],
     };

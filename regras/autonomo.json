@@ -57,7 +57,7 @@
     "isento_ate": 50000,
     "retencao": 0.1
   },
-  "estimado_em_2027": "A tabela do IR e o teto do INSS de 2027 não foram localizados até 27/12/2026. A conta de março usa os valores de 2026. O salário mínimo já é o de 2027.",
+  "estimado_em_2027": "A tabela do IR e o teto do INSS de 2027 não foram localizados até 30/12/2026. A conta de março usa os valores de 2026. O salário mínimo já é o de 2027.",
   "regras": [
     "ir-mensal-2026",
     "ir-retido-da-comissao",

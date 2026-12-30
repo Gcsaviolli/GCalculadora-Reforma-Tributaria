@@ -147,52 +147,6 @@
   }
 }
 
-/* As bases na mesma régua: a largura é o valor sobre o qual o tributo incide */
-.bases > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 5px 12px;
-  align-items: baseline;
-  padding: 12px 0;
-  border-top: 1px solid var(--linha);
-}
-.bases > li:last-child {
-  padding-bottom: 0;
-}
-.bases .nome {
-  font-weight: 650;
-}
-.bases .nome small {
-  margin-left: 8px;
-  font-weight: 400;
-}
-.bases li > b {
-  grid-column: 2;
-  grid-row: 1;
-  font-variant-numeric: tabular-nums;
-}
-.bases .pista {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  height: 16px;
-}
-.bases .pista i {
-  left: 0;
-  border-radius: 0 4px 4px 0;
-  background: var(--hoje);
-  transition: width 0.25s ease-out;
-}
-.bases .nova .pista i {
-  background: var(--nova);
-}
-.bases .conta-da-base {
-  grid-column: 1 / -1;
-  font-size: 0.94rem;
-}
-.bases .conta-da-base small {
-  display: block;
-}
-
 /* Tributo de um contrato, hoje e na regra nova */
 .dois-valores {
   display: grid;
@@ -229,18 +183,14 @@
   padding: 11px 0;
   border-top: 1px solid var(--linha);
 }
-.contas-novas.figura {
-  gap: 0;
-}
-.contas-novas.figura > li:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
 .contas-novas > li:last-child {
   padding-bottom: 0;
 }
 .contas-novas .numero {
   font-size: 1.3rem;
+}
+.contas-novas.largas > li {
+  grid-template-columns: 124px minmax(0, 1fr);
 }
 .contas-novas span > b {
   display: block;

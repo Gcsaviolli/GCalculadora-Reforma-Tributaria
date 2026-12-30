@@ -1,13 +1,38 @@
 import dados from '@dados/companhia.json';
-import { calcularCompanhia, calcularRepasse, type FatoresDeCliente, type GrupoId } from '../motor/companhia';
+import ritmo from '@dados/dere.json';
+import { calcularCompanhia, calcularReajuste, type GrupoId } from '../motor/companhia';
+import { dereDoAno, type FatoresDeCliente, type Ritmo } from '../motor/dere';
 
-export const { aviso: AVISO_COMPANHIA, clientes: CLIENTES_INICIAIS, premissas: PREMISSAS } = dados;
+export const { aviso: AVISO_COMPANHIA, clientes: CLIENTES_INICIAIS } = dados;
+export const VENDAS_DO_ANO = dados.contas.premios_emitidos;
+export const AVISO_RITMO = ritmo.aviso;
+/** Como o ano da companhia se divide em meses. A parte do rendimento que cobre provisões sai das aplicações daqui. */
+export const RITMO = ritmo as unknown as Ritmo;
+const { iof, ir_efetivo, fracao_regular } = dados.premissas;
+export const PREMISSAS = { iof, ir_efetivo, fracao_regular };
 
-/** A GCS Seguradora inteira, com os fatores de cliente escolhidos na tela. */
-export const companhiaCom = (fatores: Required<FatoresDeCliente>, ano = 2027) => calcularCompanhia({ contas: dados.contas, ...PREMISSAS, ...fatores, ano });
+type Clientes = Required<FatoresDeCliente>;
+const daCompanhia = (clientes: Clientes) => ({ contas: dados.contas, ritmo: RITMO, ...clientes });
 
-/** A mesma companhia, com parte do ganho no preço. repasse vai de 0 a 1. */
-export const repasseCom = (fatores: Required<FatoresDeCliente>, repasse: number, ano = 2027) => calcularRepasse({ contas: dados.contas, ...PREMISSAS, ...fatores, ano, repasse });
+/** Guarda as últimas contas. Um ano são doze balancetes, e a mesma tela pede a mesma companhia várias vezes. */
+function lembrar<A extends unknown[], R>(conta: (...a: A) => R, maximo = 32) {
+  const feitas = new Map<string, R>();
+  return (...a: A): R => {
+    const chave = JSON.stringify(a);
+    if (!feitas.has(chave)) feitas.set(chave, conta(...a));
+    if (feitas.size > maximo) feitas.delete(feitas.keys().next().value!);
+    return feitas.get(chave)!;
+  };
+}
+
+/** A GCS Seguradora em doze meses, nas duas regras, com os fatores de cliente escolhidos na tela. */
+export const companhiaCom = lembrar((clientes: Clientes, ano?: number) => calcularCompanhia({ ...daCompanhia(clientes), ...PREMISSAS, ano }));
+
+/** A mesma companhia com outro preço na regra nova. reajuste de 0,03 sobe o prêmio em 3%. */
+export const reajusteCom = lembrar((clientes: Clientes, reajuste: number, ano?: number) => calcularReajuste({ ...daCompanhia(clientes), ...PREMISSAS, ano, reajuste }));
+
+/** As doze DeREs, de março de 2027 a fevereiro de 2028. Parte do primeiro mês já pagou PIS e Cofins e só paga IBS. */
+export const dereCom = lembrar((clientes: Clientes) => dereDoAno({ ...daCompanhia(clientes), fracao_regular, transicao: true }));
 
 export const NOMES_GRUPO: Record<GrupoId, [nome: string, nota: string]> = {
   pf: ['Pessoa física', 'Não toma crédito. A indenização reduz a base.'],

@@ -96,13 +96,6 @@
   max-width: 68ch;
 }
 
-.ao-pe {
-  display: grid;
-  gap: 6px;
-  margin-top: var(--e3);
-  max-width: 68ch;
-}
-
 /* Linha do tempo do contrato */
 .etapas > li {
   display: grid;

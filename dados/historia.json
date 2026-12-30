@@ -23,21 +23,23 @@
   },
   {
     "id": "base",
-    "titulo": "O tributo deixa de olhar para o prêmio e passa a olhar para a margem",
-    "texto": "O IOF incide sobre o prêmio inteiro. IBS e CBS incidem só sobre o que sobra depois da comissão e, para quem não toma crédito, depois da indenização. A alíquota nova é maior e a base é menor. Onde o IOF é de 7,38%, a conta tende a cair ou a ficar parecida. Onde ele é baixo ou zero, tende a subir.",
+    "titulo": "O tributo sai da competência e vai para o caixa",
+    "texto": "Hoje, PIS e Cofins contam o prêmio aos poucos, conforme o risco corre. Na regra nova, ele conta inteiro no mês em que entra, e a comissão e o sinistro reduzem a base no mês em que são pagos. A alíquota mais que dobra. O tributo da companhia sobe, e o IOF, que era do cliente, acaba.",
     "regras": [
+      "da-competencia-ao-caixa",
       "base-e-a-margem",
-      "iof-de-hoje",
+      "premio-ganho",
       "pis-cofins-de-hoje",
-      "sinistro-conforme-segurado",
       "resseguro-cedido"
     ],
     "normas": [
       "lc-214",
-      "ato-conjunto-23"
+      "decreto-12955",
+      "in-2121"
     ],
     "noticias": [
       "ed0-ato-23",
+      "ed0-cosit-229",
       "ed0-stf-reservas"
     ],
     "tela": "contratos/seguro/automovel",
@@ -46,10 +48,12 @@
   {
     "id": "cliente",
     "titulo": "Quem é o cliente muda a conta da companhia",
-    "texto": "A empresa que toma crédito recupera o tributo do prêmio. Em troca, a indenização dela não reduz a base da companhia. Com a pessoa física é o contrário: ela não recupera nada, e a indenização reduz a base.",
+    "texto": "A empresa que toma crédito recupera o tributo do prêmio. Em troca, a indenização dela não reduz a base da companhia. Com a pessoa física é o contrário: ela não recupera nada, e a indenização reduz a base. Por isso a apuração soma os dois em bases separadas.",
     "regras": [
       "credito-do-segurado",
       "sinistro-conforme-segurado",
+      "duas-bases",
+      "iof-de-hoje",
       "credito-sobre-corretagem",
       "regime-regular-credita"
     ],
@@ -65,49 +69,54 @@
     "chamada": "Achar o seu caso"
   },
   {
-    "id": "aliquota",
-    "titulo": "A alíquota já está escrita até 2033, e ela sobe",
-    "texto": "Um contrato longo atravessa todos os degraus. O habitacional do SFH, que hoje não paga IOF, sente mais.",
+    "id": "dere",
+    "titulo": "A DeRE transforma o balancete em CBS e IBS",
+    "texto": "Cada conta do balancete recebe um código de tributação. A DeRE lê o que foi pago ou recebido em cada uma, soma nas duas bases e devolve o tributo do mês. A demonstração dos fluxos de caixa não serve de atalho, porque junta valores que a lei separa.",
     "regras": [
-      "aliquota-do-seguro",
-      "aliquota-da-corretagem",
-      "divisao-ate-2028"
-    ],
-    "normas": [
-      "lc-227",
-      "dere-manual"
-    ],
-    "noticias": [
-      "ed0-dere-140"
-    ],
-    "tela": "contratos/seguro/habitacional",
-    "chamada": "Ver o habitacional até 2033"
-  },
-  {
-    "id": "contas",
-    "titulo": "O tributo tem conta própria e não passa pelo resultado",
-    "texto": "O prêmio vai ao resultado já sem o tributo. No seguro de pessoa física, o sinistro ainda não aconteceu quando o prêmio entra. Por isso a SUSEP manda estimar a CBS, aferir depois e levar a diferença para as estimativas seguintes.",
-    "regras": [
+      "dere-nao-e-o-fluxo-de-caixa",
+      "duas-bases",
       "contas-da-cbs",
       "estimar-e-aferir",
       "leitura-das-contas"
     ],
     "normas": [
+      "dere-manual",
       "susep-manual",
-      "susep-elenco",
       "cfc-ot3"
     ],
     "noticias": [
+      "ed0-dere-140",
+      "ed0-ato-12-dere",
       "ed0-susep-manual",
       "ed0-cfc-ot3"
     ],
-    "tela": "colaborador/seguradora/contabilidade",
-    "chamada": "Ver a rotina da contabilidade"
+    "tela": "dere/mes",
+    "chamada": "Abrir a DeRE de março"
+  },
+  {
+    "id": "aliquota",
+    "titulo": "A alíquota já está escrita até 2033, e ela sobe",
+    "texto": "Um ato de 29 de dezembro dividiu os 10,85% de 2027 entre CBS e IBS. O contrato longo atravessa todos os degraus até 2033. O habitacional do SFH sente mais: ele não paga IOF, e por isso não há imposto do cliente saindo do preço.",
+    "regras": [
+      "aliquota-do-seguro",
+      "aliquota-da-corretagem",
+      "divisao-ate-2028",
+      "iof-de-hoje"
+    ],
+    "normas": [
+      "lc-227",
+      "ato-conjunto-29"
+    ],
+    "noticias": [
+      "ed0-ato-29"
+    ],
+    "tela": "contratos/seguro/habitacional",
+    "chamada": "Ver o habitacional até 2033"
   },
   {
     "id": "resseguro",
     "titulo": "O resseguro fica com alíquota zero",
-    "texto": "A resseguradora não paga IBS nem CBS, e a local ainda recebe de volta o tributo das compras. Do outro lado, a companhia perde a redução que tinha em PIS e Cofins ao ceder o risco.",
+    "texto": "A resseguradora não paga IBS nem CBS, e a local ainda recebe de volta o tributo das compras. É o caso em que o tributo cai. Do outro lado, a companhia que cede o risco perde a redução que tinha em PIS e Cofins.",
     "regras": [
       "resseguro-aliquota-zero",
       "resseguro-mantem-credito",

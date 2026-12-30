@@ -40,8 +40,8 @@ function Movimentos({ frente, perfil, etapa }: { frente: Frente; perfil: string;
       colunas={[
         { nome: 'O que aconteceu', valor: (m) => <>{movimentos[m.classe].nome}<small>{porque(m.classe)}. <BaseLegal regras={[movimentos[m.classe].regra]} /></small></> },
         { nome: 'Valor', numero: true, valor: (m) => reais(m.valor) },
-        { nome: 'No tributo de hoje', numero: true, valor: (m) => <span className="de-hoje">{efeito(r2(m.pis_cofins + m.iof + m.importacao))}</span> },
-        { nome: 'Na regra nova', numero: true, valor: (m) => <b>{efeito(r2(m.novo - m.credito))}</b> },
+        { nome: 'No PIS e na Cofins de hoje', numero: true, valor: (m) => <span className="de-hoje">{efeito(r2(m.hoje + m.importacao))}</span> },
+        { nome: 'No IBS e na CBS', numero: true, valor: (m) => <b>{efeito(r2(m.novo - m.credito))}</b> },
       ]}
     />
   );
@@ -58,22 +58,24 @@ function numeros(frente: Frente, x: Vida): Medida[] {
     diferenca: comSinal(r2(sobra.nova - sobra.hoje)),
     nota: 'Antes de pessoal, outras despesas e IR.',
   };
-  if (frente === 'resseguradora')
+  if (frente === 'resseguradora') {
+    const hoje = r2(x.hoje + x.importacao);
     return [
-      { rotulo: 'Tributo sobre o contrato', antes: x.hoje, depois: x.novo, formato: reais, tom: tomDe(x.novo - x.hoje), diferenca: comSinal(r2(x.novo - x.hoje)), nota: x.importacao ? 'Hoje, PIS e Cofins de importação, pagos por quem cede. IBS e CBS com alíquota zero na regra nova.' : 'PIS e Cofins hoje. IBS e CBS com alíquota zero na regra nova.' },
+      { rotulo: x.importacao ? 'Quem cede paga na importação' : 'Tributo sobre o contrato', antes: hoje, depois: x.novo, formato: reais, tom: tomDe(x.novo - hoje), diferenca: comSinal(r2(x.novo - hoje)), nota: x.importacao ? 'PIS e Cofins de importação hoje. IBS e CBS com alíquota zero na regra nova.' : 'PIS e Cofins hoje. IBS e CBS com alíquota zero na regra nova.' },
       ...(x.credito ? [{ rotulo: 'Crédito das compras', antes: 0, depois: x.credito, formato: reais, tom: 'bom' as const, diferenca: comSinal(x.credito), nota: 'O tributo da nota do fornecedor, que volta.' }] : []),
       daCompanhia,
     ];
+  }
   const cliente = r2(x.cliente_novo - x.credito_do_cliente);
   return [
-    { rotulo: 'Tributo do contrato', antes: x.hoje, depois: x.liquido, formato: reais, tom: tomDe(x.diferenca), diferenca: comSinal(x.diferenca), nota: 'IOF, PIS e Cofins hoje. IBS e CBS, menos o crédito das compras, na regra nova.' },
-    { rotulo: 'O cliente paga', antes: x.cliente_hoje, depois: cliente, formato: reais, tom: tomDe(cliente - x.cliente_hoje), diferenca: comSinal(r2(cliente - x.cliente_hoje)), nota: x.credito_do_cliente ? `São ${reais(x.cliente_novo)}, e a empresa recupera ${reais(x.credito_do_cliente)}.` : 'O prêmio com o tributo, já sem o que foi devolvido.' },
+    { rotulo: 'Tributo da companhia', antes: x.hoje, depois: x.liquido, formato: reais, tom: tomDe(x.diferenca), diferenca: comSinal(x.diferenca), nota: `PIS e Cofins hoje. IBS e CBS${x.credito ? ', menos o crédito das compras,' : ''} na regra nova.` },
+    { rotulo: 'O cliente paga', antes: x.cliente_hoje, depois: cliente, formato: reais, tom: tomDe(cliente - x.cliente_hoje), diferenca: comSinal(r2(cliente - x.cliente_hoje)), nota: `${x.iof ? `O IOF de ${reais(x.iof)} acaba, e o prêmio fica igual.` : 'O prêmio fica igual, e este seguro não paga IOF.'}${x.credito_do_cliente ? ` A empresa ainda recupera ${reais(x.credito_do_cliente)}.` : ''}` },
     daCompanhia,
   ];
 }
 
 const REGRAS_FIXAS: Record<Frente, string[]> = {
-  seguradora: ['credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'estimar-e-aferir', 'prazo-de-pagamento', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
+  seguradora: ['da-competencia-ao-caixa', 'premio-ganho', 'iof-de-hoje', 'credito-do-segurado', 'aliquota-do-seguro', 'base-negativa', 'contas-da-cbs', 'estimar-e-aferir', 'prazo-de-pagamento', 'entregas-da-dere', 'leitura-das-contas', 'exemplos-ficticios'],
   resseguradora: ['resseguro-aliquota-zero', 'tipos-de-resseguradora', 'contas-da-cbs', 'entregas-da-resseguradora-e-da-corretora', 'leitura-das-contas', 'exemplos-ficticios'],
 };
 const DO_TIPO: Record<TipoResseguradora, string[]> = { local: [], admitida: ['admitida-paga-como-local'], admitida_apoio: ['admitida-paga-como-local', 'resseguro-ao-exterior-hoje'], eventual: ['resseguro-ao-exterior-hoje'] };
@@ -94,13 +96,13 @@ function Ficha({ frente, p }: { frente: Frente; p: Produto }) {
   );
 }
 
-const negativo = (frente: Frente) => (frente === 'resseguradora' ? 'O total negativo é crédito a favor da resseguradora.' : 'O total negativo reduz a base de outros contratos da companhia, no mês ou nos cinco anos seguintes.');
+const negativo = (frente: Frente) => (frente === 'resseguradora' ? 'O total negativo é crédito a favor da resseguradora.' : 'O total negativo reduz a base de outros contratos com o mesmo tipo de cliente. Na regra nova, o que sobrar no mês vale por até cinco anos.');
 
 function PorQueMuda({ frente, perfil, x }: { frente: Frente; perfil: string; x: Vida }) {
   const { motivos, semEfeito } = motivosDaMudanca(frente, perfil, x);
   if (!motivos.length) return null;
   return (
-    <Bloco titulo="Por que o valor muda" intro="Do tributo de hoje ao da regra nova, parcela por parcela, na vida inteira do contrato.">
+    <Bloco titulo="Por que o valor muda" intro={`Do PIS e da Cofins de hoje ao IBS e à CBS, parcela por parcela, na vida inteira do contrato.${x.iof ? ' O IOF fica fora, porque é do cliente.' : ''}`}>
       <Cascata
         titulo="Degraus entre o tributo de hoje e o da regra nova"
         formato={reais}
@@ -113,19 +115,20 @@ function PorQueMuda({ frente, perfil, x }: { frente: Frente; perfil: string; x: 
       <div className="ao-pe apoio">
         {(x.hoje < 0 || x.liquido < 0) && <p>{negativo(frente)}</p>}
         {semEfeito.length > 0 && <p>Passam pelo contrato sem mudar a conta nova: {semEfeito.map((s) => s.toLowerCase()).join(', ')}.</p>}
+        {frente === 'seguradora' && (x.reajuste_neutro ?? 0) > 0.0005 && <p>Com o que aconteceu neste contrato, um reajuste de {pct(x.reajuste_neutro!, 2)} no prêmio cobriria a diferença.</p>}
       </div>
     </Bloco>
   );
 }
 
-/** O cliente paga antes de a companhia saber o tributo final. */
+/** O prêmio entra antes de a companhia saber o tributo final. */
 function Cobranca({ p, x }: { p: Produto; x: Vida }) {
   const ajuste = x.ajuste_da_estimativa;
   return (
-    <Bloco titulo="O que a companhia cobra antes de saber o fim" intro={`Na contratação ninguém sabe se haverá sinistro. A companhia estima que ${pct(p.margem_estimada ?? 0, 0)} do prêmio vai virar base e cobra o tributo junto com ele.`}>
+    <Bloco titulo="O que a companhia separa antes de saber o fim" intro={`O prêmio entra com o tributo dentro, e nesse dia ninguém sabe se haverá sinistro. A companhia estima que ${pct(p.margem_estimada ?? 0, 0)} do prêmio vai virar base e separa o tributo dessa parte.`}>
       <Conta
         linhas={[
-          { nome: 'Cobrado do cliente, por estimativa', valor: reais(x.cobrado) },
+          { nome: 'Separado do prêmio, por estimativa', valor: reais(x.estimado) },
           { nome: 'IBS e CBS do contrato, no fim', valor: reais(x.novo), nota: `sobre a base de ${reais(x.base)}` },
           ajuste !== 0 && { nome: ajuste > 0 ? 'Sobra' : 'Falta', valor: reais(Math.abs(ajuste)), nota: `fica na conta 211672 e ${ajuste > 0 ? 'reduz' : 'aumenta'} as estimativas seguintes, sem passar pelo resultado`, total: true },
         ]}
@@ -142,7 +145,7 @@ function CreditoDoCliente({ comissao, x }: { comissao: number; x: Vida }) {
     <Bloco titulo="O que a empresa segurada recupera" intro="São dois créditos. O do prêmio vem da apólice. O da corretagem depende de o corretor pôr a empresa como segurada na nota.">
       <Conta
         linhas={[
-          { nome: 'Tributo do prêmio', valor: reais(x.credito_do_cliente), nota: 'o que a companhia cobrou' },
+          { nome: 'Tributo do prêmio', valor: reais(x.credito_do_cliente), nota: 'o que a companhia apurou sobre o prêmio sem a comissão' },
           { nome: 'Tributo da corretagem', valor: reais(corretagem), nota: `contido na comissão de ${reais(comissao)}, com corretor fora do DAS e ISS de 5%` },
           { nome: 'Volta para a empresa', valor: reais(r2(x.credito_do_cliente + corretagem)), total: true },
         ]}
@@ -176,7 +179,7 @@ function Suposicoes({ frente, p, comissao }: { frente: Frente; p: Produto; comis
       <ul className="pontos">
         {frente === 'seguradora' ? (
           <>
-            <li>O prêmio sem tributo é igual nas duas regras. Se a companhia mudar o preço, a conta muda. <BaseLegal regras={['exemplos-ficticios']} /></li>
+            <li>O prêmio é igual nas duas regras. Hoje o IOF vem somado a ele. Na regra nova, IBS e CBS já estão dentro. Se a companhia mudar o preço, a conta muda. <BaseLegal regras={['exemplos-ficticios', 'base-e-a-margem']} /></li>
             <li>O corretor recebe o mesmo total de hoje, com o tributo dentro. Se a companhia somar o tributo, paga até {reais(somado)} a mais e também reduz a base com esse valor. <BaseLegal regras={['comissao-deduzida-com-tributo', 'somado-ou-contido']} /></li>
             {somar(p)('resseguro') > 0 && <li>O resseguro vai a uma resseguradora que paga PIS e Cofins no Brasil. Se fosse a uma que opera do exterior, a companhia pagaria hoje mais {pct(IMPORTACAO_NO_RESSEGURO, 2)} do prêmio cedido. <BaseLegal regras={['resseguro-ao-exterior-hoje']} /></li>}
           </>
@@ -230,7 +233,7 @@ export function Contrato({ frente, original, voltarALista, trocar, abrir }: { fr
           ))}
         </Painel>
         <PorQueMuda frente={frente} perfil={p.perfil} x={x} />
-        <Bloco titulo="O contrato, etapa por etapa" intro="A lei apura o mês pelo dinheiro que entra e sai. Por isso cada etapa mostra o efeito no tributo na data em que aconteceu.">
+        <Bloco titulo="O contrato, etapa por etapa" intro={seguro ? 'Hoje o prêmio conta aos poucos, conforme o risco corre. Na regra nova ele conta inteiro no dia em que entra, e cada dedução, no dia em que é paga.' : 'Cada etapa mostra o efeito no tributo na data em que aconteceu.'}>
           <Etapas
             medida="Tributo"
             menorEMelhor

@@ -3,24 +3,24 @@
     "decisoes": [
       {
         "id": "preco",
-        "pergunta": "Quanto do ganho vai para o preço?",
-        "por_que": "PIS e Cofins saem da despesa, e as compras passam a dar crédito. Esse ganho fica na companhia, vira preço menor ou se divide.",
-        "numero": "limite_do_preco",
+        "pergunta": "Quem fica com a diferença do preço?",
+        "por_que": "O tributo da companhia sobe, e o IOF do cliente acaba. Com o mesmo prêmio, o cliente paga menos e a companhia lucra menos. O reajuste divide essa diferença.",
+        "numero": "reajuste_neutro",
         "opcoes": [
           {
             "nome": "Manter o prêmio",
-            "efeito": "O lucro sobe. Quem não credita já paga menos, porque o IOF acaba."
+            "efeito": "O cliente fica com todo o fim do IOF. O lucro da companhia cai."
           },
           {
-            "nome": "Dividir o ganho",
-            "efeito": "Parte vira preço. A comissão cai junto, porque é uma porcentagem do prêmio."
+            "nome": "Reajustar até devolver o lucro",
+            "efeito": "O lucro volta ao de hoje, e o cliente ainda paga menos do que paga com IOF."
           },
           {
-            "nome": "Repassar tudo",
-            "efeito": "O lucro volta ao de hoje. É o menor preço sem perder resultado."
+            "nome": "Reajustar até o preço de hoje",
+            "efeito": "O cliente paga o mesmo, e o que era IOF fica na companhia. A venda se perde se o concorrente baixar o preço."
           }
         ],
-        "leitura": "Decida por tipo de cliente. A empresa que credita já recupera o tributo inteiro, então o desconto pesa mais para quem não credita.",
+        "leitura": "Decida por produto e por tipo de cliente. A empresa que credita recupera o tributo do prêmio e sente menos o reajuste.",
         "quando": "2027-03-01",
         "marco": "Antes de enviar as renovações de março",
         "areas": [
@@ -29,25 +29,26 @@
         ],
         "regras": [
           "pis-cofins-de-hoje",
+          "da-competencia-ao-caixa",
           "aliquota-geral",
-          "base-e-a-margem",
+          "iof-de-hoje",
           "companhia-gcs"
         ],
         "tela": "executivo/impacto/seguradora"
       },
       {
-        "id": "produtos-que-sobem",
-        "pergunta": "O que fazer com os produtos que passam a pagar mais?",
-        "por_que": "Vida, garantia e habitacional pagam pouco ou nenhum IOF hoje. Com 10,85% sobre a margem, o preço sobe sem o risco ter mudado.",
-        "numero": "produtos_que_sobem",
+        "id": "produtos-sem-iof",
+        "pergunta": "O que fazer com os produtos que quase não pagam IOF?",
+        "por_que": "Vida, garantia e habitacional pagam pouco ou nenhum IOF hoje. O tributo da companhia sobe, e não há imposto do cliente saindo do preço para compensar.",
+        "numero": "produtos_sem_espaco",
         "opcoes": [
           {
-            "nome": "Repassar na renovação",
+            "nome": "Reajustar na renovação",
             "efeito": "O segurado precisa aceitar. No coletivo de pessoas, três quartos do grupo."
           },
           {
             "nome": "Absorver",
-            "efeito": "O contrato segue igual e a margem diminui até o vencimento."
+            "efeito": "O contrato segue igual e o lucro diminui até o vencimento."
           },
           {
             "nome": "Redesenhar o produto",
@@ -71,7 +72,7 @@
       {
         "id": "regime-do-cliente",
         "pergunta": "Perguntar o regime da empresa já na proposta?",
-        "por_que": "O regime decide duas coisas: se a indenização reduz a base e se o cliente toma crédito. Vale o cadastro no dia de cada pagamento.",
+        "por_que": "O regime decide três coisas: em qual base da DeRE o prêmio entra, se a indenização reduz essa base e se o cliente toma crédito. Vale o cadastro no dia de cada pagamento.",
         "numero": "indenizacao_sem_deducao",
         "opcoes": [
           {
@@ -92,6 +93,7 @@
           "sistemas"
         ],
         "regras": [
+          "duas-bases",
           "sinistro-conforme-segurado",
           "cadastro-na-data-do-pagamento",
           "credito-do-segurado"
@@ -176,7 +178,7 @@
             "efeito": "O tributo novo só entra com aceite expresso. Pagar o boleto não vale como aceite."
           }
         ],
-        "leitura": "Tire agora a lista das parcelas que vencem depois de fevereiro. Sem ela, não dá para saber o tamanho do efeito.",
+        "leitura": "Tire agora a lista das parcelas que vencem depois de fevereiro, com a parte que já pagou PIS e Cofins. Essa parte só paga IBS.",
         "quando": "2027-03-01",
         "marco": "Antes de 1º de março",
         "areas": [
@@ -195,7 +197,7 @@
       {
         "id": "estimativa",
         "pergunta": "Pagar uma estimativa ou o saldo inteiro no mês seguinte?",
-        "por_que": "Em 2027 a companhia pode pagar uma estimativa no mês seguinte e o saldo um mês depois. Quem paga tudo no mês seguinte não precisa estimar.",
+        "por_que": "Pelo caixa, o tributo muda todo mês. Em 2027 a companhia pode pagar uma estimativa no mês seguinte e o saldo um mês depois. Quem paga tudo no mês seguinte não precisa estimar.",
         "numero": "tributo_por_mes",
         "opcoes": [
           {
@@ -219,7 +221,7 @@
           "prazo-de-pagamento",
           "estimar-e-aferir"
         ],
-        "tela": "colaborador/seguradora/fiscal"
+        "tela": "dere/ano"
       }
     ],
     "riscos": [
@@ -257,14 +259,15 @@
         ]
       },
       {
-        "id": "codigo",
-        "risco": "Dois códigos oficiais para a mesma corretagem",
-        "efeito": "A nota nacional aponta 010002, e a base da Receita, 000001. O código errado aplica outra alíquota.",
-        "resposta": "Combinar um código com as corretoras e guardar por escrito a leitura usada.",
-        "area": "juridico",
+        "id": "caixa",
+        "risco": "O tributo chega antes do sinistro",
+        "efeito": "O prêmio anual pago à vista é tributado inteiro no mês em que entra. A indenização só reduz a base quando é paga.",
+        "resposta": "Projetar o caixa mês a mês, com uma base para quem toma crédito e outra para quem não toma.",
+        "area": "financeiro",
         "regras": [
-          "codigo-da-corretagem",
-          "programa-de-conformidade"
+          "da-competencia-ao-caixa",
+          "duas-bases",
+          "base-negativa"
         ]
       },
       {
@@ -275,6 +278,18 @@
         "area": "sinistros",
         "regras": [
           "reparo-contratado"
+        ]
+      },
+      {
+        "id": "fluxos-de-caixa",
+        "risco": "Tirar a base da demonstração dos fluxos de caixa",
+        "efeito": "Ela junta o prêmio de quem credita com o de quem não credita. Também não mostra cancelamento nem os dias em que a aplicação cobriu provisões.",
+        "resposta": "Montar a DeRE pelo balancete, conta por conta, com o código de tributação de cada uma.",
+        "area": "contabilidade",
+        "regras": [
+          "dere-nao-e-o-fluxo-de-caixa",
+          "dere-balancete-pelo-caixa",
+          "dere-codigos-do-seguro"
         ]
       },
       {
@@ -296,6 +311,10 @@
         "pergunta": "Quantas parcelas vencem depois de 28 de fevereiro, e quanto somam?"
       },
       {
+        "area": "contabilidade",
+        "pergunta": "Do prêmio emitido em janeiro, quanto entrou no banco em janeiro?"
+      },
+      {
         "area": "comercial",
         "pergunta": "Quantos clientes empresa estão sem o regime no cadastro?"
       },
@@ -313,7 +332,7 @@
       },
       {
         "area": "fiscal",
-        "pergunta": "De onde vem cada número da margem de março, e quem assina?"
+        "pergunta": "Quem escolhe o código de tributação de cada conta, e quem assina a DeRE?"
       },
       {
         "area": "sistemas",
