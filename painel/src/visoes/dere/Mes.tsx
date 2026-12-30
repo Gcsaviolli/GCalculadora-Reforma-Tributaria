@@ -152,7 +152,7 @@ export function Mes({ mes, trocar, abrir }: { mes: string; trocar: (mes: string)
           </div>
         </Painel>
 
-        <Bloco titulo="O mesmo mês, nas duas regras" intro="Hoje o prêmio conta quando o risco corre. Na regra nova, conta quando o dinheiro entra. O sinistro avisado e a apólice emitida não contam em nenhuma das duas até virarem pagamento ou risco corrido.">
+        <Bloco titulo="O mesmo mês, nas duas regras" intro="Hoje o prêmio conta quando o risco corre. Na regra nova, conta quando o dinheiro entra. O sinistro só conta quando é pago, nas duas.">
           <NasDuasRegras m={m} />
           <Regras regras={['pis-cofins-de-hoje', 'premio-ganho', 'da-competencia-ao-caixa', 'resseguro-cedido']} />
         </Bloco>
